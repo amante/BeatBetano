@@ -1,0 +1,126 @@
+{
+  "kind": "nhl_prospective_snapshot_276",
+  "run_id": "46312108902",
+  "date": "2026-11-29",
+  "slate": {
+    "kind": "nhl_research_daily_presentation_275",
+    "date": "2026-11-29",
+    "source_schedule": "https://api-web.nhle.com/v1/score/2026-11-29",
+    "run_id": "46312108902",
+    "official_schedule_games": 2,
+    "experimental_predicted_games": 1,
+    "games": [
+      {
+        "game_id": "2026020428",
+        "home": "CHI",
+        "away": "MIN",
+        "start_utc": "2026-11-29T19:00:00Z",
+        "status": "not_pregame_at_capture",
+        "ml": null,
+        "previous_ml": null,
+        "ml_change": null,
+        "ml_trend": null,
+        "rt": null,
+        "home_plus3": null,
+        "away_plus3": null,
+        "first_to_plus3": null,
+        "home_win_ml": null,
+        "away_win_ml": null,
+        "goalie_A_vs_B_probabilities": null,
+        "goalies_confirmed": false,
+        "module_effects": {},
+        "model": null,
+        "probability_status": "not_available"
+      },
+      {
+        "game_id": "2026020429",
+        "home": "BOS",
+        "away": "VAN",
+        "start_utc": "2026-11-29T22:00:00Z",
+        "status": "experimental_forecast",
+        "ml": {
+          "home": 0.57005696,
+          "away": 0.42994304000000005
+        },
+        "previous_ml": {
+          "home": 0.57005696,
+          "away": 0.42994304000000005
+        },
+        "ml_change": {
+          "home": 0.0,
+          "away": 0.0
+        },
+        "ml_trend": {
+          "home": "unchanged",
+          "away": "unchanged"
+        },
+        "rt": {
+          "home": 0.4512157314318615,
+          "draw": 0.24464789237365525,
+          "away": 0.3041363761944833
+        },
+        "home_plus3": 0.30731301194122773,
+        "away_plus3": 0.1936642190086088,
+        "first_to_plus3": {
+          "home": 0.29785757150877074,
+          "away": 0.18509453842516158,
+          "none": 0.5170478900660677
+        },
+        "home_win_ml": 0.57005696,
+        "away_win_ml": 0.42994304000000005,
+        "goalie_A_vs_B_probabilities": null,
+        "goalies_confirmed": false,
+        "module_effects": {
+          "rest": {
+            "module": "schedule_rest",
+            "status": "applied",
+            "feature": "home_rest_days_minus_away_rest_days",
+            "home_rest_days": 1,
+            "away_rest_days": 1,
+            "rest_differential_days": 0,
+            "coefficient_logit_per_day": 0.06,
+            "logit_adjustment": 0.0,
+            "source_as_of_utc": "2026-11-29T21:26:28.357392+00:00",
+            "probability_before": 0.57031206,
+            "probability_after": 0.57031206,
+            "probability_delta_percentage_points": 0.0
+          },
+          "lineup_availability": {
+            "module": "crs_lineup_availability",
+            "status": "applied_experimental",
+            "source_as_of_utc": "2026-11-29T21:26:32.263813+00:00",
+            "baseline_probability_home": 0.57031206,
+            "scenario_probability_home": 0.57005696,
+            "scenario_probability_away": 0.42994304,
+            "probability_delta_home_percentage_points": -0.0255,
+            "adjusted_goal_expectations": {
+              "home": 2.809393292228528,
+              "away": 2.3966015466015467
+            },
+            "validated": false,
+            "assumptions": [
+              "Historical goals/minute held constant under redistributed minutes.",
+              "Independent Poisson goals; home rate anchored to preceding model probability.",
+              "Out of projection is not treated as confirmed injury."
+            ]
+          }
+        },
+        "model": "outcome-only-206-rest-lineup-scenario-v1",
+        "probability_status": "research_experimental_not_official"
+      }
+    ],
+    "official": false,
+    "odds_used": false,
+    "limitations": [
+      "Outcome-only research baseline, not validated full NHL model",
+      "No goalie-conditioned A/B probabilities",
+      "RT includes regulation draw",
+      "home_plus3 and away_plus3 are not complementary events",
+      "First-to-+3 includes neither team",
+      "Rest adjusts the ML market only when both prior fixtures are confirmed completed; missing rest leaves that probability unchanged",
+      "Lineup availability can adjust ML only as an unvalidated conditional scenario when both team exposures are complete and pregame; goalie, travel, officials and special teams are not incorporated"
+    ]
+  },
+  "slate_sha256": "680e340139e67168b4b6e2c3f4870ec9146def806cb67f8f02f4ffb6ce796d62",
+  "official": false
+}

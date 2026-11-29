@@ -1,0 +1,61 @@
+{
+  "record": {
+    "game_id": "2026020429",
+    "home": "BOS",
+    "away": "VAN",
+    "start_utc": "2026-11-29T22:00:00Z",
+    "game_date": "2026-11-29",
+    "prediction_as_of_utc": "2026-11-29T21:26:32.475202+00:00",
+    "source_asof_utc": "2026-11-29T21:26:32.475202+00:00",
+    "source_url": "https://github.com/amante/BeatBetano/releases/tag/nhl-historical-2811-2026",
+    "model_version": "outcome-only-206-rest-lineup-scenario-v1",
+    "market": "ml",
+    "probabilities": {
+      "home": 0.57005696,
+      "away": 0.42994304000000005
+    },
+    "module_effects": {
+      "rest": {
+        "module": "schedule_rest",
+        "status": "applied",
+        "feature": "home_rest_days_minus_away_rest_days",
+        "home_rest_days": 1,
+        "away_rest_days": 1,
+        "rest_differential_days": 0,
+        "coefficient_logit_per_day": 0.06,
+        "logit_adjustment": 0.0,
+        "source_as_of_utc": "2026-11-29T21:26:28.357392+00:00",
+        "probability_before": 0.57031206,
+        "probability_after": 0.57031206,
+        "probability_delta_percentage_points": 0.0
+      },
+      "lineup_availability": {
+        "module": "crs_lineup_availability",
+        "status": "applied_experimental",
+        "source_as_of_utc": "2026-11-29T21:26:32.263813+00:00",
+        "baseline_probability_home": 0.57031206,
+        "scenario_probability_home": 0.57005696,
+        "scenario_probability_away": 0.42994304,
+        "probability_delta_home_percentage_points": -0.0255,
+        "adjusted_goal_expectations": {
+          "home": 2.809393292228528,
+          "away": 2.3966015466015467
+        },
+        "validated": false,
+        "assumptions": [
+          "Historical goals/minute held constant under redistributed minutes.",
+          "Independent Poisson goals; home rate anchored to preceding model probability.",
+          "Out of projection is not treated as confirmed injury."
+        ]
+      }
+    },
+    "odds_used_in_model": false,
+    "point_in_time_sources_verified": true,
+    "historical_labels_sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
+    "historical_prior_date_games": 2811,
+    "official": false
+  },
+  "sha256": "05141d53c6151d3c61dc9e24542a871e29c39d71bb98ccb272895c8a428ed7cf",
+  "frozen": true,
+  "note": "Evidence signature only; immutable storage must be provided externally."
+}
