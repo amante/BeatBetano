@@ -1,0 +1,181 @@
+{
+  "kind": "nhl_goalie_ml_comparison_v1",
+  "run_id": "46265435127",
+  "date": "2026-11-29",
+  "as_of_utc": "2026-11-29T13:04:09.693502+00:00",
+  "games": [
+    {
+      "game_id": "2026020428",
+      "home": "CHI",
+      "away": "MIN",
+      "start_utc": "2026-11-29T19:00:00Z",
+      "baseline_p_home": 0.47116225,
+      "candidate_p_home": null,
+      "candidate_p_away": null,
+      "recalibration_p_home": null,
+      "delta_vs_baseline_pp": null,
+      "delta_vs_recalibration_pp": null,
+      "status": "goalie_model_not_executed",
+      "reasons": [
+        "model_failed_incremental_evaluation",
+        "missing_verified_same_run_inputs"
+      ],
+      "computed_at_utc": "2026-11-29T13:04:09.693502+00:00",
+      "pairings": [
+        {
+          "home_goalie": {
+            "player_id": 8481519,
+            "name": "Spencer Knight",
+            "source": "ESPN/NHL roster",
+            "status": "unconfirmed"
+          },
+          "away_goalie": {
+            "player_id": 8482661,
+            "name": "Jesper Wallstedt",
+            "source": "ESPN/NHL roster",
+            "status": "unconfirmed"
+          },
+          "candidate_p_home": null,
+          "candidate_p_away": null,
+          "recalibration_p_home": null,
+          "delta_vs_baseline_pp": null,
+          "delta_vs_recalibration_pp": null,
+          "status": "goalie_model_not_executed",
+          "reasons": [
+            "model_failed_incremental_evaluation"
+          ]
+        }
+      ],
+      "scenario_count": 1,
+      "unresolved_editorial_candidates": {
+        "CHI": [],
+        "MIN": []
+      },
+      "scenario_history_sha256": "b669a03364128551e50095ea8348974e0ab220fc221e422e4bdfae885e6746c4",
+      "scenario_inputs_sha256": "9af7fceb829352e94f758045a8fc8881db8d149052e0d7fcb2ae6466738644ec",
+      "baseline_forecast_sha256": "75211f00e4a7500a731cd5dfa441d0748d14436766e0e7654321486dd4cf49aa",
+      "baseline_as_of_utc": "2026-11-29T13:04:09.402939+00:00",
+      "scenario_interpretation": "conditional_if_each_named_pair_plays_not_a_weighted_or_confirmed_starter_forecast"
+    },
+    {
+      "game_id": "2026020429",
+      "home": "BOS",
+      "away": "VAN",
+      "start_utc": "2026-11-29T22:00:00Z",
+      "baseline_p_home": 0.57005696,
+      "candidate_p_home": null,
+      "candidate_p_away": null,
+      "recalibration_p_home": null,
+      "delta_vs_baseline_pp": null,
+      "delta_vs_recalibration_pp": null,
+      "status": "goalie_model_not_executed",
+      "reasons": [
+        "model_failed_incremental_evaluation",
+        "missing_verified_same_run_inputs"
+      ],
+      "computed_at_utc": "2026-11-29T13:04:09.693502+00:00",
+      "pairings": [
+        {
+          "home_goalie": {
+            "player_id": 8480022,
+            "name": "Michael DiPietro",
+            "source": "ESPN/NHL roster",
+            "status": "confirmed"
+          },
+          "away_goalie": {
+            "player_id": 8482447,
+            "name": "Leevi Meril\u00e4inen",
+            "source": "ESPN/NHL roster",
+            "status": "candidate"
+          },
+          "candidate_p_home": null,
+          "candidate_p_away": null,
+          "recalibration_p_home": null,
+          "delta_vs_baseline_pp": null,
+          "delta_vs_recalibration_pp": null,
+          "status": "goalie_model_not_executed",
+          "reasons": [
+            "model_failed_incremental_evaluation"
+          ]
+        },
+        {
+          "home_goalie": {
+            "player_id": 8480022,
+            "name": "Michael DiPietro",
+            "source": "ESPN/NHL roster",
+            "status": "confirmed"
+          },
+          "away_goalie": {
+            "player_id": 8480947,
+            "name": "Kevin Lankinen",
+            "source": "Daily Faceoff/NHL roster",
+            "status": "unconfirmed"
+          },
+          "candidate_p_home": null,
+          "candidate_p_away": null,
+          "recalibration_p_home": null,
+          "delta_vs_baseline_pp": null,
+          "delta_vs_recalibration_pp": null,
+          "status": "goalie_model_not_executed",
+          "reasons": [
+            "model_failed_incremental_evaluation"
+          ]
+        }
+      ],
+      "scenario_count": 2,
+      "unresolved_editorial_candidates": {
+        "BOS": [],
+        "VAN": []
+      },
+      "scenario_history_sha256": "b669a03364128551e50095ea8348974e0ab220fc221e422e4bdfae885e6746c4",
+      "scenario_inputs_sha256": "9af7fceb829352e94f758045a8fc8881db8d149052e0d7fcb2ae6466738644ec",
+      "baseline_forecast_sha256": "1f0a3716f75e2c0f8ef9583b45a239599f9f29889d1d98d614f13060d731428c",
+      "baseline_as_of_utc": "2026-11-29T13:04:09.402939+00:00",
+      "scenario_interpretation": "conditional_if_each_named_pair_plays_not_a_weighted_or_confirmed_starter_forecast"
+    }
+  ],
+  "candidate_assessment": {
+    "kind": "nhl_goalie_ml_assessment_v1",
+    "decision": "not_approved_no_incremental_gain",
+    "metrics": {
+      "baseline": {
+        "n": 429,
+        "brier": 0.245599,
+        "log_loss": 0.6843
+      },
+      "recalibration_only": {
+        "n": 429,
+        "brier": 0.245171,
+        "log_loss": 0.683428
+      },
+      "recalibration_plus_goalie": {
+        "n": 429,
+        "brier": 0.246198,
+        "log_loss": 0.685515
+      }
+    },
+    "fit_n": 1342,
+    "validation_n": 550,
+    "test_n": 429,
+    "report_path": "reports/nhl/goalie-candidate-2026-11-02/evaluation.json",
+    "report_sha256": "0d308c26e03f95a58783d4f34db9e20d2b82ecff0e9a91efdd5222bdba7b449f",
+    "parameters_deployed": false,
+    "reason": "Candidate failed to improve both baseline and recalibration control on the same retrospective test cohort."
+  },
+  "published_baseline_replaced": false,
+  "market": "ml",
+  "official": false,
+  "automatic_promotion": false,
+  "limitations": [
+    "ML-only candidate: RT and +3 retain their original model.",
+    "Differences between fitted models are not causal goalie effects.",
+    "Provider confirmation is not independent starter verification."
+  ],
+  "input_exclusions": [
+    {
+      "run_id": "46265435127",
+      "reason": "invalid_evidence",
+      "detail": "Unexpected baseline version or market"
+    }
+  ]
+}

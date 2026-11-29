@@ -1,0 +1,93 @@
+{
+  "sha256": "423bca00fa6edae5ffdb2c873febb6eac16a5464abbf79bfc2150133e9340a6e",
+  "payload": {
+    "run_id": "46265435127",
+    "source_report": {
+      "generated_at_utc": "2026-11-29T13:03:56.719541+00:00",
+      "date": "2026-11-29",
+      "data_kind": "source_readiness_only",
+      "game_count": 2,
+      "games": [
+        {
+          "sport": "nhl",
+          "game_id": "2026020428",
+          "home": "CHI",
+          "away": "MIN",
+          "start_utc": "2026-11-29T19:00:00Z",
+          "status": "unavailable",
+          "probabilities": null,
+          "readiness_issues": [
+            "roster_snapshot_not_connected",
+            "goalie_identity_and_confirmation_not_verified",
+            "team_rate_model_not_calibrated"
+          ],
+          "goalie_provider_observations": {
+            "CHI": {
+              "status": "projected",
+              "source_count": 1,
+              "provider_goalie_name": "Spencer Knight",
+              "confirmed_as_official": false
+            },
+            "MIN": {
+              "status": "projected",
+              "source_count": 1,
+              "provider_goalie_name": "Jesper Wallstedt",
+              "confirmed_as_official": false
+            }
+          },
+          "odds_used_in_model": false,
+          "official": false
+        },
+        {
+          "sport": "nhl",
+          "game_id": "2026020429",
+          "home": "BOS",
+          "away": "VAN",
+          "start_utc": "2026-11-29T22:00:00Z",
+          "status": "unavailable",
+          "probabilities": null,
+          "readiness_issues": [
+            "roster_snapshot_not_connected",
+            "goalie_identity_and_confirmation_not_verified",
+            "team_rate_model_not_calibrated"
+          ],
+          "goalie_provider_observations": {
+            "BOS": {
+              "status": "confirmed",
+              "source_count": 1,
+              "provider_goalie_name": "Michael DiPietro",
+              "confirmed_as_official": false
+            },
+            "VAN": {
+              "status": "projected",
+              "source_count": 1,
+              "provider_goalie_name": "Leevi Merilainen",
+              "confirmed_as_official": false
+            }
+          },
+          "odds_used_in_model": false,
+          "official": false
+        }
+      ],
+      "official_predictions": 0,
+      "goalie_identity_audit": {
+        "observations": 4,
+        "identity_linked": 4,
+        "fixture_linked": 4,
+        "pregame_identity_usable": 4,
+        "source_confirmed": 1
+      },
+      "official_roster_teams_captured": 4,
+      "roster_capture_errors": {},
+      "nhlcom_editorial_lineup_blocks": 30,
+      "nhlcom_editorial_source_error": null,
+      "limitations": [
+        "NHL official schedule is not a player lineup or goalie confirmation.",
+        "ESPN assertions are provider observations, not independently verified starting-goalie declarations.",
+        "No trained team goal rate is used; all game probabilities remain unavailable."
+      ]
+    }
+  },
+  "immutable_by_policy": true,
+  "storage": "git append-only filename; protected branch permissions required"
+}
