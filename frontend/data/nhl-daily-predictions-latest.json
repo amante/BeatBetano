@@ -2,37 +2,68 @@
   "kind": "nhl_research_daily_presentation_275",
   "date": "2026-11-30",
   "source_schedule": "https://api-web.nhle.com/v1/score/2026-11-30",
-  "run_id": "46461817486",
+  "run_id": "46525660876",
   "official_schedule_games": 6,
-  "experimental_predicted_games": 6,
+  "experimental_predicted_games": 5,
   "games": [
     {
       "game_id": "2026020430",
       "home": "NSH",
       "away": "OTT",
       "start_utc": "2026-11-30T18:00:00Z",
-      "status": "experimental_forecast",
-      "ml": {
-        "home": 0.52595572,
-        "away": 0.47404428
-      },
+      "status": "not_pregame_at_capture",
+      "ml": null,
       "previous_ml": null,
       "ml_change": null,
       "ml_trend": null,
+      "rt": null,
+      "home_plus3": null,
+      "away_plus3": null,
+      "first_to_plus3": null,
+      "home_win_ml": null,
+      "away_win_ml": null,
+      "goalie_A_vs_B_probabilities": null,
+      "goalies_confirmed": false,
+      "module_effects": {},
+      "model": null,
+      "probability_status": "not_available"
+    },
+    {
+      "game_id": "2026020431",
+      "home": "NYR",
+      "away": "CAR",
+      "start_utc": "2026-12-01T00:00:00Z",
+      "status": "experimental_forecast",
+      "ml": {
+        "home": 0.49949213,
+        "away": 0.5005078700000001
+      },
+      "previous_ml": {
+        "home": 0.500574015599841,
+        "away": 0.49942598440015895
+      },
+      "ml_change": {
+        "home": -0.0010818855998410704,
+        "away": 0.0010818855998411259
+      },
+      "ml_trend": {
+        "home": "down",
+        "away": "up"
+      },
       "rt": {
-        "home": 0.4121185119180219,
-        "draw": 0.2102875812833487,
-        "away": 0.3775939067986295
+        "home": 0.3913520632133451,
+        "draw": 0.21601864626447592,
+        "away": 0.392629290522179
       },
-      "home_plus3": 0.22152571363694737,
-      "away_plus3": 0.24855176658477962,
+      "home_plus3": 0.2413847515543722,
+      "away_plus3": 0.2596024758997093,
       "first_to_plus3": {
-        "home": 0.23352704265785917,
-        "away": 0.25713449558928053,
-        "none": 0.5093384617528603
+        "home": 0.24826690722213107,
+        "away": 0.2714203706741021,
+        "none": 0.48031272210376685
       },
-      "home_win_ml": 0.52595572,
-      "away_win_ml": 0.47404428,
+      "home_win_ml": 0.49949213,
+      "away_win_ml": 0.5005078700000001,
       "goalie_A_vs_B_probabilities": null,
       "goalies_confirmed": false,
       "module_effects": {
@@ -45,22 +76,22 @@
           "rest_differential_days": 0,
           "coefficient_logit_per_day": 0.06,
           "logit_adjustment": 0.0,
-          "source_as_of_utc": "2026-11-30T16:26:39.495615+00:00",
-          "probability_before": 0.52595572,
-          "probability_after": 0.52595572,
+          "source_as_of_utc": "2026-11-30T22:18:26.519878+00:00",
+          "probability_before": 0.50057402,
+          "probability_after": 0.50057402,
           "probability_delta_percentage_points": 0.0
         },
         "lineup_availability": {
           "module": "crs_lineup_availability",
           "status": "applied_experimental",
-          "source_as_of_utc": "2026-11-30T16:27:00.949221+00:00",
-          "baseline_probability_home": 0.52595572,
-          "scenario_probability_home": 0.52595572,
-          "scenario_probability_away": 0.47404428,
-          "probability_delta_home_percentage_points": -0.0,
+          "source_as_of_utc": "2026-11-30T22:18:36.800891+00:00",
+          "baseline_probability_home": 0.50057402,
+          "scenario_probability_home": 0.49949213,
+          "scenario_probability_away": 0.50050787,
+          "probability_delta_home_percentage_points": -0.1082,
           "adjusted_goal_expectations": {
-            "home": 3.2696166370293147,
-            "away": 3.101887926887926
+            "home": 4.062174012046101,
+            "away": 4.065861587315319
           },
           "validated": false,
           "assumptions": [
@@ -74,71 +105,27 @@
       "probability_status": "research_experimental_not_official"
     },
     {
-      "game_id": "2026020431",
-      "home": "NYR",
-      "away": "CAR",
-      "start_utc": "2026-12-01T00:00:00Z",
-      "status": "experimental_forecast",
-      "ml": {
-        "home": 0.500574015599841,
-        "away": 0.49942598440015895
-      },
-      "previous_ml": null,
-      "ml_change": null,
-      "ml_trend": null,
-      "rt": {
-        "home": 0.3913520632133451,
-        "draw": 0.21601864626447592,
-        "away": 0.392629290522179
-      },
-      "home_plus3": 0.2413847515543722,
-      "away_plus3": 0.2596024758997093,
-      "first_to_plus3": {
-        "home": 0.24826690722213107,
-        "away": 0.2714203706741021,
-        "none": 0.48031272210376685
-      },
-      "home_win_ml": 0.500574015599841,
-      "away_win_ml": 0.49942598440015895,
-      "goalie_A_vs_B_probabilities": null,
-      "goalies_confirmed": false,
-      "module_effects": {
-        "rest": {
-          "module": "schedule_rest",
-          "status": "applied",
-          "feature": "home_rest_days_minus_away_rest_days",
-          "home_rest_days": 1,
-          "away_rest_days": 1,
-          "rest_differential_days": 0,
-          "coefficient_logit_per_day": 0.06,
-          "logit_adjustment": 0.0,
-          "source_as_of_utc": "2026-11-30T16:26:39.495615+00:00",
-          "probability_before": 0.50057402,
-          "probability_after": 0.50057402,
-          "probability_delta_percentage_points": 0.0
-        },
-        "lineup_availability": {
-          "module": "crs_lineup_availability",
-          "status": "unavailable",
-          "reason": "scenario_incomplete:No complete team exposure scenario"
-        }
-      },
-      "model": "outcome-only-206-rest-context-v1",
-      "probability_status": "research_experimental_not_official"
-    },
-    {
       "game_id": "2026020432",
       "home": "PIT",
       "away": "CBJ",
       "start_utc": "2026-12-01T00:00:00Z",
       "status": "experimental_forecast",
       "ml": {
+        "home": 0.62857525,
+        "away": 0.37142474999999997
+      },
+      "previous_ml": {
         "home": 0.5355506193242296,
         "away": 0.46444938067577035
       },
-      "previous_ml": null,
-      "ml_change": null,
-      "ml_trend": null,
+      "ml_change": {
+        "home": 0.09302463067577038,
+        "away": -0.09302463067577038
+      },
+      "ml_trend": {
+        "home": "up",
+        "away": "down"
+      },
       "rt": {
         "home": 0.42314109212246925,
         "draw": 0.2581460414801263,
@@ -151,8 +138,8 @@
         "away": 0.22139161902496624,
         "none": 0.4696466444102764
       },
-      "home_win_ml": 0.5355506193242296,
-      "away_win_ml": 0.46444938067577035,
+      "home_win_ml": 0.62857525,
+      "away_win_ml": 0.37142474999999997,
       "goalie_A_vs_B_probabilities": null,
       "goalies_confirmed": false,
       "module_effects": {
@@ -165,18 +152,32 @@
           "rest_differential_days": -1,
           "coefficient_logit_per_day": 0.06,
           "logit_adjustment": -0.06,
-          "source_as_of_utc": "2026-11-30T16:26:39.495615+00:00",
+          "source_as_of_utc": "2026-11-30T22:18:26.519878+00:00",
           "probability_before": 0.55043857,
           "probability_after": 0.53555062,
           "probability_delta_percentage_points": -1.4888
         },
         "lineup_availability": {
           "module": "crs_lineup_availability",
-          "status": "unavailable",
-          "reason": "scenario_incomplete:No complete team exposure scenario"
+          "status": "applied_experimental",
+          "source_as_of_utc": "2026-11-30T22:18:36.800891+00:00",
+          "baseline_probability_home": 0.53555062,
+          "scenario_probability_home": 0.62857525,
+          "scenario_probability_away": 0.37142475,
+          "probability_delta_home_percentage_points": 9.3025,
+          "adjusted_goal_expectations": {
+            "home": 3.2654482799086,
+            "away": 2.463804834984805
+          },
+          "validated": false,
+          "assumptions": [
+            "Historical goals/minute held constant under redistributed minutes.",
+            "Independent Poisson goals; home rate anchored to preceding model probability.",
+            "Out of projection is not treated as confirmed injury."
+          ]
         }
       },
-      "model": "outcome-only-206-rest-context-v1",
+      "model": "outcome-only-206-rest-lineup-scenario-v1",
       "probability_status": "research_experimental_not_official"
     },
     {
@@ -189,9 +190,18 @@
         "home": 0.5538318500116745,
         "away": 0.44616814998832555
       },
-      "previous_ml": null,
-      "ml_change": null,
-      "ml_trend": null,
+      "previous_ml": {
+        "home": 0.5538318500116745,
+        "away": 0.44616814998832555
+      },
+      "ml_change": {
+        "home": 0.0,
+        "away": 0.0
+      },
+      "ml_trend": {
+        "home": "unchanged",
+        "away": "unchanged"
+      },
       "rt": {
         "home": 0.4291707144749625,
         "draw": 0.24984124180450243,
@@ -218,7 +228,7 @@
           "rest_differential_days": 0,
           "coefficient_logit_per_day": 0.06,
           "logit_adjustment": 0.0,
-          "source_as_of_utc": "2026-11-30T16:26:39.495615+00:00",
+          "source_as_of_utc": "2026-11-30T22:18:26.519878+00:00",
           "probability_before": 0.55383185,
           "probability_after": 0.55383185,
           "probability_delta_percentage_points": 0.0
@@ -242,9 +252,18 @@
         "home": 0.6107478868566029,
         "away": 0.38925211314339714
       },
-      "previous_ml": null,
-      "ml_change": null,
-      "ml_trend": null,
+      "previous_ml": {
+        "home": 0.6107478868566029,
+        "away": 0.38925211314339714
+      },
+      "ml_change": {
+        "home": 0.0,
+        "away": 0.0
+      },
+      "ml_trend": {
+        "home": "unchanged",
+        "away": "unchanged"
+      },
       "rt": {
         "home": 0.4852086871034052,
         "draw": 0.216905208772221,
@@ -271,7 +290,7 @@
           "rest_differential_days": 1,
           "coefficient_logit_per_day": 0.06,
           "logit_adjustment": 0.06,
-          "source_as_of_utc": "2026-11-30T16:26:39.495615+00:00",
+          "source_as_of_utc": "2026-11-30T22:18:26.519878+00:00",
           "probability_before": 0.59639271,
           "probability_after": 0.61074789,
           "probability_delta_percentage_points": 1.4355
@@ -292,12 +311,21 @@
       "start_utc": "2026-12-01T02:30:00Z",
       "status": "experimental_forecast",
       "ml": {
+        "home": 0.48532295,
+        "away": 0.51467705
+      },
+      "previous_ml": {
         "home": 0.5215424110896586,
         "away": 0.4784575889103414
       },
-      "previous_ml": null,
-      "ml_change": null,
-      "ml_trend": null,
+      "ml_change": {
+        "home": -0.03621946108965862,
+        "away": 0.03621946108965857
+      },
+      "ml_trend": {
+        "home": "down",
+        "away": "up"
+      },
       "rt": {
         "home": 0.39538832782196803,
         "draw": 0.24085730458060425,
@@ -310,8 +338,8 @@
         "away": 0.19909171801286032,
         "none": 0.5546508179014936
       },
-      "home_win_ml": 0.5215424110896586,
-      "away_win_ml": 0.4784575889103414,
+      "home_win_ml": 0.48532295,
+      "away_win_ml": 0.51467705,
       "goalie_A_vs_B_probabilities": null,
       "goalies_confirmed": false,
       "module_effects": {
@@ -324,18 +352,32 @@
           "rest_differential_days": 0,
           "coefficient_logit_per_day": 0.06,
           "logit_adjustment": 0.0,
-          "source_as_of_utc": "2026-11-30T16:26:39.495615+00:00",
+          "source_as_of_utc": "2026-11-30T22:18:26.519878+00:00",
           "probability_before": 0.52154241,
           "probability_after": 0.52154241,
           "probability_delta_percentage_points": 0.0
         },
         "lineup_availability": {
           "module": "crs_lineup_availability",
-          "status": "unavailable",
-          "reason": "scenario_incomplete:No complete team exposure scenario"
+          "status": "applied_experimental",
+          "source_as_of_utc": "2026-11-30T22:18:36.800891+00:00",
+          "baseline_probability_home": 0.52154241,
+          "scenario_probability_home": 0.48532295,
+          "scenario_probability_away": 0.51467705,
+          "probability_delta_home_percentage_points": -3.6219,
+          "adjusted_goal_expectations": {
+            "home": 2.8214008804203496,
+            "away": 2.9115451674269996
+          },
+          "validated": false,
+          "assumptions": [
+            "Historical goals/minute held constant under redistributed minutes.",
+            "Independent Poisson goals; home rate anchored to preceding model probability.",
+            "Out of projection is not treated as confirmed injury."
+          ]
         }
       },
-      "model": "outcome-only-206-rest-context-v1",
+      "model": "outcome-only-206-rest-lineup-scenario-v1",
       "probability_status": "research_experimental_not_official"
     }
   ],
