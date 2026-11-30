@@ -62,6 +62,12 @@
  const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
  const pct=x=>(100*x).toFixed(1).replace('.',',')+'%';
  const pp=x=>(x>0?'+':'')+x.toFixed(2).replace('.',',')+' pp';
+ function goalieLabel(goalie){
+  const status=String(goalie.provider_status||goalie.status||'').toUpperCase();
+  const source=goalie.source==='RotoWire'?'RotoWire':goalie.source==='Daily Faceoff/NHL roster'?'Daily Faceoff':'';
+  const state={CONFIRMED:'confirmado',LIKELY:'probable',EXPECTED:'esperado'}[status];
+  return goalie.name+(source?' · '+source+(state?' '+state:''):'');
+ }
  function appendPairings(root,row,game){
   const pairs=pairings(row);
   const unresolved=Object.entries(row?.unresolved_editorial_candidates||{}).flatMap(([team,names])=>Array.isArray(names)?names.filter(n=>typeof n==='string').map(name=>team+' · '+name):[]);
@@ -73,7 +79,7 @@
   for(const pair of pairs){
    const card=make('article',undefined,'nhl-goalie-pair');
    for(const [team,goalie,value] of [[game.away,pair.away_goalie,pair.candidate_p_away],[game.home,pair.home_goalie,pair.candidate_p_home]]){
-    const line=make('p',undefined,'nhl-goalie-pair-team');line.append(make('span',team+' · '+goalie.name),make('strong',finite(value)?pct(value):'Por calcular'));card.append(line);
+    const line=make('p',undefined,'nhl-goalie-pair-team');line.append(make('span',team+' · '+goalieLabel(goalie)),make('strong',finite(value)?pct(value):'Por calcular'));card.append(line);
    }
    if(pair.status==='experimental_goalie_ml_executed')card.append(make('p','Diferencia para '+game.home+': '+pp(pair.delta_vs_baseline_pp)+' frente a la base.','daily-source'));
    else for(const message of reasons(pair))card.append(make('p',message,'daily-source'));
