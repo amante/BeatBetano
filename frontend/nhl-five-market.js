@@ -136,7 +136,7 @@
   const archive=make("details",undefined,"nhl-archive");
   const excluded=data.games.filter(g=>g.status!=="experimental_forecast");
   archive.append(make("summary",excluded.length+" encuentro"+(excluded.length===1?"":"s")+" sin pronóstico pregame"));
-  if(!data.games.length){root.append(make("p","Sin partidos programados en la fecha de la captura.","daily-empty"));return;}
+  if(!data.games.length){root.append(make("p","No hay partidos programados hoy (NHL · "+data.date+"). La jornada se verificó y no se generaron pronósticos.","daily-empty"));return;}
   const plus3=window.PulsoNhlPlus3.summarize(data.games);
   const plus3Note=make("p",plus3.count?"Promedio +3 de la jornada: "+pct(plus3.mean)+" · "+plus3.count+" pronósticos de equipos. ↑ Sobre promedio destaca valores estrictamente superiores; no indica valor de apuesta.":"Sin probabilidades +3 para calcular un promedio.","daily-source");
   for(const g of data.games){

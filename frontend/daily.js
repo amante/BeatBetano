@@ -146,7 +146,12 @@ function nhlSummary(games){
 function renderGames(){
  const games=activeGames(),root=$("daily-results"),source=selectedSnapshot(),known=selectedDateKnown();root.replaceChildren();
  $("daily-label").textContent=title+" · "+$("daily-date").value+" · "+games.length+" partidos";
- if(!games.length)root.append(make("p",known?"No hay partidos programados para esta fecha.":"El calendario de esta fecha aún no está publicado. Elige una fecha disponible.","daily-empty"));
+ if(!games.length){
+  const message=known
+   ?(sport==="nhl"||sport==="nba"?"No hay partidos programados hoy ("+title+" · "+$("daily-date").value+").":"No hay partidos programados para esta fecha.")
+   :"El calendario de esta fecha aún no está publicado. Elige una fecha disponible.";
+  root.append(make("p",message,"daily-empty"));
+ }
  const grouped=new Map();
  for(const g of games){
   const country=sport==="soccer"?(g.country||"País no identificado"):null;
