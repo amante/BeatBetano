@@ -36,7 +36,37 @@ def editorial_candidates(report,rosters,raw):
   if len(sides)==2:out[gid]=sides
  return out,issues
 
-def build(report,identity,external,forecasts=None,editorial_observations=None,editorial_issues=None):
+def rotowire_candidates(report, evidence):
+ """Return fixture-linked RotoWire starter candidates without upgrading provider status."""
+ if evidence.get("kind") != "nhl_rotowire_reconciled_pregame_v475":
+  raise ValueError("Bad RotoWire goalie evidence")
+ captured=evidence.get("captured_at_utc")
+ if not captured or parse_utc(captured) <= parse_utc(report["generated_at_utc"]):
+  raise ValueError("RotoWire goalie capture must follow the run start")
+ rows={}
+ for row in evidence.get("games",[]):
+  gid=str(row.get("game_id"))
+  if gid in rows: raise ValueError("Duplicate RotoWire fixture")
+  rows[gid]=row
+ out={}
+ for fixture in report["games"]:
+  gid=str(fixture["game_id"]); row=rows.get(gid)
+  if not row or row.get("status")!="observed": continue
+  if (row.get("home"),row.get("away"),row.get("start_utc")) != (fixture["home"],fixture["away"],fixture["start_utc"]):
+   raise ValueError("RotoWire fixture mismatch")
+  if parse_utc(captured) >= parse_utc(fixture["start_utc"]): continue
+  for team in (fixture["home"],fixture["away"]):
+   goalie=(row.get("teams",{}).get(team) or {}).get("goalie")
+   if not isinstance(goalie,dict) or goalie.get("identity_status") not in ("exact","unique_initial_and_surname"): continue
+   pid=goalie.get("player_id"); status=str(goalie.get("reported_status") or "").strip().upper()
+   if type(pid) is not int or pid<=0 or status not in {"CONFIRMED","LIKELY","EXPECTED"}: continue
+   out[(gid,team)]={"player_id":pid,"name":goalie.get("resolved_name") or goalie.get("name"),
+    "source":"RotoWire","status":status,"provider_status":status,
+    "source_url":row.get("source",{}).get("url"),"captured_at_utc":row.get("source",{}).get("captured_at_utc") or captured,
+    "independent_confirmation":False}
+ return out
+
+def build(report,identity,external,forecasts=None,editorial_observations=None,editorial_issues=None,rotowire=None):
  at=parse_utc(report["generated_at_utc"])
  if identity.get("kind")!="nhl_fixture_identity_gate_248" or parse_utc(identity["as_of_utc"])!=at:raise ValueError("Bad identity evidence")
  if external.get("kind")!="nhl_external_goalie_observations_257" or parse_utc(external["as_of_utc"])!=at:raise ValueError("Bad provider evidence")
@@ -46,6 +76,7 @@ def build(report,identity,external,forecasts=None,editorial_observations=None,ed
   key=(str(ob["game_id"]),ob["team"])
   if key in eg:raise ValueError("Ambiguous external candidate")
   eg[key]=ob
+ rg=rotowire_candidates(report,rotowire) if rotowire is not None else {}
  games=[]
  for f in report["games"]:
   gid=str(f["game_id"]);g=ig.get(gid)
@@ -64,6 +95,13 @@ def build(report,identity,external,forecasts=None,editorial_observations=None,ed
      items.append({"player_id":ep,"name":e["name"],"source":"Daily Faceoff/NHL roster","status":e["provider_status"]})
     else:
      next(v for v in items if v["player_id"]==ep)["status"]=e["provider_status"]
+   rw=rg.get((gid,team))
+   if rw:
+    existing=next((v for v in items if v["player_id"]==rw["player_id"]),None)
+    if existing:
+     existing.update({"source":"RotoWire","status":rw["status"],"provider_status":rw["provider_status"],
+      "source_url":rw["source_url"],"captured_at_utc":rw["captured_at_utc"],"independent_confirmation":False})
+    else: items.append(rw)
    for candidate in (editorial_observations or {}).get(gid,{}).get(team,[]):
     if type(candidate.get('player_id')) is not int or candidate['player_id']<=0:raise ValueError('Invalid projected goalie ID')
     if not any(v['player_id']==candidate['player_id'] for v in items):items.append(candidate)
@@ -87,11 +125,13 @@ def main():
  p=argparse.ArgumentParser()
  for x in ("report","identity","external","out"):p.add_argument("--"+x,required=True)
  p.add_argument("--rosters");p.add_argument("--editorial-raw")
+ p.add_argument("--rotowire")
  a=p.parse_args()
  report,identity,external=[json.loads(Path(getattr(a,k)).read_text()) for k in ("report","identity","external")]
  if bool(a.rosters)!=bool(a.editorial_raw):p.error('Both roster and raw editorial paths are required')
  projected,issues=editorial_candidates(report,json.loads(Path(a.rosters).read_text())['rosters'],Path(a.editorial_raw).read_bytes()) if a.rosters else ({},{})
- x=build(report,identity,external,editorial_observations=projected,editorial_issues=issues)
+ rotowire=json.loads(Path(a.rotowire).read_text()) if a.rotowire else None
+ x=build(report,identity,external,editorial_observations=projected,editorial_issues=issues,rotowire=rotowire)
  path=Path(a.out);path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(x,indent=2))
  for g in x["games"]:
   print(f'{g["away"]}@{g["home"]}: {g["scenario_count"]} combinations')
