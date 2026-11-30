@@ -1,0 +1,842 @@
+{
+  "model_version": "NBA_CONDITIONAL_ROTATION_PATH_V1",
+  "emitted_at_utc": "2026-11-30T22:31:30.121375+00:00",
+  "fixtures": 7,
+  "research_scenarios": 0,
+  "official_injury_impact_summary": {
+    "games_with_injury_scenario": 7,
+    "official_out_players": 0,
+    "baseline_probabilities_changed": false,
+    "calibrated": false
+  },
+  "coverage_status": "captured",
+  "source_failure": null,
+  "games": [
+    {
+      "game_id": "401910061",
+      "emitted_at_utc": "2026-11-30T22:31:28.948932+00:00",
+      "tipoff_utc": "2026-12-01T00:00:00Z",
+      "home_team": "CHA",
+      "away_team": "WSH",
+      "model_version": "NBA_CONDITIONAL_ROTATION_PATH_V1",
+      "baseline_snapshot_sha256": "4252b71193b403961e1cc08178f2ac1b7dd21ae7a2256f7ad5eafa1d73ce9442",
+      "scenario_sha256": "f3a3e9fb6c88b1be60b371b12a97a9efed31b0c3a9ee36636eb856dce8f9f271",
+      "coverage_sha256": "9008fe3c18e490295eb1a6019db6b38207f1f69e8be3bc3943c1c59e9690da32",
+      "team_ml_sha256": "fc51cec7690da9c27ad1326f580c08084e54fcaabb655001ee4f6b00c472cfbc",
+      "possession_sha256": "c018c247febf36213e3aceb63f6da0fed13601a9c9f2e37de280595ab6e405eb",
+      "status": "PASS",
+      "rotation_rating_deltas": {
+        "CHA": {
+          "offense_delta_per_100": -0.03626934206194316,
+          "defense_delta_per_100": 0.021249509440837595,
+          "turnover_rate_delta": 0.0,
+          "forced_turnover_rate_delta": 0.0
+        },
+        "WSH": {
+          "offense_delta_per_100": 0.0,
+          "defense_delta_per_100": 0.0,
+          "turnover_rate_delta": 0.0,
+          "forced_turnover_rate_delta": 0.0
+        }
+      },
+      "blocked": {
+        "CHA": [
+          "incomplete_usage_sample",
+          "unsupported_player_effect:5239590",
+          "unsupported_player_effect:3032979",
+          "unsupported_player_effect:5281370",
+          "unsupported_player_effect:4066218"
+        ],
+        "WSH": [
+          "missing_path_features"
+        ]
+      },
+      "comparison": null,
+      "assumptions": [
+        "Conditional minutes and availability from the scenario.",
+        "Turnover pressure and fatigue held fixed across both branches.",
+        "Historical usage is a coverage check and does not alter the rating deltas."
+      ],
+      "calibrated": false,
+      "production_approved": false,
+      "no_odds_input": true,
+      "content_sha256": "b6c02f54a3470e66d9436b2eba6ce5f65d26be7861effa7b5def5efe758c1540",
+      "official_injury_impact": {
+        "status": "research_only",
+        "emitted_at_utc": "2026-11-30T22:31:10.483695+00:00",
+        "teams": {
+          "CHA": {
+            "team": "CHA",
+            "roster_complete": true,
+            "official_report_capture_status": "report_not_retrieved",
+            "official_report_fixture_rows": 0,
+            "official_reported_players": [],
+            "conflicting_official_claims": [],
+            "official_out_count": 0,
+            "historical_output_loss_per_game": {
+              "points": 0.0,
+              "rebounds": 0.0,
+              "assists": 0.0,
+              "turnovers": 0.0
+            },
+            "players_without_historical_minutes": [],
+            "minute_redistribution": {
+              "status": "no_official_out_players",
+              "baseline": null,
+              "conditional": null,
+              "changes": [],
+              "lineup_role_weights_applied": 0,
+              "lineup_evidence_status": "no_official_out_players"
+            },
+            "historical_output_from_added_minutes_per_game": null,
+            "replacement_history_gaps": [],
+            "players_without_confirmed_availability": 16,
+            "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
+            "all_player_changes_are_research_estimates": true
+          },
+          "WSH": {
+            "team": "WSH",
+            "roster_complete": true,
+            "official_report_capture_status": "report_not_retrieved",
+            "official_report_fixture_rows": 0,
+            "official_reported_players": [],
+            "conflicting_official_claims": [],
+            "official_out_count": 0,
+            "historical_output_loss_per_game": {
+              "points": 0.0,
+              "rebounds": 0.0,
+              "assists": 0.0,
+              "turnovers": 0.0
+            },
+            "players_without_historical_minutes": [],
+            "minute_redistribution": {
+              "status": "no_official_out_players",
+              "baseline": null,
+              "conditional": null,
+              "changes": [],
+              "lineup_role_weights_applied": 0,
+              "lineup_evidence_status": "no_official_out_players"
+            },
+            "historical_output_from_added_minutes_per_game": null,
+            "replacement_history_gaps": [],
+            "players_without_confirmed_availability": 15,
+            "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
+            "all_player_changes_are_research_estimates": true
+          }
+        },
+        "probabilities_adjusted": false,
+        "baseline_snapshot_sha256": "4252b71193b403961e1cc08178f2ac1b7dd21ae7a2256f7ad5eafa1d73ce9442"
+      }
+    },
+    {
+      "game_id": "401910062",
+      "emitted_at_utc": "2026-11-30T22:31:28.948932+00:00",
+      "tipoff_utc": "2026-12-01T00:00:00Z",
+      "home_team": "DET",
+      "away_team": "DEN",
+      "model_version": "NBA_CONDITIONAL_ROTATION_PATH_V1",
+      "baseline_snapshot_sha256": "4252b71193b403961e1cc08178f2ac1b7dd21ae7a2256f7ad5eafa1d73ce9442",
+      "scenario_sha256": "aafa8fd8a6f662589ab01f5284f5f3a1d36c1973be75919bc55a46f479d1f580",
+      "coverage_sha256": "9008fe3c18e490295eb1a6019db6b38207f1f69e8be3bc3943c1c59e9690da32",
+      "team_ml_sha256": "fc51cec7690da9c27ad1326f580c08084e54fcaabb655001ee4f6b00c472cfbc",
+      "possession_sha256": "c018c247febf36213e3aceb63f6da0fed13601a9c9f2e37de280595ab6e405eb",
+      "status": "PASS",
+      "rotation_rating_deltas": {
+        "DET": {
+          "offense_delta_per_100": -0.08581226532845636,
+          "defense_delta_per_100": -0.7677560285734819,
+          "turnover_rate_delta": 0.0,
+          "forced_turnover_rate_delta": 0.0
+        },
+        "DEN": {
+          "offense_delta_per_100": 0.09198443636698153,
+          "defense_delta_per_100": -0.016728651197217313,
+          "turnover_rate_delta": 0.0,
+          "forced_turnover_rate_delta": 0.0
+        }
+      },
+      "blocked": {
+        "DET": [
+          "incomplete_usage_sample",
+          "unsupported_player_effect:5107818",
+          "unsupported_player_effect:4700852",
+          "unsupported_player_effect:5258459",
+          "unsupported_player_effect:3157465",
+          "unsupported_player_effect:4397882"
+        ],
+        "DEN": [
+          "incomplete_usage_sample",
+          "unsupported_player_effect:4065813",
+          "unsupported_player_effect:4433607",
+          "unsupported_player_effect:4565698",
+          "unsupported_player_effect:4433629"
+        ]
+      },
+      "comparison": null,
+      "assumptions": [
+        "Conditional minutes and availability from the scenario.",
+        "Turnover pressure and fatigue held fixed across both branches.",
+        "Historical usage is a coverage check and does not alter the rating deltas."
+      ],
+      "calibrated": false,
+      "production_approved": false,
+      "no_odds_input": true,
+      "content_sha256": "d7b5a145e4d2695b6968d8b68c4db45acb9cff4334ad61f08ee60a2e8a2aa86d",
+      "official_injury_impact": {
+        "status": "research_only",
+        "emitted_at_utc": "2026-11-30T22:31:10.483695+00:00",
+        "teams": {
+          "DET": {
+            "team": "DET",
+            "roster_complete": true,
+            "official_report_capture_status": "report_not_retrieved",
+            "official_report_fixture_rows": 0,
+            "official_reported_players": [],
+            "conflicting_official_claims": [],
+            "official_out_count": 0,
+            "historical_output_loss_per_game": {
+              "points": 0.0,
+              "rebounds": 0.0,
+              "assists": 0.0,
+              "turnovers": 0.0
+            },
+            "players_without_historical_minutes": [],
+            "minute_redistribution": {
+              "status": "no_official_out_players",
+              "baseline": null,
+              "conditional": null,
+              "changes": [],
+              "lineup_role_weights_applied": 0,
+              "lineup_evidence_status": "no_official_out_players"
+            },
+            "historical_output_from_added_minutes_per_game": null,
+            "replacement_history_gaps": [],
+            "players_without_confirmed_availability": 13,
+            "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
+            "all_player_changes_are_research_estimates": true
+          },
+          "DEN": {
+            "team": "DEN",
+            "roster_complete": true,
+            "official_report_capture_status": "report_not_retrieved",
+            "official_report_fixture_rows": 0,
+            "official_reported_players": [],
+            "conflicting_official_claims": [],
+            "official_out_count": 0,
+            "historical_output_loss_per_game": {
+              "points": 0.0,
+              "rebounds": 0.0,
+              "assists": 0.0,
+              "turnovers": 0.0
+            },
+            "players_without_historical_minutes": [],
+            "minute_redistribution": {
+              "status": "no_official_out_players",
+              "baseline": null,
+              "conditional": null,
+              "changes": [],
+              "lineup_role_weights_applied": 0,
+              "lineup_evidence_status": "no_official_out_players"
+            },
+            "historical_output_from_added_minutes_per_game": null,
+            "replacement_history_gaps": [],
+            "players_without_confirmed_availability": 16,
+            "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
+            "all_player_changes_are_research_estimates": true
+          }
+        },
+        "probabilities_adjusted": false,
+        "baseline_snapshot_sha256": "4252b71193b403961e1cc08178f2ac1b7dd21ae7a2256f7ad5eafa1d73ce9442"
+      }
+    },
+    {
+      "game_id": "401910063",
+      "emitted_at_utc": "2026-11-30T22:31:28.948932+00:00",
+      "tipoff_utc": "2026-12-01T00:30:00Z",
+      "home_team": "BKN",
+      "away_team": "OKC",
+      "model_version": "NBA_CONDITIONAL_ROTATION_PATH_V1",
+      "baseline_snapshot_sha256": "4252b71193b403961e1cc08178f2ac1b7dd21ae7a2256f7ad5eafa1d73ce9442",
+      "scenario_sha256": "81966578a3c3016fda04e7a5f7ccdc82a19318426016c66fc3036c9ef84ba76b",
+      "coverage_sha256": "9008fe3c18e490295eb1a6019db6b38207f1f69e8be3bc3943c1c59e9690da32",
+      "team_ml_sha256": "fc51cec7690da9c27ad1326f580c08084e54fcaabb655001ee4f6b00c472cfbc",
+      "possession_sha256": "c018c247febf36213e3aceb63f6da0fed13601a9c9f2e37de280595ab6e405eb",
+      "status": "PASS",
+      "rotation_rating_deltas": {
+        "BKN": {
+          "offense_delta_per_100": 0.13364307483084406,
+          "defense_delta_per_100": 0.16877166242509167,
+          "turnover_rate_delta": 0.0,
+          "forced_turnover_rate_delta": 0.0
+        },
+        "OKC": {
+          "offense_delta_per_100": 0.016565881169986987,
+          "defense_delta_per_100": 0.006051362798869024,
+          "turnover_rate_delta": 0.0,
+          "forced_turnover_rate_delta": 0.0
+        }
+      },
+      "blocked": {
+        "BKN": [
+          "incomplete_usage_sample",
+          "unsupported_player_effect:4687718",
+          "unsupported_player_effect:4702670",
+          "unsupported_player_effect:5037873",
+          "unsupported_player_effect:5279130"
+        ],
+        "OKC": [
+          "incomplete_usage_sample",
+          "insufficient_opponent_adjusted_ratings",
+          "unsupported_player_effect:4684208",
+          "unsupported_player_effect:5159925",
+          "unsupported_player_effect:4432823"
+        ]
+      },
+      "comparison": null,
+      "assumptions": [
+        "Conditional minutes and availability from the scenario.",
+        "Turnover pressure and fatigue held fixed across both branches.",
+        "Historical usage is a coverage check and does not alter the rating deltas."
+      ],
+      "calibrated": false,
+      "production_approved": false,
+      "no_odds_input": true,
+      "content_sha256": "ce94925180140eaeadff32b1248cf74a18e23000d8f8e10f738ce7219273f1d0",
+      "official_injury_impact": {
+        "status": "research_only",
+        "emitted_at_utc": "2026-11-30T22:31:10.483695+00:00",
+        "teams": {
+          "BKN": {
+            "team": "BKN",
+            "roster_complete": true,
+            "official_report_capture_status": "report_not_retrieved",
+            "official_report_fixture_rows": 0,
+            "official_reported_players": [],
+            "conflicting_official_claims": [],
+            "official_out_count": 0,
+            "historical_output_loss_per_game": {
+              "points": 0.0,
+              "rebounds": 0.0,
+              "assists": 0.0,
+              "turnovers": 0.0
+            },
+            "players_without_historical_minutes": [],
+            "minute_redistribution": {
+              "status": "no_official_out_players",
+              "baseline": null,
+              "conditional": null,
+              "changes": [],
+              "lineup_role_weights_applied": 0,
+              "lineup_evidence_status": "no_official_out_players"
+            },
+            "historical_output_from_added_minutes_per_game": null,
+            "replacement_history_gaps": [],
+            "players_without_confirmed_availability": 16,
+            "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
+            "all_player_changes_are_research_estimates": true
+          },
+          "OKC": {
+            "team": "OKC",
+            "roster_complete": true,
+            "official_report_capture_status": "report_not_retrieved",
+            "official_report_fixture_rows": 0,
+            "official_reported_players": [],
+            "conflicting_official_claims": [],
+            "official_out_count": 0,
+            "historical_output_loss_per_game": {
+              "points": 0.0,
+              "rebounds": 0.0,
+              "assists": 0.0,
+              "turnovers": 0.0
+            },
+            "players_without_historical_minutes": [],
+            "minute_redistribution": {
+              "status": "no_official_out_players",
+              "baseline": null,
+              "conditional": null,
+              "changes": [],
+              "lineup_role_weights_applied": 0,
+              "lineup_evidence_status": "no_official_out_players"
+            },
+            "historical_output_from_added_minutes_per_game": null,
+            "replacement_history_gaps": [],
+            "players_without_confirmed_availability": 11,
+            "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
+            "all_player_changes_are_research_estimates": true
+          }
+        },
+        "probabilities_adjusted": false,
+        "baseline_snapshot_sha256": "4252b71193b403961e1cc08178f2ac1b7dd21ae7a2256f7ad5eafa1d73ce9442"
+      }
+    },
+    {
+      "game_id": "401910064",
+      "emitted_at_utc": "2026-11-30T22:31:28.948932+00:00",
+      "tipoff_utc": "2026-12-01T00:30:00Z",
+      "home_team": "HOU",
+      "away_team": "LAL",
+      "model_version": "NBA_CONDITIONAL_ROTATION_PATH_V1",
+      "baseline_snapshot_sha256": "4252b71193b403961e1cc08178f2ac1b7dd21ae7a2256f7ad5eafa1d73ce9442",
+      "scenario_sha256": "eac3a2af837a91e31559e08d48727797dccc70b14a855f6abbdb83f85ff9bcdb",
+      "coverage_sha256": "9008fe3c18e490295eb1a6019db6b38207f1f69e8be3bc3943c1c59e9690da32",
+      "team_ml_sha256": "fc51cec7690da9c27ad1326f580c08084e54fcaabb655001ee4f6b00c472cfbc",
+      "possession_sha256": "c018c247febf36213e3aceb63f6da0fed13601a9c9f2e37de280595ab6e405eb",
+      "status": "PASS",
+      "rotation_rating_deltas": {
+        "HOU": {
+          "offense_delta_per_100": 0.02426215066121307,
+          "defense_delta_per_100": -0.01568948610196652,
+          "turnover_rate_delta": 0.0,
+          "forced_turnover_rate_delta": 0.0
+        },
+        "LAL": {
+          "offense_delta_per_100": 0.0,
+          "defense_delta_per_100": 0.0,
+          "turnover_rate_delta": 0.0,
+          "forced_turnover_rate_delta": 0.0
+        }
+      },
+      "blocked": {
+        "HOU": [
+          "incomplete_usage_sample",
+          "unsupported_player_effect:2991235",
+          "unsupported_player_effect:3102529",
+          "unsupported_player_effect:4592857",
+          "unsupported_player_effect:3136777",
+          "unsupported_player_effect:5105837",
+          "unsupported_player_effect:4432827"
+        ],
+        "LAL": [
+          "incomplete_usage_sample"
+        ]
+      },
+      "comparison": null,
+      "assumptions": [
+        "Conditional minutes and availability from the scenario.",
+        "Turnover pressure and fatigue held fixed across both branches.",
+        "Historical usage is a coverage check and does not alter the rating deltas."
+      ],
+      "calibrated": false,
+      "production_approved": false,
+      "no_odds_input": true,
+      "content_sha256": "22deff3fe7970f7d33e1eb1d6a8882a14152abc39bd9a79b88c477b0fc0e0848",
+      "official_injury_impact": {
+        "status": "research_only",
+        "emitted_at_utc": "2026-11-30T22:31:10.483695+00:00",
+        "teams": {
+          "HOU": {
+            "team": "HOU",
+            "roster_complete": true,
+            "official_report_capture_status": "report_not_retrieved",
+            "official_report_fixture_rows": 0,
+            "official_reported_players": [],
+            "conflicting_official_claims": [],
+            "official_out_count": 0,
+            "historical_output_loss_per_game": {
+              "points": 0.0,
+              "rebounds": 0.0,
+              "assists": 0.0,
+              "turnovers": 0.0
+            },
+            "players_without_historical_minutes": [],
+            "minute_redistribution": {
+              "status": "no_official_out_players",
+              "baseline": null,
+              "conditional": null,
+              "changes": [],
+              "lineup_role_weights_applied": 0,
+              "lineup_evidence_status": "no_official_out_players"
+            },
+            "historical_output_from_added_minutes_per_game": null,
+            "replacement_history_gaps": [],
+            "players_without_confirmed_availability": 16,
+            "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
+            "all_player_changes_are_research_estimates": true
+          },
+          "LAL": {
+            "team": "LAL",
+            "roster_complete": true,
+            "official_report_capture_status": "report_not_retrieved",
+            "official_report_fixture_rows": 0,
+            "official_reported_players": [],
+            "conflicting_official_claims": [],
+            "official_out_count": 0,
+            "historical_output_loss_per_game": {
+              "points": 0.0,
+              "rebounds": 0.0,
+              "assists": 0.0,
+              "turnovers": 0.0
+            },
+            "players_without_historical_minutes": [],
+            "minute_redistribution": {
+              "status": "no_official_out_players",
+              "baseline": null,
+              "conditional": null,
+              "changes": [],
+              "lineup_role_weights_applied": 0,
+              "lineup_evidence_status": "no_official_out_players"
+            },
+            "historical_output_from_added_minutes_per_game": null,
+            "replacement_history_gaps": [],
+            "players_without_confirmed_availability": 19,
+            "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
+            "all_player_changes_are_research_estimates": true
+          }
+        },
+        "probabilities_adjusted": false,
+        "baseline_snapshot_sha256": "4252b71193b403961e1cc08178f2ac1b7dd21ae7a2256f7ad5eafa1d73ce9442"
+      }
+    },
+    {
+      "game_id": "401910065",
+      "emitted_at_utc": "2026-11-30T22:31:28.948932+00:00",
+      "tipoff_utc": "2026-12-01T01:00:00Z",
+      "home_team": "DAL",
+      "away_team": "BOS",
+      "model_version": "NBA_CONDITIONAL_ROTATION_PATH_V1",
+      "baseline_snapshot_sha256": "4252b71193b403961e1cc08178f2ac1b7dd21ae7a2256f7ad5eafa1d73ce9442",
+      "scenario_sha256": "c466d78e05c04c2b0f6742ff664f82600e39a090b6f6787888a8e3ba436966d0",
+      "coverage_sha256": "9008fe3c18e490295eb1a6019db6b38207f1f69e8be3bc3943c1c59e9690da32",
+      "team_ml_sha256": "fc51cec7690da9c27ad1326f580c08084e54fcaabb655001ee4f6b00c472cfbc",
+      "possession_sha256": "c018c247febf36213e3aceb63f6da0fed13601a9c9f2e37de280595ab6e405eb",
+      "status": "PASS",
+      "rotation_rating_deltas": {
+        "DAL": {
+          "offense_delta_per_100": 0.008358767230954241,
+          "defense_delta_per_100": -0.01967086626819695,
+          "turnover_rate_delta": 0.0,
+          "forced_turnover_rate_delta": 0.0
+        },
+        "BOS": {
+          "offense_delta_per_100": -0.5140654878191445,
+          "defense_delta_per_100": 0.21596322394356895,
+          "turnover_rate_delta": 0.0,
+          "forced_turnover_rate_delta": 0.0
+        }
+      },
+      "blocked": {
+        "DAL": [
+          "incomplete_usage_sample",
+          "unsupported_player_effect:4701208",
+          "unsupported_player_effect:5105806",
+          "unsupported_player_effect:5106040",
+          "unsupported_player_effect:4432107"
+        ],
+        "BOS": [
+          "incomplete_usage_sample",
+          "unsupported_player_effect:4351852"
+        ]
+      },
+      "comparison": null,
+      "assumptions": [
+        "Conditional minutes and availability from the scenario.",
+        "Turnover pressure and fatigue held fixed across both branches.",
+        "Historical usage is a coverage check and does not alter the rating deltas."
+      ],
+      "calibrated": false,
+      "production_approved": false,
+      "no_odds_input": true,
+      "content_sha256": "8f5a3008bfe49ab531e8ed1c490b89960a34ba04c3d31583704c77fa2cf4aa3f",
+      "official_injury_impact": {
+        "status": "research_only",
+        "emitted_at_utc": "2026-11-30T22:31:10.483695+00:00",
+        "teams": {
+          "DAL": {
+            "team": "DAL",
+            "roster_complete": true,
+            "official_report_capture_status": "report_not_retrieved",
+            "official_report_fixture_rows": 0,
+            "official_reported_players": [],
+            "conflicting_official_claims": [],
+            "official_out_count": 0,
+            "historical_output_loss_per_game": {
+              "points": 0.0,
+              "rebounds": 0.0,
+              "assists": 0.0,
+              "turnovers": 0.0
+            },
+            "players_without_historical_minutes": [],
+            "minute_redistribution": {
+              "status": "no_official_out_players",
+              "baseline": null,
+              "conditional": null,
+              "changes": [],
+              "lineup_role_weights_applied": 0,
+              "lineup_evidence_status": "no_official_out_players"
+            },
+            "historical_output_from_added_minutes_per_game": null,
+            "replacement_history_gaps": [],
+            "players_without_confirmed_availability": 14,
+            "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
+            "all_player_changes_are_research_estimates": true
+          },
+          "BOS": {
+            "team": "BOS",
+            "roster_complete": true,
+            "official_report_capture_status": "report_not_retrieved",
+            "official_report_fixture_rows": 0,
+            "official_reported_players": [],
+            "conflicting_official_claims": [],
+            "official_out_count": 0,
+            "historical_output_loss_per_game": {
+              "points": 0.0,
+              "rebounds": 0.0,
+              "assists": 0.0,
+              "turnovers": 0.0
+            },
+            "players_without_historical_minutes": [],
+            "minute_redistribution": {
+              "status": "no_official_out_players",
+              "baseline": null,
+              "conditional": null,
+              "changes": [],
+              "lineup_role_weights_applied": 0,
+              "lineup_evidence_status": "no_official_out_players"
+            },
+            "historical_output_from_added_minutes_per_game": null,
+            "replacement_history_gaps": [],
+            "players_without_confirmed_availability": 15,
+            "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
+            "all_player_changes_are_research_estimates": true
+          }
+        },
+        "probabilities_adjusted": false,
+        "baseline_snapshot_sha256": "4252b71193b403961e1cc08178f2ac1b7dd21ae7a2256f7ad5eafa1d73ce9442"
+      }
+    },
+    {
+      "game_id": "401910066",
+      "emitted_at_utc": "2026-11-30T22:31:28.948932+00:00",
+      "tipoff_utc": "2026-12-01T01:00:00Z",
+      "home_team": "MIL",
+      "away_team": "SA",
+      "model_version": "NBA_CONDITIONAL_ROTATION_PATH_V1",
+      "baseline_snapshot_sha256": "4252b71193b403961e1cc08178f2ac1b7dd21ae7a2256f7ad5eafa1d73ce9442",
+      "scenario_sha256": "522db9749b29092c07ccb36976e876188a4be68e5b6678630881018afcb8461f",
+      "coverage_sha256": "9008fe3c18e490295eb1a6019db6b38207f1f69e8be3bc3943c1c59e9690da32",
+      "team_ml_sha256": "fc51cec7690da9c27ad1326f580c08084e54fcaabb655001ee4f6b00c472cfbc",
+      "possession_sha256": "c018c247febf36213e3aceb63f6da0fed13601a9c9f2e37de280595ab6e405eb",
+      "status": "PASS",
+      "rotation_rating_deltas": {
+        "MIL": {
+          "offense_delta_per_100": 0.33006443518354156,
+          "defense_delta_per_100": 0.2140597962862288,
+          "turnover_rate_delta": 0.0,
+          "forced_turnover_rate_delta": 0.0
+        },
+        "SA": {
+          "offense_delta_per_100": -0.4704205850936287,
+          "defense_delta_per_100": 0.802966331254071,
+          "turnover_rate_delta": 0.0,
+          "forced_turnover_rate_delta": 0.0
+        }
+      },
+      "blocked": {
+        "SA": [
+          "missing_path_features",
+          "unsupported_player_effect:4713010",
+          "unsupported_player_effect:5105809"
+        ]
+      },
+      "comparison": null,
+      "assumptions": [
+        "Conditional minutes and availability from the scenario.",
+        "Turnover pressure and fatigue held fixed across both branches.",
+        "Historical usage is a coverage check and does not alter the rating deltas."
+      ],
+      "calibrated": false,
+      "production_approved": false,
+      "no_odds_input": true,
+      "content_sha256": "3bfe7ece81c47de96fa30685da0f6d0e873f558f0086120bfcf6c62f04fdb521",
+      "official_injury_impact": {
+        "status": "research_only",
+        "emitted_at_utc": "2026-11-30T22:31:10.483695+00:00",
+        "teams": {
+          "MIL": {
+            "team": "MIL",
+            "roster_complete": true,
+            "official_report_capture_status": "report_not_retrieved",
+            "official_report_fixture_rows": 0,
+            "official_reported_players": [],
+            "conflicting_official_claims": [],
+            "official_out_count": 0,
+            "historical_output_loss_per_game": {
+              "points": 0.0,
+              "rebounds": 0.0,
+              "assists": 0.0,
+              "turnovers": 0.0
+            },
+            "players_without_historical_minutes": [],
+            "minute_redistribution": {
+              "status": "no_official_out_players",
+              "baseline": null,
+              "conditional": null,
+              "changes": [],
+              "lineup_role_weights_applied": 0,
+              "lineup_evidence_status": "no_official_out_players"
+            },
+            "historical_output_from_added_minutes_per_game": null,
+            "replacement_history_gaps": [],
+            "players_without_confirmed_availability": 16,
+            "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
+            "all_player_changes_are_research_estimates": true
+          },
+          "SA": {
+            "team": "SA",
+            "roster_complete": true,
+            "official_report_capture_status": "report_not_retrieved",
+            "official_report_fixture_rows": 0,
+            "official_reported_players": [],
+            "conflicting_official_claims": [],
+            "official_out_count": 0,
+            "historical_output_loss_per_game": {
+              "points": 0.0,
+              "rebounds": 0.0,
+              "assists": 0.0,
+              "turnovers": 0.0
+            },
+            "players_without_historical_minutes": [],
+            "minute_redistribution": {
+              "status": "no_official_out_players",
+              "baseline": null,
+              "conditional": null,
+              "changes": [],
+              "lineup_role_weights_applied": 0,
+              "lineup_evidence_status": "no_official_out_players"
+            },
+            "historical_output_from_added_minutes_per_game": null,
+            "replacement_history_gaps": [],
+            "players_without_confirmed_availability": 13,
+            "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
+            "all_player_changes_are_research_estimates": true
+          }
+        },
+        "probabilities_adjusted": false,
+        "baseline_snapshot_sha256": "4252b71193b403961e1cc08178f2ac1b7dd21ae7a2256f7ad5eafa1d73ce9442"
+      }
+    },
+    {
+      "game_id": "401910067",
+      "emitted_at_utc": "2026-11-30T22:31:28.948932+00:00",
+      "tipoff_utc": "2026-12-01T03:00:00Z",
+      "home_team": "SAC",
+      "away_team": "NO",
+      "model_version": "NBA_CONDITIONAL_ROTATION_PATH_V1",
+      "baseline_snapshot_sha256": "4252b71193b403961e1cc08178f2ac1b7dd21ae7a2256f7ad5eafa1d73ce9442",
+      "scenario_sha256": "cd1be6eba287d500013c7db0054437ebc6e90f761b194a67f648a04a15d82139",
+      "coverage_sha256": "9008fe3c18e490295eb1a6019db6b38207f1f69e8be3bc3943c1c59e9690da32",
+      "team_ml_sha256": "fc51cec7690da9c27ad1326f580c08084e54fcaabb655001ee4f6b00c472cfbc",
+      "possession_sha256": "c018c247febf36213e3aceb63f6da0fed13601a9c9f2e37de280595ab6e405eb",
+      "status": "PASS",
+      "rotation_rating_deltas": {
+        "SAC": {
+          "offense_delta_per_100": -0.5190110839065408,
+          "defense_delta_per_100": 0.2032862699374659,
+          "turnover_rate_delta": 0.0,
+          "forced_turnover_rate_delta": 0.0
+        },
+        "NO": {
+          "offense_delta_per_100": 0.340267345315025,
+          "defense_delta_per_100": 0.6922107915208883,
+          "turnover_rate_delta": 0.0,
+          "forced_turnover_rate_delta": 0.0
+        }
+      },
+      "blocked": {
+        "SAC": [
+          "unsupported_player_effect:4917149",
+          "unsupported_player_effect:4279318"
+        ],
+        "NO": [
+          "incomplete_usage_sample",
+          "missing_path_features",
+          "unsupported_player_effect:5170947",
+          "unsupported_player_effect:3442",
+          "unsupported_player_effect:4683634",
+          "unsupported_player_effect:4576086",
+          "unsupported_player_effect:3907497",
+          "unsupported_player_effect:4683742"
+        ]
+      },
+      "comparison": null,
+      "assumptions": [
+        "Conditional minutes and availability from the scenario.",
+        "Turnover pressure and fatigue held fixed across both branches.",
+        "Historical usage is a coverage check and does not alter the rating deltas."
+      ],
+      "calibrated": false,
+      "production_approved": false,
+      "no_odds_input": true,
+      "content_sha256": "feed459858380ddedb8d6faf2337f03a5f7b43e1b48c89b5ef6a9beb0187a8fd",
+      "official_injury_impact": {
+        "status": "research_only",
+        "emitted_at_utc": "2026-11-30T22:31:10.483695+00:00",
+        "teams": {
+          "SAC": {
+            "team": "SAC",
+            "roster_complete": true,
+            "official_report_capture_status": "report_not_retrieved",
+            "official_report_fixture_rows": 0,
+            "official_reported_players": [],
+            "conflicting_official_claims": [],
+            "official_out_count": 0,
+            "historical_output_loss_per_game": {
+              "points": 0.0,
+              "rebounds": 0.0,
+              "assists": 0.0,
+              "turnovers": 0.0
+            },
+            "players_without_historical_minutes": [],
+            "minute_redistribution": {
+              "status": "no_official_out_players",
+              "baseline": null,
+              "conditional": null,
+              "changes": [],
+              "lineup_role_weights_applied": 0,
+              "lineup_evidence_status": "no_official_out_players"
+            },
+            "historical_output_from_added_minutes_per_game": null,
+            "replacement_history_gaps": [],
+            "players_without_confirmed_availability": 15,
+            "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
+            "all_player_changes_are_research_estimates": true
+          },
+          "NO": {
+            "team": "NO",
+            "roster_complete": true,
+            "official_report_capture_status": "report_not_retrieved",
+            "official_report_fixture_rows": 0,
+            "official_reported_players": [],
+            "conflicting_official_claims": [],
+            "official_out_count": 0,
+            "historical_output_loss_per_game": {
+              "points": 0.0,
+              "rebounds": 0.0,
+              "assists": 0.0,
+              "turnovers": 0.0
+            },
+            "players_without_historical_minutes": [],
+            "minute_redistribution": {
+              "status": "no_official_out_players",
+              "baseline": null,
+              "conditional": null,
+              "changes": [],
+              "lineup_role_weights_applied": 0,
+              "lineup_evidence_status": "no_official_out_players"
+            },
+            "historical_output_from_added_minutes_per_game": null,
+            "replacement_history_gaps": [],
+            "players_without_confirmed_availability": 13,
+            "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
+            "all_player_changes_are_research_estimates": true
+          }
+        },
+        "probabilities_adjusted": false,
+        "baseline_snapshot_sha256": "4252b71193b403961e1cc08178f2ac1b7dd21ae7a2256f7ad5eafa1d73ce9442"
+      }
+    }
+  ],
+  "calibrated": false,
+  "production_approved": false,
+  "content_sha256": "10cb879bf0c2c90980aa16268d9e71b1e8bfefd4457b56abb1a00c1afe8b24a4"
+}

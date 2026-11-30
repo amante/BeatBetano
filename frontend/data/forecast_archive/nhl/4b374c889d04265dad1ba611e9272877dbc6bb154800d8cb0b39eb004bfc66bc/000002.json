@@ -1,0 +1,180 @@
+{
+  "sport": "nhl",
+  "as_of_utc": "2026-11-30T22:31:08.576779Z",
+  "odds_used_in_sport_model": false,
+  "events": [
+    {
+      "event_id": "2026020435",
+      "start_utc": "2026-12-01T02:30:00Z",
+      "participants": [
+        "UTA",
+        "MTL"
+      ],
+      "official_baseline": null,
+      "challenger": null,
+      "final_probability": null,
+      "forecast": {
+        "stage": "update",
+        "probabilities": {
+          "home": 0.542511,
+          "away": 0.45748900000000003
+        },
+        "model_version": "nhl-prior-day-standings",
+        "assumptions": [
+          "Existing source-model forecast; availability has not been independently audited by this adapter."
+        ],
+        "unresolved_inputs": [
+          "Current lineup and availability not verified by this adapter"
+        ],
+        "selection_status": "PASS",
+        "calibration_certified": false,
+        "source_probability_field": "statistical_p_home",
+        "source_classification": "unvalidated_model_output"
+      },
+      "forecast_unavailable_reason": null,
+      "source_candidate_available": true
+    }
+  ],
+  "source_revision": "nhl-prior-day-standings",
+  "verified_point_in_time_source": false,
+  "source_input_declares_no_odds": true,
+  "automatic_promotion": false,
+  "source_model_output": {
+    "event_id": "2026020435",
+    "home_team": "UTA",
+    "away_team": "MTL",
+    "goalie_daily_evidence": {
+      "home": {
+        "status": "missing_or_wrong_team",
+        "confirmed": false,
+        "rating": null
+      },
+      "away": {
+        "status": "missing_or_wrong_team",
+        "confirmed": false,
+        "rating": null
+      },
+      "both_starters_confirmed": false,
+      "calibrated_goalie_impact": null
+    },
+    "unit_strength_evidence": null,
+    "official_team_stats": {
+      "home": {
+        "gamesPlayed": 28,
+        "goalFor": 96,
+        "goalAgainst": 100,
+        "goalDifferential": -4,
+        "powerPlayPct": null,
+        "penaltyKillPct": null,
+        "goal_diff_per_game_shrunk": -0.10526315789473684,
+        "goals_for_per_game": 3.4285714285714284,
+        "goals_against_per_game": 3.5714285714285716,
+        "power_play_pct_observed": null,
+        "penalty_kill_pct_observed": null,
+        "sustainable_special_teams_strength": null,
+        "crs": null,
+        "goalie_rating": null,
+        "source_url": "https://api-web.nhle.com/v1/standings/2026-11-29",
+        "observed_at_utc": "2026-11-30T22:31:08.576779+00:00"
+      },
+      "away": {
+        "gamesPlayed": 27,
+        "goalFor": 80,
+        "goalAgainst": 85,
+        "goalDifferential": -5,
+        "powerPlayPct": null,
+        "penaltyKillPct": null,
+        "goal_diff_per_game_shrunk": -0.13513513513513514,
+        "goals_for_per_game": 2.962962962962963,
+        "goals_against_per_game": 3.1481481481481484,
+        "power_play_pct_observed": null,
+        "penalty_kill_pct_observed": null,
+        "sustainable_special_teams_strength": null,
+        "crs": null,
+        "goalie_rating": null,
+        "source_url": "https://api-web.nhle.com/v1/standings/2026-11-29",
+        "observed_at_utc": "2026-11-30T22:31:08.576779+00:00"
+      }
+    },
+    "start_utc": "2026-12-01T02:30:00+00:00",
+    "statistical_p_home": 0.542511,
+    "statistical_p_away": 0.457489,
+    "official_baseline": null,
+    "challenger": null,
+    "final_probability": null,
+    "regulation_win_home": null,
+    "regulation_draw": null,
+    "regulation_win_away": null,
+    "three_goal_lead_home": null,
+    "three_goal_lead_away": null,
+    "first_to_plus_three_home": null,
+    "first_to_plus_three_away": null,
+    "goalie_confirmed": false,
+    "special_teams_verified": false,
+    "roster_verified": false,
+    "rivalry_verified": false,
+    "eligible_for_bet": false,
+    "status": "exploratory_statistical_only"
+  },
+  "source_output_sha256": "09b65f8cc304675fde1f6ada22612657e9b2ce19396334e3f8d7552105be5d6e",
+  "source_output_sha256_scope": "event",
+  "model_provenance": {
+    "model_code_sha256": "621165343ac70277c10f3aef7ecac6eac4659ff65965287dfd519402452314b4",
+    "data_role": "prior_day_standings_heuristic_inputs",
+    "predictor_input_sha256": "6533db9b3d66bd3dd35e9d697f12aed9aed5bf8e4ad9c2340485e523b7c816cb",
+    "predictor_input_as_of_utc": "2026-11-30T22:31:08.576779+00:00",
+    "schedule_input_sha256": "1e1275fafe51686ea31bc517d97a7d4619a9290e6aa8b3c801c48172adcbc16f",
+    "model_code_revision": "aeeb11783902286da5af5f654675e88f3a5e6ad1",
+    "model_family": "nhl-prior-day-standings",
+    "forecast_model_version": "nhl-prior-day-standings",
+    "source_output_sha256": "09b65f8cc304675fde1f6ada22612657e9b2ce19396334e3f8d7552105be5d6e"
+  },
+  "revision": 2,
+  "parent_snapshot_sha256": "c006a3143211a92741b8351accd1c3d3bf585bc927cdba1bb5467cee83cfde39",
+  "changes": [
+    {
+      "event_id": "2026020435",
+      "before": {
+        "stage": "initial",
+        "probabilities": {
+          "home": 0.542511,
+          "away": 0.45748900000000003
+        },
+        "model_version": "nhl-prior-day-standings",
+        "assumptions": [
+          "Existing source-model forecast; availability has not been independently audited by this adapter."
+        ],
+        "unresolved_inputs": [
+          "Current lineup and availability not verified by this adapter"
+        ],
+        "selection_status": "PASS",
+        "calibration_certified": false,
+        "source_probability_field": "statistical_p_home",
+        "source_classification": "unvalidated_model_output"
+      },
+      "after": {
+        "stage": "update",
+        "probabilities": {
+          "home": 0.542511,
+          "away": 0.45748900000000003
+        },
+        "model_version": "nhl-prior-day-standings",
+        "assumptions": [
+          "Existing source-model forecast; availability has not been independently audited by this adapter."
+        ],
+        "unresolved_inputs": [
+          "Current lineup and availability not verified by this adapter"
+        ],
+        "selection_status": "PASS",
+        "calibration_certified": false,
+        "source_probability_field": "statistical_p_home",
+        "source_classification": "unvalidated_model_output"
+      },
+      "previous_start_utc": "2026-12-01T02:30:00Z",
+      "start_utc": "2026-12-01T02:30:00Z"
+    }
+  ],
+  "emitted_at_utc": "2026-11-30T22:31:08.862787+00:00",
+  "emission_kind": "pregame",
+  "content_sha256": "3846ddd32ad63b49513d67fd08115d52ee16b471ca7eb6a1e0fac8413cb0d91f"
+}
