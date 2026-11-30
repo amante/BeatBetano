@@ -43,13 +43,13 @@
   for(const card of root.querySelectorAll(".nhl-game-disclosure[data-nhl-id]")){
    const panel=card.querySelector(".nba-game-disclosure__run-panel");
    if(!panel)continue;
-   const existing=panel.querySelector(".nhl-calendar-probability");
+   const existing=panel.querySelector(".nhl-calendar-probability-panel");
    const record=matchingRecord(card,selected);
    if(!record){existing?.remove();continue;}
    if(existing)continue;
    panel.querySelectorAll(".nba-game-disclosure__empty").forEach(node=>node.remove());
    const pair=teamsIn(card),eventParticipants=record.participants;
-   const section=make("div",undefined,"nhl-calendar-probability");
+   const section=make("div",undefined,"nhl-calendar-probability-panel");
    section.append(make("p","Probabilidad de ganador · "+dateLabel(record.latest.emitted_at_utc),"nhl-calendar-probability__meta"));
    const rows=make("div",undefined,"nhl-calendar-probability__rows");
    for(const team of pair){
