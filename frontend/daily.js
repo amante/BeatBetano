@@ -148,7 +148,7 @@ function renderGames(){
  $("daily-label").textContent=title+" · "+$("daily-date").value+" · "+games.length+" partidos";
  if(!games.length){
   const message=known
-   ?(sport==="nhl"||sport==="nba"?"No hay partidos hoy ("+title+" · "+$("daily-date").value+").":"No hay partidos programados para esta fecha.")
+   ?(sport==="nhl"||sport==="nba"?"No hay partidos programados hoy ("+title+" · "+$("daily-date").value+").":"No hay partidos programados para esta fecha.")
    :"El calendario de esta fecha aún no está publicado. Elige una fecha disponible.";
   root.append(make("p",message,"daily-empty"));
  }
