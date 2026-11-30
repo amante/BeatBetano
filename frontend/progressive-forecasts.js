@@ -173,7 +173,7 @@
     row.append(el("p","#"+r.revision+" · "+stages[r.stage]+" · "+local(r.emitted_at_utc)+" · "+state+" · Modelo: "+r.model_version+" · "+Object.entries(r.probabilities).map(([k,v])=>(k==="draw"?"Empate":e.participants[k==="home"?0:1])+" "+pct(v)).join(" / ")));
     history.append(row);
    }card.append(history);
-   card.append(el("p",last.calibration_certified?"Calibración certificada.":"Historial experimental del modelo base · sin certificación; la evidencia prospectiva aún no completa los requisitos de validación.","forecast-footnote"));grid.append(card);
+   card.append(el("p",last.calibration_certified?"Calibración certificada.":"Historial experimental del modelo base · calibración no certificada; la evidencia prospectiva aún no completa los requisitos de validación.","forecast-footnote"));grid.append(card);
   }root.append(grid);
  }
  const ready=(async()=>{render();try{
