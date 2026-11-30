@@ -220,6 +220,7 @@
  document.addEventListener("pulso:date-change",render);
  document.addEventListener("pulso:nhl-joint-rendered",()=>integrateCalendarDetails(published));
  window.PulsoNhlContext.ready.then(render);
+ window.PulsoNhlContext.rotowireReady.then(render);
  window.PulsoNhlMinuteML.ready.then(render);
  window.PulsoNhlAbsenceExposure.ready.then(render);
  window.PulsoNhlGoalieComparison.ready.then(render);
