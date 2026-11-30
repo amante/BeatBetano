@@ -110,7 +110,7 @@
   const header=el("div",undefined,"forecast-heading"),heading=el("div");heading.append(el("div","PRONÓSTICOS · EVOLUCIÓN PREGAME","eyebrow"),el("h2","Predicciones y actualizaciones"));header.append(heading);
   const legacy=document.getElementById("daily-date"),picker=el("input"),label=el("label","Fecha de pronósticos","forecast-date");picker.type="date";picker.value=legacy?.value||day(new Date().toISOString());picker.setAttribute("aria-label","Fecha de pronósticos");
   picker.addEventListener("change",()=>{if(!/^20\d{2}-\d{2}-\d{2}$/.test(picker.value))return;if(legacy){legacy.value=picker.value;legacy.dispatchEvent(new Event("change",{bubbles:true}));}});label.append(picker);header.append(label);root.append(header);
-  if(sport!=="nba")root.append(el("p","La primera base y sus revisiones, sin esperar alineaciones confirmadas.","forecast-intro"));
+  if(sport==="nhl")root.append(el("p","Historial de emisiones pregame del modelo base · no es un pronóstico validado. El modelo NHL aún no tiene certificación.","forecast-intro"));else if(sport!=="nba")root.append(el("p","La primera base y sus revisiones, sin esperar alineaciones confirmadas.","forecast-intro"));
   if(error){root.append(el("p","No se pudieron cargar las predicciones. Intenta actualizar la página.","forecast-empty"));return;}
   if(!data){root.append(el("p","Cargando predicciones…","forecast-empty"));return;}
   const selected=document.getElementById("daily-date")?.value||day(new Date().toISOString());
@@ -126,7 +126,7 @@
    const lineupScenario=sport==="nhl"?(lineupScenarioData?.games||[]).find(g=>String(g.game_id)===String(e.event_id)&&Date.parse(g.start_utc)===Date.parse(e.start_utc)):null;
    const keys=Object.keys(last.probabilities),previous=e.history.length>1?e.history[e.history.length-2]:null;
    const noProbabilityChange=previous&&keys.every(key=>pct(previous.probabilities[key])===pct(last.probabilities[key]));
-   const top=el("div",undefined,"forecast-card-top");top.append(el("span",noProbabilityChange?"Actualización · sin cambio":stages[last.stage],"forecast-badge"),el("span",Date.now()>=Date.parse(e.start_utc)?"Historial pregame · partido iniciado":last.source_classification==="illustrative"?"Ejemplo ilustrativo":last.calibration_certified?"Calibración certificada":"Sin calibración certificada","forecast-state"));card.append(top);
+   const top=el("div",undefined,"forecast-card-top");top.append(el("span",noProbabilityChange?"Actualización · sin cambio":stages[last.stage],"forecast-badge"),el("span",Date.now()>=Date.parse(e.start_utc)?"Historial pregame · modelo base no certificado · partido iniciado":last.source_classification==="illustrative"?"Ejemplo ilustrativo":last.calibration_certified?"Calibración certificada":"Historial del modelo base · sin certificar","forecast-state"));card.append(top);
    card.append(el("h3",e.participants[1]+" — "+e.participants[0]),el("p",local(e.start_utc)+" · "+(sport==="soccer"?"Resultado en 90 minutos":"Ganador"),"forecast-meta"));
    card.append(el("p","Inicial: "+local(first.emitted_at_utc)+" · Última: "+local(last.emitted_at_utc),"forecast-meta"));
    if(Date.now()<Date.parse(e.start_utc)&&Date.now()-Date.parse(last.emitted_at_utc)>8*3600000)card.append(el("p","Sin actualización en las últimas 8 horas.","forecast-notice"));
@@ -141,14 +141,14 @@
       Number.isFinite(lineupScenario.baseline_ml_home)&&Number.isFinite(lineupScenario.scenario_ml_home)&&
       Number.isFinite(scenarioAwayBaseline)&&Number.isFinite(lineupScenario.scenario_ml_away)){
     const panel=el("section",undefined,"nhl-lineup-scenario");
-    panel.append(el("h4","Disponibilidad y minutos · escenario experimental"));
-    panel.append(el("p","Esta simulación es independiente del historial de arriba; no lo reemplaza.","forecast-meta"));
+    panel.append(el("h4","Escenario experimental · disponibilidad y minutos"));
+    panel.append(el("p","Análisis independiente del historial del modelo base; no es una predicción validada ni lo reemplaza.","forecast-meta"));
     panel.append(el("p",e.participants[0]+" (local): "+pct(lineupScenario.baseline_ml_home)+" → "+pct(lineupScenario.scenario_ml_home)));
     panel.append(el("p",e.participants[1]+" (visita): "+pct(scenarioAwayBaseline)+" → "+pct(lineupScenario.scenario_ml_away)));
     const delta=Number(lineupScenario.delta_home_pp);
     panel.append(el("p","Cambio local: "+(delta>0?"+":"")+delta.toLocaleString("es-CL",{minimumFractionDigits:2,maximumFractionDigits:2})+" p.p. · corte "+local(lineupScenarioData.as_of_utc),"forecast-notice"));
     if(Array.isArray(lineupScenario.adjusted_sides))panel.append(el("p","Ajuste aplicado a: "+lineupScenario.adjusted_sides.join(", ")+(lineupScenario.excluded_sides?.length?" · sin ajuste para: "+lineupScenario.excluded_sides.join(", "):""),"forecast-notice"));
-    panel.append(el("p","Sin validación predictiva; usa tasas históricas por minuto y Poisson independiente.","forecast-meta"));
+    panel.append(el("p","Sin validación predictiva; usa tasas históricas por minuto y Poisson independiente. No es el porcentaje principal de PULSO.","forecast-meta"));
     card.append(panel);
    }else if(lineupScenario?.status==="blocked"){
     const pending=el("details",undefined,"nhl-lineup-scenario-pending");
@@ -173,7 +173,7 @@
     row.append(el("p","#"+r.revision+" · "+stages[r.stage]+" · "+local(r.emitted_at_utc)+" · "+state+" · Modelo: "+r.model_version+" · "+Object.entries(r.probabilities).map(([k,v])=>(k==="draw"?"Empate":e.participants[k==="home"?0:1])+" "+pct(v)).join(" / ")));
     history.append(row);
    }card.append(history);
-   card.append(el("p",last.calibration_certified?"Calibración certificada.":"Estado experimental · calibración no certificada y sin evaluación de rendimiento.","forecast-footnote"));grid.append(card);
+   card.append(el("p",last.calibration_certified?"Calibración certificada.":"Historial experimental del modelo base · calibración no certificada; la evidencia prospectiva aún no completa los requisitos de validación.","forecast-footnote"));grid.append(card);
   }root.append(grid);
  }
  const ready=(async()=>{render();try{
