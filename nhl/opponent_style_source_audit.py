@@ -74,6 +74,10 @@ def _clock_seconds(value):
         minutes, seconds = map(int, parts)
         if seconds < 60:
             return minutes * 60 + seconds
+    if len(parts) == 3 and all(part.isdigit() for part in parts):
+        hours, minutes, seconds = map(int, parts)
+        if minutes < 60 and seconds < 60:
+            return hours * 3600 + minutes * 60 + seconds
     return None
 
 
