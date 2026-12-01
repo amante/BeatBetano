@@ -515,7 +515,7 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
     alignment = report["shift_event_alignment"]
     lines.append(f"- Eventos de tiro con hora e IDs: {alignment['shot_events_with_time_and_players']}")
     lines.append(f"- Coinciden tirador y arquero en los turnos activos: {alignment['both_match']} ({alignment['both_match_rate']:.1%})")
-    lines.append("- Esta revisión no identifica todavía el trío ofensivo ni la pareja defensiva.")
+    lines.append("- Las unidades se infieren por co-ocurrencia de turnos; no son líneas o parejas oficiales asignadas por el cuerpo técnico.")
     unit_summary = report["line_pair_history"]
     lines.extend(["", "## Despliegue histórico de líneas y parejas", ""])
     lines.append(f"- Partidos con ventanas 5v5 y posiciones identificables: {unit_summary['games_with_measured_5v5_units']}")
