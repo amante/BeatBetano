@@ -12,6 +12,11 @@
    if(!Array.isArray(row.reasons)||!row.reasons.length||row.reasons.some(x=>typeof x!=='string')||['candidate_p_home','candidate_p_away','recalibration_p_home','delta_vs_baseline_pp','delta_vs_recalibration_pp'].some(k=>row[k]!==null))return null;
    return row;
   }
+  if(row.status==='experimental_goalie_scenarios_executed'){
+   if(row.scenario_only!==true||!row.model_sha256||!row.scenario_history_sha256||!row.scenario_inputs_sha256||!row.baseline_forecast_sha256||!Array.isArray(row.pairings)||!row.pairings.some(p=>p.status==='experimental_goalie_ml_executed')||['candidate_p_home','candidate_p_away','recalibration_p_home','delta_vs_baseline_pp','delta_vs_recalibration_pp'].some(k=>row[k]!==null))return null;
+   if(!Number.isFinite(Date.parse(row.computed_at_utc))||!Number.isFinite(Date.parse(row.baseline_as_of_utc))||Date.parse(row.baseline_as_of_utc)>Date.parse(row.computed_at_utc)||Date.parse(row.computed_at_utc)>=Date.parse(row.start_utc))return null;
+   return row;
+  }
   if(row.status!=='experimental_goalie_ml_executed'||!row.model_sha256||!row.evidence_sha256||!row.baseline_forecast_sha256)return null;
   if(!Number.isFinite(Date.parse(row.computed_at_utc))||!Number.isFinite(Date.parse(row.baseline_as_of_utc))||!Number.isFinite(Date.parse(row.feature_as_of_utc))||Date.parse(row.feature_as_of_utc)>Date.parse(row.baseline_as_of_utc)||Date.parse(row.baseline_as_of_utc)>Date.parse(row.computed_at_utc)||Date.parse(row.computed_at_utc)>=Date.parse(row.start_utc))return null;
   if(['candidate_p_home','candidate_p_away','recalibration_p_home'].some(k=>!finite(row[k])||row[k]<0||row[k]>1))return null;
@@ -62,6 +67,10 @@
  const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
  const pct=x=>(100*x).toFixed(1).replace('.',',')+'%';
  const pp=x=>(x>0?'+':'')+x.toFixed(2).replace('.',',')+' pp';
+ const goalieQuality=(pair,goalie)=>{
+  const row=(pair.goalie_quality||[]).find(x=>x.player_id===goalie.player_id);
+  return row&&finite(row.season_save_pct)?'SV% temporada '+pct(row.season_save_pct)+' · '+row.games+' PJ · '+row.shots_against+' tiros':'Historial de rendimiento no disponible';
+ };
  function goalieLabel(goalie){
   const status=String(goalie.provider_status||goalie.status||'').toUpperCase();
   const source=goalie.source==='RotoWire'?'RotoWire':goalie.source==='Daily Faceoff/NHL roster'?'Daily Faceoff':'';
@@ -80,6 +89,7 @@
    const card=make('article',undefined,'nhl-goalie-pair');
    for(const [team,goalie,value] of [[game.away,pair.away_goalie,pair.candidate_p_away],[game.home,pair.home_goalie,pair.candidate_p_home]]){
     const line=make('p',undefined,'nhl-goalie-pair-team');line.append(make('span',team+' · '+goalieLabel(goalie)),make('strong',finite(value)?pct(value):'Por calcular'));card.append(line);
+    if(pair.status==='experimental_goalie_ml_executed')card.append(make('p',goalieQuality(pair,goalie),'daily-source'));
    }
    if(pair.status==='experimental_goalie_ml_executed')card.append(make('p','Diferencia para '+game.home+': '+pp(pair.delta_vs_baseline_pp)+' frente a la base.','daily-source'));
    else for(const message of reasons(pair))card.append(make('p',message,'daily-source'));
@@ -92,6 +102,12 @@
  api.create=(slate,game)=>{
   const row=select(data,slate,game),root=make('section',undefined,'nhl-goalie-comparison');
   root.append(make('h5','Comparación con arquero · ganador ML'));
+  if(row?.status==='experimental_goalie_scenarios_executed'){
+   root.append(make('p','Escenarios condicionales con arqueros · experimentales','nhl-goalie-state'));
+   root.append(make('p','El cálculo usa el SV% de temporada de cada arquero identificado y su condición reportada por la fuente. La probabilidad principal no cambia: este candidato quedó por debajo del modelo base en su evaluación histórica.','daily-source'));
+   appendPairings(root,row,game);
+   return root;
+  }
   if(!row||row.status!=='experimental_goalie_ml_executed'){
    root.append(make('p','Modelo con arquero no ejecutado','nhl-goalie-state'));
    for(const message of reasons(row))root.append(make('p',message,'daily-source'));

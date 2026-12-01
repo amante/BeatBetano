@@ -27,3 +27,11 @@ apariciones previas; ajusta los dos parámetros deportivos/estadísticos y sus c
 No mejoró al baseline/control, por lo que sus pesos se conservan para investigación y
 NO se guardan en `goalie-ml-candidate.json`. `goalie-ml-assessment.json` comunica la
 decisión real para que el frontend diga que el candidato evaluado no se aplica.
+
+
+Este resultado no demuestra que un titular y un suplente tengan la misma calidad.
+Solo indica que la diferencia de SV% de temporada usada por el candidato no mejoró
+la probabilidad en su muestra de evaluación. El flujo puede calcular escenarios
+condicionales de RotoWire con esos parámetros de investigación, mostrando SV%, partidos
+y tiros enfrentados por arquero. Esos escenarios se identifican como experimentales y
+nunca sustituyen la probabilidad principal.

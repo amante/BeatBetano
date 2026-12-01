@@ -407,6 +407,14 @@ jobs:
           DAY="${{ inputs.day || needs.schedule-window.outputs.day }}"
           DAY="${DAY:-$(date -u +%F)}"
           python -m nhl.freeze_lineup_dataset --directory "results/pulso/nhl/$DAY" --destination "nhl/learning/lineups/run-${{ github.run_id }}.json" --run-id "${{ github.run_id }}"
+      - name: Prepare goalie model for explicitly experimental scenarios
+        run: |
+          DAY="${{ inputs.day || needs.schedule-window.outputs.day }}"
+          DAY="${DAY:-$(date -u +%F)}"
+          mkdir -p "results/pulso/nhl/$DAY"
+          python -m nhl.goalie_ml_inference export-research \
+            --evaluation reports/nhl/goalie-candidate-2026-11-02/evaluation.json \
+            --output "results/pulso/nhl/$DAY/goalie_ml_research_candidate.json"
       - name: Freeze experimental five-market predictions before puck drop
         run: |
           DAY="${{ inputs.day || needs.schedule-window.outputs.day }}"
@@ -471,7 +479,7 @@ jobs:
             --run-id "${{ github.run_id }}" \
             --output "frontend/data/nhl-pregame-inputs/run-${{ github.run_id }}.json"
           cp "frontend/data/nhl-pregame-inputs/run-${{ github.run_id }}.json" frontend/data/nhl-pregame-inputs-latest.json
-      - name: Execute compatible goalie ML candidate or record explicit unavailability
+      - name: Calculate side-by-side goalie scenarios without promoting the baseline
         env:
           REQUESTED_DAY: ${{ inputs.day || needs.schedule-window.outputs.day }}
         run: |
@@ -479,7 +487,7 @@ jobs:
           python -m nhl.goalie_ml_inference run \
             --run-id "${{ github.run_id }}" \
             --slate frontend/data/nhl-daily-predictions-latest.json \
-            --model nhl/models/goalie-ml-candidate.json \
+            --model "results/pulso/nhl/$DAY/goalie_ml_research_candidate.json" \
             --scenarios "results/pulso/nhl/$DAY/goalie_scenarios_258.json" \
             --scenario-history "results/pulso/nhl/$DAY/all_goalie_candidates_260.json" \
             --output "nhl/learning/goalie-predictions/run-${{ github.run_id }}.json"
