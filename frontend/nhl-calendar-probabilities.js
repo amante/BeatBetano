@@ -3,7 +3,7 @@
  if(new URLSearchParams(location.search).get("sport")!=="nhl")return;
  const ROOT="./data/forecast-index.json";
  const root=document.getElementById("daily-results");
- const day=value=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(value));
+ const day=value=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(value));
  const key=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
  const pct=value=>(100*value).toLocaleString("es-CL",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
  const dateLabel=value=>new Date(value).toLocaleString("es-CL",{timeZone:"America/Santiago",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
@@ -35,6 +35,47 @@
  }
  function make(tag,text,className){
   const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;
+ }
+ function signedPoints(value){
+  if(!Number.isFinite(value))return "—";
+  const sign=value>0?"+":value<0?"−":"";
+  return sign+(Math.abs(value)*100).toLocaleString("es-CL",{minimumFractionDigits:1,maximumFractionDigits:1})+" p.p.";
+ }
+ function addRunHistory(summary,record,pair,eventParticipants){
+  const history=Array.isArray(record.history)&&record.history.length?record.history:[record.latest];
+  const section=make("div",undefined,"nhl-run-history");
+  section.setAttribute("role","group");
+  section.setAttribute("aria-label","Historial de corridas de "+pair.map(team=>team.label).join(" y "));
+  section.append(make("span","Corridas del modelo · "+history.length,"nhl-run-history__heading"));
+  for(let index=history.length-1;index>=0;index--){
+   const run=history[index],previous=history[index-1],probabilities=run?.probabilities||{};
+   const values=pair.map(team=>{
+    const participantIndex=eventParticipants.findIndex(value=>key(value)===key(team.label)||Boolean(team.code&&String(value).toUpperCase()===team.code));
+    const probabilityKey=participantIndex===0?"home":participantIndex===1?"away":null;
+    return probabilityKey?probabilities[probabilityKey]:null;
+   });
+   if(!values.every(value=>Number.isFinite(value)))continue;
+   const item=make("div",undefined,"nhl-run-history__item");
+   const revision=Number.isInteger(run.revision)?run.revision:index+1;
+   const detail=make("span",undefined,"nhl-run-history__values");
+   detail.textContent="#"+revision+" · "+dateLabel(run.emitted_at_utc||run.cutoff_utc)+" · "+pair[0].label+" "+pct(values[0])+" — "+pair[1].label+" "+pct(values[1]);
+   if(run.model_version)detail.title=run.model_version;
+   item.append(detail);
+   if(previous?.probabilities){
+    const priorValues=pair.map(team=>{
+     const participantIndex=eventParticipants.findIndex(value=>key(value)===key(team.label)||Boolean(team.code&&String(value).toUpperCase()===team.code));
+     const probabilityKey=participantIndex===0?"home":participantIndex===1?"away":null;
+     return probabilityKey?previous.probabilities[probabilityKey]:null;
+    });
+    if(priorValues.every(Number.isFinite)){
+     const delta=make("small","Cambio vs. corrida anterior: "+pair[0].label+" "+signedPoints(values[0]-priorValues[0])+" · "+pair[1].label+" "+signedPoints(values[1]-priorValues[1]),"nhl-run-history__change");
+     item.append(delta);
+    }
+   }else item.append(make("small","Primera corrida registrada","nhl-run-history__change"));
+   section.append(item);
+  }
+  summary.querySelector(".nhl-run-history")?.remove();
+  summary.append(section);
  }
  function render(){
   if(!records||!root)return;
@@ -68,6 +109,7 @@
    }
    if(!rows.children.length)continue;
    section.append(rows);
+   addRunHistory(card.querySelector(":scope > summary"),record,pair,eventParticipants);
    const model=record.latest.model_version||"Modelo experimental";
    section.append(make("p",model+" · "+(Array.isArray(record.history)?record.history.length:1)+" corrida"+((Array.isArray(record.history)?record.history.length:1)===1?"":"s")+" · Sin calibración certificada.","nhl-calendar-probability__note"));
    panel.append(section);
