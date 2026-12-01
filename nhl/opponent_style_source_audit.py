@@ -14,9 +14,11 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from urllib.parse import urlencode
 from nhl.opponent_style_profile import game_profile, build_report as build_style_report
 
 HOST = "https://api-web.nhle.com/v1"
+SHIFT_HOST = "https://api.nhle.com/stats/rest/en"
 MAX_RESPONSE_BYTES = 25_000_000
 EVENT_TYPES = {
     "shot-on-goal", "missed-shot", "blocked-shot", "goal",
@@ -50,6 +52,94 @@ def fetch_json(url, timeout=25):
     if len(raw) > MAX_RESPONSE_BYTES:
         raise ValueError("Official response exceeded size limit")
     return json.loads(raw), raw
+
+
+def capture_shift_chart(game_id, fixture, output_dir):
+    """Capture official shifts for schema auditing; never infer same-game predictions."""
+    limit = 1000
+    start = 0
+    total = None
+    rows = []
+    raw_pages = []
+    urls = []
+    try:
+        while total is None or start < total:
+            query = urlencode({
+                "isAggregate": "false",
+                "isGame": "false",
+                "start": start,
+                "limit": limit,
+                "sort": json.dumps([
+                    {"property": "period", "direction": "ASC"},
+                    {"property": "shiftNumber", "direction": "ASC"},
+                ], separators=(",", ":")),
+                "cayenneExp": f"gameId={game_id}",
+            })
+            url = f"{SHIFT_HOST}/shiftcharts?{query}"
+            payload, raw = fetch_json(url)
+            raw_pages.append(raw)
+            urls.append(url)
+            data = payload.get("data")
+            if not isinstance(data, list) or type(payload.get("total")) is not int:
+                raise ValueError("Invalid NHL shift-chart response schema")
+            if total is None:
+                total = payload["total"]
+            elif payload["total"] != total:
+                raise ValueError("Shift-chart total changed during pagination")
+            if len(data) > limit or (total and not data):
+                raise ValueError("Incomplete NHL shift-chart pagination")
+            rows.extend(data)
+            start += len(data)
+        if len(rows) != total:
+            raise ValueError("Shift-chart row count mismatch")
+        raw = b"\\n".join(raw_pages)
+        if len(raw) > MAX_RESPONSE_BYTES:
+            raise ValueError("Combined shift-chart response exceeded size limit")
+        fields = set().union(*(set(row) for row in rows if isinstance(row, dict))) if rows else set()
+        required = {"gameId", "playerId", "period", "startTime", "endTime", "duration"}
+        if not ({"teamAbbrev", "teamId"} & fields):
+            required.add("teamAbbrev or teamId")
+        missing = sorted(key for key in required if key not in fields)
+        distinct_players = len({str(row.get("playerId")) for row in rows if row.get("playerId") is not None})
+        team_field = "teamAbbrev" if "teamAbbrev" in fields else "teamId" if "teamId" in fields else None
+        team_counts = {}
+        if team_field:
+            for row in rows:
+                value = row.get(team_field)
+                if value is not None:
+                    key = str(value)
+                    team_counts[key] = team_counts.get(key, 0) + 1
+        digest = hashlib.sha256(raw).hexdigest()
+        raw_path = Path(output_dir) / f"{game_id}.json.gz"
+        if rows:
+            raw_path.parent.mkdir(parents=True, exist_ok=True)
+            raw_path.write_bytes(gzip.compress(raw, mtime=0))
+        return {
+            "game_id": game_id,
+            "status": "captured" if rows and not missing else "no_shifts" if not rows else "captured_schema_incomplete",
+            "url": urls[0] if urls else None,
+            "page_count": len(urls),
+            "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+            "sha256": digest,
+            "raw_file": str(raw_path) if rows else None,
+            "row_count": len(rows),
+            "distinct_players": distinct_players,
+            "team_field": team_field,
+            "team_counts": dict(sorted(team_counts.items())),
+            "fields_present": sorted(fields),
+            "required_fields_missing": missing,
+            "fixture": {key: fixture.get(key) for key in ("date", "home", "away")},
+        }
+    except (HTTPError, URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError) as error:
+        return {
+            "game_id": game_id,
+            "status": "fetch_or_schema_error",
+            "url": urls[0] if urls else f"{SHIFT_HOST}/shiftcharts",
+            "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+            "error": f"{type(error).__name__}: {str(error)[:240]}",
+            "row_count": len(rows),
+            "fixture": {key: fixture.get(key) for key in ("date", "home", "away")},
+        }
 
 
 def _walk(value):
@@ -148,6 +238,8 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
     raw_dir = root / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
     games = []
+    shift_charts = []
+    shift_dir = root / "shifts"
     totals = Counter()
     type_counts = Counter()
     field_counts = Counter()
@@ -155,6 +247,8 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
     event_schema_keys = {}
     failures = []
     for fixture in selected:
+        shift_result = capture_shift_chart(fixture["game_id"], fixture, shift_dir)
+        shift_charts.append(shift_result)
         url = f"{HOST}/gamecenter/{fixture['game_id']}/play-by-play"
         retrieved = datetime.now(timezone.utc).isoformat()
         try:
@@ -192,6 +286,7 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
                 "event_types": dict(sorted(kinds.items())),
                 "field_coverage": dict(sorted(per_game.items())),
                 "top_level_keys": sorted(payload.keys()) if isinstance(payload, dict) else [],
+                "shift_chart": shift_result,
             }
             games.append(record)
             totals.update(per_game)
@@ -222,12 +317,17 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
         "field_names_under_review": {key: sorted(value) for key, value in FIELD_ALIASES.items()},
         "calendar_sources": calendar_sources,
         "games": games,
+        "shift_charts": shift_charts,
+        "shift_chart_games_captured": sum(row["status"] == "captured" for row in shift_charts),
+        "shift_chart_games_schema_incomplete": sum(row["status"] == "captured_schema_incomplete" for row in shift_charts),
+        "shift_chart_games_failed": sum(row["status"] == "fetch_or_schema_error" for row in shift_charts),
+        "shift_chart_total_rows": sum(row.get("row_count", 0) for row in shift_charts),
         "team_style_profile": style_report,
         "failures": failures,
         "limitations": [
             "These are postgame observations; use them only as features for later games.",
             "Field presence is an inventory, not a claim that every NHL event is classified correctly.",
-            "On-ice matchup attribution requires a verified shifts feed and time join; play-by-play alone is not assumed sufficient.",
+            "Shift-chart rows are preserved for research; no line/pair impact is inferred until shifts are joined to event times and player identities are validated.",
             "An absent rebound or on-ice field is reported as unavailable, never imputed.",
             "NHL EDGE public pages are curated outputs; this audit does not scrape or infer undocumented bulk exports.",
         ],
@@ -318,7 +418,8 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
     print(json.dumps({
         "games_found": len(fixtures), "games_selected": len(selected),
         "games_captured": len(games), "games_failed": len(failures),
-        "events": report["event_count"], "output": str(report_path),
+        "shift_charts_captured": report["shift_chart_games_captured"], "shift_chart_failures": report["shift_chart_games_failed"],
+        "shift_rows": report["shift_chart_total_rows"], "events": report["event_count"], "output": str(report_path),
     }))
     if not games:
         raise RuntimeError("No play-by-play games were captured; inspect failures in report.json")
