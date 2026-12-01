@@ -16,6 +16,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode
 from nhl.opponent_style_profile import game_profile, build_report as build_style_report
+from nhl.line_pair_history import game_unit_metrics, attach_prior_unit_history
 
 HOST = "https://api-web.nhle.com/v1"
 SHIFT_HOST = "https://api.nhle.com/stats/rest/en"
@@ -169,7 +170,7 @@ def audit_shift_event_alignment(events, shifts, fixture):
     return summary
 
 
-def capture_shift_chart(game_id, fixture, output_dir, events=None):
+def capture_shift_chart(game_id, fixture, output_dir, events=None, position_by_player=None):
     """Capture official shifts for schema auditing; never infer same-game predictions."""
     limit = 1000
     start = 0
@@ -244,6 +245,7 @@ def capture_shift_chart(game_id, fixture, output_dir, events=None):
             "fields_present": sorted(fields),
             "required_fields_missing": missing,
             "event_alignment": audit_shift_event_alignment(events or [], rows, fixture),
+            "unit_deployment": game_unit_metrics(events or [], rows, fixture, position_by_player),
             "fixture": {key: fixture.get(key) for key in ("date", "home", "away")},
         }
     except (HTTPError, URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError) as error:
@@ -266,6 +268,33 @@ def _walk(value):
     elif isinstance(value, list):
         for child in value:
             yield from _walk(child)
+
+
+def _player_positions(payload):
+    """Read player positions from the official Gamecenter roster/boxscore shape."""
+    result = {}
+    for row in _walk(payload):
+        if not isinstance(row, dict):
+            continue
+        player_id = row.get("playerId")
+        position = row.get("positionCode", row.get("playerPosition", row.get("position")))
+        if player_id is not None and isinstance(position, str) and position.strip():
+            result[str(player_id)] = position.strip()
+    by_game = payload.get("playerByGameStats") if isinstance(payload, dict) else None
+    if isinstance(by_game, dict):
+        for side in ("homeTeam", "awayTeam"):
+            team = by_game.get(side)
+            if not isinstance(team, dict):
+                continue
+            for group, position in (("forwards", "F"), ("defense", "D"),
+                                    ("defensemen", "D"), ("goalies", "G")):
+                players = team.get(group)
+                if not isinstance(players, list):
+                    continue
+                for player in players:
+                    if isinstance(player, dict) and player.get("playerId") is not None:
+                        result[str(player["playerId"])] = position
+    return result
 
 
 def event_rows(payload):
@@ -371,7 +400,16 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
             rows = event_rows(payload)
             if not rows:
                 raise ValueError("No recognizable event rows in play-by-play response")
-            shift_result = capture_shift_chart(fixture["game_id"], fixture, shift_dir, rows)
+            position_by_player = _player_positions(payload)
+            position_source = "gamecenter_play_by_play" if position_by_player else None
+            if not position_by_player:
+                try:
+                    boxscore, _ = fetch_json(f"{HOST}/gamecenter/{fixture['game_id']}/boxscore")
+                    position_by_player = _player_positions(boxscore)
+                    position_source = "gamecenter_boxscore" if position_by_player else "unavailable"
+                except (HTTPError, URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError):
+                    position_source = "unavailable"
+            shift_result = capture_shift_chart(fixture["game_id"], fixture, shift_dir, rows, position_by_player)
             shift_charts.append(shift_result)
             digest = hashlib.sha256(raw).hexdigest()
             raw_path = raw_dir / f"{fixture['game_id']}.json.gz"
@@ -403,6 +441,8 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
                 "field_coverage": dict(sorted(per_game.items())),
                 "top_level_keys": sorted(payload.keys()) if isinstance(payload, dict) else [],
                 "shift_chart": shift_result,
+                "position_source": position_source,
+                "unit_deployment": shift_result.get("unit_deployment"),
             }
             games.append(record)
             totals.update(per_game)
@@ -416,6 +456,7 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
                 "status": "fetch_or_schema_error",
                 "error": f"{type(error).__name__}: {str(error)[:240]}",
             })
+    unit_history_summary = attach_prior_unit_history(games)
     style_report = build_style_report([row["team_style_profile"] for row in games])
     report = {
         "kind": "nhl_gamecenter_opponent_style_source_audit_v1",
@@ -438,6 +479,7 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
         "shift_chart_games_schema_incomplete": sum(row["status"] == "captured_schema_incomplete" for row in shift_charts),
         "shift_chart_games_failed": sum(row["status"] == "fetch_or_schema_error" for row in shift_charts),
         "shift_chart_total_rows": sum(row.get("row_count", 0) for row in shift_charts),
+        "line_pair_history": unit_history_summary,
         "shift_event_alignment": {
             "games_measurable": sum((row.get("event_alignment") or {}).get("status") == "measurable" for row in shift_charts),
             "shot_events_with_time_and_players": sum((row.get("event_alignment") or {}).get("events_with_time_and_players", 0) for row in shift_charts),
@@ -452,7 +494,7 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
         "limitations": [
             "These are postgame observations; use them only as features for later games.",
             "Field presence is an inventory, not a claim that every NHL event is classified correctly.",
-            "Shift-chart rows are preserved for research; shooter/goalie time alignment is audited, but no full line/pair impact or prediction is inferred.",
+            "Only position-identified complete 5v5 groups are described; inferred co-ice groups are not coach-assigned lines, rates are not calibrated, and same-day results are excluded from earlier-game references.",
             "An absent rebound or on-ice field is reported as unavailable, never imputed.",
             "NHL EDGE public pages are curated outputs; this audit does not scrape or infer undocumented bulk exports.",
         ],
@@ -494,6 +536,12 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
     lines.append(f"- Eventos de tiro con hora e IDs: {alignment['shot_events_with_time_and_players']}")
     lines.append(f"- Coinciden tirador y arquero en los turnos activos: {alignment['both_match']} ({alignment['both_match_rate']:.1%})")
     lines.append("- Esta revisión no identifica todavía el trío ofensivo ni la pareja defensiva.")
+    unit_summary = report["line_pair_history"]
+    lines.extend(["", "## Despliegue histórico de líneas y parejas", ""])
+    lines.append(f"- Partidos con ventanas 5v5 y posiciones identificables: {unit_summary['games_with_measured_5v5_units']}")
+    lines.append(f"- Partidos con evidencia de unidades en fechas previas: {unit_summary['games_with_prior_unit_data']}")
+    lines.append("- Métricas: TOI compartido y tiros/goles a favor y en contra por 60 minutos.")
+    lines.append("- Solo evidencia descriptiva de turnos simultáneos; no modifica porcentajes ni certifica química o supresión.")
     lines.extend(["", "## Perfil descriptivo de ataque y defensa", ""])
     lines.append("Este perfil es pospartido y no modifica probabilidades.")
     lines.append("")

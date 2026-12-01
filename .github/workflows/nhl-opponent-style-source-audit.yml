@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'nhl/opponent_style_source_audit.py'
+      - 'nhl/line_pair_history.py'
       - '.github/workflows/nhl-opponent-style-source-audit.yml'
   workflow_dispatch:
     inputs:
@@ -13,7 +14,7 @@ on:
 jobs:
   audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -21,14 +22,21 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - name: Capture up to 20 completed games and audit event fields
+      - name: Capture up to 50 completed games and audit event fields
         env:
           DATE_TO: ${{ github.event.inputs.date_to }}
         run: |
-          if [ -n "$DATE_TO" ]; then
-            python -m nhl.opponent_style_source_audit --date-to "$DATE_TO" --lookback-days 7 --max-games 20
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            LOOKBACK_DAYS=7
+            MAX_GAMES=3
           else
-            python -m nhl.opponent_style_source_audit --lookback-days 7 --max-games 20
+            LOOKBACK_DAYS=30
+            MAX_GAMES=50
+          fi
+          if [ -n "$DATE_TO" ]; then
+            python -m nhl.opponent_style_source_audit --date-to "$DATE_TO" --lookback-days "$LOOKBACK_DAYS" --max-games "$MAX_GAMES"
+          else
+            python -m nhl.opponent_style_source_audit --lookback-days "$LOOKBACK_DAYS" --max-games "$MAX_GAMES"
           fi
       - name: Save raw evidence and coverage report
         if: always()
