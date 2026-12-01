@@ -149,7 +149,7 @@ def game_unit_metrics(events, shifts, fixture, position_by_player=None):
         except (TypeError, ValueError):
             continue
         start, end = _clock(row.get("startTime")), _clock(row.get("endTime"))
-        player, position = row.get("playerId"), _position(row)
+        player, position = row.get("playerId"), _position(row, position_by_player)
         if position in {"F", "D", "G"}:
             position_rows += 1
         else:
