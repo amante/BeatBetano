@@ -46,7 +46,7 @@ def _clock(value):
     return None
 
 
-def _position(row):
+def _position(row, position_by_player=None):
     aliases = {
         "f": "F", "forward": "F", "center": "F", "c": "F",
         "left wing": "F", "leftwing": "F", "lw": "F",
@@ -61,6 +61,12 @@ def _position(row):
             normalized = " ".join(value.strip().lower().replace("_", " ").split())
             if normalized in aliases:
                 return aliases[normalized]
+    player_id = str(row.get("playerId")) if row.get("playerId") is not None else ""
+    value = (position_by_player or {}).get(player_id)
+    if isinstance(value, str):
+        normalized = " ".join(value.strip().lower().replace("_", " ").split())
+        if normalized in aliases:
+            return aliases[normalized]
     return None
 
 
@@ -130,7 +136,7 @@ def _unit_rows(acc):
     return rows
 
 
-def game_unit_metrics(events, shifts, fixture):
+def game_unit_metrics(events, shifts, fixture, position_by_player=None):
     intervals = defaultdict(list)
     position_rows = 0
     unclassified_rows = 0

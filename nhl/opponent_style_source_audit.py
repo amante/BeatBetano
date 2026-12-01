@@ -170,7 +170,7 @@ def audit_shift_event_alignment(events, shifts, fixture):
     return summary
 
 
-def capture_shift_chart(game_id, fixture, output_dir, events=None):
+def capture_shift_chart(game_id, fixture, output_dir, events=None, position_by_player=None):
     """Capture official shifts for schema auditing; never infer same-game predictions."""
     limit = 1000
     start = 0
@@ -245,7 +245,7 @@ def capture_shift_chart(game_id, fixture, output_dir, events=None):
             "fields_present": sorted(fields),
             "required_fields_missing": missing,
             "event_alignment": audit_shift_event_alignment(events or [], rows, fixture),
-            "unit_deployment": game_unit_metrics(events or [], rows, fixture),
+            "unit_deployment": game_unit_metrics(events or [], rows, fixture, position_by_player),
             "fixture": {key: fixture.get(key) for key in ("date", "home", "away")},
         }
     except (HTTPError, URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError) as error:
@@ -268,6 +268,22 @@ def _walk(value):
     elif isinstance(value, list):
         for child in value:
             yield from _walk(child)
+
+
+def _player_positions(payload):
+    """Read player positions only from the official Gamecenter roster section."""
+    result = {}
+    roster = payload.get("rosterSpots") if isinstance(payload, dict) else None
+    if not isinstance(roster, list):
+        return result
+    for row in roster:
+        if not isinstance(row, dict):
+            continue
+        player_id = row.get("playerId")
+        position = row.get("positionCode")
+        if player_id is not None and isinstance(position, str) and position.strip():
+            result[str(player_id)] = position.strip()
+    return result
 
 
 def event_rows(payload):
@@ -373,7 +389,8 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
             rows = event_rows(payload)
             if not rows:
                 raise ValueError("No recognizable event rows in play-by-play response")
-            shift_result = capture_shift_chart(fixture["game_id"], fixture, shift_dir, rows)
+            position_by_player = _player_positions(payload)
+            shift_result = capture_shift_chart(fixture["game_id"], fixture, shift_dir, rows, position_by_player)
             shift_charts.append(shift_result)
             digest = hashlib.sha256(raw).hexdigest()
             raw_path = raw_dir / f"{fixture['game_id']}.json.gz"
