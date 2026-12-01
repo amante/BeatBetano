@@ -14,6 +14,15 @@
  api.rotowireReady=fetch('./data/nhl-rotowire-pregame-latest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{rotowire=data;}).catch(()=>{});
  const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
  const time=value=>new Date(value).toLocaleString('es-CL',{timeZone:'America/Santiago',dateStyle:'short',timeStyle:'short'});
+ const normalizedName=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ function otherGoalieLine(teamData,row,team){
+  const names=Array.isArray(teamData?.goalies)?teamData.goalies.filter(name=>typeof name==='string'&&name.trim()):[];
+  const provider=row?.teams?.[team]?.goalie;
+  if(!provider?.name)return names.length?'Arqueros listados en la ficha NHL: '+names.join(' / '):'Arqueros: por informar';
+  const primary=normalizedName(provider.resolved_name||provider.name);
+  const others=names.filter(name=>normalizedName(name)!==primary);
+  return others.length?'Otros arqueros listados en la ficha NHL: '+others.join(' / '):'';
+ }
  function rotowireGame(game){
   if(rotowire?.kind!=='nhl_rotowire_reconciled_pregame_v475'||!Array.isArray(rotowire.games))return null;
   const rows=rotowire.games.filter(row=>String(row.game_id)===String(game.game_id)&&row.home===game.home&&row.away===game.away&&row.start_utc===game.start_utc&&row.status==='observed');
@@ -45,7 +54,8 @@
    const t=data.teams?.[team],box=make('div');
    box.append(make('strong',team),make('p',rw?rotowireGoalieText(rw,team):'Arquero titular: sin confirmar'));
    if(rw)box.append(make('p','La etiqueta refleja el estado publicado por RotoWire; no equivale a confirmación directa del club.','daily-source'));
-   box.append(make('p',t?.goalies?.length?'Arqueros publicados: '+t.goalies.join(' / '):'Arqueros: por informar'));
+   const goalieLine=otherGoalieLine(t,rw,team);
+  if(goalieLine)box.append(make('p',goalieLine));
    box.append(make('p',t?.injuries===null||!t?'Lesionados: por informar':t.injuries.length?'Lesionados reportados: '+t.injuries.join(', '):'Lesionados: ninguno reportado por la fuente'));
    summary.append(box);
   }
