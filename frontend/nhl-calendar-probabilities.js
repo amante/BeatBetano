@@ -49,7 +49,7 @@
    if(existing)continue;
    panel.querySelectorAll(".nba-game-disclosure__empty").forEach(node=>node.remove());
    const pair=teamsIn(card),eventParticipants=record.participants;
-   const section=make("div",undefined,"nhl-calendar-probability");
+   const section=make("div",undefined,"nhl-calendar-probability-panel");
    section.append(make("p","Probabilidad de ganador · "+dateLabel(record.latest.emitted_at_utc),"nhl-calendar-probability__meta"));
    const rows=make("div",undefined,"nhl-calendar-probability__rows");
    for(const team of pair){
