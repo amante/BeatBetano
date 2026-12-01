@@ -271,18 +271,29 @@ def _walk(value):
 
 
 def _player_positions(payload):
-    """Read player positions only from the official Gamecenter roster section."""
+    """Read player positions from the official Gamecenter roster/boxscore shape."""
     result = {}
-    roster = payload.get("rosterSpots") if isinstance(payload, dict) else None
-    if not isinstance(roster, list):
-        return result
-    for row in roster:
+    for row in _walk(payload):
         if not isinstance(row, dict):
             continue
         player_id = row.get("playerId")
-        position = row.get("positionCode")
+        position = row.get("positionCode", row.get("playerPosition", row.get("position")))
         if player_id is not None and isinstance(position, str) and position.strip():
             result[str(player_id)] = position.strip()
+    by_game = payload.get("playerByGameStats") if isinstance(payload, dict) else None
+    if isinstance(by_game, dict):
+        for side in ("homeTeam", "awayTeam"):
+            team = by_game.get(side)
+            if not isinstance(team, dict):
+                continue
+            for group, position in (("forwards", "F"), ("defense", "D"),
+                                    ("defensemen", "D"), ("goalies", "G")):
+                players = team.get(group)
+                if not isinstance(players, list):
+                    continue
+                for player in players:
+                    if isinstance(player, dict) and player.get("playerId") is not None:
+                        result[str(player["playerId"])] = position
     return result
 
 
@@ -390,6 +401,14 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
             if not rows:
                 raise ValueError("No recognizable event rows in play-by-play response")
             position_by_player = _player_positions(payload)
+            position_source = "gamecenter_play_by_play" if position_by_player else None
+            if not position_by_player:
+                try:
+                    boxscore, _ = fetch_json(f"{HOST}/gamecenter/{fixture['game_id']}/boxscore")
+                    position_by_player = _player_positions(boxscore)
+                    position_source = "gamecenter_boxscore" if position_by_player else "unavailable"
+                except (HTTPError, URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError):
+                    position_source = "unavailable"
             shift_result = capture_shift_chart(fixture["game_id"], fixture, shift_dir, rows, position_by_player)
             shift_charts.append(shift_result)
             digest = hashlib.sha256(raw).hexdigest()
@@ -422,6 +441,7 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
                 "field_coverage": dict(sorted(per_game.items())),
                 "top_level_keys": sorted(payload.keys()) if isinstance(payload, dict) else [],
                 "shift_chart": shift_result,
+                "position_source": position_source,
                 "unit_deployment": shift_result.get("unit_deployment"),
             }
             games.append(record)
@@ -515,7 +535,7 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
     alignment = report["shift_event_alignment"]
     lines.append(f"- Eventos de tiro con hora e IDs: {alignment['shot_events_with_time_and_players']}")
     lines.append(f"- Coinciden tirador y arquero en los turnos activos: {alignment['both_match']} ({alignment['both_match_rate']:.1%})")
-    lines.append("- Las unidades se infieren por co-ocurrencia de turnos; no son líneas o parejas oficiales asignadas por el cuerpo técnico.")
+    lines.append("- Esta revisión no identifica todavía el trío ofensivo ni la pareja defensiva.")
     unit_summary = report["line_pair_history"]
     lines.extend(["", "## Despliegue histórico de líneas y parejas", ""])
     lines.append(f"- Partidos con ventanas 5v5 y posiciones identificables: {unit_summary['games_with_measured_5v5_units']}")
