@@ -330,10 +330,10 @@ def _is_shot_event(event):
 
 
 def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style-audit"):
-    if not 1 <= lookback_days <= 30:
-        raise ValueError("lookback-days must be in 1..30")
-    if not 1 <= max_games <= 50:
-        raise ValueError("max-games must be in 1..50")
+    if not 1 <= lookback_days <= 90:
+        raise ValueError("lookback-days must be in 1..90")
+    if not 1 <= max_games <= 1000:
+        raise ValueError("max-games must be in 1..1000")
     end = date.fromisoformat(date_to)
     start = end - timedelta(days=lookback_days - 1)
     calendar_sources = []
@@ -607,8 +607,8 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--date-to", default=(date.today() - timedelta(days=1)).isoformat())
-    parser.add_argument("--lookback-days", type=int, default=7)
-    parser.add_argument("--max-games", type=int, default=20)
+    parser.add_argument("--lookback-days", type=int, default=90)
+    parser.add_argument("--max-games", type=int, default=1000)
     parser.add_argument("--output-dir", default="nhl-opponent-style-audit")
     args = parser.parse_args()
     audit(args.date_to, args.lookback_days, args.max_games, args.output_dir)
