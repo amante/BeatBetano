@@ -76,6 +76,8 @@ function makeMatchRow(g,options={}){
 }
 if(typeof window!=="undefined")window.PulsoCalendar={makeMatchRow,teamInfo,matchState};
 const localDay=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const usDay=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const jornadaDayOf=g=>sport==="nhl"?(g.schedule_date||new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(g.start_utc))):dayOf(g.start_utc);
 const previousDay=d=>{const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()-1);return x.toISOString().slice(0,10);};
 const dayOf=utc=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(utc));
 const make=(tag,content,cls)=>{const el=document.createElement(tag);if(content!==undefined)el.textContent=content;if(cls)el.className=cls;return el;};
@@ -105,7 +107,7 @@ function stats(){
  const labels=["PREDICCIONES TOTALES EVALUADAS","PORCENTAJE DE ACIERTO","GANADAS","PERDIDAS"];
  $("daily-stats").replaceChildren(...labels.map((label,i)=>{const card=make("article",undefined,"metric");card.append(make("span",label),make("strong",String(values[i])));return card;}));
  const date=previousDay($("daily-date").value);$("yesterday-label").textContent="Resultado de predicciones · "+date;
- const yesterday=scored().filter(x=>dayOf(x.game.start_utc)===date),root=$("yesterday-results");
+ const yesterday=scored().filter(x=>jornadaDayOf(x.game)===date),root=$("yesterday-results");
  root.replaceChildren();
  if(!yesterday.length)root.append(make("p","No hay predicciones verificadas y resueltas del día anterior.","daily-empty"));
  for(const x of yesterday)root.append(make("div",x.game.away+" — "+x.game.home+" | "+(x.won?"✓ Ganada":"✕ Perdida")+" | Predicción: "+x.pick+" | Resultado: "+x.actual,"daily-match"));
@@ -135,8 +137,8 @@ function selectedSnapshot(){
  }
  return snapshot;
 }
-function selectedDateKnown(){const source=selectedSnapshot();return Boolean(source?.included_dates?.includes($("daily-date").value)||(source?.games||[]).some(g=>isGame(g)&&dayOf(g.start_utc)===$("daily-date").value));}
-function activeGames(){return(selectedSnapshot()?.games||[]).filter(g=>isGame(g)&&dayOf(g.start_utc)===$("daily-date").value).sort((a,b)=>a.start_utc.localeCompare(b.start_utc));}
+function selectedDateKnown(){const source=selectedSnapshot();return Boolean(source?.included_dates?.includes($("daily-date").value)||(source?.games||[]).some(g=>isGame(g)&&jornadaDayOf(g)===$("daily-date").value));}
+function activeGames(){return(selectedSnapshot()?.games||[]).filter(g=>isGame(g)&&jornadaDayOf(g)===$("daily-date").value).sort((a,b)=>a.start_utc.localeCompare(b.start_utc));}
 function nhlSummary(games){
  const root=$("nhl-day-summary");if(!root)return;
  const pending=games.filter(g=>!g.completed&&Date.parse(g.start_utc)>Date.now());
@@ -145,7 +147,7 @@ function nhlSummary(games){
 }
 function renderGames(){
  const games=activeGames(),root=$("daily-results"),source=selectedSnapshot(),known=selectedDateKnown();root.replaceChildren();
- $("daily-label").textContent=title+" · "+$("daily-date").value+" · "+games.length+" partidos";
+ $("daily-label").textContent=sport==="nhl"?title+" · Jornada EE. UU. "+$("daily-date").value+" · "+games.length+" partidos · horas de Chile":title+" · "+$("daily-date").value+" · "+games.length+" partidos";
  if(!games.length){
   const message=known
    ?(sport==="nhl"||sport==="nba"?"No hay partidos programados hoy ("+title+" · "+$("daily-date").value+").":"No hay partidos programados para esta fecha.")
@@ -213,9 +215,9 @@ async function runSimulation(){
  if(url.protocol!=="https:"||url.origin!==authorizedOrigin||url.pathname!=="/api/nhl/run"||url.username||url.password||url.search||url.hash||sport!=="nhl"){
   status.textContent="Endpoint de ejecución no autorizado.";return;
  }
- const today=localDay(),last=new Date(today+"T12:00:00Z");last.setUTCDate(last.getUTCDate()+7);
+ const today=sport==="nhl"?usDay():localDay(),last=new Date(today+"T12:00:00Z");last.setUTCDate(last.getUTCDate()+7);
  if($("daily-date").value<today||$("daily-date").value>last.toISOString().slice(0,10)){
-  status.textContent="Selecciona una fecha entre hoy y siete días más (hora de Santiago).";return;
+  status.textContent=sport==="nhl"?"Selecciona una jornada oficial NHL entre hoy y siete días más (fecha de EE. UU.; horarios mostrados en Chile).":"Selecciona una fecha entre hoy y siete días más (hora de Santiago).";return;
  }
  const button=$("run-simulation");button.disabled=true;status.textContent="Solicitando ejecución protegida…";
  try{
@@ -233,10 +235,10 @@ async function runSimulation(){
 function nhlScheduleSnapshot(slate){
  if(sport!=="nhl"||slate?.kind!=="nhl_daily_complete_slate_274"||!Array.isArray(slate.games)||!slate.schedule_captured_at)return null;
  const games=slate.games.filter(g=>g.game_id&&g.home&&g.away&&Number.isFinite(Date.parse(g.start_utc))).map(g=>({
-  id:String(g.game_id),sport:"nhl",home:g.home,away:g.away,start_utc:g.start_utc,
+  id:String(g.game_id),sport:"nhl",home:g.home,away:g.away,start_utc:g.start_utc,schedule_date:g.schedule_date||new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(g.start_utc)),
   completed:["OFF","FINAL"].includes(g.game_state_at_capture),status:g.game_state_at_capture||"Estado no disponible"
  }));
- return {games,as_of_utc:slate.schedule_captured_at,errors:[],source:"Calendario oficial NHL publicado"};
+ return {games,included_dates:[...new Set(games.map(g=>g.schedule_date))].sort(),as_of_utc:slate.schedule_captured_at,errors:[],source:"Calendario oficial NHL publicado"};
 }
 function renderCertificationReadiness(report){
  const root=$("certification-readiness");if(!root)return;
@@ -276,7 +278,7 @@ function renderCertificationReadiness(report){
  root.append(note);
 }
 async function load(){
- $("daily-date").value=localDay();
+ $("daily-date").value=sport==="nhl"?usDay():localDay();
  // NBA has a separate frozen-cohort source; do not load the legacy shared feed.
  if(sport==="nba"){fetch("./data/certification-readiness-latest.json",{cache:"no-store"}).then(response=>response.ok?response.json():null).then(renderCertificationReadiness).catch(()=>renderCertificationReadiness(null));return;}
  const entries=await Promise.allSettled(["./data/daily.json","./data/history.json","./data/predictions.json","./data/runtime-config.json","./data/nhl-complete-slate-latest.json","./data/nhl-schedule.json","./data/certification-readiness-latest.json","./data/nfl-pregame-inputs-latest.json"].map(async path=>{
