@@ -43,7 +43,7 @@
   for(const card of root.querySelectorAll(".nhl-game-disclosure[data-nhl-id]")){
    const panel=card.querySelector(".nba-game-disclosure__run-panel");
    if(!panel)continue;
-   const existing=panel.querySelector(".nhl-calendar-probability");
+   const existing=panel.querySelector(".nhl-calendar-probability-panel");
    const record=matchingRecord(card,selected);
    if(!record){existing?.remove();continue;}
    if(existing)continue;
