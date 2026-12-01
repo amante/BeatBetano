@@ -240,7 +240,7 @@ def game_unit_metrics(events, shifts, fixture, position_by_player=None):
 def attach_prior_unit_history(games):
     """Attach summaries from strictly earlier game dates; exclude same-day outcomes."""
     ordered = sorted(games, key=lambda game: (game.get("date", ""), game.get("start_utc") or "", str(game.get("game_id"))))
-    history = {"home": defaultdict(_empty_totals), "away": defaultdict(_empty_totals)}
+    history = defaultdict(_empty_totals)
     by_date = defaultdict(list)
     for game in ordered:
         by_date[game.get("date", "")].append(game)
@@ -251,7 +251,7 @@ def attach_prior_unit_history(games):
             for side in ("away", "home"):
                 team = game.get(side)
                 matching = []
-                for (stored_team, kind, ids), value in history[side].items():
+                for (stored_team, kind, ids), value in history.items():
                     if stored_team != team:
                         continue
                     toi = value["toi_seconds"]
@@ -279,7 +279,7 @@ def attach_prior_unit_history(games):
                 if team is None:
                     continue
                 key = (team, unit.get("unit_type"), tuple(sorted(str(pid) for pid in unit.get("player_ids", []))))
-                target = history[side][key]
+                target = history[key]
                 target["toi_seconds"] += int(unit.get("toi_seconds", 0))
                 for metric in ("shot_attempts_for", "goals_for", "shot_attempts_against", "goals_against"):
                     target[metric] += int(unit.get(metric, 0))
