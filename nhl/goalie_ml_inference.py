@@ -43,12 +43,38 @@ def package(evaluation, as_of):
 def validate_artifact(model, at):
     if model.get('kind')!='nhl_goalie_ml_candidate_v1' or model.get('contract')!=CONTRACT or model.get('features')!=FEATURES:raise ValueError('Incompatible feature contract')
     if digest({k:v for k,v in model.items() if k!='artifact_sha256'})!=model.get('artifact_sha256'):raise ValueError('Artifact integrity mismatch')
-    if model.get('status')!='experimental_not_promoted' or model.get('production_approved') is not False:raise ValueError('Unapproved model authority')
+    if model.get('status') not in ('experimental_not_promoted','experimental_research_only_underperformed_holdout') or model.get('production_approved') is not False:raise ValueError('Unapproved model authority')
     if model.get('exposure')!='provider_confirmed_goalie_not_independent_starter_confirmation':raise ValueError('Incompatible goalie exposure')
     if parse_utc(model['available_at_utc'])>at or model['evaluation_cutoff']>=at.date().isoformat():raise ValueError('Model unavailable at inference time')
     validate_parameters(model.get('candidate'),2);validate_parameters(model.get('recalibration'),1)
 
 
+def package_research(evaluation, as_of):
+    """Package failed-holdout weights for side-by-side research scenarios only."""
+    if (evaluation.get('kind')!='nhl_historical_goalie_candidate_evaluation_v1'
+        or evaluation.get('status')!='retrospective_research_only'
+        or evaluation.get('decision')!='not_approved_no_incremental_gain'):
+        raise ValueError('Expected the reviewed, non-promoted goalie research candidate')
+    if not evaluation.get('fit_through')<evaluation.get('validation_through')<evaluation.get('test_through'):
+        raise ValueError('Invalid research evaluation cutoffs')
+    if min(evaluation.get(k,0) for k in ('fit_n','validation_n','test_n'))<=0:
+        raise ValueError('Insufficient research evaluation coverage')
+    models=evaluation.get('models') or {}
+    candidate=models.get('recalibration_plus_goalie',{}).get('model')
+    recalibration=models.get('recalibration_only',{}).get('model')
+    validate_parameters(candidate,2);validate_parameters(recalibration,1)
+    result=dict(kind='nhl_goalie_ml_candidate_v1',contract=CONTRACT,features=FEATURES,
+        available_at_utc=as_of,training_cutoff=evaluation['fit_through'],
+        validation_cutoff=evaluation['validation_through'],evaluation_cutoff=evaluation['test_through'],
+        candidate=candidate,recalibration=recalibration,evaluation_kind=evaluation['kind'],
+        evaluation_sha256=digest(evaluation),evaluation_input_sha256=evaluation.get('input_rows_sha256'),
+        holdout_metrics=evaluation.get('metrics'),
+        exposure='provider_confirmed_goalie_not_independent_starter_confirmation',
+        status='experimental_research_only_underperformed_holdout',
+        research_decision=evaluation['decision'],production_approved=False,
+        automatic_promotion=False,may_replace_baseline=False,
+        note='Research-only scenario. The candidate underperformed both baseline and recalibration on its reviewed holdout.')
+    return dict(result,artifact_sha256=digest(result))
 
 def infer_pairings(repository,run_id,game,scenarios,history,model,at):
     """Conditional 'if X plays against Y' ML, no guessed starter or scenario weights."""
@@ -78,7 +104,7 @@ def infer_pairings(repository,run_id,game,scenarios,history,model,at):
     result=[]
     for pair in sc['scenarios']:
         row=dict(home_goalie=pair['home_goalie'],away_goalie=pair['away_goalie'],candidate_p_home=None,candidate_p_away=None,recalibration_p_home=None,delta_vs_baseline_pp=None,delta_vs_recalibration_pp=None,status='goalie_model_not_executed',reasons=[])
-        reasons=row['reasons'];rates=[]
+        reasons=row['reasons'];rates=[];quality=[]
         if pair['home_goalie']['player_id']==pair['away_goalie']['player_id']:reasons.append('same_goalie_on_both_teams')
         if model is None:reasons.append('missing_fitted_model')
         else:
@@ -100,13 +126,14 @@ def infer_pairings(repository,run_id,game,scenarios,history,model,at):
                 shots,saves=season['shots_against'],season['saves']
                 if type(shots) is not int or type(saves) is not int or not 0<=saves<=shots or shots<=0 or not math.isfinite(season['save_pct']) or abs(season['save_pct']-saves/shots)>1e-5:raise ValueError('Invalid goalie counts')
                 rates.append(saves/shots)
+                quality.append(dict(player_id=goalie['player_id'],name=goalie['name'],season_save_pct=season['save_pct'],games=season['games'],shots_against=shots,source=goalie.get('source'),provider_status=goalie.get('provider_status') or goalie.get('status')))
             except (ValueError,TypeError,KeyError):reasons.append('invalid_goalie_history')
         row['reasons']=list(dict.fromkeys(reasons))
         if not row['reasons']:
             p=game['ml']['home'];candidate=predict(model['candidate'],[logit(p),rates[0]-rates[1]])
             control=predict(model['recalibration'],[logit(p)])
             if not all(math.isfinite(v) and 0<=v<=1 for v in (candidate,control)):raise ValueError('Invalid conditional ML')
-            row.update(candidate_p_home=candidate,candidate_p_away=1-candidate,recalibration_p_home=control,delta_vs_baseline_pp=100*(candidate-p),delta_vs_recalibration_pp=100*(candidate-control),status='experimental_goalie_ml_executed')
+            row.update(candidate_p_home=candidate,candidate_p_away=1-candidate,recalibration_p_home=control,delta_vs_baseline_pp=100*(candidate-p),delta_vs_recalibration_pp=100*(candidate-control),goalie_quality=quality,status='experimental_goalie_ml_executed')
         result.append(row)
     return dict(pairings=result,scenario_count=len(result),unresolved_editorial_candidates=sc.get('unresolved_editorial_candidates',{}),
         scenario_history_sha256=digest(history),scenario_inputs_sha256=digest(scenarios),baseline_forecast_sha256=envelope['sha256'],baseline_as_of_utc=baseline['prediction_as_of_utc'],
@@ -166,6 +193,10 @@ def infer(repository, run_id, slate, model=None, at=None, scenarios=None, scenar
                 scenario_result=infer_pairings(repository,run_id,g,scenarios,scenario_history,model,at)
                 result.update(scenario_result)
                 if model is not None and not model_issue:result['model_sha256']=model['artifact_sha256']
+                if any(p.get('status')=='experimental_goalie_ml_executed' for p in scenario_result.get('pairings',[])):
+                    result['status']='experimental_goalie_scenarios_executed'
+                    result['scenario_only']=True
+                    result['research_only_model']=model.get('status')=='experimental_research_only_underperformed_holdout'
             except (ValueError,KeyError,TypeError,OSError) as error:
                 result.update(pairings=[],scenario_count=0,scenario_error=str(error)[:160])
         if assessment and model is None:
@@ -180,10 +211,13 @@ def infer(repository, run_id, slate, model=None, at=None, scenarios=None, scenar
 if __name__=='__main__':
     p=argparse.ArgumentParser();sub=p.add_subparsers(dest='command',required=True)
     export=sub.add_parser('export');export.add_argument('--evaluation',required=True);export.add_argument('--output',required=True)
+    research=sub.add_parser('export-research');research.add_argument('--evaluation',required=True);research.add_argument('--output',required=True)
     run=sub.add_parser('run');run.add_argument('--repo',default='.');run.add_argument('--run-id',required=True);run.add_argument('--slate',required=True);run.add_argument('--model');run.add_argument('--output',required=True);run.add_argument('--scenarios');run.add_argument('--scenario-history')
     a=p.parse_args();now=datetime.now(timezone.utc)
     if a.command=='export':
         raw=json.loads(Path(a.evaluation).read_text());result=package(raw.get('evaluation',raw),now.isoformat())
+    elif a.command=='export-research':
+        raw=json.loads(Path(a.evaluation).read_text());result=package_research(raw,now.isoformat())
     else:
         model=json.loads(Path(a.model).read_text()) if a.model and Path(a.model).is_file() else None
 
@@ -193,4 +227,5 @@ if __name__=='__main__':
         result=infer(a.repo,a.run_id,json.loads(Path(a.slate).read_text()),model,now,scenarios,history)
     path=Path(a.output);path.parent.mkdir(parents=True,exist_ok=True)
     with path.open('x') as handle:json.dump(result,handle,indent=2)
-    print(json.dumps(dict(kind=result['kind'],status=result.get('status'),executed=sum(g['status']=='experimental_goalie_ml_executed' for g in result.get('games',[])))))
+    executed=sum(g.get('status')=='experimental_goalie_ml_executed' or any(p.get('status')=='experimental_goalie_ml_executed' for p in g.get('pairings',[])) for g in result.get('games',[]))
+    print(json.dumps(dict(kind=result['kind'],status=result.get('status'),executed=executed)))
