@@ -28,6 +28,7 @@ jobs:
       - run: python -m unittest discover -s multisport/tests -v
   generate:
     permissions:
+      actions: read
       contents: write
     concurrency:
       group: daily-forecast-publication
@@ -44,10 +45,33 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install requests
-      - name: Run all future NHL matchups with yesterday's standings
+      - name: Find the latest successful NHL line/pair backfill
+        id: line-pair-backfill
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nhl-opponent-style-source-audit.yml/runs?status=success&per_page=100" --jq '[.workflow_runs[] | select(.event == "workflow_dispatch" and .head_branch == "main")] | max_by(.created_at) | .id // empty')
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+      - name: Download historical NHL line/pair evidence
+        if: steps.line-pair-backfill.outputs.run_id != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: nhl-opponent-style-source-audit
+          run-id: ${{ steps.line-pair-backfill.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: results/nhl/line-pair-backfill
+      - name: Run all future NHL matchups with prior-day standings and line/pair evidence
         env:
           GAME_DATE: ${{ inputs.game_date }}
-        run: python nhl/nhl_hoy.py --date "$GAME_DATE" --output results/nhl/nhl_hoy.json --forecast-archive frontend/data/forecast_archive
+        run: |
+          args=()
+          if [ -f results/nhl/line-pair-backfill/report.json ]; then
+            args+=(--line-pair-history results/nhl/line-pair-backfill/report.json)
+          else
+            echo "No successful NHL line/pair backfill artifact is available; forecasts remain unchanged."
+          fi
+          python nhl/nhl_hoy.py --date "$GAME_DATE" --output results/nhl/nhl_hoy.json --forecast-archive frontend/data/forecast_archive "${args[@]}"
       - name: Preserve NHL initial and updated predictions
         run: |
           git config user.name 'github-actions[bot]'
@@ -121,4 +145,6 @@ jobs:
             results/nhl/verified_evidence.md
             results/nhl/goal_process.json
             results/nhl/goal_process.md
+            results/nhl/line_pair_history.md
+            results/nhl/line-pair-backfill/report.json
           retention-days: 30
