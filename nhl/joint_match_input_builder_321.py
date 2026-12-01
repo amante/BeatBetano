@@ -343,8 +343,8 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                         rw_out_ids.add(pid)
                         if not any(item.get("player_id")==pid for item in absent):
                             absent.append(record)
+                removed_from_projection=[]
                 if rw_out_ids:
-                    removed_from_projection=[]
                     for line in lines:
                         retained=[]
                         for player_row in line["players"]:
@@ -361,6 +361,35 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                             existing_out.add(player_row.get("player_id"))
                     if removed_from_projection:
                         unknown.append(code+" RotoWire explicit OUT/IR removed from projected skaters; unfilled minutes remain in team baseline: "+", ".join(item["name"] for item in removed_from_projection))
+                availability_audit=[]
+                out_statuses=("OUT","IR","IR-LT","IR-NR")
+                for report_row in (rw_injuries.get("players",[]) if isinstance(rw_injuries.get("players"),list) else []):
+                    if not isinstance(report_row,dict):
+                        continue
+                    reported=str(report_row.get("reported_status") or "").strip().upper() or None
+                    pid=report_row.get("player_id")
+                    identity_status=report_row.get("identity_status")
+                    position=str(report_row.get("position_group") or report_row.get("position_observation") or "").strip().upper()
+                    is_goalie=position in ("G","GOALIE")
+                    if reported not in out_statuses:
+                        decision="informational_status_not_removed" if reported else "status_missing_not_removed"
+                    elif identity_status not in ("exact","unique_initial_and_surname") or type(pid) is not int:
+                        decision="out_status_identity_unresolved_not_removed"
+                    elif is_goalie:
+                        decision="goalie_status_routed_to_goalie_context"
+                    elif pid not in rw_out_ids:
+                        decision="out_status_not_eligible_history_or_identity_gate"
+                    elif any(player_row.get("player_id")==pid for player_row in removed_from_projection):
+                        decision="out_status_removed_from_projected_skaters"
+                    else:
+                        decision="out_status_player_not_in_projected_lines"
+                    availability_audit.append({
+                        "player_id":pid if type(pid) is int else None,
+                        "name":report_row.get("resolved_name") or report_row.get("name"),
+                        "reported_status":reported,
+                        "identity_status":identity_status,
+                        "decision":decision,
+                    })
                 candidates=gg.get("teams",{}).get(code,[]);glist=[]
                 team_games=number(teamrow,"gamesPlayed",True)
                 for g in candidates:
@@ -422,7 +451,7 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                         "modeled_skaters":modeled_count,"ev_toi_derived_player_count":sum(item["ev_toi_derived"] for item in coverage_counts.values()),
                         "excluded_names":unresolved_names,"by_unit":coverage_counts},
                     "lineup_changes":{"new_in_projection":incoming,"out_of_projection":outgoing},
-                    "unavailable_players":absent,"goalie_candidates":glist,"goalie_start_distribution":goalie_start_distribution,
+                    "unavailable_players":absent,"availability_audit":{"provider":"RotoWire","capture_status":rw_side.get("capture_status"),"report_status":rw_injuries.get("status"),"source_captured_at_utc":(rg or {}).get("source",{}).get("captured_at_utc"),"players":availability_audit,"probabilities_modified":False},"goalie_candidates":glist,"goalie_start_distribution":goalie_start_distribution,
                     "team_summary":teamrow,"special_teams":{"games_played":sp["games_played"],"powerplay_goals":sp["powerplay_goals"],"powerplay_opportunities":sp["powerplay_opportunities"],"opponent_powerplay_goals":sp["opponent_powerplay_goals"],"times_shorthanded":sp["times_shorthanded"]},
                     "team_roster_penalty_minutes":{"total":totals["penaltyMinutes"],"games_played":gp,"unattributed_multi_team_players":len(multi)},
                     "team_roster_production":{"player_rows":len(exact),"games_played":gp,"totals":totals,"unattributed_multi_team_players":len(multi)},"team_roster_skaters":team_roster_skaters,
