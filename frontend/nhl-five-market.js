@@ -9,14 +9,15 @@
    return x;
  };
  const pct=x=>typeof x==="number" && Number.isFinite(x)?(x*100).toFixed(1).replace(".",",")+"%":"—";
+ const dayOf=utc=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(utc));
  const normalizedGameId=value=>String(value||"").replace(/^nhl[-_:]/,"");
  function renderCalendarProbabilities(data){
   const date=document.getElementById("daily-date")?.value;
   document.querySelectorAll(".daily-match[data-nhl-id]").forEach(row=>{
    row.querySelectorAll(".nba-match-probability,.nhl-calendar-probability").forEach(item=>item.remove());
-   if(!data||data.date!==date)return;
+   if(!data||!date)return;
    const id=normalizedGameId(row.dataset.nhlId);
-   const game=data.games.find(item=>normalizedGameId(item.game_id)===id&&item.status==="experimental_forecast"&&item.ml&&typeof item.ml.home==="number"&&typeof item.ml.away==="number");
+   const game=data.games.find(item=>normalizedGameId(item.game_id)===id&&dayOf(item.start_utc)===date&&item.status==="experimental_forecast"&&item.ml&&typeof item.ml.home==="number"&&typeof item.ml.away==="number");
    if(!game)return;
    for(const [side,value] of [["away",game.ml.away],["home",game.ml.home]]){
     const team=row.querySelector(".daily-team-"+side);
@@ -76,7 +77,7 @@
    const id=normalizedGameId(summary?.dataset.nhlId||disclosure.dataset.nhlId);
    const left=disclosure.querySelector(".nba-game-disclosure__lineup-panel");
    const right=disclosure.querySelector(".nba-game-disclosure__run-panel");
-   const game=data&&data.date===selected&&Array.isArray(data.games)?data.games.find(item=>normalizedGameId(item.game_id)===id):null;
+   const game=data&&selected&&Array.isArray(data.games)?data.games.find(item=>normalizedGameId(item.game_id)===id&&dayOf(item.start_utc)===selected):null;
    const card=game?.status==="experimental_forecast"?cards.find(item=>normalizedGameId(item.dataset.gameId)===id):null;
    if(card)attachedForecasts++;
    addDetailPanelContent(left,card,".nhl-goalie-comparison,.nhl-match-context,.nhl-absence-exposure,.nhl-pregame-input-inventory","No hay una captura disponible de porteros, alineaciones o bajas para este partido.");
@@ -127,19 +128,18 @@
  const date=document.getElementById("daily-date").value;
  if(!published){source.textContent=loadError?"No se pudo cargar la publicación: "+loadError:"Cargando captura…";return;}
  const data=published;
- if(date!==data.date){
-  source.textContent="Fecha seleccionada: "+date;
-  root.append(make("p","Aún no hay pronósticos publicados para esta fecha. Si hay encuentros pendientes, ejecuta la jornada seleccionada.","daily-empty"));
-  root.append(make("p","Última captura disponible: "+data.date+". No se muestran probabilidades de otra fecha.","daily-source"));return;
+ const gamesForDate=data.games.filter(g=>dayOf(g.start_utc)===date);
+ const forecastsForDate=gamesForDate.filter(g=>g.status==="experimental_forecast");
+ source.textContent="Corrida #"+(data.run_id||"—")+" · captura NHL "+data.date+" · "+forecastsForDate.length+" pronóstico"+(forecastsForDate.length===1?"":"s")+" para Chile "+date;
+ if(!gamesForDate.length){
+  root.append(make("p","No hay pronósticos publicados para la fecha de Chile "+date+". La última captura NHL es del "+data.date+".","daily-empty"));return;
  }
-  source.textContent="Captura del "+data.date+" · "+data.experimental_predicted_games+" encuentro"+(data.experimental_predicted_games===1?"":"s")+" con pronóstico";
-  const archive=make("details",undefined,"nhl-archive");
-  const excluded=data.games.filter(g=>g.status!=="experimental_forecast");
-  archive.append(make("summary",excluded.length+" encuentro"+(excluded.length===1?"":"s")+" sin pronóstico pregame"));
-  if(!data.games.length){root.append(make("p","No hay partidos programados hoy (NHL · "+data.date+"). La jornada se verificó y no se generaron pronósticos.","daily-empty"));return;}
-  const plus3=window.PulsoNhlPlus3.summarize(data.games);
+ const archive=make("details",undefined,"nhl-archive");
+ const excluded=gamesForDate.filter(g=>g.status!=="experimental_forecast");
+ archive.append(make("summary",excluded.length+" encuentro"+(excluded.length===1?"":"s")+" sin pronóstico pregame"));
+ const plus3=window.PulsoNhlPlus3.summarize(gamesForDate);
   const plus3Note=make("p",plus3.count?"Promedio +3 de la jornada: "+pct(plus3.mean)+" · "+plus3.count+" pronósticos de equipos. ↑ Sobre promedio destaca valores estrictamente superiores; no indica valor de apuesta.":"Sin probabilidades +3 para calcular un promedio.","daily-source");
-  for(const g of data.games){
+  for(const g of gamesForDate){
    if(g.status!=="experimental_forecast"){
     const row=make("div",undefined,"nhl-archive-row");
     row.append(make("strong",g.away+" — "+g.home),make("span",g.status==="not_pregame_at_capture"?"Ya había comenzado al capturar":"Sin evidencia suficiente"));
@@ -209,7 +209,7 @@
    const scroll=make("div",undefined,"nhl-table-scroll");scroll.append(table);extra.append(scroll,plus3Note.cloneNode(true));
    card.append(extra);root.append(card);
   }
-  if(!data.experimental_predicted_games)root.append(make("p","No hay pronósticos pregame publicados para esta captura.","daily-empty"));
+  if(!forecastsForDate.length)root.append(make("p","No hay pronósticos pregame publicados para la fecha de Chile "+date+".","daily-empty"));
   if(excluded.length)root.append(archive);
   const publication=make("p",undefined,"nhl-publication-note");const link=make("a","Ver ejecuciones en GitHub");
   link.href="https://github.com/amante/BeatBetano/actions/workflows/pulso-nhl-prospective.yml";link.target="_blank";link.rel="noopener noreferrer";
