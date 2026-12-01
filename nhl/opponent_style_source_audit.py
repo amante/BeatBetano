@@ -54,7 +54,122 @@ def fetch_json(url, timeout=25):
     return json.loads(raw), raw
 
 
-def capture_shift_chart(game_id, fixture, output_dir):
+def _nested_value(value, keys):
+    for node in _walk(value):
+        if not isinstance(node, dict):
+            continue
+        for key in keys:
+            if node.get(key) is not None:
+                return node[key]
+    return None
+
+
+def _clock_seconds(value):
+    if type(value) in (int, float) and value >= 0:
+        return int(value)
+    if not isinstance(value, str):
+        return None
+    parts = value.strip().split(":")
+    if len(parts) == 2 and all(part.isdigit() for part in parts):
+        minutes, seconds = map(int, parts)
+        if seconds < 60:
+            return minutes * 60 + seconds
+    if len(parts) == 3 and all(part.isdigit() for part in parts):
+        hours, minutes, seconds = map(int, parts)
+        if minutes < 60 and seconds < 60:
+            return hours * 3600 + minutes * 60 + seconds
+    return None
+
+
+def audit_shift_event_alignment(events, shifts, fixture):
+    """Check whether shot shooters and goalies are present in same-time shifts."""
+    by_side_period = {"home": {}, "away": {}}
+    for shift in shifts:
+        if not isinstance(shift, dict):
+            continue
+        team = shift.get("teamAbbrev")
+        if team == fixture.get("home"):
+            side = "home"
+        elif team == fixture.get("away"):
+            side = "away"
+        else:
+            team_id = str(shift.get("teamId"))
+            if team_id == str(fixture.get("home_team_id")):
+                side = "home"
+            elif team_id == str(fixture.get("away_team_id")):
+                side = "away"
+            else:
+                continue
+        period = shift.get("period")
+        try:
+            period = int(period)
+        except (TypeError, ValueError):
+            continue
+        start = _clock_seconds(shift.get("startTime"))
+        end = _clock_seconds(shift.get("endTime"))
+        player_id = shift.get("playerId")
+        if start is None or end is None or end <= start or player_id is None:
+            continue
+        by_side_period[side].setdefault(period, []).append((start, end, str(player_id)))
+    summary = {
+        "shot_events": 0,
+        "events_with_time_and_players": 0,
+        "shooter_matches_active_shift": 0,
+        "goalie_matches_opposing_shift": 0,
+        "both_match": 0,
+    }
+    for event in events:
+        if not isinstance(event, dict) or not _is_shot_event(event):
+            continue
+        summary["shot_events"] += 1
+        descriptor = event.get("periodDescriptor")
+        period = descriptor.get("number") if isinstance(descriptor, dict) else None
+        if period is None:
+            period = _nested_value(event, ("period",))
+        try:
+            period = int(period)
+        except (TypeError, ValueError):
+            continue
+        event_time = _clock_seconds(_nested_value(event, ("timeInPeriod", "periodTime")))
+        shooter = _nested_value(event, ("shootingPlayerId", "scoringPlayerId"))
+        goalie = _nested_value(event, ("goalieInNetId",))
+        if event_time is None or shooter is None or goalie is None:
+            continue
+        summary["events_with_time_and_players"] += 1
+        active = {}
+        for side in ("home", "away"):
+            active[side] = {
+                pid for start, end, pid in by_side_period[side].get(period, [])
+                if start <= event_time < end
+            }
+        shooter_id, goalie_id = str(shooter), str(goalie)
+        owner = _nested_value(event, ("eventOwnerTeamId",))
+        if str(owner) == str(fixture.get("home_team_id")):
+            attacking = "home"
+        elif str(owner) == str(fixture.get("away_team_id")):
+            attacking = "away"
+        elif shooter_id in active["home"] and shooter_id not in active["away"]:
+            attacking = "home"
+        elif shooter_id in active["away"] and shooter_id not in active["home"]:
+            attacking = "away"
+        else:
+            attacking = None
+        if attacking is None:
+            continue
+        defending = "away" if attacking == "home" else "home"
+        shooter_match = shooter_id in active[attacking]
+        goalie_match = goalie_id in active[defending]
+        summary["shooter_matches_active_shift"] += int(shooter_match)
+        summary["goalie_matches_opposing_shift"] += int(goalie_match)
+        summary["both_match"] += int(shooter_match and goalie_match)
+    denominator = summary["events_with_time_and_players"]
+    summary["both_match_rate"] = round(summary["both_match"] / denominator, 6) if denominator else None
+    summary["status"] = "measurable" if denominator else "blocked_missing_event_ids_or_clock"
+    summary["scope"] = "Shooter/goalie time alignment only; not full on-ice unit attribution."
+    return summary
+
+
+def capture_shift_chart(game_id, fixture, output_dir, events=None):
     """Capture official shifts for schema auditing; never infer same-game predictions."""
     limit = 1000
     start = 0
@@ -128,6 +243,7 @@ def capture_shift_chart(game_id, fixture, output_dir):
             "team_counts": dict(sorted(team_counts.items())),
             "fields_present": sorted(fields),
             "required_fields_missing": missing,
+            "event_alignment": audit_shift_event_alignment(events or [], rows, fixture),
             "fixture": {key: fixture.get(key) for key in ("date", "home", "away")},
         }
     except (HTTPError, URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError) as error:
@@ -247,8 +363,6 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
     event_schema_keys = {}
     failures = []
     for fixture in selected:
-        shift_result = capture_shift_chart(fixture["game_id"], fixture, shift_dir)
-        shift_charts.append(shift_result)
         url = f"{HOST}/gamecenter/{fixture['game_id']}/play-by-play"
         retrieved = datetime.now(timezone.utc).isoformat()
         try:
@@ -257,6 +371,8 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
             rows = event_rows(payload)
             if not rows:
                 raise ValueError("No recognizable event rows in play-by-play response")
+            shift_result = capture_shift_chart(fixture["game_id"], fixture, shift_dir, rows)
+            shift_charts.append(shift_result)
             digest = hashlib.sha256(raw).hexdigest()
             raw_path = raw_dir / f"{fixture['game_id']}.json.gz"
             raw_path.write_bytes(gzip.compress(raw, mtime=0))
@@ -322,12 +438,21 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
         "shift_chart_games_schema_incomplete": sum(row["status"] == "captured_schema_incomplete" for row in shift_charts),
         "shift_chart_games_failed": sum(row["status"] == "fetch_or_schema_error" for row in shift_charts),
         "shift_chart_total_rows": sum(row.get("row_count", 0) for row in shift_charts),
+        "shift_event_alignment": {
+            "games_measurable": sum((row.get("event_alignment") or {}).get("status") == "measurable" for row in shift_charts),
+            "shot_events_with_time_and_players": sum((row.get("event_alignment") or {}).get("events_with_time_and_players", 0) for row in shift_charts),
+            "both_match": sum((row.get("event_alignment") or {}).get("both_match", 0) for row in shift_charts),
+            "both_match_rate": round(
+                sum((row.get("event_alignment") or {}).get("both_match", 0) for row in shift_charts)
+                / max(1, sum((row.get("event_alignment") or {}).get("events_with_time_and_players", 0) for row in shift_charts)), 6
+            ),
+        },
         "team_style_profile": style_report,
         "failures": failures,
         "limitations": [
             "These are postgame observations; use them only as features for later games.",
             "Field presence is an inventory, not a claim that every NHL event is classified correctly.",
-            "Shift-chart rows are preserved for research; no line/pair impact is inferred until shifts are joined to event times and player identities are validated.",
+            "Shift-chart rows are preserved for research; shooter/goalie time alignment is audited, but no full line/pair impact or prediction is inferred.",
             "An absent rebound or on-ice field is reported as unavailable, never imputed.",
             "NHL EDGE public pages are curated outputs; this audit does not scrape or infer undocumented bulk exports.",
         ],
@@ -364,6 +489,11 @@ def audit(date_to, lookback_days=7, max_games=20, output_dir="nhl-opponent-style
             f"| {row['date']} | {row['game_id']} | {row['away']} @ {row['home']} | "
             f"{row['event_count']} | {row['field_coverage'].get('shot_events', 0)} |"
         )
+    lines.extend(["", "## Alineación temporal entre tiros y shift charts", ""])
+    alignment = report["shift_event_alignment"]
+    lines.append(f"- Eventos de tiro con hora e IDs: {alignment['shot_events_with_time_and_players']}")
+    lines.append(f"- Coinciden tirador y arquero en los turnos activos: {alignment['both_match']} ({alignment['both_match_rate']:.1%})")
+    lines.append("- Esta revisión no identifica todavía el trío ofensivo ni la pareja defensiva.")
     lines.extend(["", "## Perfil descriptivo de ataque y defensa", ""])
     lines.append("Este perfil es pospartido y no modifica probabilidades.")
     lines.append("")
