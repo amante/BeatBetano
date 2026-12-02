@@ -3,17 +3,85 @@
 No claim of certified official forecasts: raw pipeline forecasts remain
 research candidates until source lineage and independent validation exist.
 """
-import argparse,json
+import argparse,json,math
 from pathlib import Path
 from datetime import datetime,timezone
 from multisport.model_registry import SPORTS
 from multisport.contract import validate_report
 from multisport.forecast_revisions import make_forecast, snapshot, save_snapshot
+from multisport.data_lineage import digest, verify_manifest
 
 def utc(value):
     d=datetime.fromisoformat(str(value).replace("Z","+00:00"))
     if d.tzinfo is None:raise ValueError("Missing timezone")
     return d.astimezone(timezone.utc).isoformat().replace("+00:00","Z")
+
+
+def verified_nhl_input_snapshot(source,event,stamp):
+    if source.get('odds_used_in_sport_model') is not False:
+        return False
+    provenance=source.get('model_provenance') or {}
+    snapshots=provenance.get('point_in_time_source_snapshots') or {}
+    standings=snapshots.get('standings') or {}
+    schedule=snapshots.get('schedule') or {}
+    try:
+        for key in ('model_code_sha256','predictor_input_sha256','schedule_input_sha256'):
+            value=provenance.get(key)
+            if not isinstance(value,str) or len(value)!=64 or any(ch not in '0123456789abcdef' for ch in value):
+                return False
+        revision=provenance.get('model_code_revision')
+        if not isinstance(revision,str) or len(revision)<7 or any(ch not in '0123456789abcdef' for ch in revision):
+            return False
+        for entry,expected,path in (
+            (standings,provenance.get('predictor_input_sha256'),'/standings/'),
+            (schedule,provenance.get('schedule_input_sha256'),'/score/'),
+        ):
+            source_id=entry.get('source_id')
+            data=entry.get('data')
+            if not isinstance(source_id,str) or not source_id.startswith('https://api-web.nhle.com/v1'+path):
+                return False
+            if not isinstance(data,(dict,list)) or entry.get('content_sha256')!=digest(data) or entry.get('content_sha256')!=expected:
+                return False
+        fixture_rows=schedule.get('data')
+        if not isinstance(fixture_rows,list):
+            return False
+        fixtures={str(row.get('event_id')):row for row in fixture_rows if isinstance(row,dict)}
+        event_id=str(event.get('event_id') or event.get('game_id') or '')
+        fixture=fixtures.get(event_id)
+        if not fixture or fixture.get('game_type')!=2 or fixture.get('game_state') not in ('FUT','PRE'):
+            return False
+        if str(fixture.get('home_team'))!=str(event.get('home_team') or event.get('home')):
+            return False
+        if str(fixture.get('away_team'))!=str(event.get('away_team') or event.get('away')):
+            return False
+        if utc(fixture.get('start_utc'))!=utc(event.get('start_utc') or event.get('tipoff_utc')):
+            return False
+        if (event.get('line_pair_probability_effect') or {}).get('applied') is True:
+            return False
+        standings_data=standings.get('data')
+        home=standings_data.get(str(fixture['home_team'])) if isinstance(standings_data,dict) else None
+        away=standings_data.get(str(fixture['away_team'])) if isinstance(standings_data,dict) else None
+        if not all(isinstance(row,dict) and type(row.get('games')) is int and type(row.get('goal_diff')) in (int,float) for row in (home,away)):
+            return False
+        def quality(row):
+            return row['goal_diff']/(row['games']+10)
+        diff=max(-3,min(3,quality(home)-quality(away)))
+        expected=round(1/(1+math.exp(-(0.16+0.35*diff))),6)
+        actual=event.get('statistical_p_home')
+        if type(actual) not in (int,float) or round(actual,6)!=expected:
+            return False
+        if type(event.get('statistical_p_away')) not in (int,float) or round(event['statistical_p_away'],6)!=round(1-expected,6):
+            return False
+        start=event.get('start_utc') or event.get('tipoff_utc')
+        manifest={'prediction_as_of_utc':stamp,'event_start_utc':start,'odds_used_in_model':False,
+                  'sources':[{'source_id':entry['source_id'],'observed_at_utc':entry.get('observed_at_utc'),
+                              'content_sha256':entry['content_sha256']} for entry in (standings,schedule)]}
+        verify_manifest(manifest)
+        if any(utc(entry['observed_at_utc'])>utc(stamp) for entry in (standings,schedule)):
+            return False
+        return True
+    except (KeyError,TypeError,ValueError,OverflowError):
+        return False
 
 def source_probabilities(sport, event):
     values=event.get('forecast_probabilities')
@@ -66,6 +134,8 @@ def adapt(sport,source,revision="unrecorded",stage="initial"):
             forecast=make_forecast(sport,values,model_version,stage,
                 assumptions=x.get('assumptions',['Existing source-model forecast; availability has not been independently audited by this adapter.']),
                 unresolved_inputs=x.get('unresolved_inputs',['Current lineup and availability not verified by this adapter']))
+            point_in_time_verified=verified_nhl_input_snapshot(source,x,stamp) if sport=='nhl' else False
+            forecast['point_in_time_sources_verified']=point_in_time_verified
             forecast['source_probability_field']=source_key
             forecast['source_classification']='illustrative' if source_key=='illustrative_ml' else 'unvalidated_model_output'
             if sport=='nhl' and isinstance(x.get('rotowire_pregame_evidence'),dict):
@@ -77,10 +147,11 @@ def adapt(sport,source,revision="unrecorded",stage="initial"):
                        "official_baseline":None,"challenger":None,
                        "final_probability":None,"forecast":forecast,
                        "forecast_unavailable_reason":None if forecast else "No source-model probability available",
-                       "source_candidate_available":forecast is not None})
+                       "source_candidate_available":forecast is not None,
+                       "point_in_time_sources_verified":forecast.get("point_in_time_sources_verified",False) if forecast else False})
     report={"sport":sport,"as_of_utc":stamp,"odds_used_in_sport_model":False,
             "events":events,"source_revision":revision,
-            "verified_point_in_time_source":False,
+            "verified_point_in_time_source":bool(events) and all(event.get("point_in_time_sources_verified") is True for event in events),
             "source_input_declares_no_odds":source.get("odds_used") is False or source.get("odds_used_in_sport_model") is False,
             "automatic_promotion":False}
     # The no-odds field is a publication policy, not an audit that the original
