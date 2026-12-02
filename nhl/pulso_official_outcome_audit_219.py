@@ -22,16 +22,32 @@ def label_from_pbp(payload):
   if type(h) is not int or type(a) is not int or h<0 or a<0:
    raise ValueError("Incomplete official goal score snapshot")
   return h+a
- goals=sorted(goals,key=score_total)
+ def clock_seconds(play):
+  value=play.get("timeInPeriod")
+  if not isinstance(value,str) or ":" not in value:return None
+  parts=value.split(":")
+  if len(parts)!=2 or not all(part.isdigit() for part in parts) or int(parts[1])>=60:return None
+  return int(parts[0])*60+int(parts[1])
+ timed=[(i,p) for i,p in enumerate(goals) if clock_seconds(p) is not None and p.get("periodDescriptor",{}).get("number") is not None]
+ if len(timed)==len(goals):
+  goals=[p for _,p in sorted(timed,key=lambda item:(int(item[1]["periodDescriptor"]["number"]),-clock_seconds(item[1]),score_total(item[1]),item[0]))]
+ else:
+  goals=sorted(goals,key=score_total)
  events=[];prev=(0,0)
  for p in goals:
-  period=p.get("periodDescriptor",{}).get("number")
+  descriptor=p.get("periodDescriptor",{})
+  period=descriptor.get("number")
+  period_type=str(descriptor.get("periodType") or "").upper()
   h=p.get("details",{}).get("homeScore");a=p.get("details",{}).get("awayScore")
   if period is None or not isinstance(h,int) or not isinstance(a,int):
    raise ValueError("Incomplete official goal event")
+  if period<1:raise ValueError("Invalid period")
+  if period_type=="SO":continue
+  # Gamecenter may retain a goal event that did not change the official score
+  # (for example, a goal later disallowed). It is not a counted scoring event.
+  if (h,a)==prev:continue
   if h<prev[0] or a<prev[1] or h+a!=prev[0]+prev[1]+1:
    raise ValueError("Inconsistent chronological goal sequence")
-  if period<1:raise ValueError("Invalid period")
   events.append((period,h,a));prev=(h,a)
  if prev!=(hs,vs):
   # Shootout-winning goal contributes to final score but NOT gameplay PBP goals.
