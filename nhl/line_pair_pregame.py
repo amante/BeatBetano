@@ -193,14 +193,15 @@ def attach_game_history(report, target_date, home, away, forecast_as_of, baselin
     home_history = _team_history(report, home, target)
     away_history = _team_history(report, away, target)
     has_evidence = home_history["measured_prior_games"] > 0 or away_history["measured_prior_games"] > 0
+    adjustment=experimental_probability_effect(home_history,away_history,baseline_probability)
     return {
-        "status": "descriptive_prior_only" if has_evidence else "no_prior_measured_units",
+        "status": adjustment["status"] if adjustment["applied"] else "descriptive_prior_only" if has_evidence else "no_prior_measured_units",
         "source_created_at_utc": created_at,
         "source_window": report.get("date_window"),
         "target_game_date_exclusive": target.isoformat(),
         "same_day_results_excluded": True,
-        "probability_effect": False,
-        "probability_adjustment": experimental_probability_effect(home_history,away_history,baseline_probability),
+        "probability_effect": adjustment["applied"],
+        "probability_adjustment": adjustment,
         "current_projected_lineup_joined": False,
         "home": home_history,
         "away": away_history,
