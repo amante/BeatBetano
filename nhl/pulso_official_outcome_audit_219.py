@@ -30,7 +30,7 @@ def label_from_pbp(payload):
   return int(parts[0])*60+int(parts[1])
  timed=[(i,p) for i,p in enumerate(goals) if clock_seconds(p) is not None and p.get("periodDescriptor",{}).get("number") is not None]
  if len(timed)==len(goals):
-  goals=[p for _,p in sorted(timed,key=lambda item:(int(item[1]["periodDescriptor"]["number"]),-clock_seconds(item[1]),score_total(item[1]),item[0]))]
+  goals=[p for _,p in sorted(timed,key=lambda item:(int(item[1]["periodDescriptor"]["number"]),clock_seconds(item[1]),score_total(item[1]),item[0]))]
  else:
   goals=sorted(goals,key=score_total)
  events=[];prev=(0,0)
