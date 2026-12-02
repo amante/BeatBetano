@@ -295,7 +295,7 @@ def gamecenter_report_url(game_id,code):
  return f'https://www.nhl.com/scores/htmlreports/{season}/{code}{gid[4:]}.HTM'
 
 def report_plain_text(report_html):
- return re.sub(r'\\s+',' ',html.unescape(re.sub(r'<[^>]*>',' ',report_html or ''))).strip()
+ return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]*>',' ',report_html or ''))).strip()
 
 def official_game_stats(payload,game_id,game,game_summary,faceoff_summary):
  if str(payload.get('id'))!=str(game_id):raise ValueError('Boxscore game ID mismatch')
@@ -310,12 +310,12 @@ def official_game_stats(payload,game_id,game,game_summary,faceoff_summary):
    values=[player.get(source) for player in members if isinstance(player.get(source),(int,float))]
    result.setdefault(target,{})[side]=sum(values) if values else None
  summary_text=report_plain_text(game_summary)
- pp_match=re.search(r'Power Plays \\(Goals-Opp\\./PPTime\\)(.*?)(?=BY PERIOD)',summary_text,re.I)
- pp_values=re.findall(r'(\\d+)\\s*-\\s*(\\d+)\\s*/\\s*\\d{2}:\\d{2}',pp_match.group(1)) if pp_match else []
+ pp_match=re.search(r'Power Plays \(Goals-Opp\./PPTime\)(.*?)(?=BY PERIOD)',summary_text,re.I)
+ pp_values=re.findall(r'(\d+)\s*-\s*(\d+)\s*/\s*\d{2}:\d{2}',pp_match.group(1)) if pp_match else []
  for index,side in enumerate(('away','home')):
   if index<len(pp_values):
    goals,opportunities=map(int,pp_values[index])
-   result.setdefault('power_play',{})[side]=f'{100*goals/opportunities:.0f}% ({goals}/{opportunities})' if opportunities else f'— (0/0)'
+   result.setdefault('power_play',{})[side]=f'{100*goals/opportunities:.0f}% ({goals}/{opportunities})' if opportunities else '— (0/0)'
   else:result.setdefault('power_play',{})[side]=None
  faceoff_text=report_plain_text(faceoff_summary)
  marker='TEAM SUMMARY / BREAKDOWN'
@@ -329,7 +329,7 @@ def official_game_stats(payload,game_id,game,game_summary,faceoff_summary):
   start=faceoff_section.upper().find(teams[index])
   end=faceoff_section.upper().find(teams[1-index],start+len(teams[index])) if start>=0 else -1
   block=faceoff_section[start:end if end>start else None] if start>=0 else ''
-  totals=re.findall(r'\\bTOT\\s+(\\d+)\\s*-\\s*(\\d+)\\s*/\\s*\\d+%',block,re.I)
+  totals=re.findall(r'\bTOT\s+(\d+)\s*-\s*(\d+)\s*/\s*\d+%',block,re.I)
   if totals:
    wins,attempts=map(int,totals[-1]);result.setdefault('faceoff_pct',{})[side]=round(100*wins/attempts,1) if attempts else None
   else:result.setdefault('faceoff_pct',{})[side]=None
