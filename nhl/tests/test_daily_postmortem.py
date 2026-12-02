@@ -1,7 +1,7 @@
 import copy,json,tempfile,unittest
 from datetime import datetime,timezone
 from pathlib import Path
-from nhl.daily_postmortem import analyze,save,run,read,archived_market_evidence,market_favorite_benchmark,archived_two_way_odds,market_probability_benchmark
+from nhl.daily_postmortem import analyze,save,run,read,archived_market_evidence,market_favorite_benchmark,archived_two_way_odds,market_probability_benchmark,retrospective_audit
 from nhl.pulso_collective_audit_208 import freeze_prediction
 
 DAY='2026-11-01';NOW=datetime(2026,11,2,12,tzinfo=timezone.utc)
@@ -45,6 +45,18 @@ class DailyPostmortem(unittest.TestCase):
    'captured_at_utc':'2026-11-01T12:01:00Z'}}
   self.assertEqual(archived_two_way_odds(late,'2026020227','CAR','WPG',
    '2026-11-01T18:00:00Z','2026-11-01T12:00:00Z')['status'],'captured_after_forecast')
+
+ def test_retrospective_audit_aggregates_paired_market_metrics_by_model(self):
+  game={'game_id':'g1','model_version':'base-v1','actual':'home',
+   'market_correct':False,'model_correct':True,
+   'market_brier':.49,'model_brier':.16,'market_log_loss':.9,'model_log_loss':.22}
+  report={'date':'2026-11-01','games':[],
+   'market_probability_comparison':{'games':[game]}}
+  result=retrospective_audit([report])
+  paired=result['market_vs_model_comparisons'][0]
+  self.assertEqual(paired['n'],1)
+  self.assertLess(paired['delta_brier_model_minus_market'],0)
+  self.assertEqual(result['coverage']['two_way_market_paired_predictions'],1)
  def test_rotowire_market_comparison_is_point_in_time_and_direction_only(self):
   output={'rotowire_pregame_evidence':{
    'game_id':'2026020227','home':'CAR','away':'WPG','start_utc':'2026-11-01T18:00:00Z',
