@@ -331,8 +331,11 @@ def official_game_stats(payload,game_id,game,game_summary,faceoff_summary):
   start=faceoff_section.upper().find(teams[index])
   end=faceoff_section.upper().find(teams[1-index],start+len(teams[index])) if start>=0 else -1
   block=faceoff_section[start:end if end>start else None] if start>=0 else ''
-  totals=re.findall(r'\bTOT\s+(\d+)\s*-\s*(\d+)\s*/\s*\d+%',block,re.I)
+  totals=re.findall(r'(\d+)\s*-\s*(\d+)\s*/\s*\d+%',block,re.I)
   if totals:
+   # Each team block ends with the all-strength TEAM TOTAL. The final
+   # percentage pair avoids selecting the last zone subtotal (for example,
+   # the neutral-zone 10-22/45% row) instead of the 30-59/51% team total.
    wins,attempts=map(int,totals[-1]);result.setdefault('faceoff_pct',{})[side]=round(100*wins/attempts,1) if attempts else None
   else:result.setdefault('faceoff_pct',{})[side]=None
  return result
