@@ -240,7 +240,7 @@ def build(report, schedule, pregame, lineups, schedule_context, team_form,
                          _source("https://api-web.nhle.com/v1/club-schedule-season/", (game_context or {}).get("as_of_utc")),
                          used=rest_effect.get("status") == "applied",
                          use_note="El descanso modifica Ganador solo cuando esta ejecución muestra el ajuste aplicado.",
-                         gap="El descanso/B2B se muestra con el calendario oficial; no se infiere distancia ni efecto de huso horario."))
+                         gap="El calendario no prueba duración real de vuelo ni el efecto biológico del huso horario."))
         trip_fields=("trip_sequence_status", "previous_consecutive_road_games", "road_trip_game_number",
                      "previous_consecutive_home_games", "home_stand_game_number",
                      "returning_home_after_road_trip", "observed_road_venues")
@@ -253,6 +253,18 @@ def build(report, schedule, pregame, lineups, schedule_context, team_form,
                          used=False,
                          use_note="Evidencia de calendario; aún no modifica el pronóstico.",
                          gap=None if trip_known==2 else "No se puede confirmar la secuencia completa: falta historial final reciente o el tramo comienza antes de la temporada disponible."))
+        tz_fields=("timezone_shift_status", "previous_venue_timezone", "venue_timezone",
+                   "previous_venue_utc_offset", "venue_utc_offset", "timezone_shift_hours",
+                   "travel_direction_by_timezone")
+        timezone_known=sum(v.get("timezone_shift_status")=="observed" for v in team_context_values.values())
+        timezone_status="captured" if timezone_known==2 else "partial" if timezone_known or game_context else "missing"
+        rows.append(_row("Cambio de huso horario por viaje", "travel_leg", timezone_status,
+                         {"teams": {t: {k: v.get(k) for k in tz_fields} for t, v in team_context_values.items()},
+                          "affects_prediction": False},
+                         _source("https://api-web.nhle.com/v1/club-schedule-season/", (game_context or {}).get("as_of_utc")),
+                         used=False,
+                         use_note="Cambio de zona horaria observado en el calendario oficial; no implica por sí solo un efecto biológico ni mueve el porcentaje.",
+                         gap=None if timezone_known==2 else "Falta un partido previo final o los datos oficiales de zona/offset de una sede."))
         rows.append(_row("Árbitros", "officials", "missing", None,
                          gap="No hay árbitros pregame capturados en este registro."))
         rows.append(_row("Rivalidad / división", "rivalry", "missing", None,

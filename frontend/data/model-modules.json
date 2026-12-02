@@ -144,7 +144,7 @@
           "affects_prediction": true,
           "evidence": "nhl/schedule_context.py; nhl/pulso_outcome_forecast_218.py; .github/workflows/pulso-nhl-prospective.yml",
           "scope": "Los días de descanso por calendario oficial modifican el mercado experimental de ganador (+/-0.06 en log-odds por día diferencial, limitado a cuatro días) cuando los últimos partidos de ambos equipos constan como final antes del pronóstico.",
-          "note": "En el holdout cronológico de 554 partidos, descanso solo mejoró Brier 0.245709→0.245434 y log loss 0.684515→0.683972. Sigue experimental y sin intervalo de incertidumbre. La secuencia de gira, B2B y retorno a casa se somete a evaluación cronológica; no se infiere distancia ni jet lag y no modifica probabilidades. La localía base ya está representada por resultados históricos separados local/visita; cualquier ajuste residual y árbitros siguen pendientes de evaluación."
+          "note": "En el holdout cronológico de 554 partidos, descanso solo mejoró Brier 0.245709→0.245434 y log loss 0.684515→0.683972. Sigue experimental y sin intervalo de incertidumbre. La secuencia de gira, B2B, retorno a casa y cambio de huso horario se captura para evaluación cronológica; ninguno mueve probabilidades. No se infieren kilómetros ni efecto biológico del jet lag. La localía base está representada por resultados históricos separados local/visita; el ajuste residual y los árbitros siguen pendientes."
         },
         {
           "id": "team_rating",
