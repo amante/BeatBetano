@@ -321,6 +321,8 @@ def official_game_stats(payload,game_id,game,game_summary,faceoff_summary):
  marker='TEAM SUMMARY / BREAKDOWN'
  section_start=faceoff_text.upper().find(marker)
  faceoff_section=faceoff_text[section_start:] if section_start>=0 else ''
+ player_summary_start=faceoff_section.upper().find('PLAYER SUMMARY')
+ if player_summary_start>=0:faceoff_section=faceoff_section[:player_summary_start]
  teams=[]
  for side in ('away','home'):
   team=game.get(side+'Team') or {};place=(team.get('placeName') or {}).get('default','');name=(team.get('commonName') or {}).get('default','')

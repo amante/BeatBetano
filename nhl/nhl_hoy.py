@@ -22,7 +22,7 @@ def moment(value):
     if d.tzinfo is None:raise ValueError("Timezone required")
     return d.astimezone(timezone.utc)
 
-def slate(score,standings,as_of,game_date,unit_evidence=None,goalie_evidence=None,line_pair_report=None,rotowire_evidence=None):
+def slate(score,standings,as_of,game_date,unit_evidence=None,goalie_evidence=None,line_pair_report=None,rotowire_evidence=None,source_observations=None):
     now=moment(as_of)
     if not isinstance(score.get("games"),list) or not isinstance(standings.get("standings"),list):
         raise ValueError("Official NHL score/standings required")
@@ -37,7 +37,19 @@ def slate(score,standings,as_of,game_date,unit_evidence=None,goalie_evidence=Non
             gp=r.get("gamesPlayed");goals=r.get("goalDifferential")
             if type(gp) is int and gp>=0 and type(goals) in (int,float) and math.isfinite(goals):
                 base[abbr]={"games":gp,"goal_diff":goals}
-    official_stats=collect(standings,API+'/standings/'+(day-timedelta(days=1)).isoformat(),as_of)
+    standings_source=API+'/standings/'+(day-timedelta(days=1)).isoformat()
+    schedule_source=API+'/score/'+game_date
+    observations=source_observations or {}
+    schedule_input_snapshot=[]
+    for scheduled in score["games"]:
+        if scheduled.get("gameType")!=2:continue
+        scheduled_home=scheduled.get("homeTeam",{}).get("abbrev")
+        scheduled_away=scheduled.get("awayTeam",{}).get("abbrev")
+        scheduled_start=moment(scheduled["startTimeUTC"]).isoformat()
+        schedule_input_snapshot.append({"event_id":str(scheduled.get("id","")),
+            "game_type":scheduled.get("gameType"),"game_state":scheduled.get("gameState"),
+            "home_team":scheduled_home,"away_team":scheduled_away,"start_utc":scheduled_start})
+    official_stats=collect(standings,standings_source,as_of)
     events=[];seen=set();skipped=[]
     for g in score["games"]:
         if g.get("gameType")!=2:continue
@@ -108,7 +120,14 @@ def slate(score,standings,as_of,game_date,unit_evidence=None,goalie_evidence=Non
         "model_provenance":{"model_code_sha256":model_code_sha256,"data_role":"prior_day_standings_heuristic_inputs",
             "predictor_input_sha256":lineage(base),
             "predictor_input_as_of_utc":now.isoformat(),
-            "schedule_input_sha256":lineage(score),
+            "schedule_input_sha256":lineage(schedule_input_snapshot),
+            "point_in_time_source_snapshots":{
+                "standings":{"source_id":standings_source,
+                    "observed_at_utc":observations.get(standings_source),
+                    "content_sha256":lineage(base),"data":base},
+                "schedule":{"source_id":schedule_source,
+                    "observed_at_utc":observations.get(schedule_source),
+                    "content_sha256":lineage(schedule_input_snapshot),"data":schedule_input_snapshot}},
             "model_code_revision":os.environ.get("GITHUB_SHA") or None,
             "model_family":"nhl-prior-day-standings-with-optional-experimental-5v5-blend"},
         "date":game_date,"source_score":API+"/score/"+game_date,
@@ -126,17 +145,22 @@ def main():
     p.add_argument("--line-pair-history",help="Optional NHL shift backfill report for descriptive prior 5v5 context")
     p.add_argument('--forecast-archive',help='Persistent per-event forecast revision directory')
     a=p.parse_args();day=date.fromisoformat(a.date)
-    result=[]
+    result=[];source_observations={}
     for suffix in ("/score/"+a.date,"/standings/"+(day-timedelta(days=1)).isoformat()):
-        response=requests.get(API+suffix,timeout=35);response.raise_for_status()
+        url=API+suffix
+        response=requests.get(url,timeout=35);response.raise_for_status()
         result.append(response.json())
+        source_observations[url]=datetime.now(timezone.utc).isoformat()
     unit_data=json.loads(Path(a.units).read_text()) if a.units else None
     goalie_data=json.loads(Path(a.goalies).read_text()) if a.goalies else None
     line_pair_data=json.loads(Path(a.line_pair_history).read_text()) if a.line_pair_history else None
     rotowire_data=capture_for_score(result[0])
-    as_of=rotowire_data.get("reconciled_at_utc") or datetime.now(timezone.utc).isoformat()
+    cutoffs=[datetime.now(timezone.utc),*(moment(value) for value in source_observations.values())]
+    if rotowire_data.get("reconciled_at_utc"):
+        cutoffs.append(moment(rotowire_data["reconciled_at_utc"]))
+    as_of=max(cutoffs).isoformat()
     report=slate(result[0],result[1],as_of,a.date,unit_data,goalie_data,line_pair_data,
-                 by_event(rotowire_data))
+                 by_event(rotowire_data),source_observations)
     dest=Path(a.output);dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(json.dumps(report,indent=2))
     line_pair_summary=markdown_for_slate(report)
