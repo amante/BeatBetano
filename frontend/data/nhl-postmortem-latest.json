@@ -1,6 +1,329 @@
 {
   "kind": "nhl_postmortem_index",
   "automatic_parameter_updates": false,
+  "retrospective_audit": {
+    "kind": "nhl_retrospective_audit_v1",
+    "selection_policy": "Un único pronóstico congelado por partido/modelo/mercado: primera emisión válida antes del inicio; resultados NHL oficiales.",
+    "paired_policy": "Solo ganador (ML), fuentes pregame verificadas y mismos game_id con resultado oficial; no se imputan modelos ni se promedian escenarios.",
+    "coverage": {
+      "official_games": 240,
+      "forecast_games": 226,
+      "graded_forecast_games": 208,
+      "unpredicted_official_games": 14,
+      "ungraded_forecast_games": 18,
+      "verified_scored_ml_predictions": 111,
+      "unverified_scored_ml_predictions": 218
+    },
+    "paired_ml_comparisons": [
+      {
+        "model_a": "outcome-only-206-frozen-params",
+        "model_b": "outcome-only-206-rest-context-v1",
+        "n": 2,
+        "model_a_accuracy": 0.5,
+        "model_b_accuracy": 0.5,
+        "model_a_brier": 0.2261,
+        "model_b_brier": 0.232388,
+        "delta_brier_a_minus_b": -0.006289,
+        "model_a_log_loss": 0.644774,
+        "model_b_log_loss": 0.657618,
+        "delta_log_loss_a_minus_b": -0.012844,
+        "common_game_ids": [
+          "2026020356",
+          "2026020377"
+        ]
+      },
+      {
+        "model_a": "outcome-only-206-frozen-params",
+        "model_b": "outcome-only-206-rest-lineup-scenario-v1",
+        "n": 2,
+        "model_a_accuracy": 0.0,
+        "model_b_accuracy": 0.0,
+        "model_a_brier": 0.304128,
+        "model_b_brier": 0.326795,
+        "delta_brier_a_minus_b": -0.022667,
+        "model_a_log_loss": 0.802116,
+        "model_b_log_loss": 0.849228,
+        "delta_log_loss_a_minus_b": -0.047111,
+        "common_game_ids": [
+          "2026020352",
+          "2026020377"
+        ]
+      },
+      {
+        "model_a": "outcome-only-206-rest-context-v1",
+        "model_b": "outcome-only-206-rest-lineup-scenario-v1",
+        "n": 26,
+        "model_a_accuracy": 0.423077,
+        "model_b_accuracy": 0.423077,
+        "model_a_brier": 0.257006,
+        "model_b_brier": 0.255764,
+        "delta_brier_a_minus_b": 0.001241,
+        "model_a_log_loss": 0.707299,
+        "model_b_log_loss": 0.704546,
+        "delta_log_loss_a_minus_b": 0.002753,
+        "common_game_ids": [
+          "2026020348",
+          "2026020349",
+          "2026020350",
+          "2026020351",
+          "2026020353",
+          "2026020370",
+          "2026020372",
+          "2026020373",
+          "2026020374",
+          "2026020376",
+          "2026020377",
+          "2026020386",
+          "2026020387",
+          "2026020388",
+          "2026020389",
+          "2026020391",
+          "2026020392",
+          "2026020394",
+          "2026020395",
+          "2026020396",
+          "2026020397",
+          "2026020398",
+          "2026020427",
+          "2026020431",
+          "2026020432",
+          "2026020435"
+        ]
+      }
+    ],
+    "gaps": [
+      {
+        "date": "2026-10-29",
+        "game_id": "2026020203",
+        "matchup": "CHI @ DET",
+        "status": "no_frozen_pregame_forecast",
+        "reason": "No se encontró un pronóstico pregame congelado para el partido."
+      },
+      {
+        "date": "2026-10-29",
+        "game_id": "2026020204",
+        "matchup": "WPG @ TBL",
+        "status": "no_frozen_pregame_forecast",
+        "reason": "No se encontró un pronóstico pregame congelado para el partido."
+      },
+      {
+        "date": "2026-10-29",
+        "game_id": "2026020205",
+        "matchup": "UTA @ PIT",
+        "status": "no_frozen_pregame_forecast",
+        "reason": "No se encontró un pronóstico pregame congelado para el partido."
+      },
+      {
+        "date": "2026-10-29",
+        "game_id": "2026020206",
+        "matchup": "CBJ @ CAR",
+        "status": "no_frozen_pregame_forecast",
+        "reason": "No se encontró un pronóstico pregame congelado para el partido."
+      },
+      {
+        "date": "2026-10-31",
+        "game_id": "2026020219",
+        "matchup": "TBL @ NSH",
+        "status": "official_result_unavailable",
+        "reason": "ValueError: Inconsistent chronological goal sequence"
+      },
+      {
+        "date": "2026-11-02",
+        "game_id": "2026020232",
+        "matchup": "VGK @ BOS",
+        "status": "official_result_unavailable",
+        "reason": "ValueError: Inconsistent chronological goal sequence"
+      },
+      {
+        "date": "2026-11-03",
+        "game_id": "2026020239",
+        "matchup": "EDM @ NJD",
+        "status": "official_result_unavailable",
+        "reason": "ValueError: Inconsistent chronological goal sequence"
+      },
+      {
+        "date": "2026-11-05",
+        "game_id": "2026020258",
+        "matchup": "DAL @ CBJ",
+        "status": "official_result_unavailable",
+        "reason": "ValueError: Inconsistent chronological goal sequence"
+      },
+      {
+        "date": "2026-11-07",
+        "game_id": "2026020265",
+        "matchup": "FLA @ WSH",
+        "status": "no_frozen_pregame_forecast",
+        "reason": "No se encontró un pronóstico pregame congelado para el partido."
+      },
+      {
+        "date": "2026-11-07",
+        "game_id": "2026020266",
+        "matchup": "STL @ NSH",
+        "status": "no_frozen_pregame_forecast",
+        "reason": "No se encontró un pronóstico pregame congelado para el partido."
+      },
+      {
+        "date": "2026-11-07",
+        "game_id": "2026020267",
+        "matchup": "NYR @ SEA",
+        "status": "no_frozen_pregame_forecast",
+        "reason": "No se encontró un pronóstico pregame congelado para el partido."
+      },
+      {
+        "date": "2026-11-09",
+        "game_id": "2026020283",
+        "matchup": "NYR @ EDM",
+        "status": "no_frozen_pregame_forecast",
+        "reason": "No se encontró un pronóstico pregame congelado para el partido."
+      },
+      {
+        "date": "2026-11-09",
+        "game_id": "2026020284",
+        "matchup": "PHI @ VAN",
+        "status": "no_frozen_pregame_forecast",
+        "reason": "No se encontró un pronóstico pregame congelado para el partido."
+      },
+      {
+        "date": "2026-11-10",
+        "game_id": "2026020285",
+        "matchup": "NYI @ SJS",
+        "status": "no_frozen_pregame_forecast",
+        "reason": "No se encontró un pronóstico pregame congelado para el partido."
+      },
+      {
+        "date": "2026-11-12",
+        "game_id": "2026020298",
+        "matchup": "PIT @ SJS",
+        "status": "official_result_unavailable",
+        "reason": "ValueError: Inconsistent chronological goal sequence; ValueError: Inconsistent chronological goal sequence"
+      },
+      {
+        "date": "2026-11-12",
+        "game_id": "2026020307",
+        "matchup": "STL @ UTA",
+        "status": "official_result_unavailable",
+        "reason": "ValueError: Inconsistent chronological goal sequence; ValueError: Inconsistent chronological goal sequence"
+      },
+      {
+        "date": "2026-11-14",
+        "game_id": "2026020311",
+        "matchup": "NSH @ VGK",
+        "status": "official_result_unavailable",
+        "reason": "ValueError: Inconsistent chronological goal sequence; ValueError: Inconsistent chronological goal sequence"
+      },
+      {
+        "date": "2026-11-14",
+        "game_id": "2026020312",
+        "matchup": "WPG @ CHI",
+        "status": "no_frozen_pregame_forecast",
+        "reason": "No se encontró un pronóstico pregame congelado para el partido."
+      },
+      {
+        "date": "2026-11-14",
+        "game_id": "2026020321",
+        "matchup": "SEA @ CAR",
+        "status": "no_frozen_pregame_forecast",
+        "reason": "No se encontró un pronóstico pregame congelado para el partido."
+      },
+      {
+        "date": "2026-11-14",
+        "game_id": "2026020323",
+        "matchup": "SJS @ UTA",
+        "status": "official_result_unavailable",
+        "reason": "ValueError: Inconsistent chronological goal sequence; ValueError: Inconsistent chronological goal sequence"
+      },
+      {
+        "date": "2026-11-16",
+        "game_id": "2026020331",
+        "matchup": "MTL @ NYR",
+        "status": "no_frozen_pregame_forecast",
+        "reason": "No se encontró un pronóstico pregame congelado para el partido."
+      },
+      {
+        "date": "2026-11-16",
+        "game_id": "2026020332",
+        "matchup": "VAN @ UTA",
+        "status": "no_frozen_pregame_forecast",
+        "reason": "No se encontró un pronóstico pregame congelado para el partido."
+      },
+      {
+        "date": "2026-11-19",
+        "game_id": "2026020347",
+        "matchup": "LAK @ TOR",
+        "status": "official_result_unavailable",
+        "reason": "ValueError: Inconsistent chronological goal sequence"
+      },
+      {
+        "date": "2026-11-20",
+        "game_id": "2026020358",
+        "matchup": "DAL @ VGK",
+        "status": "official_result_unavailable",
+        "reason": "ValueError: Inconsistent chronological goal sequence"
+      },
+      {
+        "date": "2026-11-21",
+        "game_id": "2026020369",
+        "matchup": "VGK @ WPG",
+        "status": "official_result_unavailable",
+        "reason": "ValueError: Inconsistent chronological goal sequence"
+      },
+      {
+        "date": "2026-11-22",
+        "game_id": "2026020371",
+        "matchup": "MIN @ VAN",
+        "status": "official_result_unavailable",
+        "reason": "ValueError: Inconsistent chronological goal sequence; ValueError: Inconsistent chronological goal sequence"
+      },
+      {
+        "date": "2026-11-22",
+        "game_id": "2026020375",
+        "matchup": "EDM @ STL",
+        "status": "official_result_unavailable",
+        "reason": "ValueError: Inconsistent chronological goal sequence; ValueError: Inconsistent chronological goal sequence"
+      },
+      {
+        "date": "2026-11-25",
+        "game_id": "2026020390",
+        "matchup": "STL @ NYI",
+        "status": "official_result_unavailable",
+        "reason": "ValueError: Inconsistent chronological goal sequence; ValueError: Inconsistent chronological goal sequence"
+      },
+      {
+        "date": "2026-11-25",
+        "game_id": "2026020393",
+        "matchup": "NJD @ CBJ",
+        "status": "official_result_unavailable",
+        "reason": "ValueError: Inconsistent chronological goal sequence; ValueError: Inconsistent chronological goal sequence"
+      },
+      {
+        "date": "2026-11-27",
+        "game_id": "2026020402",
+        "matchup": "UTA @ NSH",
+        "status": "official_result_unavailable",
+        "reason": "ValueError: Inconsistent chronological goal sequence; ValueError: Inconsistent chronological goal sequence"
+      },
+      {
+        "date": "2026-11-27",
+        "game_id": "2026020408",
+        "matchup": "COL @ MIN",
+        "status": "official_result_unavailable",
+        "reason": "ValueError: Inconsistent chronological goal sequence; ValueError: Inconsistent chronological goal sequence"
+      },
+      {
+        "date": "2026-12-01",
+        "game_id": "2026020441",
+        "matchup": "BUF @ EDM",
+        "status": "official_result_unavailable",
+        "reason": "ValueError: Inconsistent chronological goal sequence"
+      }
+    ],
+    "automatic_parameter_updates": false,
+    "limitations": [
+      "Acierto direccional no sustituye Brier ni log loss.",
+      "Una muestra pequeña o sin partidos coincidentes no permite concluir superioridad.",
+      "Las salidas no verificadas se excluyen de la comparación pareada."
+    ]
+  },
   "days": [
     {
       "date": "2026-10-29",
@@ -2178,8 +2501,8 @@
           "log_loss": 0.669629
         }
       ],
-      "revision_sha256": "bb49f9c3233e8572c5a43a5883c6796ce8e4adae66960f091901f7c4f64fb35e",
-      "generated_at_utc": "2026-12-02T10:57:54.688998+00:00",
+      "revision_sha256": "aac897b36fd149549f65b4e039f4ab9767456c611d2009c17b75d864bd9cfb2a",
+      "generated_at_utc": "2026-12-02T11:44:33.421422+00:00",
       "player_props": {
         "status": "partial",
         "forecast_games": 1,
