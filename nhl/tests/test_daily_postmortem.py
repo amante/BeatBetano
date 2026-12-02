@@ -32,7 +32,7 @@ class DailyPostmortem(unittest.TestCase):
   self.assertEqual(evidence['status'],'favorite_direction_available')
   self.assertEqual(evidence['favorite_team'],'CAR')
   row={'market':'ml','game_id':'2026020227','model_version':'test-1','home':'CAR','away':'WPG',
-   'actual':'away','modal_class':'home','prediction_as_of_utc':'2026-11-01T12:00:00Z',
+   'actual':'away','modal_class':'away','prediction_as_of_utc':'2026-11-01T12:00:00Z',
    'market_evidence':evidence}
   result=market_favorite_benchmark([row])
   self.assertEqual(result['scored_games'],1)
