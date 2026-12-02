@@ -1,7 +1,7 @@
 import copy,json,tempfile,unittest
 from datetime import datetime,timezone
 from pathlib import Path
-from nhl.daily_postmortem import analyze,save,run,read,archived_market_evidence,market_favorite_benchmark
+from nhl.daily_postmortem import analyze,save,run,read,archived_market_evidence,market_favorite_benchmark,archived_two_way_odds,market_probability_benchmark,retrospective_audit
 from nhl.pulso_collective_audit_208 import freeze_prediction
 
 DAY='2026-11-01';NOW=datetime(2026,11,2,12,tzinfo=timezone.utc)
@@ -21,6 +21,42 @@ class DailyPostmortem(unittest.TestCase):
   path=self.repo/'frontend/data/nhl-forecasts'/('run-'+run)/'2026020227-ml.json';path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(freeze_prediction(r)))
  def get(self,url):return copy.deepcopy(self.pbp if 'play-by-play' in url else {'games':[self.final]})
 
+
+ def test_archived_two_way_odds_are_paired_with_model_on_identical_final_games(self):
+  output={'market_odds_evidence':{
+   'event_id':'2026020227','home':'CAR','away':'WPG','start_utc':'2026-11-01T18:00:00Z',
+   'provider':'the-odds-api','status':'two_way_no_vig_available',
+   'captured_at_utc':'2026-11-01T11:50:00Z',
+   'home_probability_no_vig':0.65,'away_probability_no_vig':0.35,
+   'bookmaker_count':2,'response_sha256':'abc',
+   'bookmakers':[{'market_updated_at_utc':'2026-11-01T11:49:00Z'}]}}
+  odds=archived_two_way_odds(output,'2026020227','CAR','WPG',
+   '2026-11-01T18:00:00Z','2026-11-01T12:00:00Z')
+  self.assertEqual(odds['status'],'two_way_no_vig_available')
+  row={'market':'ml','game_id':'2026020227','model_version':'test-1','home':'CAR','away':'WPG',
+   'actual':'away','modal_class':'home','modal_correct':False,
+   'probabilities':{'home':.6,'away':.4},'brier':.36,'log_loss':-__import__('math').log(.4),
+   'market_odds_evidence':odds}
+  result=market_probability_benchmark([row])
+  self.assertEqual(result['scored_forecasts'],1)
+  self.assertLess(result['delta_brier_model_minus_market'],0)
+  self.assertEqual(result['model_market_agreement'],1)
+  late={**output,'market_odds_evidence':{**output['market_odds_evidence'],
+   'captured_at_utc':'2026-11-01T12:01:00Z'}}
+  self.assertEqual(archived_two_way_odds(late,'2026020227','CAR','WPG',
+   '2026-11-01T18:00:00Z','2026-11-01T12:00:00Z')['status'],'captured_after_forecast')
+
+ def test_retrospective_audit_aggregates_paired_market_metrics_by_model(self):
+  game={'game_id':'g1','model_version':'base-v1','actual':'home',
+   'market_correct':False,'model_correct':True,
+   'market_brier':.49,'model_brier':.16,'market_log_loss':.9,'model_log_loss':.22}
+  report={'date':'2026-11-01','games':[],
+   'market_probability_comparison':{'games':[game]}}
+  result=retrospective_audit([report])
+  paired=result['market_vs_model_comparisons'][0]
+  self.assertEqual(paired['n'],1)
+  self.assertLess(paired['delta_brier_model_minus_market'],0)
+  self.assertEqual(result['coverage']['two_way_market_paired_predictions'],1)
  def test_rotowire_market_comparison_is_point_in_time_and_direction_only(self):
   output={'rotowire_pregame_evidence':{
    'game_id':'2026020227','home':'CAR','away':'WPG','start_utc':'2026-11-01T18:00:00Z',

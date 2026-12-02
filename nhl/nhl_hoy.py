@@ -15,6 +15,7 @@ from official_team_stats import collect
 from goalie_daily import matchup as goalie_matchup
 from line_pair_pregame import attach_game_history, markdown_for_slate
 from rotowire_forecast_bridge import by_event, capture_for_score, summary as rotowire_summary
+from market_odds_capture import capture as capture_market_odds
 API="https://api-web.nhle.com/v1"
 
 def moment(value):
@@ -144,6 +145,7 @@ def main():
     p.add_argument("--goalies",help="Optional timestamped, independently sourced goalie evidence JSON")
     p.add_argument("--line-pair-history",help="Optional NHL shift backfill report for descriptive prior 5v5 context")
     p.add_argument('--forecast-archive',help='Persistent per-event forecast revision directory')
+    p.add_argument("--capture-market-odds",action="store_true",help="Opt in to a The Odds API live h2h capture (uses quota credits)")
     a=p.parse_args();day=date.fromisoformat(a.date)
     result=[];source_observations={}
     for suffix in ("/score/"+a.date,"/standings/"+(day-timedelta(days=1)).isoformat()):
@@ -155,12 +157,26 @@ def main():
     goalie_data=json.loads(Path(a.goalies).read_text()) if a.goalies else None
     line_pair_data=json.loads(Path(a.line_pair_history).read_text()) if a.line_pair_history else None
     rotowire_data=capture_for_score(result[0])
+    fixtures=[{"event_id":str(g.get("id") or ""),
+               "home":g.get("homeTeam",{}).get("abbrev"),
+               "away":g.get("awayTeam",{}).get("abbrev"),
+               "start_utc":g.get("startTimeUTC")}
+              for g in result[0].get("games",[]) if g.get("gameType")==2]
+    odds_capture=capture_market_odds(
+        fixtures,api_key=os.environ.get("ODDS_API_KEY") if a.capture_market_odds else None)
     cutoffs=[datetime.now(timezone.utc),*(moment(value) for value in source_observations.values())]
     if rotowire_data.get("reconciled_at_utc"):
         cutoffs.append(moment(rotowire_data["reconciled_at_utc"]))
+    if odds_capture.get("captured_at_utc"):
+        cutoffs.append(moment(odds_capture["captured_at_utc"]))
     as_of=max(cutoffs).isoformat()
     report=slate(result[0],result[1],as_of,a.date,unit_data,goalie_data,line_pair_data,
                  by_event(rotowire_data),source_observations)
+    for event in report["events"]:
+        event["market_odds_evidence"]=odds_capture.get("games",{}).get(
+            str(event["event_id"]),{"event_id":str(event["event_id"]),"status":"not_captured",
+             "provider":"the-odds-api","probabilities_modified":False})
+    report["market_odds_capture"]={key:value for key,value in odds_capture.items() if key!="games"}
     dest=Path(a.output);dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(json.dumps(report,indent=2))
     line_pair_summary=markdown_for_slate(report)
@@ -171,5 +187,26 @@ def main():
             summary.write(line_pair_summary)
     publication=publish('nhl',report,a.forecast_archive or dest.parent/'forecast_archive',revision='nhl-prior-day-standings',live_only=True)
     dest.with_name(dest.stem+'.forecasts.json').write_text(json.dumps(publication,indent=2))
-    print(json.dumps({"pregame":len(report["events"]),"estimates":sum(g["statistical_p_home"] is not None for g in report["events"])}))
+    market_game_count=sum(e.get("status")=="two_way_no_vig_available" for e in odds_capture.get("games",{}).values())
+    market_summary={"provider":"the-odds-api","status":odds_capture.get("status"),
+        "two_way_games":market_game_count,"quota":odds_capture.get("quota",{})}
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as summary:
+            summary.write("\\n## NHL moneyline de mercado\\n")
+            summary.write(f"Captura: {market_summary['status']} · cuotas bilaterales: {market_game_count}/{len(report['events'])}.\\n")
+            summary.write("| Partido | Probabilidad sin margen (local/visita) | Casas | Estado |\\n|---|---:|---:|---|\\n")
+            for event in report["events"]:
+                odds=event.get("market_odds_evidence") or {}
+                matchup=f"{event['away_team']} @ {event['home_team']}"
+                if odds.get("status")=="two_way_no_vig_available":
+                    probs=f"{odds['home_probability_no_vig']:.1%} / {odds['away_probability_no_vig']:.1%}"
+                    books=odds.get("bookmaker_count",0)
+                else:
+                    probs="—";books=0
+                summary.write(f"| {matchup} | {probs} | {books} | {odds.get('status','not_captured')} |\\n")
+            if market_summary["quota"]:
+                summary.write(f"\\nCuota API: {json.dumps(market_summary['quota'],sort_keys=True)}.\\n")
+    print(json.dumps({"pregame":len(report["events"]),
+        "estimates":sum(g["statistical_p_home"] is not None for g in report["events"]),
+        "market_odds":market_summary}))
 if __name__=="__main__":main()

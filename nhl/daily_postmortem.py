@@ -80,12 +80,14 @@ def original_forecasts(repo,day):
    model=forecast.get('model_version') or snapshot.get('source_revision') or 'unknown'
    verified=snapshot.get('verified_point_in_time_source') is True
    market_evidence=archived_market_evidence(model_output,event_id,str(home),str(away),start,issued)
+   market_odds_evidence=archived_two_way_odds(model_output,event_id,str(home),str(away),start,issued)
    record={'game_id':event_id,'home':str(home),'away':str(away),'start_utc':start,
     'prediction_as_of_utc':issued,'source_asof_utc':source_asof,'source_url':source_url,
     'model_version':model,'market':'ml','probabilities':probabilities,
     'odds_used_in_model':False,'official':False,'point_in_time_sources_verified':verified,
     'forecast_source_classification':forecast.get('source_classification') or 'archived_model_output',
-    'source_archive_content_sha256':content_sha,'source_output_sha256':output_sha,'market_evidence':market_evidence}
+    'source_archive_content_sha256':content_sha,'source_output_sha256':output_sha,
+    'market_evidence':market_evidence,'market_odds_evidence':market_odds_evidence}
    envelope={'record':record,'sha256':digest({'archive_content_sha256':content_sha,'source_output_sha256':output_sha,'event_id':event_id}),
     'frozen':True,'source_kind':'forecast_archive','archive_content_sha256':content_sha,
     'source_output_sha256':output_sha,'point_in_time_sources_verified':verified}
@@ -129,6 +131,79 @@ def archived_market_evidence(model_output,event_id,home,away,start,issued):
   return {**base,'status':'invalid_american_odds','quoted_team':team,'american_odds':odds}
  if price>=0:return {**base,'status':'one_sided_price_cannot_identify_favorite','quoted_team':team,'american_odds':price}
  return {**base,'favorite_team':team,'quoted_team':team,'american_odds':price,'status':'favorite_direction_available'}
+
+
+def archived_two_way_odds(model_output,event_id,home,away,start,issued):
+ evidence=model_output.get('market_odds_evidence') if isinstance(model_output,dict) else None
+ base={'provider':'the-odds-api','status':'not_captured','home_probability_no_vig':None,
+       'away_probability_no_vig':None,'captured_at_utc':None,'source_url':None,'bookmaker_count':0}
+ if not isinstance(evidence,dict):return base
+ base.update({key:evidence.get(key) for key in
+  ('provider','status','captured_at_utc','source_url','bookmaker_count','aggregation','response_sha256')
+  if key in evidence})
+ if evidence.get('status')!='two_way_no_vig_available':return base
+ if str(evidence.get('event_id') or '')!=str(event_id):return {**base,'status':'event_id_mismatch'}
+ if (evidence.get('home'),evidence.get('away'))!=(home,away):return {**base,'status':'team_identity_mismatch'}
+ try:
+  if parse_utc(evidence.get('start_utc'))!=parse_utc(start):return {**base,'status':'start_time_mismatch'}
+  captured=parse_utc(evidence.get('captured_at_utc'))
+  if captured>=parse_utc(start):return {**base,'status':'not_pregame'}
+  if captured>parse_utc(issued):return {**base,'status':'captured_after_forecast'}
+  p_home=float(evidence.get('home_probability_no_vig'))
+  p_away=float(evidence.get('away_probability_no_vig'))
+ except (TypeError,ValueError):
+  return {**base,'status':'invalid_or_missing_timestamp_or_probability'}
+ if not all(math.isfinite(p) and 0<=p<=1 for p in (p_home,p_away)) or abs(p_home+p_away-1)>1e-6:
+  return {**base,'status':'invalid_probability_pair'}
+ books=evidence.get('bookmakers')
+ if not isinstance(books,list) or not books:return {**base,'status':'no_bookmaker_quotes'}
+ for book in books:
+  try:
+   updated=parse_utc(book.get('market_updated_at_utc'))
+   if updated>captured or updated>parse_utc(issued) or updated>=parse_utc(start):
+    return {**base,'status':'book_quote_outside_prediction_window'}
+  except (TypeError,ValueError):
+   return {**base,'status':'invalid_bookmaker_timestamp'}
+ return {**base,'home_probability_no_vig':p_home,'away_probability_no_vig':p_away}
+
+
+def market_probability_benchmark(rows):
+ eligible=[];counts=defaultdict(int)
+ for row in rows:
+  if row.get('market')!='ml':continue
+  evidence=row.get('market_odds_evidence') or {}
+  counts[str(evidence.get('status') or 'not_captured')]+=1
+  if evidence.get('status')!='two_way_no_vig_available':continue
+  p=[evidence['home_probability_no_vig'],evidence['away_probability_no_vig']]
+  target=row['actual'];cats=CATEGORIES['ml']
+  market_brier=brier(p,target,cats)
+  market_logloss=-math.log(max(1e-12,p[cats.index(target)]))
+  market_pick=cats[max(range(2),key=lambda i:p[i])]
+  eligible.append({'game_id':row['game_id'],'model_version':row['model_version'],
+   'home':row['home'],'away':row['away'],'actual':target,
+   'market_probabilities':{'home':p[0],'away':p[1]},
+   'model_probabilities':row['probabilities'],
+   'market_pick':market_pick,'model_pick':row['modal_class'],
+   'market_model_agree':market_pick==row['modal_class'],
+   'market_correct':market_pick==target,'model_correct':row['modal_correct'],
+   'market_brier':market_brier,'model_brier':row['brier'],
+   'market_log_loss':market_logloss,'model_log_loss':row['log_loss'],
+   'captured_at_utc':evidence.get('captured_at_utc'),
+   'bookmaker_count':evidence.get('bookmaker_count')})
+ n=len(eligible)
+ mean=lambda key:round(sum(float(item[key]) for item in eligible)/n,6) if n else None
+ return {'provider':'the-odds-api','scope':'two_way_multibook_no_vig_h2h',
+  'status':'available' if n else 'no_comparable_two_way_quotes','scored_forecasts':n,
+  'bookmaker_quotes_total':sum(item['bookmaker_count'] for item in eligible),
+  'market_accuracy':round(sum(item['market_correct'] for item in eligible)/n,6) if n else None,
+  'market_brier':mean('market_brier'),'model_brier_on_market_sample':mean('model_brier'),
+  'delta_brier_model_minus_market':round(mean('model_brier')-mean('market_brier'),6) if n else None,
+  'market_log_loss':mean('market_log_loss'),'model_log_loss_on_market_sample':mean('model_log_loss'),
+  'delta_log_loss_model_minus_market':round(mean('model_log_loss')-mean('market_log_loss'),6) if n else None,
+  'model_market_agreement':sum(item['market_model_agree'] for item in eligible),
+  'evidence_status_counts':dict(sorted(counts.items())),'games':eligible,
+  'probabilities_modified':False,
+  'limitation':'Las métricas usan solo partidos con cuotas bilaterales, multicasa y capturadas antes de emitir el pronóstico y del inicio. No se usa este mercado para cambiar el modelo.'}
 
 
 def market_favorite_benchmark(rows):
@@ -525,13 +600,15 @@ def analyze(repo,day,get=fetch_json,now=None,get_report=None):
    'prediction_as_of_utc':r['prediction_as_of_utc'],'source_path':paths[key],'forecast_sha256':envelope['sha256'],
    'source_classification':source_classification,'point_in_time_sources_verified':source_verified,
    'source_archive_content_sha256':envelope.get('archive_content_sha256'),'source_output_sha256':envelope.get('source_output_sha256'),
-   'market_evidence':r.get('market_evidence') or {'provider':'RotoWire','status':'not_captured','favorite_team':None,'quoted_team':None,'american_odds':None,'captured_at_utc':None,'source_url':None}}
+   'market_evidence':r.get('market_evidence') or {'provider':'RotoWire','status':'not_captured','favorite_team':None,'quoted_team':None,'american_odds':None,'captured_at_utc':None,'source_url':None},
+   'market_odds_evidence':r.get('market_odds_evidence') or {'provider':'the-odds-api','status':'not_captured','home_probability_no_vig':None,'away_probability_no_vig':None,'captured_at_utc':None,'source_url':None,'bookmaker_count':0}}
   rows.append(row);grouped[(model,market,source_classification,source_verified)].append(row)
  metrics=[{'model_version':model,'market':market,'source_classification':source_classification,'point_in_time_sources_verified':source_verified,
    'n':len(v),'modal_correct':sum(r['modal_correct'] for r in v),'brier':round(sum(r['brier'] for r in v)/len(v),6),
    'log_loss':round(sum(r['log_loss'] for r in v)/len(v),6)}
    for (model,market,source_classification,source_verified),v in sorted(grouped.items())]
  market_benchmark=market_favorite_benchmark(rows)
+ market_probability_comparison=market_probability_benchmark(rows)
  player_props=player_props_postmortem(player_forecasts,player_boxscores,player_errors)
  games=[{'game_id':gid,'home':g['homeTeam']['abbrev'],'away':g['awayTeam']['abbrev'],'start_utc':g['startTimeUTC'],'state':g['gameState'],
   'home_score':g['homeTeam'].get('score') if g['gameState'] in ('OFF','FINAL') else None,'away_score':g['awayTeam'].get('score') if g['gameState'] in ('OFF','FINAL') else None,
@@ -550,7 +627,7 @@ def analyze(repo,day,get=fetch_json,now=None,get_report=None):
   'source_forecast_files':total,'unique_forecast_issuances':len(chosen),'unverified_forecast_count':unverified_count,'source_warnings':source_warnings,
   'selection_policy':'earliest valid pregame issuance per game/model/market',
   'pending_game_ids':pending,'source_errors':errors,'gamecenter_report_errors':report_errors,'games':games,'market_scores':rows,'metrics':metrics,'paired_ml_comparison':paired,
-  'market_benchmark':market_benchmark,
+  'market_benchmark':market_benchmark,'market_probability_comparison':market_probability_comparison,
   'source_hashes':{url:digest(payload) for url,payload in sorted(sources.items())},'official_report_capture':{'data_class':'POSTGAME_EVIDENCE_NOT_PREGAME_FEATURES','games_attempted':len(report_games) if get_report is not None else 0,'reports_expected_per_game':len(GAMECENTER_REPORT_CODES),'reports_captured':sum(item.get('status')=='captured' for game in report_evidence.values() for item in game.values()),'games_with_complete_reports':sum(sum(item.get('status')=='captured' for slug,item in game.items() if slug!='shift_chart')==len(GAMECENTER_REPORT_CODES) for game in report_evidence.values()),'state':'complete' if get_report is not None and not report_errors else 'partial' if get_report is not None else 'not_requested','shift_chart_note':'Player shift rows are retained in the away and home Time On Ice reports.'},'automatic_promotion':False,'parameters_changed':False,
   'learning_state':'observations_only_pending_independent_validation','limitations':['Markets from the same game are correlated.','No parameter changes or promotion from daily results.','Archive hashes verify stored forecast content; they do not independently validate captured pregame input provenance.','Descriptive scores from unverified archived forecasts are excluded from certification and paired comparison.']}
  return core,sources,[{'source_path':paths[k],'envelope':v} for k,v in sorted(chosen.items())]
@@ -590,7 +667,7 @@ def save(repo,core,sources,forecasts,now=None):
 def retrospective_audit(reports):
  official_games=forecast_games=graded_games=0
  verified_scored=unverified_scored=0
- gaps=[];partial_results=[];verified_by_game=defaultdict(dict)
+ gaps=[];partial_results=[];verified_by_game=defaultdict(dict);market_by_model=defaultdict(dict)
  for report in reports:
   date=report.get('date')
   games=report.get('games',[])
@@ -620,6 +697,12 @@ def retrospective_audit(reports):
     verified_scored+=1
     verified_by_game[str(row.get('game_id'))][str(row.get('model_version'))]=row
    else:unverified_scored+=1
+  for row in (report.get('market_probability_comparison') or {}).get('games',[]):
+   key=(str(row.get('game_id')),str(row.get('model_version')))
+   prior=market_by_model[str(row.get('model_version'))].get(key[0])
+   if prior and prior.get('actual')!=row.get('actual'):
+    raise ValueError('Market and model comparisons disagree on official NHL result')
+   market_by_model[str(row.get('model_version'))][key[0]]=row
  models=sorted({model for by_model in verified_by_game.values() for model in by_model})
  paired=[]
  for i,model_a in enumerate(models):
@@ -644,6 +727,20 @@ def retrospective_audit(reports):
     'model_a_log_loss':round(log_a,6),'model_b_log_loss':round(log_b,6),
     'delta_log_loss_a_minus_b':round(log_a-log_b,6),
     'common_game_ids':shared})
+ market_vs_model=[]
+ for model,by_game in sorted(market_by_model.items()):
+  values=[by_game[gid] for gid in sorted(by_game)]
+  n=len(values)
+  if not n:continue
+  avg=lambda key:round(sum(float(row[key]) for row in values)/n,6)
+  market_vs_model.append({'model_version':model,'n':n,
+   'market_accuracy':round(sum(row.get('market_correct') is True for row in values)/n,6),
+   'model_accuracy':round(sum(row.get('model_correct') is True for row in values)/n,6),
+   'market_brier':avg('market_brier'),'model_brier':avg('model_brier'),
+   'delta_brier_model_minus_market':round(avg('model_brier')-avg('market_brier'),6),
+   'market_log_loss':avg('market_log_loss'),'model_log_loss':avg('model_log_loss'),
+   'delta_log_loss_model_minus_market':round(avg('model_log_loss')-avg('market_log_loss'),6),
+   'common_game_ids':sorted(by_game)})
  return {'kind':'nhl_retrospective_audit_v1',
   'selection_policy':'Un único pronóstico congelado por partido/modelo/mercado: primera emisión válida antes del inicio; resultados NHL oficiales.',
   'paired_policy':'Solo ganador (ML), fuentes pregame verificadas y mismos game_id con resultado oficial; no se imputan modelos ni se promedian escenarios.',
@@ -651,8 +748,9 @@ def retrospective_audit(reports):
    'graded_forecast_games':graded_games,'unpredicted_official_games':official_games-forecast_games,
    'ungraded_forecast_games':forecast_games-graded_games,
    'partially_graded_forecast_games':len(partial_results),
-   'verified_scored_ml_predictions':verified_scored,'unverified_scored_ml_predictions':unverified_scored},
-  'paired_ml_comparisons':paired,'gaps':gaps+partial_results,
+   'verified_scored_ml_predictions':verified_scored,'unverified_scored_ml_predictions':unverified_scored,
+   'two_way_market_paired_predictions':sum(len(rows) for rows in market_by_model.values())},
+  'paired_ml_comparisons':paired,'market_vs_model_comparisons':market_vs_model,'gaps':gaps+partial_results,
   'automatic_parameter_updates':False,
   'limitations':['Acierto direccional no sustituye Brier ni log loss.','Una muestra pequeña o sin partidos coincidentes no permite concluir superioridad.','Las salidas no verificadas se excluyen de la comparación pareada.']}
 
@@ -661,7 +759,7 @@ def update_index(repo):
  repo=Path(repo);reports=[read(p) for p in sorted((repo/'frontend/data/nhl-postmortems').glob('*.json'))]
  summary={'kind':'nhl_postmortem_index','automatic_parameter_updates':False,
   'retrospective_audit':retrospective_audit(reports),
-  'days':[{**{k:r.get(k) for k in ('date','status','complete','official_games','forecast_games','graded_games','market_forecasts_scored','metrics','revision_sha256','generated_at_utc')},
+  'days':[{**{k:r.get(k) for k in ('date','status','complete','official_games','forecast_games','graded_games','market_forecasts_scored','metrics','revision_sha256','generated_at_utc','market_probability_comparison')},
    'player_props':{k:r.get('player_props',{}).get(k) for k in ('status','forecast_games','graded_games','forecast_players','graded_players','metrics')}} for r in reports]}
  write(repo/'frontend/data/nhl-postmortem-latest.json',summary)
  return summary

@@ -6,6 +6,11 @@ on:
         description: 'NHL calendar date YYYY-MM-DD'
         required: true
         type: string
+      capture_market_odds:
+        description: 'Fetch two-sided NHL moneyline from The Odds API (uses 1 quota credit; requires ODDS_API_KEY)'
+        required: false
+        default: false
+        type: boolean
   pull_request:
     paths:
       - 'multisport/**'
@@ -64,8 +69,13 @@ jobs:
       - name: Run all future NHL matchups with prior-day standings and line/pair evidence
         env:
           GAME_DATE: ${{ inputs.game_date }}
+          CAPTURE_MARKET_ODDS: ${{ inputs.capture_market_odds }}
+          ODDS_API_KEY: ${{ inputs.capture_market_odds && secrets.ODDS_API_KEY || '' }}
         run: |
           args=()
+          if [ "$CAPTURE_MARKET_ODDS" = "true" ]; then
+            args+=(--capture-market-odds)
+          fi
           if [ -f results/nhl/line-pair-backfill/report.json ]; then
             args+=(--line-pair-history results/nhl/line-pair-backfill/report.json)
           else
