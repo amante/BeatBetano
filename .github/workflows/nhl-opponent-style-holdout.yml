@@ -1,0 +1,70 @@
+name: NHL — Evaluate opponent style from historical archive
+on:
+  workflow_dispatch:
+    inputs:
+      historical_run_id:
+        description: "Run ID containing nhl-combined-historical-<run_id>"
+        required: true
+        default: "44455824997"
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nhl-opponent-style-holdout
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install collector dependency used by unit tests
+        run: python -m pip install requests
+      - name: Download completed historical archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HISTORICAL_RUN_ID: ${{ inputs.historical_run_id }}
+        run: |
+          mkdir -p .historical
+          gh run download "$HISTORICAL_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "nhl-combined-historical-$HISTORICAL_RUN_ID" --dir .historical
+      - name: Verify archive completeness
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path(".historical/full_archive/manifest.json").read_text())
+          print(json.dumps(manifest, indent=2))
+          if manifest.get("missing_games") != 0 or manifest.get("invalid_files") != 0:
+              raise SystemExit("Historical archive is incomplete or contains invalid files")
+          if manifest.get("consolidated_games", 0) < 2500:
+              raise SystemExit("Historical archive coverage is below the expected season range")
+          PY
+      - name: Run opponent-style tests and chronological holdout
+        run: |
+          python -m unittest nhl.tests.test_opponent_style_walkforward nhl.tests.test_historical_game_collector nhl.tests.test_backfill_all_history nhl.tests.test_consolidate_historical_games -v
+          python nhl/opponent_style_walkforward.py --archive .historical/full_archive --output results/nhl/opponent_style_walkforward.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          result = json.loads(Path("results/nhl/opponent_style_walkforward.json").read_text())
+          holdout = result["untouched_holdout"]
+          delta = result["holdout_delta_candidate_minus_baseline"]
+          summary = Path(__import__("os").environ["GITHUB_STEP_SUMMARY"])
+          with summary.open("a") as f:
+              f.write("## NHL opponent-style chronological holdout\n\n")
+              f.write(f"Holdout: {holdout['games']} games from {holdout['from']}.\n\n")
+              f.write(f"Baseline goal Poisson NLL: {holdout['baseline']['team_goal_poisson_nll']}; challenger: {holdout['candidate']['team_goal_poisson_nll']}; delta: {delta['team_goal_poisson_nll']} (negative favors challenger).\n\n")
+              f.write(f"Baseline ML Brier: {holdout['baseline']['moneyline_brier']}; challenger: {holdout['candidate']['moneyline_brier']}; delta: {delta['moneyline_brier']} (negative favors challenger).\n\n")
+              f.write("Production promotion: no. Percentages changed: no.\n")
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: nhl-opponent-style-holdout-${{ github.run_id }}
+          path: results/nhl/opponent_style_walkforward.json
+          retention-days: 90
+          if-no-files-found: warn
