@@ -1,7 +1,7 @@
 import copy,json,tempfile,unittest
 from datetime import datetime,timezone
 from pathlib import Path
-from nhl.daily_postmortem import analyze,save,run,read
+from nhl.daily_postmortem import analyze,save,run,read,archived_market_evidence,market_favorite_benchmark
 from nhl.pulso_collective_audit_208 import freeze_prediction
 
 DAY='2026-11-01';NOW=datetime(2026,11,2,12,tzinfo=timezone.utc)
@@ -20,6 +20,31 @@ class DailyPostmortem(unittest.TestCase):
   r={'game_id':'2026020227','home':'CAR','away':'WPG','start_utc':'2026-11-01T18:00:00Z','prediction_as_of_utc':stamp,'source_asof_utc':stamp,'source_url':'https://www.nhl.com','model_version':'test-1','market':'ml','probabilities':{'home':p,'away':1-p},'odds_used_in_model':False,'point_in_time_sources_verified':True,'official':False}
   path=self.repo/'frontend/data/nhl-forecasts'/('run-'+run)/'2026020227-ml.json';path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(freeze_prediction(r)))
  def get(self,url):return copy.deepcopy(self.pbp if 'play-by-play' in url else {'games':[self.final]})
+
+ def test_rotowire_market_comparison_is_point_in_time_and_direction_only(self):
+  output={'rotowire_pregame_evidence':{
+   'game_id':'2026020227','home':'CAR','away':'WPG','start_utc':'2026-11-01T18:00:00Z',
+   'market_observation':{'moneyline':{'team':'CAR','american_odds':-135}},
+   'source':{'provider':'RotoWire','url':'https://www.rotowire.com/hockey/nhl-lineups.php',
+    'captured_at_utc':'2026-11-01T11:50:00Z'}}}
+  evidence=archived_market_evidence(output,'2026020227','CAR','WPG',
+   '2026-11-01T18:00:00Z','2026-11-01T12:00:00Z')
+  self.assertEqual(evidence['status'],'favorite_direction_available')
+  self.assertEqual(evidence['favorite_team'],'CAR')
+  row={'market':'ml','game_id':'2026020227','model_version':'test-1','home':'CAR','away':'WPG',
+   'actual':'away','modal_class':'home','prediction_as_of_utc':'2026-11-01T12:00:00Z',
+   'market_evidence':evidence}
+  result=market_favorite_benchmark([row])
+  self.assertEqual(result['scored_games'],1)
+  self.assertEqual(result['favorite_accuracy'],0)
+  self.assertEqual(result['model_disagreement_games'],1)
+  self.assertEqual(result['model_correct_on_disagreements'],1)
+  self.assertIsNone(result['probability_metrics'])
+  self.assertIn('single quoted moneyline side',result['limitation'])
+  late=archived_market_evidence({**output,'rotowire_pregame_evidence':{
+   **output['rotowire_pregame_evidence'],'source':{'captured_at_utc':'2026-11-01T12:01:00Z'}}},
+   '2026020227','CAR','WPG','2026-11-01T18:00:00Z','2026-11-01T12:00:00Z')
+  self.assertEqual(late['status'],'captured_after_forecast')
  def test_original_issuance_and_idempotent_archival(self):
   core,sources,forecasts=analyze(self.repo,DAY,self.get,NOW)
   self.assertEqual(core['status'],'complete');self.assertEqual(core['source_forecast_files'],2);self.assertEqual(core['unique_forecast_issuances'],1)
