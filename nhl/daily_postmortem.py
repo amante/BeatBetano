@@ -294,6 +294,20 @@ def gamecenter_report_url(game_id,code):
  season_start=int(gid[:4]);season=f'{season_start}{season_start+1}'
  return f'https://www.nhl.com/scores/htmlreports/{season}/{code}{gid[4:]}.HTM'
 
+def official_game_stats(payload,game_id):
+ if str(payload.get('id'))!=str(game_id):raise ValueError('Boxscore game ID mismatch')
+ rows=payload.get('teamGameStats')
+ if not isinstance(rows,list):raise ValueError('Official team game stats missing')
+ aliases={'sog':'shots_on_goal','shotsOnGoal':'shots_on_goal','faceoffWinningPctg':'faceoff_pct',
+  'powerPlay':'power_play','pim':'penalty_minutes','hits':'hits','blockedShots':'blocked_shots',
+  'giveaways':'giveaways','takeaways':'takeaways'}
+ result={}
+ for row in rows:
+  if not isinstance(row,dict):continue
+  key=aliases.get(row.get('category'))
+  if key:result[key]={'away':row.get('awayValue'),'home':row.get('homeValue')}
+ return result
+
 def fetch_gamecenter_report(url):
  request=urllib.request.Request(url,headers={'User-Agent':'PULSO-NHL-Gamecenter-Research/1.0'})
  with urllib.request.urlopen(request,timeout=15) as response:
@@ -347,7 +361,7 @@ def analyze(repo,day,get=fetch_json,now=None,get_report=None):
  if missing:errors['missing_forecast_games']='Forecasts absent from official calendar: '+','.join(missing)
  labels={};pending=[]
  report_games={gid for gid,g in score_games.items() if g.get('gameState') in ('OFF','FINAL') and (gid in expected or gid in player_forecasts)}
- report_evidence={}
+ report_evidence={};boxscore_stats={};boxscore_payloads={}
  if get_report is not None:
   for gid in sorted(report_games):
    entries={}
@@ -366,6 +380,13 @@ def analyze(repo,day,get=fetch_json,now=None,get_report=None):
    # Shift-level rows are included in each team's official Time On Ice report.
    entries['shift_chart']={'status':'covered_by_time_on_ice_reports'}
    report_evidence[gid]=entries
+ for gid in sorted(report_games):
+  box_url=BASE+'gamecenter/'+gid+'/boxscore'
+  try:
+   payload=capture(box_url);boxscore_payloads[gid]=payload
+   boxscore_stats[gid]=official_game_stats(payload,gid)
+  except Exception as stats_exc:
+   report_errors.setdefault(gid,{})['official_game_stats']=type(stats_exc).__name__+': '+str(stats_exc)[:160]
  for gid,game in sorted(score_games.items()):
   if game.get('gameState') not in ('OFF','FINAL'):
    pending.append(gid);continue
@@ -381,7 +402,7 @@ def analyze(repo,day,get=fetch_json,now=None,get_report=None):
     labels[gid]=value
     if gid in player_forecasts:
      box_url=BASE+'gamecenter/'+gid+'/boxscore'
-     try:player_boxscores[gid]=official_player_boxscore(capture(box_url),gid,game)
+     try:player_boxscores[gid]=official_player_boxscore(boxscore_payloads.get(gid) or capture(box_url),gid,game)
      except Exception as player_exc:player_errors[gid]=type(player_exc).__name__+': '+str(player_exc)[:160]
   except Exception as exc:
    errors[url]=type(exc).__name__+': '+str(exc)[:160]
@@ -391,7 +412,7 @@ def analyze(repo,day,get=fetch_json,now=None,get_report=None):
     labels[gid]=fallback
     if gid in player_forecasts:
      box_url=BASE+'gamecenter/'+gid+'/boxscore'
-     try:player_boxscores[gid]=official_player_boxscore(capture(box_url),gid,game)
+     try:player_boxscores[gid]=official_player_boxscore(boxscore_payloads.get(gid) or capture(box_url),gid,game)
      except Exception as player_exc:player_errors[gid]=type(player_exc).__name__+': '+str(player_exc)[:160]
  rows=[];grouped=defaultdict(list)
  for key,envelope in sorted(chosen.items()):
@@ -419,7 +440,7 @@ def analyze(repo,day,get=fetch_json,now=None,get_report=None):
  player_props=player_props_postmortem(player_forecasts,player_boxscores,player_errors)
  games=[{'game_id':gid,'home':g['homeTeam']['abbrev'],'away':g['awayTeam']['abbrev'],'start_utc':g['startTimeUTC'],'state':g['gameState'],
   'home_score':g['homeTeam'].get('score') if g['gameState'] in ('OFF','FINAL') else None,'away_score':g['awayTeam'].get('score') if g['gameState'] in ('OFF','FINAL') else None,
-  'prediction_available':gid in expected,'outcomes':labels.get(gid),'official_reports':report_evidence.get(gid,{})} for gid,g in sorted(score_games.items())]
+  'prediction_available':gid in expected,'outcomes':labels.get(gid),'official_reports':report_evidence.get(gid,{}),'official_stats':boxscore_stats.get(gid)} for gid,g in sorted(score_games.items())]
  verified_expected={str(k[0]) for k,envelope in chosen.items() if envelope['record'].get('point_in_time_sources_verified') is True}
  baseline={gid:{'model':r['record']['model_version'],'home':r['record']['home'],'away':r['record']['away'],'start_utc':r['record']['start_utc'],'as_of':r['record']['prediction_as_of_utc'],'p_home':r['record']['probabilities']['home']} for (gid,model,market),r in chosen.items() if market=='ml' and r['record'].get('point_in_time_sources_verified') is True}
  paired=None
