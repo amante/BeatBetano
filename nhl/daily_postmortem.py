@@ -667,7 +667,7 @@ def save(repo,core,sources,forecasts,now=None):
 def retrospective_audit(reports):
  official_games=forecast_games=graded_games=0
  verified_scored=unverified_scored=0
- gaps=[];partial_results=[];verified_by_game=defaultdict(dict)
+ gaps=[];partial_results=[];verified_by_game=defaultdict(dict);market_by_model=defaultdict(dict)
  for report in reports:
   date=report.get('date')
   games=report.get('games',[])
@@ -697,6 +697,12 @@ def retrospective_audit(reports):
     verified_scored+=1
     verified_by_game[str(row.get('game_id'))][str(row.get('model_version'))]=row
    else:unverified_scored+=1
+  for row in (report.get('market_probability_comparison') or {}).get('games',[]):
+   key=(str(row.get('game_id')),str(row.get('model_version')))
+   prior=market_by_model[str(row.get('model_version'))].get(key[0])
+   if prior and prior.get('actual')!=row.get('actual'):
+    raise ValueError('Market and model comparisons disagree on official NHL result')
+   market_by_model[str(row.get('model_version'))][key[0]]=row
  models=sorted({model for by_model in verified_by_game.values() for model in by_model})
  paired=[]
  for i,model_a in enumerate(models):
@@ -721,6 +727,20 @@ def retrospective_audit(reports):
     'model_a_log_loss':round(log_a,6),'model_b_log_loss':round(log_b,6),
     'delta_log_loss_a_minus_b':round(log_a-log_b,6),
     'common_game_ids':shared})
+ market_vs_model=[]
+ for model,by_game in sorted(market_by_model.items()):
+  values=[by_game[gid] for gid in sorted(by_game)]
+  n=len(values)
+  if not n:continue
+  avg=lambda key:round(sum(float(row[key]) for row in values)/n,6)
+  market_vs_model.append({'model_version':model,'n':n,
+   'market_accuracy':round(sum(row.get('market_correct') is True for row in values)/n,6),
+   'model_accuracy':round(sum(row.get('model_correct') is True for row in values)/n,6),
+   'market_brier':avg('market_brier'),'model_brier':avg('model_brier'),
+   'delta_brier_model_minus_market':round(avg('model_brier')-avg('market_brier'),6),
+   'market_log_loss':avg('market_log_loss'),'model_log_loss':avg('model_log_loss'),
+   'delta_log_loss_model_minus_market':round(avg('model_log_loss')-avg('market_log_loss'),6),
+   'common_game_ids':sorted(by_game)})
  return {'kind':'nhl_retrospective_audit_v1',
   'selection_policy':'Un único pronóstico congelado por partido/modelo/mercado: primera emisión válida antes del inicio; resultados NHL oficiales.',
   'paired_policy':'Solo ganador (ML), fuentes pregame verificadas y mismos game_id con resultado oficial; no se imputan modelos ni se promedian escenarios.',
@@ -728,8 +748,9 @@ def retrospective_audit(reports):
    'graded_forecast_games':graded_games,'unpredicted_official_games':official_games-forecast_games,
    'ungraded_forecast_games':forecast_games-graded_games,
    'partially_graded_forecast_games':len(partial_results),
-   'verified_scored_ml_predictions':verified_scored,'unverified_scored_ml_predictions':unverified_scored},
-  'paired_ml_comparisons':paired,'gaps':gaps+partial_results,
+   'verified_scored_ml_predictions':verified_scored,'unverified_scored_ml_predictions':unverified_scored,
+   'two_way_market_paired_predictions':sum(len(rows) for rows in market_by_model.values())},
+  'paired_ml_comparisons':paired,'market_vs_model_comparisons':market_vs_model,'gaps':gaps+partial_results,
   'automatic_parameter_updates':False,
   'limitations':['Acierto direccional no sustituye Brier ni log loss.','Una muestra pequeña o sin partidos coincidentes no permite concluir superioridad.','Las salidas no verificadas se excluyen de la comparación pareada.']}
 
@@ -738,7 +759,7 @@ def update_index(repo):
  repo=Path(repo);reports=[read(p) for p in sorted((repo/'frontend/data/nhl-postmortems').glob('*.json'))]
  summary={'kind':'nhl_postmortem_index','automatic_parameter_updates':False,
   'retrospective_audit':retrospective_audit(reports),
-  'days':[{**{k:r.get(k) for k in ('date','status','complete','official_games','forecast_games','graded_games','market_forecasts_scored','metrics','revision_sha256','generated_at_utc')},
+  'days':[{**{k:r.get(k) for k in ('date','status','complete','official_games','forecast_games','graded_games','market_forecasts_scored','metrics','revision_sha256','generated_at_utc','market_probability_comparison')},
    'player_props':{k:r.get('player_props',{}).get(k) for k in ('status','forecast_games','graded_games','forecast_players','graded_players','metrics')}} for r in reports]}
  write(repo/'frontend/data/nhl-postmortem-latest.json',summary)
  return summary
