@@ -111,7 +111,12 @@
    section.append(rows);
    addRunHistory(card.querySelector(":scope > summary"),record,pair,eventParticipants);
    const model=record.latest.model_version||"Modelo experimental";
-   section.append(make("p",model+" · "+(Array.isArray(record.history)?record.history.length:1)+" corrida"+((Array.isArray(record.history)?record.history.length:1)===1?"":"s")+" · Sin calibración certificada.","nhl-calendar-probability__note"));
+   const isExperimentalLinePair=model.includes("line-pair-experimental");
+   section.append(make("p",(isExperimentalLinePair?"🧪 Experimental · líneas/parejas 5v5 influyen · ":"")+model+" · "+(Array.isArray(record.history)?record.history.length:1)+" corrida"+((Array.isArray(record.history)?record.history.length:1)===1?"":"s")+" · Sin calibración certificada.","nhl-calendar-probability__note"));
+   const assumptions=Array.isArray(record.latest.assumptions)?record.latest.assumptions:[];
+   assumptions.filter(text=>text.startsWith("Experimental only:")).forEach(text=>{
+    section.append(make("p",text.replace("Experimental only: ","Ajuste experimental: "),"nhl-calendar-probability__note"));
+   });
    panel.append(section);
   }
   const market=document.querySelector("#nhl-five-market .daily-empty");

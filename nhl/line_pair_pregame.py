@@ -5,6 +5,7 @@ lines, does not identify a confirmed roster, and never adjusts probabilities.
 """
 from collections import defaultdict
 from datetime import date, datetime, timezone
+import math
 
 
 def _utc(value):
@@ -112,7 +113,62 @@ def _team_history(report, team, target_date):
     }
 
 
-def attach_game_history(report, target_date, home, away, forecast_as_of):
+
+def _poisson_win_probability(home_mean, away_mean):
+    def distribution(mean, maximum=14):
+        values=[math.exp(-mean)]
+        for goals in range(1, maximum + 1):
+            values.append(values[-1] * mean / goals)
+        return values
+    home_scores=distribution(home_mean)
+    away_scores=distribution(away_mean)
+    return sum(
+        p_home * (sum(away_scores[:goals]) + 0.5 * away_scores[goals])
+        for goals, p_home in enumerate(home_scores)
+    )
+
+
+def experimental_probability_effect(home_history, away_history, baseline_probability):
+    """Conservative exploratory blend; never promoted to a calibrated forecast."""
+    result={"status":"insufficient_prior_5v5_evidence","applied":False,
+            "probability_effect":False,"baseline_p_home":baseline_probability,
+            "candidate_p_home":None,"line_pair_only_p_home":None,
+            "delta_percentage_points":0.0,
+            "blend":{"standings_baseline":0.75,"5v5_units":0.25}}
+    if baseline_probability is None:
+        result["status"]="missing_standings_baseline"
+        return result
+    if min(home_history.get("measured_prior_games",0),away_history.get("measured_prior_games",0))<3:
+        return result
+    metrics=(
+        home_history.get("forward_trio_history",{}).get("goals_for_per_60"),
+        away_history.get("defensive_pair_history",{}).get("goals_against_per_60"),
+        away_history.get("forward_trio_history",{}).get("goals_for_per_60"),
+        home_history.get("defensive_pair_history",{}).get("goals_against_per_60"),
+    )
+    min_toi=(home_history.get("forward_trio_history",{}).get("shared_toi_seconds",0),
+             away_history.get("forward_trio_history",{}).get("shared_toi_seconds",0),
+             home_history.get("defensive_pair_history",{}).get("shared_toi_seconds",0),
+             away_history.get("defensive_pair_history",{}).get("shared_toi_seconds",0))
+    if any(not isinstance(value,(int,float)) or not math.isfinite(value) for value in metrics) or min(min_toi)<5400:
+        return result
+    home_rate=max(0.35,min(4.0,(metrics[0]+metrics[1])/2))
+    away_rate=max(0.35,min(4.0,(metrics[2]+metrics[3])/2))
+    unit_probability=_poisson_win_probability(home_rate,away_rate)
+    candidate=0.75*baseline_probability+0.25*unit_probability
+    result.update(status="experimental_effect_applied",applied=True,
+                  probability_effect=True,line_pair_only_p_home=round(unit_probability,6),
+                  candidate_p_home=round(candidate,6),
+                  delta_percentage_points=round((candidate-baseline_probability)*100,3),
+                  expected_5v5_goals_home=round(home_rate,3),
+                  expected_5v5_goals_away=round(away_rate,3),
+                  minimum_prior_games_per_team=3,
+                  minimum_unit_toi_seconds=5400,
+                  current_projected_lineup_joined=False)
+    return result
+
+
+def attach_game_history(report, target_date, home, away, forecast_as_of, baseline_probability=None):
     target = date.fromisoformat(str(target_date))
     if not isinstance(report, dict):
         return {
@@ -120,6 +176,7 @@ def attach_game_history(report, target_date, home, away, forecast_as_of):
             "target_game_date_exclusive": target.isoformat(),
             "same_day_results_excluded": True,
             "probability_effect": False,
+            "probability_adjustment": experimental_probability_effect({"measured_prior_games":0},{"measured_prior_games":0},baseline_probability),
             "current_projected_lineup_joined": False,
             "home": {"team": home, "status": "unavailable"},
             "away": {"team": away, "status": "unavailable"},
@@ -136,20 +193,23 @@ def attach_game_history(report, target_date, home, away, forecast_as_of):
     home_history = _team_history(report, home, target)
     away_history = _team_history(report, away, target)
     has_evidence = home_history["measured_prior_games"] > 0 or away_history["measured_prior_games"] > 0
+    adjustment=experimental_probability_effect(home_history,away_history,baseline_probability)
     return {
-        "status": "descriptive_prior_only" if has_evidence else "no_prior_measured_units",
+        "status": adjustment["status"] if adjustment["applied"] else "descriptive_prior_only" if has_evidence else "no_prior_measured_units",
         "source_created_at_utc": created_at,
         "source_window": report.get("date_window"),
         "target_game_date_exclusive": target.isoformat(),
         "same_day_results_excluded": True,
-        "probability_effect": False,
+        "probability_effect": adjustment["applied"],
+        "probability_adjustment": adjustment,
         "current_projected_lineup_joined": False,
         "home": home_history,
         "away": away_history,
         "limitations": [
             "Historical groups are inferred from co-occurring 5v5 shifts, not official coach-assigned lines.",
             "Historical groups are not joined to the current projected or confirmed lineup.",
-            "Descriptive rates are not calibrated and do not change win probabilities or goal projections.",
+            "Historical 5v5 rates do not represent today projected player matchup.",
+            "The optional 25% 5v5 blend is experimental, uncalibrated, and not eligible for betting decisions.",
         ],
     }
 
@@ -162,7 +222,7 @@ def markdown_for_slate(slate):
     lines = [
         "## NHL · Historial 5v5 de tríos y parejas",
         "",
-        "Solo partidos anteriores a la jornada; no es la alineación actual y no modifica porcentajes.",
+        "Solo partidos anteriores a la jornada. El ajuste experimental solo se aplica con evidencia suficiente en ambos equipos.",
         "",
         "| Partido | Equipo | PJ 5v5 medibles | Tríos GF/60 | Tríos GA/60 | Parejas GF/60 | Parejas GA/60 |",
         "|---|---|---:|---:|---:|---:|---:|",
@@ -184,6 +244,6 @@ def markdown_for_slate(slate):
     lines.extend([
         "",
         "Los grupos identifican jugadores por IDs de NHL; este reporte aún no reconcilia nombres ni los proyectados para hoy.",
-        "Uso descriptivo pregame con corte por fecha. Sin ajuste al modelo ni certificación predictiva.",
+        "La probabilidad experimental combina 75% del baseline y 25% del Poisson 5v5 histórico; no está calibrada ni certificada.",
     ])
     return "\n".join(lines) + "\n"
