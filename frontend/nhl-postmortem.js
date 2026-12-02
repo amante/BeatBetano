@@ -11,6 +11,34 @@
   el.append(make("span",teamNames[code]||code));if(Number.isInteger(score)){const points=make("strong",String(score));points.className="postmortem-score";el.append(points);}if(winner){el.classList.add("postmortem-winner");const badge=make("span","WIN");badge.className="winner-badge";badge.setAttribute("aria-label","Ganador");el.append(badge);}return el;
  }
  function table(headers,rows,className){const wrap=make("div");wrap.className="postmortem-table-scroll";const tbl=make("table");tbl.className="postmortem-audit-table"+(className?" "+className:"");const head=make("thead"),tr=make("tr");for(const label of headers){const th=make("th",label);th.scope="col";tr.append(th);}head.append(tr);tbl.append(head);const body=make("tbody");for(const cells of rows){const line=make("tr");for(const cell of cells){const td=make("td");if(cell instanceof Node)td.append(cell);else td.textContent=String(cell??"—");line.append(td);}body.append(line);}tbl.append(body);wrap.append(tbl);return wrap;}
+ function retrospectiveAuditView(data,index){
+  const section=make("section");section.className="postmortem-retro-audit";
+  section.append(make("h5","Auditoría retrospectiva · cobertura y comparación pareada"));
+  if(!data){section.append(make("p","La auditoría aparecerá cuando se regenere el índice del post mortem."));return section;}
+  section.append(make("p",data.selection_policy+" "+data.paired_policy));
+  const c=data.coverage||{},cards=[
+   ["Partidos oficiales",c.official_games],["Con pronóstico",c.forecast_games],
+   ["Pronóstico calificado",c.graded_forecast_games],["Sin pronóstico",c.unpredicted_official_games],
+   ["Sin resultado calificado",c.ungraded_forecast_games],["ML verificado · puntuado",c.verified_scored_ml_predictions],
+   ["ML sin verificación · puntuado",c.unverified_scored_ml_predictions]];
+  const grid=make("div");grid.className="postmortem-retro-cards";
+  for(const [label,value] of cards){const card=make("div");card.className="postmortem-retro-card";card.append(make("span",label),make("strong",Number.isFinite(value)?String(value):"—"));grid.append(card);}
+  section.append(grid);
+  const pairs=data.paired_ml_comparisons||[];
+  const pairRows=pairs.map(row=>[row.model_a,row.model_b,row.n,(100*row.model_a_accuracy).toFixed(1)+"%",(100*row.model_b_accuracy).toFixed(1)+"%",row.model_a_brier.toFixed(4),row.model_b_brier.toFixed(4),row.delta_brier_a_minus_b.toFixed(4),row.model_a_log_loss.toFixed(4),row.model_b_log_loss.toFixed(4),row.delta_log_loss_a_minus_b.toFixed(4)]);
+  const pairSection=make("div");pairSection.className="postmortem-retro-pairs";pairSection.append(make("h6","Comparación ML en los mismos partidos"));
+  pairSection.append(make("p","Solo incluye predicciones congeladas pregame con fuentes verificadas y resultados oficiales. Diferencia = modelo A − modelo B; valores negativos de Brier y log loss favorecen A."));
+  if(pairRows.length)pairSection.append(table(["Modelo A","Modelo B","Juegos comunes","Acierto A","Acierto B","Brier A","Brier B","Δ Brier","Log loss A","Log loss B","Δ Log loss"],pairRows));
+  else pairSection.append(make("p","Aún no hay pares de modelos con partidos comunes y fuentes verificadas."));
+  section.append(pairSection);
+  const gaps=data.gaps||[];
+  if(gaps.length){const details=make("details");details.className="postmortem-retro-gaps";details.append(make("summary","Partidos con cobertura pendiente · "+gaps.length));
+   const gapRows=gaps.map(row=>[row.date,row.matchup,row.game_id,row.status==="no_frozen_pregame_forecast"?"Sin pronóstico":"Sin resultado calificado",row.reason]);
+   details.append(table(["Jornada","Partido","ID NHL","Estado","Detalle"],gapRows));section.append(details);}
+  const note=make("p",(data.limitations||[]).join(" "));
+  note.className="postmortem-retro-note";section.append(note);
+  section.append(scorecardView(index));return section;
+ }
  function scorecardView(data){const groups=new Map();for(const day of data.days||[])for(const row of day.metrics||[]){if(row.market!=="ml")continue;const verified=row.point_in_time_sources_verified===true;const source=row.source_classification||"unknown";const key=[row.model_version,source,verified].join("|");const value=groups.get(key)||{model:row.model_version,source,verified,n:0,hits:0,brier:0,logLoss:0};value.n+=row.n||0;value.hits+=row.modal_correct||0;value.brier+=(row.brier||0)*(row.n||0);value.logLoss+=(row.log_loss||0)*(row.n||0);groups.set(key,value);}const section=make("section");section.className="postmortem-scorecard";section.append(make("h5","Aciertos y fallos · ganador NHL"));section.append(make("p","Acumulado de todas las jornadas archivadas. Las fuentes verificadas y las salidas sin verificación se muestran por separado."));const rows=[...groups.values()].sort((a,b)=>Number(b.verified)-Number(a.verified)||b.n-a.n||a.model.localeCompare(b.model)).map(row=>[row.model,row.verified?"Pregame verificado":"Sin verificación · "+row.source,row.n,row.hits,row.n-row.hits,(100*row.hits/row.n).toFixed(1)+"%",(row.brier/row.n).toFixed(4),(row.logLoss/row.n).toFixed(4)]);if(rows.length)section.append(table(["Modelo","Evidencia","Juegos","Aciertos","Fallos","Acierto","Brier","Log loss"],rows));else section.append(make("p","Aún no hay pronósticos de ganador evaluados."));return section;}
  function gameAuditTable(data){const games=new Map((data.games||[]).map(game=>[String(game.game_id),game]));const rows=(data.market_scores||[]).filter(row=>row.market==="ml").sort((a,b)=>String(a.game_id).localeCompare(String(b.game_id))||a.model_version.localeCompare(b.model_version)).map(row=>{const game=games.get(String(row.game_id));if(!game)return null;const pick=row.modal_class==="home"?game.home:game.away;const actual=row.actual==="home"?game.home:row.actual==="away"?game.away:"Pendiente";const probability=row.probabilities?.[row.modal_class];const verdict=make("strong",row.modal_correct===true?"✓ Acierto":row.modal_correct===false?"✕ Fallo":"◷ Pendiente");verdict.className=row.modal_correct===true?"postmortem-hit":row.modal_correct===false?"postmortem-miss":"postmortem-pending";return[(teamNames[game.away]||game.away)+" @ "+(teamNames[game.home]||game.home),row.model_version,row.point_in_time_sources_verified===true?"Pregame verificado":row.source_classification||"Sin clasificación",(teamNames[pick]||pick)+(Number.isFinite(probability)?" · "+(probability*100).toFixed(1)+"%":""),(teamNames[actual]||actual),verdict];}).filter(Boolean);const section=make("section");section.className="postmortem-game-audit";section.append(make("h5","Resultado de cada pronóstico · jornada seleccionada"));if(rows.length)section.append(table(["Partido","Modelo","Evidencia","Pronóstico","Ganador real","Evaluación"],rows));else section.append(make("p","No hay pronósticos de ganador guardados para esta jornada."));return section;}
  function gamesView(data){const list=make("div");list.className="postmortem-games";
@@ -75,11 +103,11 @@
   if(!report){const option=make("option",target+" · Pendiente");option.value=target;select.append(option);}
   for(const day of [...dates].reverse()){const option=make("option",day.date);option.value=day.date;select.append(option);}select.value=target;
   select.addEventListener("change",()=>{selected=select.value;render();});root.append(select);
+  root.append(retrospectiveAuditView(index.retrospective_audit,index));
   if(!report){root.append(make("p","Todavía no está publicado el cierre de esta fecha. Se revisan las últimas siete jornadas dos veces al día."));return;}
   const state={complete:"Cierre completo",pending_results:"Esperando resultados finales",needs_review:"Hay fuentes que requieren revisión",no_forecasts:"No hubo pronósticos guardados"}[report.status]||report.status;
   const playerCount=report.player_props?.graded_players;
   root.append(make("p",state+" · "+report.graded_games+" partidos evaluados · "+report.market_forecasts_scored+" predicciones de mercado."+(Number.isInteger(playerCount)?" · "+playerCount+" jugadores evaluados":"")));
-  root.append(scorecardView(index));
   const detail=reports.get(report.date);
   if(!detail){void loadDay(report.date);root.append(make("p","Cargando partidos y pronósticos…"));}
   else if(detail.error)root.append(make("p","No se pudieron cargar los partidos. Recarga la página para volver a intentarlo."));

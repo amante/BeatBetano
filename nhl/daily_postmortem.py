@@ -378,9 +378,76 @@ def save(repo,core,sources,forecasts,now=None):
  write(public,report);write(repo/'nhl/learning/postmortems'/(day+'.json'),read(archive/'learning.json'))
  return {'date':day,'status':report['status'],'revision':revision,'graded_games':report['graded_games'],'source_errors':report['source_errors']}
 
+def retrospective_audit(reports):
+ official_games=forecast_games=graded_games=0
+ verified_scored=unverified_scored=0
+ gaps=[];verified_by_game=defaultdict(dict)
+ for report in reports:
+  date=report.get('date')
+  games=report.get('games',[])
+  official_games+=len(games)
+  forecast_games+=sum(g.get('prediction_available') is True for g in games)
+  graded_games+=sum(g.get('prediction_available') is True and isinstance(g.get('outcomes'),dict) for g in games)
+  errors=report.get('source_errors') or {}
+  error_summary='; '.join(str(v) for v in errors.values())[:240]
+  for game in games:
+   predicted=game.get('prediction_available') is True
+   graded=isinstance(game.get('outcomes'),dict)
+   if not predicted:
+    gaps.append({'date':date,'game_id':str(game.get('game_id')),'matchup':str(game.get('away'))+' @ '+str(game.get('home')),
+     'status':'no_frozen_pregame_forecast','reason':'No se encontró un pronóstico pregame congelado para el partido.'})
+   elif not graded:
+    gaps.append({'date':date,'game_id':str(game.get('game_id')),'matchup':str(game.get('away'))+' @ '+str(game.get('home')),
+     'status':'official_result_unavailable','reason':error_summary or 'El partido tiene pronóstico, pero no hay resultado oficial calificado en el post mortem.'})
+  for row in report.get('market_scores',[]):
+   if row.get('market')!='ml':continue
+   verified=row.get('point_in_time_sources_verified') is True
+   if verified:
+    verified_scored+=1
+    verified_by_game[str(row.get('game_id'))][str(row.get('model_version'))]=row
+   else:unverified_scored+=1
+ models=sorted({model for by_model in verified_by_game.values() for model in by_model})
+ paired=[]
+ for i,model_a in enumerate(models):
+  for model_b in models[i+1:]:
+   shared=sorted(gid for gid,by_model in verified_by_game.items() if model_a in by_model and model_b in by_model)
+   if not shared:continue
+   rows_a=[verified_by_game[gid][model_a] for gid in shared]
+   rows_b=[verified_by_game[gid][model_b] for gid in shared]
+   if any(a.get('actual')!=b.get('actual') for a,b in zip(rows_a,rows_b)):
+    raise ValueError('Paired NHL forecasts have conflicting official outcomes')
+   n=len(shared)
+   acc_a=sum(r.get('modal_correct') is True for r in rows_a)/n
+   acc_b=sum(r.get('modal_correct') is True for r in rows_b)/n
+   brier_a=sum(float(r['brier']) for r in rows_a)/n
+   brier_b=sum(float(r['brier']) for r in rows_b)/n
+   log_a=sum(float(r['log_loss']) for r in rows_a)/n
+   log_b=sum(float(r['log_loss']) for r in rows_b)/n
+   paired.append({'model_a':model_a,'model_b':model_b,'n':n,
+    'model_a_accuracy':round(acc_a,6),'model_b_accuracy':round(acc_b,6),
+    'model_a_brier':round(brier_a,6),'model_b_brier':round(brier_b,6),
+    'delta_brier_a_minus_b':round(brier_a-brier_b,6),
+    'model_a_log_loss':round(log_a,6),'model_b_log_loss':round(log_b,6),
+    'delta_log_loss_a_minus_b':round(log_a-log_b,6),
+    'common_game_ids':shared})
+ return {'kind':'nhl_retrospective_audit_v1',
+  'selection_policy':'Un único pronóstico congelado por partido/modelo/mercado: primera emisión válida antes del inicio; resultados NHL oficiales.',
+  'paired_policy':'Solo ganador (ML), fuentes pregame verificadas y mismos game_id con resultado oficial; no se imputan modelos ni se promedian escenarios.',
+  'coverage':{'official_games':official_games,'forecast_games':forecast_games,
+   'graded_forecast_games':graded_games,'unpredicted_official_games':official_games-forecast_games,
+   'ungraded_forecast_games':forecast_games-graded_games,
+   'verified_scored_ml_predictions':verified_scored,'unverified_scored_ml_predictions':unverified_scored},
+  'paired_ml_comparisons':paired,'gaps':gaps,
+  'automatic_parameter_updates':False,
+  'limitations':['Acierto direccional no sustituye Brier ni log loss.','Una muestra pequeña o sin partidos coincidentes no permite concluir superioridad.','Las salidas no verificadas se excluyen de la comparación pareada.']}
+
+
 def update_index(repo):
  repo=Path(repo);reports=[read(p) for p in sorted((repo/'frontend/data/nhl-postmortems').glob('*.json'))]
- summary={'kind':'nhl_postmortem_index','automatic_parameter_updates':False,'days':[{**{k:r[k] for k in ('date','status','complete','official_games','forecast_games','graded_games','market_forecasts_scored','metrics','revision_sha256','generated_at_utc')},'player_props':{k:r.get('player_props',{}).get(k) for k in ('status','forecast_games','graded_games','forecast_players','graded_players','metrics')}} for r in reports]}
+ summary={'kind':'nhl_postmortem_index','automatic_parameter_updates':False,
+  'retrospective_audit':retrospective_audit(reports),
+  'days':[{**{k:r.get(k) for k in ('date','status','complete','official_games','forecast_games','graded_games','market_forecasts_scored','metrics','revision_sha256','generated_at_utc')},
+   'player_props':{k:r.get('player_props',{}).get(k) for k in ('status','forecast_games','graded_games','forecast_players','graded_players','metrics')}} for r in reports]}
  write(repo/'frontend/data/nhl-postmortem-latest.json',summary)
  return summary
 
