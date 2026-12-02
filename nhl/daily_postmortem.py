@@ -79,12 +79,13 @@ def original_forecasts(repo,day):
    source_url=next((team_stats.get(side,{}).get('source_url') for side in ('home','away') if team_stats.get(side,{}).get('source_url')), 'https://api-web.nhle.com/v1/')
    model=forecast.get('model_version') or snapshot.get('source_revision') or 'unknown'
    verified=snapshot.get('verified_point_in_time_source') is True
+   market_evidence=archived_market_evidence(model_output,event_id,str(home),str(away),start,issued)
    record={'game_id':event_id,'home':str(home),'away':str(away),'start_utc':start,
     'prediction_as_of_utc':issued,'source_asof_utc':source_asof,'source_url':source_url,
     'model_version':model,'market':'ml','probabilities':probabilities,
     'odds_used_in_model':False,'official':False,'point_in_time_sources_verified':verified,
     'forecast_source_classification':forecast.get('source_classification') or 'archived_model_output',
-    'source_archive_content_sha256':content_sha,'source_output_sha256':output_sha}
+    'source_archive_content_sha256':content_sha,'source_output_sha256':output_sha,'market_evidence':market_evidence}
    envelope={'record':record,'sha256':digest({'archive_content_sha256':content_sha,'source_output_sha256':output_sha,'event_id':event_id}),
     'frozen':True,'source_kind':'forecast_archive','archive_content_sha256':content_sha,
     'source_output_sha256':output_sha,'point_in_time_sources_verified':verified}
@@ -97,6 +98,68 @@ def original_forecasts(repo,day):
    selected[key]=envelope;paths[key]=path
  count=len(legacy)+len(archived)
  return selected,paths,count
+
+
+def archived_market_evidence(model_output,event_id,home,away,start,issued):
+ evidence=model_output.get('rotowire_pregame_evidence') if isinstance(model_output,dict) else None
+ base={'provider':'RotoWire','favorite_team':None,'quoted_team':None,'american_odds':None,
+       'captured_at_utc':None,'source_url':None,'status':'not_captured'}
+ if not isinstance(evidence,dict):return base
+ base['source_url']=(evidence.get('source') or {}).get('url')
+ base['captured_at_utc']=(evidence.get('source') or {}).get('captured_at_utc')
+ if str(evidence.get('game_id') or '')!=str(event_id):return {**base,'status':'event_id_mismatch'}
+ if (evidence.get('home'),evidence.get('away'))!=(home,away):return {**base,'status':'team_identity_mismatch'}
+ try:
+  if parse_utc(evidence.get('start_utc'))!=parse_utc(start):return {**base,'status':'start_time_mismatch'}
+  captured=parse_utc(base['captured_at_utc'])
+  if captured>=parse_utc(start):return {**base,'status':'not_pregame'}
+  if captured>parse_utc(issued):return {**base,'status':'captured_after_forecast'}
+ except (TypeError,ValueError):
+  return {**base,'status':'invalid_or_missing_timestamp'}
+ observation=evidence.get('market_observation') or {}
+ moneyline=observation.get('moneyline') if isinstance(observation,dict) else None
+ if not isinstance(moneyline,dict):return {**base,'status':'moneyline_missing'}
+ team=str(moneyline.get('team') or '').upper()
+ odds=str(moneyline.get('american_odds') or '').strip()
+ if team not in {str(home).upper(),str(away).upper()} or not odds:
+  return {**base,'status':'moneyline_incomplete','quoted_team':team or None,'american_odds':odds or None}
+ try:
+  price=int(odds)
+ except ValueError:
+  return {**base,'status':'invalid_american_odds','quoted_team':team,'american_odds':odds}
+ if price>=0:return {**base,'status':'one_sided_price_cannot_identify_favorite','quoted_team':team,'american_odds':price}
+ return {**base,'favorite_team':team,'quoted_team':team,'american_odds':price,'status':'favorite_direction_available'}
+
+
+def market_favorite_benchmark(rows):
+ eligible=[];counts=defaultdict(int)
+ for row in rows:
+  if row.get('market')!='ml':continue
+  evidence=row.get('market_evidence') or {}
+  counts[str(evidence.get('status') or 'not_captured')]+=1
+  if evidence.get('status')!='favorite_direction_available':continue
+  favorite=evidence['favorite_team']
+  actual_team=row['home'] if row.get('actual')=='home' else row['away']
+  model_team=row['home'] if row.get('modal_class')=='home' else row['away']
+  eligible.append({'game_id':row['game_id'],'model_version':row['model_version'],
+   'favorite_team':favorite,'quoted_team':evidence.get('quoted_team'),
+   'american_odds':evidence.get('american_odds'),'captured_at_utc':evidence.get('captured_at_utc'),
+   'prediction_as_of_utc':row.get('prediction_as_of_utc'),
+   'model_pick':model_team,'actual_winner':actual_team,
+   'market_favorite_correct':favorite==actual_team,'model_favorite_agrees':favorite==model_team,
+   'model_correct':model_team==actual_team})
+ disagreement=[item for item in eligible if not item['model_favorite_agrees']]
+ n=len(eligible)
+ return {'provider':'RotoWire','scope':'favorite_direction_only',
+  'status':'available' if n else 'no_comparable_market_favorites',
+  'scored_games':n,'favorite_correct':sum(item['market_favorite_correct'] for item in eligible),
+  'favorite_accuracy':round(sum(item['market_favorite_correct'] for item in eligible)/n,6) if n else None,
+  'model_agreement_games':n-len(disagreement),'model_disagreement_games':len(disagreement),
+  'model_correct_on_disagreements':sum(item['model_correct'] for item in disagreement),
+  'market_favorite_correct_on_disagreements':sum(item['market_favorite_correct'] for item in disagreement),
+  'evidence_status_counts':dict(sorted(counts.items())),'games':eligible,
+  'probability_metrics':None,
+  'limitation':'RotoWire lineup capture provides a single quoted moneyline side, not a complete two-way market. No market probability, no-vig estimate, Brier score, or log loss is inferred.'}
 
 
 def official_player_boxscore(payload, game_id, scoreboard):
@@ -461,12 +524,14 @@ def analyze(repo,day,get=fetch_json,now=None,get_report=None):
    'brier':brier([probabilities[c] for c in CATEGORIES[market]],target,CATEGORIES[market]),'log_loss':-math.log(max(1e-12,probabilities[target])),
    'prediction_as_of_utc':r['prediction_as_of_utc'],'source_path':paths[key],'forecast_sha256':envelope['sha256'],
    'source_classification':source_classification,'point_in_time_sources_verified':source_verified,
-   'source_archive_content_sha256':envelope.get('archive_content_sha256'),'source_output_sha256':envelope.get('source_output_sha256')}
+   'source_archive_content_sha256':envelope.get('archive_content_sha256'),'source_output_sha256':envelope.get('source_output_sha256'),
+   'market_evidence':r.get('market_evidence') or {'provider':'RotoWire','status':'not_captured','favorite_team':None,'quoted_team':None,'american_odds':None,'captured_at_utc':None,'source_url':None}}
   rows.append(row);grouped[(model,market,source_classification,source_verified)].append(row)
  metrics=[{'model_version':model,'market':market,'source_classification':source_classification,'point_in_time_sources_verified':source_verified,
    'n':len(v),'modal_correct':sum(r['modal_correct'] for r in v),'brier':round(sum(r['brier'] for r in v)/len(v),6),
    'log_loss':round(sum(r['log_loss'] for r in v)/len(v),6)}
    for (model,market,source_classification,source_verified),v in sorted(grouped.items())]
+ market_benchmark=market_favorite_benchmark(rows)
  player_props=player_props_postmortem(player_forecasts,player_boxscores,player_errors)
  games=[{'game_id':gid,'home':g['homeTeam']['abbrev'],'away':g['awayTeam']['abbrev'],'start_utc':g['startTimeUTC'],'state':g['gameState'],
   'home_score':g['homeTeam'].get('score') if g['gameState'] in ('OFF','FINAL') else None,'away_score':g['awayTeam'].get('score') if g['gameState'] in ('OFF','FINAL') else None,
@@ -485,6 +550,7 @@ def analyze(repo,day,get=fetch_json,now=None,get_report=None):
   'source_forecast_files':total,'unique_forecast_issuances':len(chosen),'unverified_forecast_count':unverified_count,'source_warnings':source_warnings,
   'selection_policy':'earliest valid pregame issuance per game/model/market',
   'pending_game_ids':pending,'source_errors':errors,'gamecenter_report_errors':report_errors,'games':games,'market_scores':rows,'metrics':metrics,'paired_ml_comparison':paired,
+  'market_benchmark':market_benchmark,
   'source_hashes':{url:digest(payload) for url,payload in sorted(sources.items())},'official_report_capture':{'data_class':'POSTGAME_EVIDENCE_NOT_PREGAME_FEATURES','games_attempted':len(report_games) if get_report is not None else 0,'reports_expected_per_game':len(GAMECENTER_REPORT_CODES),'reports_captured':sum(item.get('status')=='captured' for game in report_evidence.values() for item in game.values()),'games_with_complete_reports':sum(sum(item.get('status')=='captured' for slug,item in game.items() if slug!='shift_chart')==len(GAMECENTER_REPORT_CODES) for game in report_evidence.values()),'state':'complete' if get_report is not None and not report_errors else 'partial' if get_report is not None else 'not_requested','shift_chart_note':'Player shift rows are retained in the away and home Time On Ice reports.'},'automatic_promotion':False,'parameters_changed':False,
   'learning_state':'observations_only_pending_independent_validation','limitations':['Markets from the same game are correlated.','No parameter changes or promotion from daily results.','Archive hashes verify stored forecast content; they do not independently validate captured pregame input provenance.','Descriptive scores from unverified archived forecasts are excluded from certification and paired comparison.']}
  return core,sources,[{'source_path':paths[k],'envelope':v} for k,v in sorted(chosen.items())]
