@@ -308,8 +308,10 @@ def analyze(repo,day,get=fetch_json,now=None):
    pending.append(gid);continue
   if gid not in expected and gid not in player_forecasts:continue
   url=BASE+'gamecenter/'+gid+'/play-by-play'
+  fallback_eligible=False
   try:
    if parse_utc(game['startTimeUTC'])>=now:raise ValueError('Final reported before game start')
+   fallback_eligible=True
    value=checked_label(capture(url),game)
    if value is None:pending.append(gid)
    else:
@@ -321,7 +323,7 @@ def analyze(repo,day,get=fetch_json,now=None):
   except Exception as exc:
    errors[url]=type(exc).__name__+': '+str(exc)[:160]
    # The NHL scoreboard is sufficient to grade ML even if chronological PBP labels fail.
-   fallback=scoreboard_ml_label(game)
+   fallback=scoreboard_ml_label(game) if fallback_eligible else None
    if fallback:
     labels[gid]=fallback
     if gid in player_forecasts:
