@@ -33,15 +33,17 @@ def labels(game):
         if type(h) is not int or type(a) is not int or h<0 or a<0:
             raise ValueError(f"Goal ordinal {idx}: invalid official score snapshot")
         snapshots.append((h+a,idx))
-    if all(key is not None for key in snapshots):
-        ordered=sorted(zip(indexed,snapshots),key=lambda item:item[1])
-        ordered=[pair[0] for pair in ordered]
+    def chronology(item):
+        idx,event=item
+        if event.get("period") is None:raise ValueError(f"Goal ordinal {idx}: official period is missing")
+        if event.get("time_in_period") is None:raise ValueError(f"Goal ordinal {idx}: official clock is missing")
+        # Gamecenter clocks count down within each period; higher clock values occurred first.
+        return (int(event["period"]),-seconds(event["time_in_period"]),idx)
+    if all(event.get("time_in_period") is not None for _,event in indexed):
+        ordered=sorted(indexed,key=chronology)
+    elif all(key is not None for key in snapshots):
+        ordered=[pair[0] for pair in sorted(zip(indexed,snapshots),key=lambda item:item[1])]
     else:
-        def chronology(item):
-            idx,event=item
-            if event.get("period") is None:raise ValueError(f"Goal ordinal {idx}: official period is missing")
-            if event.get("time_in_period") is None:raise ValueError(f"Goal ordinal {idx}: official clock is missing")
-            return (int(event["period"]),seconds(event["time_in_period"]),idx)
         ordered=sorted(indexed,key=chronology)
     seen=set();h=a=0;reg_h=reg_a=0
     h3=a3=False;first=None;first_event=None
@@ -57,6 +59,10 @@ def labels(game):
             shootout_goals+=1
             continue
         if kind not in ("REG","OT"):raise ValueError("Unrecognized period type")
+        observed_home=event.get("home_score");observed_away=event.get("away_score")
+        # Exclude a Gamecenter goal row whose official score snapshot did not change.
+        if observed_home is not None and observed_away is not None and int(observed_home)==h and int(observed_away)==a:
+            continue
         owner=event.get("owner_team_id")
         # Team IDs are in official boxscore, never infer from scoreboard delta.
         htid=(game.get("boxscore",{}).get("home_team") or {}).get("id")
