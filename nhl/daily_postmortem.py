@@ -1,5 +1,5 @@
 """Dated, repeatable NHL final-outcome audit. Never trains or promotes models."""
-import argparse,gzip,hashlib,json,math,urllib.request
+import argparse,gzip,hashlib,html,json,math,re,urllib.request
 from collections import defaultdict
 from datetime import datetime,timedelta,timezone
 from pathlib import Path
@@ -294,18 +294,45 @@ def gamecenter_report_url(game_id,code):
  season_start=int(gid[:4]);season=f'{season_start}{season_start+1}'
  return f'https://www.nhl.com/scores/htmlreports/{season}/{code}{gid[4:]}.HTM'
 
-def official_game_stats(payload,game_id):
+def report_plain_text(report_html):
+ return re.sub(r'\\s+',' ',html.unescape(re.sub(r'<[^>]*>',' ',report_html or ''))).strip()
+
+def official_game_stats(payload,game_id,game,game_summary,faceoff_summary):
  if str(payload.get('id'))!=str(game_id):raise ValueError('Boxscore game ID mismatch')
- rows=payload.get('teamGameStats')
- if not isinstance(rows,list):raise ValueError('Official team game stats missing')
- aliases={'sog':'shots_on_goal','shotsOnGoal':'shots_on_goal','faceoffWinningPctg':'faceoff_pct',
-  'powerPlay':'power_play','pim':'penalty_minutes','hits':'hits','blockedShots':'blocked_shots',
-  'giveaways':'giveaways','takeaways':'takeaways'}
+ player_stats=payload.get('playerByGameStats') or {}
  result={}
- for row in rows:
-  if not isinstance(row,dict):continue
-  key=aliases.get(row.get('category'))
-  if key:result[key]={'away':row.get('awayValue'),'home':row.get('homeValue')}
+ fields={'hits':'hits','blockedShots':'blocked_shots','giveaways':'giveaways','takeaways':'takeaways','pim':'penalty_minutes'}
+ for side in ('away','home'):
+  key=side+'Team';team_box=payload.get(key) or {};players=player_stats.get(key) or {}
+  result.setdefault('shots_on_goal',{})[side]=team_box.get('sog')
+  members=[player for group in ('forwards','defense','goalies') for player in players.get(group,[]) if isinstance(player,dict)]
+  for source,target in fields.items():
+   values=[player.get(source) for player in members if isinstance(player.get(source),(int,float))]
+   result.setdefault(target,{})[side]=sum(values) if values else None
+ summary_text=report_plain_text(game_summary)
+ pp_match=re.search(r'Power Plays \\(Goals-Opp\\./PPTime\\)(.*?)(?=BY PERIOD)',summary_text,re.I)
+ pp_values=re.findall(r'(\\d+)\\s*-\\s*(\\d+)\\s*/\\s*\\d{2}:\\d{2}',pp_match.group(1)) if pp_match else []
+ for index,side in enumerate(('away','home')):
+  if index<len(pp_values):
+   goals,opportunities=map(int,pp_values[index])
+   result.setdefault('power_play',{})[side]=f'{100*goals/opportunities:.0f}% ({goals}/{opportunities})' if opportunities else f'— (0/0)'
+  else:result.setdefault('power_play',{})[side]=None
+ faceoff_text=report_plain_text(faceoff_summary)
+ marker='TEAM SUMMARY / BREAKDOWN'
+ section_start=faceoff_text.upper().find(marker)
+ faceoff_section=faceoff_text[section_start:] if section_start>=0 else ''
+ teams=[]
+ for side in ('away','home'):
+  team=game.get(side+'Team') or {};place=(team.get('placeName') or {}).get('default','');name=(team.get('commonName') or {}).get('default','')
+  teams.append((place+' '+name).strip().upper())
+ for index,side in enumerate(('away','home')):
+  start=faceoff_section.upper().find(teams[index])
+  end=faceoff_section.upper().find(teams[1-index],start+len(teams[index])) if start>=0 else -1
+  block=faceoff_section[start:end if end>start else None] if start>=0 else ''
+  totals=re.findall(r'\\bTOT\\s+(\\d+)\\s*-\\s*(\\d+)\\s*/\\s*\\d+%',block,re.I)
+  if totals:
+   wins,attempts=map(int,totals[-1]);result.setdefault('faceoff_pct',{})[side]=round(100*wins/attempts,1) if attempts else None
+  else:result.setdefault('faceoff_pct',{})[side]=None
  return result
 
 def fetch_gamecenter_report(url):
@@ -384,7 +411,7 @@ def analyze(repo,day,get=fetch_json,now=None,get_report=None):
   box_url=BASE+'gamecenter/'+gid+'/boxscore'
   try:
    payload=capture(box_url);boxscore_payloads[gid]=payload
-   boxscore_stats[gid]=official_game_stats(payload,gid)
+   boxscore_stats[gid]=official_game_stats(payload,gid,score_games[gid],sources.get(report_evidence.get(gid,{}).get('game_summary',{}).get('url')),sources.get(report_evidence.get(gid,{}).get('faceoff_summary',{}).get('url')))
   except Exception as stats_exc:
    report_errors.setdefault(gid,{})['official_game_stats']=type(stats_exc).__name__+': '+str(stats_exc)[:160]
  for gid,game in sorted(score_games.items()):
