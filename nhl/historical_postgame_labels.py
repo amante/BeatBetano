@@ -38,7 +38,7 @@ def labels(game):
         if event.get("period") is None:raise ValueError(f"Goal ordinal {idx}: official period is missing")
         if event.get("time_in_period") is None:raise ValueError(f"Goal ordinal {idx}: official clock is missing")
         # Gamecenter clocks count down within each period; higher clock values occurred first.
-        return (int(event["period"]),-seconds(event["time_in_period"]),idx)
+        return (int(event["period"]),seconds(event["time_in_period"]),idx)
     if all(event.get("time_in_period") is not None for _,event in indexed):
         ordered=sorted(indexed,key=chronology)
     elif all(key is not None for key in snapshots):
