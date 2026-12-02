@@ -12,9 +12,14 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from nhl.historical_target_walkforward import (
-    TEST_START, TUNE_END, TUNE_START, read_labels, timeline,
-)
+try:
+    from nhl.historical_target_walkforward import (
+        TEST_START, TUNE_END, TUNE_START, read_labels, timeline,
+    )
+except ModuleNotFoundError:
+    from historical_target_walkforward import (
+        TEST_START, TUNE_END, TUNE_START, read_labels, timeline,
+    )
 
 
 def _offset_minutes(value):
