@@ -38,7 +38,7 @@ jobs:
           from pathlib import Path
           manifest = json.loads(Path(".historical/full_archive/manifest.json").read_text())
           print(json.dumps(manifest, indent=2))
-          if manifest.get("missing_games") != 0 or manifest.get("invalid_files") != 0:
+          if manifest.get("missing_games") != 0 or manifest.get("invalid_files"):
               raise SystemExit("Historical archive is incomplete or contains invalid files")
           if manifest.get("consolidated_games", 0) < 2500:
               raise SystemExit("Historical archive coverage is below the expected season range")
