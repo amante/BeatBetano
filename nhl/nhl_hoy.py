@@ -14,6 +14,7 @@ from team_units import game_units
 from official_team_stats import collect
 from goalie_daily import matchup as goalie_matchup
 from line_pair_pregame import attach_game_history, markdown_for_slate
+from rotowire_forecast_bridge import by_event, capture_for_score, summary as rotowire_summary
 API="https://api-web.nhle.com/v1"
 
 def moment(value):
@@ -21,7 +22,7 @@ def moment(value):
     if d.tzinfo is None:raise ValueError("Timezone required")
     return d.astimezone(timezone.utc)
 
-def slate(score,standings,as_of,game_date,unit_evidence=None,goalie_evidence=None,line_pair_report=None):
+def slate(score,standings,as_of,game_date,unit_evidence=None,goalie_evidence=None,line_pair_report=None,rotowire_evidence=None):
     now=moment(as_of)
     if not isinstance(score.get("games"),list) or not isinstance(standings.get("standings"),list):
         raise ValueError("Official NHL score/standings required")
@@ -63,6 +64,7 @@ def slate(score,standings,as_of,game_date,unit_evidence=None,goalie_evidence=Non
             units=game_units(evidence["home"],evidence["away"],as_of,g["startTimeUTC"],home,away)
         goalie=goalie_matchup((goalie_evidence or {}).get("games",{}).get(eid),home,away,as_of,g["startTimeUTC"])
         line_pair_history=attach_game_history(line_pair_report,day,home,away,now,p)
+        rotowire=(rotowire_evidence or {}).get(eid)
         baseline_p=p
         adjustment=line_pair_history.get("probability_adjustment",{})
         if adjustment.get("applied"):
@@ -71,8 +73,11 @@ def slate(score,standings,as_of,game_date,unit_evidence=None,goalie_evidence=Non
                        if adjustment.get("applied") else "nhl-prior-day-standings")
         assumptions=[
             "Baseline NHL estimate uses prior-day standings only; it is exploratory and not calibrated.",
-            "No current projected player lineup is joined to the historical 5v5 unit evidence.",
+            "RotoWire names/statuses are source observations; they do not independently confirm a lineup or goalie.",
+            "RotoWire player observations do not change the win probability in this revision.",
         ]
+        if rotowire:
+            assumptions.append(rotowire_summary(rotowire))
         if adjustment.get("applied"):
             assumptions.append(
                 f"Experimental only: displayed probability blends 75% standings baseline ({baseline_p:.1%}) "
@@ -83,6 +88,7 @@ def slate(score,standings,as_of,game_date,unit_evidence=None,goalie_evidence=Non
             "model_version":model_version,"assumptions":assumptions,
             "baseline_statistical_p_home":baseline_p,
             "line_pair_probability_effect":adjustment,
+            "rotowire_pregame_evidence":rotowire,
             "goalie_daily_evidence":goalie,
             "line_pair_history_evidence":line_pair_history,
             "unit_strength_evidence":units,
@@ -120,7 +126,6 @@ def main():
     p.add_argument("--line-pair-history",help="Optional NHL shift backfill report for descriptive prior 5v5 context")
     p.add_argument('--forecast-archive',help='Persistent per-event forecast revision directory')
     a=p.parse_args();day=date.fromisoformat(a.date)
-    as_of=datetime.now(timezone.utc).isoformat()
     result=[]
     for suffix in ("/score/"+a.date,"/standings/"+(day-timedelta(days=1)).isoformat()):
         response=requests.get(API+suffix,timeout=35);response.raise_for_status()
@@ -128,7 +133,10 @@ def main():
     unit_data=json.loads(Path(a.units).read_text()) if a.units else None
     goalie_data=json.loads(Path(a.goalies).read_text()) if a.goalies else None
     line_pair_data=json.loads(Path(a.line_pair_history).read_text()) if a.line_pair_history else None
-    report=slate(result[0],result[1],as_of,a.date,unit_data,goalie_data,line_pair_data)
+    rotowire_data=capture_for_score(result[0])
+    as_of=rotowire_data.get("reconciled_at_utc") or datetime.now(timezone.utc).isoformat()
+    report=slate(result[0],result[1],as_of,a.date,unit_data,goalie_data,line_pair_data,
+                 by_event(rotowire_data))
     dest=Path(a.output);dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(json.dumps(report,indent=2))
     line_pair_summary=markdown_for_slate(report)
