@@ -240,9 +240,19 @@ def build(report, schedule, pregame, lineups, schedule_context, team_form,
                          _source("https://api-web.nhle.com/v1/club-schedule-season/", (game_context or {}).get("as_of_utc")),
                          used=rest_effect.get("status") == "applied",
                          use_note="El descanso modifica Ganador solo cuando esta ejecución muestra el ajuste aplicado.",
-                         gap="Secuencia de viaje, partido de ruta y retorno a casa no están capturados; solo se muestra descanso/B2B/cambio de sede disponible."))
-        rows.append(_row("Tramo de gira y retorno a casa", "travel_leg", "missing", None,
-                         gap="No se reconstruyó la secuencia de sedes de la gira de cada equipo."))
+                         gap="El descanso/B2B se muestra con el calendario oficial; no se infiere distancia ni efecto de huso horario."))
+        trip_fields=("trip_sequence_status", "previous_consecutive_road_games", "road_trip_game_number",
+                     "previous_consecutive_home_games", "home_stand_game_number",
+                     "returning_home_after_road_trip", "observed_road_venues")
+        trip_known=sum(v.get("trip_sequence_status")=="observed_complete" for v in team_context_values.values())
+        trip_status="captured" if trip_known==2 else "partial" if trip_known or game_context else "missing"
+        rows.append(_row("Secuencia de gira y retorno a casa", "travel_leg", trip_status,
+                         {"teams": {t: {k: v.get(k) for k in trip_fields} for t, v in team_context_values.items()},
+                          "affects_prediction": False},
+                         _source("https://api-web.nhle.com/v1/club-schedule-season/", (game_context or {}).get("as_of_utc")),
+                         used=False,
+                         use_note="Evidencia de calendario; aún no modifica el pronóstico.",
+                         gap=None if trip_known==2 else "No se puede confirmar la secuencia completa: falta historial final reciente o el tramo comienza antes de la temporada disponible."))
         rows.append(_row("Árbitros", "officials", "missing", None,
                          gap="No hay árbitros pregame capturados en este registro."))
         rows.append(_row("Rivalidad / división", "rivalry", "missing", None,
