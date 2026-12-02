@@ -323,7 +323,7 @@ def analyze(repo,day,get=fetch_json,now=None):
   except Exception as exc:
    errors[url]=type(exc).__name__+': '+str(exc)[:160]
    # The NHL scoreboard is sufficient to grade ML even if chronological PBP labels fail.
-   fallback=scoreboard_ml_label(game) if fallback_eligible else None
+   fallback=scoreboard_ml_label(game) if fallback_eligible and not isinstance(exc,ValueError) else None
    if fallback:
     labels[gid]=fallback
     if gid in player_forecasts:
