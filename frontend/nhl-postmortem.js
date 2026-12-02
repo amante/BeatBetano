@@ -39,14 +39,60 @@
   note.className="postmortem-retro-note";section.append(note);
   section.append(scorecardView(index));return section;
  }
- function scorecardView(data){const groups=new Map();for(const day of data.days||[])for(const row of day.metrics||[]){if(row.market!=="ml")continue;const verified=row.point_in_time_sources_verified===true;const source=row.source_classification||"unknown";const key=[row.model_version,source,verified].join("|");const value=groups.get(key)||{model:row.model_version,source,verified,n:0,hits:0,brier:0,logLoss:0};value.n+=row.n||0;value.hits+=row.modal_correct||0;value.brier+=(row.brier||0)*(row.n||0);value.logLoss+=(row.log_loss||0)*(row.n||0);groups.set(key,value);}const section=make("section");section.className="postmortem-scorecard";section.append(make("h5","Aciertos y fallos · ganador NHL"));section.append(make("p","Acumulado de todas las jornadas archivadas. Las fuentes verificadas y las salidas sin verificación se muestran por separado."));const rows=[...groups.values()].sort((a,b)=>Number(b.verified)-Number(a.verified)||b.n-a.n||a.model.localeCompare(b.model)).map(row=>[row.model,row.verified?"Pregame verificado":"Sin verificación · "+row.source,row.n,row.hits,row.n-row.hits,(100*row.hits/row.n).toFixed(1)+"%",(row.brier/row.n).toFixed(4),(row.logLoss/row.n).toFixed(4)]);if(rows.length)section.append(table(["Modelo","Evidencia","Juegos","Aciertos","Fallos","Acierto","Brier","Log loss"],rows));else section.append(make("p","Aún no hay pronósticos de ganador evaluados."));return section;}
- function gameAuditTable(data){const games=new Map((data.games||[]).map(game=>[String(game.game_id),game]));const rows=(data.market_scores||[]).filter(row=>row.market==="ml").sort((a,b)=>String(a.game_id).localeCompare(String(b.game_id))||a.model_version.localeCompare(b.model_version)).map(row=>{const game=games.get(String(row.game_id));if(!game)return null;const pick=row.modal_class==="home"?game.home:game.away;const actual=row.actual==="home"?game.home:row.actual==="away"?game.away:"Pendiente";const probability=row.probabilities?.[row.modal_class];const verdict=make("strong",row.modal_correct===true?"✓ Acierto":row.modal_correct===false?"✕ Fallo":"◷ Pendiente");verdict.className=row.modal_correct===true?"postmortem-hit":row.modal_correct===false?"postmortem-miss":"postmortem-pending";return[(teamNames[game.away]||game.away)+" @ "+(teamNames[game.home]||game.home),row.model_version,row.point_in_time_sources_verified===true?"Pregame verificado":row.source_classification||"Sin clasificación",(teamNames[pick]||pick)+(Number.isFinite(probability)?" · "+(probability*100).toFixed(1)+"%":""),(teamNames[actual]||actual),verdict];}).filter(Boolean);const section=make("section");section.className="postmortem-game-audit";section.append(make("h5","Resultado de cada pronóstico · jornada seleccionada"));if(rows.length)section.append(table(["Partido","Modelo","Evidencia","Pronóstico","Ganador real","Evaluación"],rows));else section.append(make("p","No hay pronósticos de ganador guardados para esta jornada."));return section;}
+ function scorecardView(data){
+  const latest=(data.days||[]).map(day=>day.date).filter(Boolean).sort().at(-1)||new Date().toISOString().slice(0,10);
+  const year=Number(latest.slice(0,4)),month=Number(latest.slice(5,7)),seasonStart=month>=7?year:year-1;
+  const seasonDays=(data.days||[]).filter(day=>day.date>=seasonStart+"-07-01"&&day.date<(seasonStart+1)+"-07-01");
+  const groups=new Map();
+  for(const day of seasonDays)for(const row of day.metrics||[]){
+   if(row.market!=="ml")continue;
+   const verified=row.point_in_time_sources_verified===true,source=row.source_classification||"unknown",key=[row.model_version,source,verified].join("|");
+   const value=groups.get(key)||{model:row.model_version,source,verified,n:0,hits:0,brier:0,logLoss:0};
+   value.n+=row.n||0;value.hits+=row.modal_correct||0;value.brier+=(row.brier||0)*(row.n||0);value.logLoss+=(row.log_loss||0)*(row.n||0);groups.set(key,value);
+  }
+  const section=make("section");section.className="postmortem-scorecard";
+  section.append(make("h5","Resultados globales NHL · temporada "+seasonStart+"–"+(seasonStart+1)));
+  section.append(make("p","Aciertos, fallos y métricas de todas las jornadas archivadas de esta temporada. Las predicciones verificadas y las salidas sin verificación se muestran por separado."));
+  const rows=[...groups.values()].sort((a,b)=>Number(b.verified)-Number(a.verified)||b.n-a.n||a.model.localeCompare(b.model)).map(row=>[row.model,row.verified?"Pregame verificado":"Sin verificación · "+row.source,row.n,row.hits,row.n-row.hits,(100*row.hits/row.n).toFixed(1)+"%",(row.brier/row.n).toFixed(4),(row.logLoss/row.n).toFixed(4)]);
+  if(rows.length)section.append(table(["Modelo","Evidencia","Juegos","Aciertos","Fallos","Acierto","Brier","Log loss"],rows));
+  else section.append(make("p","Aún no hay pronósticos de ganador evaluados esta temporada."));
+  return section;
+ }
+ function gameAuditTable(data){const games=new Map((data.games||[]).map(game=>[String(game.game_id),game]));const rows=(data.market_scores||[]).filter(row=>row.market==="ml").sort((a,b)=>String(a.game_id).localeCompare(String(b.game_id))||a.model_version.localeCompare(b.model_version)).map(row=>{const game=games.get(String(row.game_id));if(!game)return null;const pick=row.modal_class==="home"?game.home:game.away;const actual=row.actual==="home"?game.home:row.actual==="away"?game.away:"Pendiente";const probability=row.probabilities?.[row.modal_class];const verdict=make("strong",row.modal_correct===true?"✓ Acierto":row.modal_correct===false?"✕ Fallo":"◷ Pendiente");verdict.className=row.modal_correct===true?"postmortem-hit":row.modal_correct===false?"postmortem-miss":"postmortem-pending";return[(teamNames[game.away]||game.away)+" @ "+(teamNames[game.home]||game.home),row.model_version,row.point_in_time_sources_verified===true?"Pregame verificado":row.source_classification||"Sin clasificación",(teamNames[pick]||pick)+(Number.isFinite(probability)?" · "+(probability*100).toFixed(1)+"%":""),(teamNames[actual]||actual),verdict];}).filter(Boolean);const section=make("section");section.className="postmortem-game-audit";section.append(make("h5","Resultado de las predicciones del día · "+(data.date||"jornada seleccionada")));if(rows.length)section.append(table(["Partido","Modelo","Evidencia","Pronóstico","Ganador real","Evaluación"],rows));else section.append(make("p","No hay pronósticos de ganador guardados para esta jornada."));return section;}
+ function gamecenterView(game){
+  const reports=game.official_reports||{},entries=Object.entries(reports).filter(([key])=>key!=="shift_chart");
+  const captured=entries.filter(([,item])=>item?.status==="captured").length;
+  const detail=make("details");detail.className="postmortem-gamecenter";
+  detail.append(make("summary","Datos oficiales del partido · "+captured+"/"+entries.length+" reportes disponibles"));
+  detail.append(make("p","Gamecenter NHL · estadísticas posteriores al partido; sirven para análisis histórico, no como variables de esta predicción."));
+  const stats=game.official_stats||{},labels={shots_on_goal:"Tiros al arco",faceoff_pct:"Face-off %",power_play:"Power play",penalty_minutes:"Minutos de penalización",hits:"Golpes",blocked_shots:"Tiros bloqueados",giveaways:"Pérdidas de disco",takeaways:"Recuperaciones"};
+  const rows=Object.entries(labels).filter(([key])=>stats[key]).map(([key,label])=>{
+   const values=stats[key]||{};
+   const format=value=>typeof value==="number"&&key==="faceoff_pct"?value.toFixed(1)+"%":value===null||value===undefined||value===""?"—":String(value);
+   return[label,format(values.away),format(values.home)];
+  });
+  if(rows.length)detail.append(table(["Estadística",teamNames[game.away]||game.away,teamNames[game.home]||game.home],rows,"postmortem-gamecenter-stats"));
+  else detail.append(make("p","Las estadísticas de equipo todavía no están disponibles para este partido."));
+  const reportNames={game_summary:"Resumen del partido",event_summary:"Resumen de eventos",full_play_by_play:"Juego a juego",faceoff_comparison:"Comparación de face-offs",faceoff_summary:"Resumen de face-offs",time_on_ice_away:"Tiempo en hielo · visita",time_on_ice_home:"Tiempo en hielo · local",shot_report:"Reporte de tiros",roster_report:"Reporte de plantillas"};
+  const list=make("ul");list.className="postmortem-gamecenter-links";
+  for(const [key,item] of entries){
+   const li=make("li"),name=reportNames[key]||key;
+   if(item?.status==="captured"&&typeof item.url==="string"){
+    try{const url=new URL(item.url);if(url.protocol==="https:"&&url.hostname==="www.nhl.com"){const link=make("a",name);link.href=url.href;link.target="_blank";link.rel="noopener noreferrer";li.append(link);}else li.textContent=name+" · enlace no válido";}
+    catch{li.textContent=name+" · enlace no válido";}
+   }else li.textContent=name+" · no disponible";
+   list.append(li);
+  }
+  if(reports.shift_chart?.status==="covered_by_time_on_ice_reports"){const li=make("li","Turnos de jugadores · incluidos en los reportes de tiempo en hielo");list.append(li);}
+  detail.append(list);return detail;
+ }
  function gamesView(data){const list=make("div");list.className="postmortem-games";
   for(const game of data.games||[]){const card=make("article");card.className="postmortem-game";
    const final=game.state==="OFF"||game.state==="FINAL";
    const winner=game.outcomes?.ml_winner;
    const title=make("h5");title.append(team(game.away,final?game.away_score:null,final&&winner==="away"),make("span","—"),team(game.home,final?game.home_score:null,final&&winner==="home"));card.append(title);
    if(!final)card.append(make("p","Resultado pendiente"));
+   if(final&&game.official_reports)card.append(gamecenterView(game));
    const label=k=>k==="home"?(teamNames[game.home]||game.home):k==="away"?(teamNames[game.away]||game.away):k==="draw"?"Empate":k==="none"?"Ninguno":k==="yes"?"Sí":k==="no"?"No":k;
    const rows=(data.market_scores||[]).filter(r=>String(r.game_id)===String(game.game_id));
    const graded=rows.filter(r=>typeof r.modal_correct==="boolean"),hits=graded.filter(r=>r.modal_correct).length;
