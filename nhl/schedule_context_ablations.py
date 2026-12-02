@@ -118,7 +118,7 @@ def compute(rows):
         "b2b_burden":"away back-to-back minus home back-to-back; positive means more away burden",
         "away_trip_legs_after_first":"away team's consecutive road games beyond its first, clipped to 3",
         "home_return_after_road_trip":"home team returned after at least two completed road games",
-        "home_ice_residual":"constant home-ice log-odds term tested after the role-specific baseline"}
+        "home_ice_residual":"constant home-ice log-odds term tested after the role-specific baseline"},
       "odds_used":False,"official_model_rated":False,
       "promotion_authorized":False,
       "warning":"Exploratory chronological schedule-context ablation only; city distance, time-zone direction, flight duration, referee effects and player workload are not observed. It is not the official 14-module NHL challenger."}
