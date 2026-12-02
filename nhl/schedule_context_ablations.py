@@ -34,7 +34,7 @@ def context(rows):
             away_leg=away_prev_road+1 if away_prev_road else 1
             home_b2b=hr==0
             away_b2b=ar==0
-            out[g["game_id"]]={"rest":differential,
+            out[g["game_id"]]={"home_ice_residual":1,"rest":differential,
                 "division":int(DIV.get(h) is not None and DIV[h]==DIV.get(a)),
                 "rivalry":int(frozenset((h,a)) in RIVALS),
                 "b2b_burden":int(away_b2b)-int(home_b2b),
@@ -62,6 +62,7 @@ def adjust(p,ctx,coefficients):
     if len(coefficients)>3:x+=coefficients[3]*ctx.get("b2b_burden",0)
     if len(coefficients)>4:x+=coefficients[4]*ctx.get("away_trip_legs_after_first",0)
     if len(coefficients)>5:x+=coefficients[5]*ctx.get("home_return_after_road_trip",0)
+    if len(coefficients)>6:x+=coefficients[6]*ctx.get("home_ice_residual",0)
     return 1/(1+math.exp(-max(-30,min(30,x))))
 
 def scoring(predictions,contexts,coefficients):
@@ -83,7 +84,8 @@ def compute(rows):
     if len(tune)<200 or len(test)<100:raise ValueError("Insufficient chronological windows")
     grid=(-.06,-.03,0.,.03,.06)
     feature_names=("rest","division","rivalry","b2b_burden",
-                   "away_trip_legs_after_first","home_return_after_road_trip")
+                   "away_trip_legs_after_first","home_return_after_road_trip",
+                   "home_ice_residual")
     zero=(0.,)*len(feature_names)
     selected=[];single_results={}
     for index,name in enumerate(feature_names):
@@ -115,7 +117,8 @@ def compute(rows):
       "features":{"rest":"home minus away rest days, clipped to +/-4",
         "b2b_burden":"away back-to-back minus home back-to-back; positive means more away burden",
         "away_trip_legs_after_first":"away team's consecutive road games beyond its first, clipped to 3",
-        "home_return_after_road_trip":"home team returned after at least two completed road games"},
+        "home_return_after_road_trip":"home team returned after at least two completed road games",
+        "home_ice_residual":"constant home-ice log-odds term tested after the role-specific baseline"},
       "odds_used":False,"official_model_rated":False,
       "promotion_authorized":False,
       "warning":"Exploratory chronological schedule-context ablation only; city distance, time-zone direction, flight duration, referee effects and player workload are not observed. It is not the official 14-module NHL challenger."}
