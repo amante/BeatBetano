@@ -77,6 +77,39 @@
   summary.querySelector(".nhl-run-history")?.remove();
   summary.append(section);
  }
+ function appendRotowireEvidence(container,evidence,pair){
+  if(!evidence||!Array.isArray(pair))return;
+  const details=make("details",undefined,"nhl-rotowire-evidence");
+  details.append(make("summary","RotoWire · alineaciones y bajas (observación)"));
+  if(evidence.status!=="observed"){
+   details.append(make("p","Captura o reconciliación de identidad no disponible para este partido."));
+   container.append(details);return;
+  }
+  for(const team of pair){
+   const row=evidence.teams?.[team.code];
+   if(!row)continue;
+   const card=make("div",undefined,"nhl-rotowire-evidence__team");
+   card.append(make("strong",team.label));
+   const goalie=row.goalie;
+   const goalieName=goalie?.resolved_name||goalie?.name||"Sin arquero identificado";
+   const goalieStatus=goalie?.reported_status?" · "+goalie.reported_status:"";
+   card.append(make("p","🥅 "+goalieName+goalieStatus+" · observación RotoWire; confirmación independiente pendiente."));
+   for(const [field,label] of [["power_play_1","PP1"],["power_play_2","PP2"]]){
+    const section=row[field],players=section?.players||[];
+    const names=players.map(player=>(player.resolved_name||player.name||"Jugador")+
+      (player.player_id?"":" · ID pendiente"));
+    card.append(make("p",label+": "+(names.length?names.join(", "):"sin datos")));
+   }
+   const injuries=row.injuries?.players||[];
+   const injuryText=injuries.length?injuries.map(player=>
+    (player.resolved_name||player.name||"Jugador")+
+    (player.reported_status?" · "+player.reported_status:"")
+   ).join(", "):"Sin bajas listadas";
+   card.append(make("p","Disponibilidad reportada: "+injuryText));
+   details.append(card);
+  }
+  container.append(details);
+ }
  function render(){
   if(!records||!root)return;
   const selected=document.getElementById("daily-date")?.value;
@@ -117,6 +150,7 @@
    assumptions.filter(text=>text.startsWith("Experimental only:")).forEach(text=>{
     section.append(make("p",text.replace("Experimental only: ","Ajuste experimental: "),"nhl-calendar-probability__note"));
    });
+   appendRotowireEvidence(section,record.latest.rotowire_pregame_evidence,pair);
    panel.append(section);
   }
   const market=document.querySelector("#nhl-five-market .daily-empty");

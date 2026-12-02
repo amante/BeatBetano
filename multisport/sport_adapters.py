@@ -68,6 +68,9 @@ def adapt(sport,source,revision="unrecorded",stage="initial"):
                 unresolved_inputs=x.get('unresolved_inputs',['Current lineup and availability not verified by this adapter']))
             forecast['source_probability_field']=source_key
             forecast['source_classification']='illustrative' if source_key=='illustrative_ml' else 'unvalidated_model_output'
+            if sport=='nhl' and isinstance(x.get('rotowire_pregame_evidence'),dict):
+                import copy
+                forecast['rotowire_pregame_evidence']=copy.deepcopy(x['rotowire_pregame_evidence'])
         # Publish source probabilities separately from certified production output.
         events.append({"event_id":str(gid),"start_utc":utc(start),
                        "participants":[str(home),str(away)],
