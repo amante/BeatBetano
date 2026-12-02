@@ -1,0 +1,46 @@
+name: NHL — evaluate venue timezone shifts
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - nhl/timezone_shift_ablations.py
+      - .github/workflows/nhl-timezone-shift-ablation.yml
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Download verified historical NHL outcome labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .nhl_labels results/nhl
+          gh release download nhl-historical-2811-2026 --repo "$GITHUB_REPOSITORY" \
+            --pattern nhl_postgame_labels.csv --pattern labels_manifest.json \
+            --dir .nhl_labels
+      - name: Authenticate labels and evaluate schedule timezone shifts
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, json
+          base = Path('.nhl_labels')
+          manifest = json.loads((base / 'labels_manifest.json').read_text())
+          labels = base / 'nhl_postgame_labels.csv'
+          if manifest['games'] != 2811 or hashlib.sha256(labels.read_bytes()).hexdigest() != manifest['sha256']:
+              raise SystemExit('Invalid NHL historical outcome label source')
+          PY
+          python nhl/timezone_shift_ablations.py \
+            --labels .nhl_labels/nhl_postgame_labels.csv \
+            --output results/nhl/timezone_shift_ablation.json
+      - name: Preserve timezone ablation report
+        uses: actions/upload-artifact@v6
+        with:
+          name: nhl-timezone-shift-ablation-${{ github.event.pull_request.number || github.run_id }}
+          path: results/nhl/timezone_shift_ablation.json
+          retention-days: 90
