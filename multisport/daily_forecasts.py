@@ -52,6 +52,7 @@ def publish(sport,source,archive,revision='unrecorded',final_window_minutes=30,l
         if prior and prior['events'][0]['forecast']['stage']=='final_pregame':
             stage='final_pregame'
         single={**copy.deepcopy(report),'events':[copy.deepcopy(event)]}
+        single['verified_point_in_time_source']=event.get('point_in_time_sources_verified') is True
         single['events'][0]['forecast']['stage']=stage
         single['source_model_output']=copy.deepcopy(source_event(sport,source,event['event_id']))
         single['source_output_sha256']=digest(single['source_model_output'])
