@@ -62,8 +62,27 @@ def slate(score,standings,as_of,game_date,unit_evidence=None,goalie_evidence=Non
         if evidence.get("home") is not None and evidence.get("away") is not None:
             units=game_units(evidence["home"],evidence["away"],as_of,g["startTimeUTC"],home,away)
         goalie=goalie_matchup((goalie_evidence or {}).get("games",{}).get(eid),home,away,as_of,g["startTimeUTC"])
-        line_pair_history=attach_game_history(line_pair_report,day,home,away,now)
+        line_pair_history=attach_game_history(line_pair_report,day,home,away,now,p)
+        baseline_p=p
+        adjustment=line_pair_history.get("probability_adjustment",{})
+        if adjustment.get("applied"):
+            p=adjustment["candidate_p_home"]
+        model_version=("nhl-prior-day-standings+line-pair-experimental-v1"
+                       if adjustment.get("applied") else "nhl-prior-day-standings")
+        assumptions=[
+            "Baseline NHL estimate uses prior-day standings only; it is exploratory and not calibrated.",
+            "No current projected player lineup is joined to the historical 5v5 unit evidence.",
+        ]
+        if adjustment.get("applied"):
+            assumptions.append(
+                f"Experimental only: displayed probability blends 75% standings baseline ({baseline_p:.1%}) "
+                f"and 25% historical 5v5 trio/pair Poisson ({adjustment['line_pair_only_p_home']:.1%}); "
+                f"change {adjustment['delta_percentage_points']:+.2f} percentage points."
+            )
         events.append({"event_id":eid,"home_team":home,"away_team":away,
+            "model_version":model_version,"assumptions":assumptions,
+            "baseline_statistical_p_home":baseline_p,
+            "line_pair_probability_effect":adjustment,
             "goalie_daily_evidence":goalie,
             "line_pair_history_evidence":line_pair_history,
             "unit_strength_evidence":units,
@@ -85,13 +104,13 @@ def slate(score,standings,as_of,game_date,unit_evidence=None,goalie_evidence=Non
             "predictor_input_as_of_utc":now.isoformat(),
             "schedule_input_sha256":lineage(score),
             "model_code_revision":os.environ.get("GITHUB_SHA") or None,
-            "model_family":"nhl-prior-day-standings"},
+            "model_family":"nhl-prior-day-standings-with-optional-experimental-5v5-blend"},
         "date":game_date,"source_score":API+"/score/"+game_date,
         "source_standings":API+"/standings/"+(day-timedelta(days=1)).isoformat(),
         "standings_effective_prior_day":True,"odds_used_in_sport_model":False,
         "events":events,"started_or_finished":skipped,
         "fixture_coverage_vs_source":True,"fixture_coverage_vs_league_verified":False,
-        "note":"Observed NHL prior-day form and special teams are now included, but not independently calibrated; goalie, RT draw, 3GLP and rivalry modules are not yet computed."}
+        "note":"NHL prior-day baseline is uncalibrated. Historical 5v5 lines/pairs may apply an explicitly experimental blend when both teams meet evidence thresholds; no current lineup matchup is joined."}
 
 def main():
     p=argparse.ArgumentParser()
