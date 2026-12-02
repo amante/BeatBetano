@@ -5,16 +5,9 @@ from nhl.daily_postmortem import official_game_stats
 
 class FaceoffTeamTotalRegression(unittest.TestCase):
     def test_uses_team_total_after_zone_breakdown(self):
-        game = {
-            "awayTeam": {
-                "placeName": {"default": "Florida"},
-                "commonName": {"default": "Panthers"},
-            },
-            "homeTeam": {
-                "placeName": {"default": "New York"},
-                "commonName": {"default": "Islanders"},
-            },
-        }
+        # The report orders team totals as visitor then home; parsing must not
+        # depend on matching NHL team-name fields against report markup.
+        game = {}
         report = """
         TEAM SUMMARY / BREAKDOWN (Face-offs Won - Face-offs Total / Percentage)
         FLORIDA PANTHERS Per EV PP SH TOT
