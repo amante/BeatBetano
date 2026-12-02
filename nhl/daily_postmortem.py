@@ -323,20 +323,18 @@ def official_game_stats(payload,game_id,game,game_summary,faceoff_summary):
  faceoff_section=faceoff_text[section_start:] if section_start>=0 else ''
  player_summary_start=faceoff_section.upper().find('PLAYER SUMMARY')
  if player_summary_start>=0:faceoff_section=faceoff_section[:player_summary_start]
- teams=[]
- for side in ('away','home'):
-  team=game.get(side+'Team') or {};place=(team.get('placeName') or {}).get('default','');name=(team.get('commonName') or {}).get('default','')
-  teams.append((place+' '+name).strip().upper())
+ totals=re.findall(r'(\d+)\s*-\s*(\d+)\s*/\s*\d+%',faceoff_section,re.I)
+ # Every face-off has one winner, so both teams have the same maximum total
+ # attempts. In the official report those two all-strength totals are listed
+ # in away/home order. Zone subtotals have fewer attempts and are ignored.
+ max_attempts=max((int(attempts) for _,attempts in totals),default=0)
+ team_totals=[]
+ for wins,attempts in totals:
+  pair=(int(wins),int(attempts))
+  if pair[1]==max_attempts and pair not in team_totals:team_totals.append(pair)
  for index,side in enumerate(('away','home')):
-  start=faceoff_section.upper().find(teams[index])
-  end=faceoff_section.upper().find(teams[1-index],start+len(teams[index])) if start>=0 else -1
-  block=faceoff_section[start:end if end>start else None] if start>=0 else ''
-  totals=re.findall(r'(\d+)\s*-\s*(\d+)\s*/\s*\d+%',block,re.I)
-  if totals:
-   # Each team block ends with the all-strength TEAM TOTAL. The final
-   # percentage pair avoids selecting the last zone subtotal (for example,
-   # the neutral-zone 10-22/45% row) instead of the 30-59/51% team total.
-   wins,attempts=map(int,totals[-1]);result.setdefault('faceoff_pct',{})[side]=round(100*wins/attempts,1) if attempts else None
+  if max_attempts and index<len(team_totals):
+   wins,attempts=team_totals[index];result.setdefault('faceoff_pct',{})[side]=round(100*wins/attempts,1)
   else:result.setdefault('faceoff_pct',{})[side]=None
  return result
 
