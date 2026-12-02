@@ -407,7 +407,7 @@ def save(repo,core,sources,forecasts,now=None):
 def retrospective_audit(reports):
  official_games=forecast_games=graded_games=0
  verified_scored=unverified_scored=0
- gaps=[];verified_by_game=defaultdict(dict)
+ gaps=[];partial_results=[];verified_by_game=defaultdict(dict)
  for report in reports:
   date=report.get('date')
   games=report.get('games',[])
@@ -416,8 +416,7 @@ def retrospective_audit(reports):
   graded_games+=sum(g.get('prediction_available') is True and isinstance(g.get('outcomes'),dict) for g in games)
   errors=report.get('source_errors') or {}
   error_summary='; '.join(str(v) for v in errors.values())[:240]
-  partial_results=[]
- for game in games:
+  for game in games:
    predicted=game.get('prediction_available') is True
    outcome=game.get('outcomes')
    graded=isinstance(outcome,dict) and 'ml_winner' in outcome
@@ -465,10 +464,6 @@ def retrospective_audit(reports):
  return {'kind':'nhl_retrospective_audit_v1',
   'selection_policy':'Un único pronóstico congelado por partido/modelo/mercado: primera emisión válida antes del inicio; resultados NHL oficiales.',
   'paired_policy':'Solo ganador (ML), fuentes pregame verificadas y mismos game_id con resultado oficial; no se imputan modelos ni se promedian escenarios.',
-  'coverage':{'official_games':official_games,'forecast_games':forecast_games,
-   'graded_forecast_games':graded_games,'unpredicted_official_games':official_games-forecast_games,
-   'ungraded_forecast_games':forecast_games-graded_games,
-   'verified_scored_ml_predictions':verified_scored,'unverified_scored_ml_predictions':unverified_scored},
   'coverage':{'official_games':official_games,'forecast_games':forecast_games,
    'graded_forecast_games':graded_games,'unpredicted_official_games':official_games-forecast_games,
    'ungraded_forecast_games':forecast_games-graded_games,
