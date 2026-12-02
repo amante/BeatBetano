@@ -251,6 +251,18 @@ def player_props_postmortem(forecasts, actual_by_game, source_errors):
    'DNP rows are excluded from accuracy metrics.','Unmatched goalie scenarios are retained but not averaged.']}
 
 
+def scoreboard_ml_label(score):
+ if score.get('gameState') not in ('OFF','FINAL'):return None
+ home=score.get('homeTeam') or {};away=score.get('awayTeam') or {}
+ hs=home.get('score');ascore=away.get('score')
+ if not home.get('abbrev') or not away.get('abbrev') or type(hs) is not int or type(ascore) is not int or hs==ascore:
+  return None
+ return {'game_id':str(score['id']),'date':local_day(score['startTimeUTC']),
+  'home':home['abbrev'],'away':away['abbrev'],
+  'result_final':{'home_goals':hs,'away_goals':ascore},
+  'ml_winner':'home' if hs>ascore else 'away',
+  'outcome_scope':'ml_only_official_final_score'}
+
 def checked_label(payload,score):
  if payload.get('gameState') not in ('OFF','FINAL'):return None
  if str(payload.get('id'))!=str(score['id']):raise ValueError('Result ID mismatch')
@@ -267,6 +279,7 @@ def checked_label(payload,score):
  if label['first_to_plus3']!=(other['first_to_plus3'] or 'None'):raise ValueError('First +3 reconstructors disagree')
  for k in ('home_reached_plus3','away_reached_plus3'):
   if (label[k]=='True')!=other[k]:raise ValueError('+3 reconstructors disagree')
+ other['outcome_scope']='full_pbp'
  return other
 
 def analyze(repo,day,get=fetch_json,now=None):
@@ -305,13 +318,26 @@ def analyze(repo,day,get=fetch_json,now=None):
      box_url=BASE+'gamecenter/'+gid+'/boxscore'
      try:player_boxscores[gid]=official_player_boxscore(capture(box_url),gid,game)
      except Exception as player_exc:player_errors[gid]=type(player_exc).__name__+': '+str(player_exc)[:160]
-  except Exception as exc:errors[url]=type(exc).__name__+': '+str(exc)[:160]
+  except Exception as exc:
+   errors[url]=type(exc).__name__+': '+str(exc)[:160]
+   # The NHL scoreboard is sufficient to grade ML even if chronological PBP labels fail.
+   fallback=scoreboard_ml_label(game)
+   if fallback:
+    labels[gid]=fallback
+    if gid in player_forecasts:
+     box_url=BASE+'gamecenter/'+gid+'/boxscore'
+     try:player_boxscores[gid]=official_player_boxscore(capture(box_url),gid,game)
+     except Exception as player_exc:player_errors[gid]=type(player_exc).__name__+': '+str(player_exc)[:160]
  rows=[];grouped=defaultdict(list)
  for key,envelope in sorted(chosen.items()):
   gid,model,market=key;r=envelope['record'];label=labels.get(gid)
   if not label:continue
   if any(r[k]!=label[k] for k in ('home','away')) or r['start_utc']!=score_games[gid]['startTimeUTC']:raise ValueError('Forecast/result identity mismatch')
-  target={'ml':label['ml_winner'],'rt':label['rt_result'],'first3':label['first_to_plus3'] or 'none','home3':'yes' if label['home_reached_plus3'] else 'no','away3':'yes' if label['away_reached_plus3'] else 'no'}[market]
+  target={'ml':label.get('ml_winner'),'rt':label.get('rt_result'),
+   'first3':(label.get('first_to_plus3') or 'none') if 'first_to_plus3' in label else None,
+   'home3':('yes' if label['home_reached_plus3'] else 'no') if 'home_reached_plus3' in label else None,
+   'away3':('yes' if label['away_reached_plus3'] else 'no') if 'away_reached_plus3' in label else None}.get(market)
+  if target is None:continue
   probabilities=r['probabilities'];modal=max(probabilities,key=probabilities.get)
   source_classification=r.get('forecast_source_classification') or 'verified_legacy_frozen_ledger'
   source_verified=r.get('point_in_time_sources_verified') is True
@@ -369,7 +395,7 @@ def save(repo,core,sources,forecasts,now=None):
   write(archive/'report.json',report);write(archive/'selected-forecasts.json',forecasts);write(archive/'selected-player-props.json',core.get('player_props',{}))
   for url,payload in sources.items():
    name=digest(url)+'.json.gz';data=json.dumps(payload,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode();path=archive/'evidence'/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(gzip.compress(data,mtime=0))
-  observations=[g['outcomes'] for g in core['games'] if g.get('outcomes')]
+  observations=[g['outcomes'] for g in core['games'] if g.get('outcomes') and g['outcomes'].get('outcome_scope')=='full_pbp']
   learning={'kind':'nhl_postgame_learning','date':day,'available_at_utc':now.isoformat(),'report_revision':revision,'data_class':'POSTGAME_LABELS_NOT_PREGAME_FEATURES','observations':observations,'player_prop_observation_count':core.get('player_props',{}).get('graded_players',0),
    'player_prop_metrics':core.get('player_props',{}).get('metrics',[]),
    'signals':[{'type':'both_sides_reached_plus3','game_id':g['game_id']} for g in observations if g['home_reached_plus3'] and g['away_reached_plus3']],
@@ -390,9 +416,15 @@ def retrospective_audit(reports):
   graded_games+=sum(g.get('prediction_available') is True and isinstance(g.get('outcomes'),dict) for g in games)
   errors=report.get('source_errors') or {}
   error_summary='; '.join(str(v) for v in errors.values())[:240]
-  for game in games:
+  partial_results=[]
+ for game in games:
    predicted=game.get('prediction_available') is True
-   graded=isinstance(game.get('outcomes'),dict)
+   outcome=game.get('outcomes')
+   graded=isinstance(outcome,dict) and 'ml_winner' in outcome
+   if predicted and graded and outcome.get('outcome_scope')=='ml_only_official_final_score':
+    partial_results.append({'date':date,'game_id':str(game.get('game_id')),
+     'matchup':str(game.get('away'))+' @ '+str(game.get('home')),
+     'status':'event_markets_pending','reason':'ML se calificó con el marcador final oficial; mercados que requieren secuencia de goles siguen pendientes por error de PBP.'})
    if not predicted:
     gaps.append({'date':date,'game_id':str(game.get('game_id')),'matchup':str(game.get('away'))+' @ '+str(game.get('home')),
      'status':'no_frozen_pregame_forecast','reason':'No se encontró un pronóstico pregame congelado para el partido.'})
@@ -437,7 +469,12 @@ def retrospective_audit(reports):
    'graded_forecast_games':graded_games,'unpredicted_official_games':official_games-forecast_games,
    'ungraded_forecast_games':forecast_games-graded_games,
    'verified_scored_ml_predictions':verified_scored,'unverified_scored_ml_predictions':unverified_scored},
-  'paired_ml_comparisons':paired,'gaps':gaps,
+  'coverage':{'official_games':official_games,'forecast_games':forecast_games,
+   'graded_forecast_games':graded_games,'unpredicted_official_games':official_games-forecast_games,
+   'ungraded_forecast_games':forecast_games-graded_games,
+   'partially_graded_forecast_games':len(partial_results),
+   'verified_scored_ml_predictions':verified_scored,'unverified_scored_ml_predictions':unverified_scored},
+  'paired_ml_comparisons':paired,'gaps':gaps+partial_results,
   'automatic_parameter_updates':False,
   'limitations':['Acierto direccional no sustituye Brier ni log loss.','Una muestra pequeña o sin partidos coincidentes no permite concluir superioridad.','Las salidas no verificadas se excluyen de la comparación pareada.']}
 
