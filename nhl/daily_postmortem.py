@@ -13,6 +13,11 @@ from nhl.pulso_prospective_compare_242 import collect_challenger,final_scores,ev
 
 TZ=ZoneInfo('America/Santiago')
 BASE='https://api-web.nhle.com/v1/'
+GAMECENTER_REPORT_CODES=(
+ ('game_summary','GS'),('event_summary','ES'),('full_play_by_play','PL'),
+ ('faceoff_comparison','FC'),('faceoff_summary','FS'),
+ ('time_on_ice_away','TV'),('time_on_ice_home','TH'),
+ ('shot_report','SS'),('roster_report','RO'))
 def digest(value):return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
 def read(path):return json.loads(Path(path).read_text())
 def write(path,value):
@@ -282,10 +287,48 @@ def checked_label(payload,score):
  other['outcome_scope']='full_pbp'
  return other
 
-def analyze(repo,day,get=fetch_json,now=None):
+
+def gamecenter_report_url(game_id,code):
+ gid=str(game_id)
+ if len(gid)!=10 or not gid.isdigit():raise ValueError('Invalid NHL game ID for official report')
+ season_start=int(gid[:4]);season=f'{season_start}{season_start+1}'
+ return f'https://www.nhl.com/scores/htmlreports/{season}/{code}{gid[4:]}.HTM'
+
+def fetch_gamecenter_report(url):
+ request=urllib.request.Request(url,headers={'User-Agent':'PULSO-NHL-Gamecenter-Research/1.0'})
+ with urllib.request.urlopen(request,timeout=15) as response:
+  body=response.read()
+  charset=response.headers.get_content_charset() or 'utf-8'
+  html=body.decode(charset,errors='replace')
+ if not html.strip() or '<html' not in html.lower():raise ValueError('Official report is empty or not HTML')
+ return html
+
+def gamecenter_report_cache_path(repo,game_id,slug):
+ return Path(repo)/'reports/nhl/gamecenter'/str(game_id)/(slug+'.html.gz')
+
+def read_cached_gamecenter_report(repo,game_id,slug):
+ path=gamecenter_report_cache_path(repo,game_id,slug)
+ if not path.exists():return None
+ try:return gzip.decompress(path.read_bytes()).decode('utf-8')
+ except (OSError,EOFError,UnicodeDecodeError):return None
+
+def persist_gamecenter_report_cache(repo,core,sources):
+ for game in core.get('games',[]):
+  gid=str(game.get('game_id') or '')
+  for slug,item in (game.get('official_reports') or {}).items():
+   url=item.get('url');html=sources.get(url)
+   if item.get('status')!='captured' or not isinstance(html,str):continue
+   path=gamecenter_report_cache_path(repo,gid,slug);raw=html.encode('utf-8')
+   if path.exists():
+    try:
+     if gzip.decompress(path.read_bytes())==raw:continue
+    except (OSError,EOFError):pass
+   path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(gzip.compress(raw,mtime=0))
+
+def analyze(repo,day,get=fetch_json,now=None,get_report=None):
  now=now or datetime.now(timezone.utc);datetime.strptime(day,'%Y-%m-%d')
  if day>now.astimezone(TZ).date().isoformat():raise ValueError('Cannot postmortem a future date')
- chosen,paths,total=original_forecasts(repo,day);player_forecasts,player_forecast_errors=load_player_prop_forecasts(repo,day);sources={};errors={};player_errors=dict(player_forecast_errors);player_boxscores={};score_games={}
+ chosen,paths,total=original_forecasts(repo,day);player_forecasts,player_forecast_errors=load_player_prop_forecasts(repo,day);sources={};errors={};report_errors={};player_errors=dict(player_forecast_errors);player_boxscores={};score_games={}
  def capture(url):
   payload=get(url);sources[url]=payload;return payload
  # Adjacent official schedule days cover calendar boundaries in Chile.
@@ -303,6 +346,26 @@ def analyze(repo,day,get=fetch_json,now=None):
  expected={str(k[0]) for k in chosen};missing=sorted(expected-set(score_games))
  if missing:errors['missing_forecast_games']='Forecasts absent from official calendar: '+','.join(missing)
  labels={};pending=[]
+ report_games={gid for gid,g in score_games.items() if g.get('gameState') in ('OFF','FINAL') and (gid in expected or gid in player_forecasts)}
+ report_evidence={}
+ if get_report is not None:
+  for gid in sorted(report_games):
+   entries={}
+   for slug,code in GAMECENTER_REPORT_CODES:
+    url=gamecenter_report_url(gid,code)
+    try:
+     html=read_cached_gamecenter_report(repo,gid,slug)
+     if html is None:
+      html=get_report(url)
+      if not isinstance(html,str) or not html.strip():raise ValueError('Official report body missing')
+     sources[url]=html
+     entries[slug]={'status':'captured','url':url,'sha256':hashlib.sha256(html.encode('utf-8')).hexdigest(),'bytes':len(html.encode('utf-8'))}
+    except Exception as exc:
+     report_errors.setdefault(gid,{})[slug]=type(exc).__name__+': '+str(exc)[:160]
+     entries[slug]={'status':'unavailable','url':url}
+   # Shift-level rows are included in each team's official Time On Ice report.
+   entries['shift_chart']={'status':'covered_by_time_on_ice_reports'}
+   report_evidence[gid]=entries
  for gid,game in sorted(score_games.items()):
   if game.get('gameState') not in ('OFF','FINAL'):
    pending.append(gid);continue
@@ -356,7 +419,7 @@ def analyze(repo,day,get=fetch_json,now=None):
  player_props=player_props_postmortem(player_forecasts,player_boxscores,player_errors)
  games=[{'game_id':gid,'home':g['homeTeam']['abbrev'],'away':g['awayTeam']['abbrev'],'start_utc':g['startTimeUTC'],'state':g['gameState'],
   'home_score':g['homeTeam'].get('score') if g['gameState'] in ('OFF','FINAL') else None,'away_score':g['awayTeam'].get('score') if g['gameState'] in ('OFF','FINAL') else None,
-  'prediction_available':gid in expected,'outcomes':labels.get(gid)} for gid,g in sorted(score_games.items())]
+  'prediction_available':gid in expected,'outcomes':labels.get(gid),'official_reports':report_evidence.get(gid,{})} for gid,g in sorted(score_games.items())]
  verified_expected={str(k[0]) for k,envelope in chosen.items() if envelope['record'].get('point_in_time_sources_verified') is True}
  baseline={gid:{'model':r['record']['model_version'],'home':r['record']['home'],'away':r['record']['away'],'start_utc':r['record']['start_utc'],'as_of':r['record']['prediction_as_of_utc'],'p_home':r['record']['probabilities']['home']} for (gid,model,market),r in chosen.items() if market=='ml' and r['record'].get('point_in_time_sources_verified') is True}
  paired=None
@@ -370,8 +433,8 @@ def analyze(repo,day,get=fetch_json,now=None):
   'official_games':len(games),'forecast_games':len(expected),'graded_games':len(labels),'market_forecasts_scored':len(rows),'player_props':player_props,'unpredicted_games':sorted(set(score_games)-expected),
   'source_forecast_files':total,'unique_forecast_issuances':len(chosen),'unverified_forecast_count':unverified_count,'source_warnings':source_warnings,
   'selection_policy':'earliest valid pregame issuance per game/model/market',
-  'pending_game_ids':pending,'source_errors':errors,'games':games,'market_scores':rows,'metrics':metrics,'paired_ml_comparison':paired,
-  'source_hashes':{url:digest(payload) for url,payload in sorted(sources.items())},'automatic_promotion':False,'parameters_changed':False,
+  'pending_game_ids':pending,'source_errors':errors,'gamecenter_report_errors':report_errors,'games':games,'market_scores':rows,'metrics':metrics,'paired_ml_comparison':paired,
+  'source_hashes':{url:digest(payload) for url,payload in sorted(sources.items())},'official_report_capture':{'data_class':'POSTGAME_EVIDENCE_NOT_PREGAME_FEATURES','games_attempted':len(report_games) if get_report is not None else 0,'reports_expected_per_game':len(GAMECENTER_REPORT_CODES),'reports_captured':sum(item.get('status')=='captured' for game in report_evidence.values() for item in game.values()),'games_with_complete_reports':sum(sum(item.get('status')=='captured' for slug,item in game.items() if slug!='shift_chart')==len(GAMECENTER_REPORT_CODES) for game in report_evidence.values()),'state':'complete' if get_report is not None and not report_errors else 'partial' if get_report is not None else 'not_requested','shift_chart_note':'Player shift rows are retained in the away and home Time On Ice reports.'},'automatic_promotion':False,'parameters_changed':False,
   'learning_state':'observations_only_pending_independent_validation','limitations':['Markets from the same game are correlated.','No parameter changes or promotion from daily results.','Archive hashes verify stored forecast content; they do not independently validate captured pregame input provenance.','Descriptive scores from unverified archived forecasts are excluded from certification and paired comparison.']}
  return core,sources,[{'source_path':paths[k],'envelope':v} for k,v in sorted(chosen.items())]
 
@@ -387,6 +450,7 @@ def save(repo,core,sources,forecasts,now=None):
   current_scores={(str(r.get('game_id')),r.get('model_version'),r.get('market')) for r in core.get('market_scores',[])}
   if not previous_outcomes.issubset(current_outcomes) or not previous_scores.issubset(current_scores):
    return {'date':day,'status':'preserved_previous_result','upstream_status':core['status'],'source_errors':core['source_errors']}
+ persist_gamecenter_report_cache(repo,core,sources)
  archive=repo/'reports/nhl/daily'/day/'revisions'/revision
  if archive.exists():
   stored=read(archive/'report.json')
@@ -485,10 +549,10 @@ def update_index(repo):
  write(repo/'frontend/data/nhl-postmortem-latest.json',summary)
  return summary
 
-def run(repo,days,get=fetch_json,now=None):
+def run(repo,days,get=fetch_json,now=None,get_report=None):
  outputs=[]
  for day in sorted(set(days)):
-  core,sources,forecasts=analyze(Path(repo),day,get,now);outputs.append(save(repo,core,sources,forecasts,now))
+  core,sources,forecasts=analyze(Path(repo),day,get,now,get_report);outputs.append(save(repo,core,sources,forecasts,now))
  update_index(repo);return outputs
 
 def main():
@@ -496,7 +560,7 @@ def main():
  args=p.parse_args();today=datetime.now(TZ).date()
  if not 1<=args.lookback<=30:raise ValueError('Lookback must be 1 through 30')
  days=[args.date] if args.date else [(today-timedelta(days=i)).isoformat() for i in range(1,args.lookback+1)]
- result=run(Path(args.repo).resolve(),days);print(json.dumps(result,indent=2))
+ result=run(Path(args.repo).resolve(),days,get_report=fetch_gamecenter_report);print(json.dumps(result,indent=2))
  for item in result:
   if item.get('source_errors'):print('::warning::NHL '+item['date']+' has source errors; missing results were not scored')
 if __name__=='__main__':main()
