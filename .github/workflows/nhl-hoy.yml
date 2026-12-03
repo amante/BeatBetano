@@ -1,4 +1,4 @@
-name: NHL hoy — preliminary pregame slate
+name: NHL hoy — pregame + publicación PULSO
 on:
   workflow_dispatch:
     inputs:
@@ -33,7 +33,7 @@ jobs:
       - run: python -m unittest discover -s multisport/tests -v
   generate:
     permissions:
-      actions: read
+      actions: write
       contents: write
     concurrency:
       group: daily-forecast-publication
@@ -131,6 +131,15 @@ jobs:
         run: |
           python nhl/goal_process.py --input results/nhl/pregame_snapshot.json --output results/nhl/goal_process.json --summary results/nhl/goal_process.md
           cat results/nhl/goal_process.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Launch the full NHL PULSO publication with the same slate date
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GAME_DATE: ${{ inputs.game_date }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/pulso-nhl-prospective.yml/dispatches" \\
+            -f ref=main \\
+            -f "inputs[day]=$GAME_DATE"
+          echo "PULSO NHL publication launched for schedule day $GAME_DATE. Track it at https://github.com/$GITHUB_REPOSITORY/actions/workflows/pulso-nhl-prospective.yml" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v6
         if: always()
         with:
