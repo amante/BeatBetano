@@ -77,6 +77,39 @@
   summary.querySelector(".nhl-run-history")?.remove();
   summary.append(section);
  }
+ function probabilityFor(team,participants,probabilities){
+  const participantIndex=participants.findIndex(value=>key(value)===key(team.label)||Boolean(team.code&&String(value).toUpperCase()===team.code));
+  if(participantIndex<0)return null;
+  const value=probabilities?.[participantIndex===0?"home":"away"];
+  return Number.isFinite(value)?value:null;
+ }
+ function addSummaryProbabilities(summary,record,pair,eventParticipants){
+  if(!summary)return;
+  const history=Array.isArray(record.history)?record.history:[];
+  const previous=history.length>1?history[history.length-2]:null;
+  for(const team of pair){
+   const target=summary.querySelector(".daily-team-"+team.side);
+   if(!target)continue;
+   const current=probabilityFor(team,eventParticipants,record.latest.probabilities);
+   if(!Number.isFinite(current))continue;
+   const prior=previous?probabilityFor(team,eventParticipants,previous.probabilities):null;
+   const delta=Number.isFinite(prior)?current-prior:null;
+   const badge=make("span",undefined,"nhl-calendar-probability");
+   let label="Probabilidad del modelo: "+pct(current);
+   badge.append(make("strong",pct(current)));
+   if(Number.isFinite(delta)&&Math.abs(delta)>=0.0005){
+    const up=delta>0;
+    const trend=make("span",up?"↑":"↓","nhl-probability-trend "+(up?"is-up":"is-down"));
+    trend.setAttribute("aria-hidden","true");
+    trend.title=(up?"Subió ":"Bajó ")+Math.abs(delta*100).toLocaleString("es-CL",{minimumFractionDigits:1,maximumFractionDigits:1})+" puntos porcentuales desde la corrida anterior";
+    badge.append(trend);
+    label+=" · "+trend.title;
+   }
+   badge.setAttribute("aria-label",label);
+   target.querySelector(":scope > .nhl-calendar-probability")?.remove();
+   target.append(badge);
+  }
+ }
  function appendRotowireEvidence(container,evidence,pair){
   if(!evidence||!Array.isArray(pair))return;
   const details=make("details",undefined,"nhl-rotowire-evidence");
@@ -149,6 +182,7 @@
    if(!rows.children.length)continue;
    section.append(rows);
    addRunHistory(card.querySelector(":scope > summary"),record,pair,eventParticipants);
+   addSummaryProbabilities(card.querySelector(":scope > summary"),record,pair,eventParticipants);
    const model=record.latest.model_version||"Modelo experimental";
    const isExperimentalLinePair=model.includes("line-pair-experimental");
    section.append(make("p",(isExperimentalLinePair?"🧪 Experimental · líneas/parejas 5v5 influyen · ":"")+model+" · "+(Array.isArray(record.history)?record.history.length:1)+" corrida"+((Array.isArray(record.history)?record.history.length:1)===1?"":"s")+" · Sin calibración certificada.","nhl-calendar-probability__note"));
