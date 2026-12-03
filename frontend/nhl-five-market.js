@@ -10,6 +10,28 @@
  };
  const pct=x=>typeof x==="number" && Number.isFinite(x)?(x*100).toFixed(1).replace(".",",")+"%":"—";
  const normalizedGameId=value=>String(value||"").replace(/^nhl[-_:]/,"");
+ function addMarketOdds(card,marketData,game){
+  if(!marketData||marketData.date!==published?.date||marketData.date!==document.getElementById("daily-date")?.value)return;
+  const entry=marketData.games.find(item=>item.home===game.home&&item.away===game.away);
+  if(!entry||![entry.home_decimal,entry.away_decimal].every(value=>Number.isFinite(value)&&value>1))return;
+  const homeImplied=1/entry.home_decimal,awayImplied=1/entry.away_decimal,overround=homeImplied+awayImplied;
+  const details=make("details",undefined,"nhl-betano-odds");
+  details.append(make("summary","Mercado Betano · cuotas informativas"));
+  details.append(make("p","Captura recibida · "+(marketData.captured_at_label||"hora no indicada")+" · no se usó en el cálculo de PULSO.","nhl-betano-odds__source"));
+  const table=make("table",undefined,"nhl-market-table nhl-betano-odds__table");
+  const head=make("thead"),headRow=make("tr");
+  for(const label of ["Equipo","Cuota","Implícita con margen","Normalizada sin margen","PULSO − sin margen"])headRow.append(make("th",label));
+  head.append(headRow);table.append(head);
+  const body=make("tbody");
+  for(const row of [[entry.home_name||game.home,entry.home_decimal,homeImplied,game.ml.home],[entry.away_name||game.away,entry.away_decimal,awayImplied,game.ml.away]]){
+   const delta=(row[3]-row[2]/overround)*100,signed=(delta>0?"+":"")+delta.toFixed(1).replace(".",",")+" pp";
+   const tr=make("tr");tr.append(make("th",row[0]),make("td",row[1].toFixed(2)),make("td",pct(row[2])),make("td",pct(row[2]/overround)),make("td",signed));body.append(tr);
+  }
+  table.append(body);const scroll=make("div",undefined,"nhl-table-scroll");scroll.append(table);details.append(scroll);
+  const margin=(overround-1)*100;
+  details.append(make("p","Margen implícito total: "+margin.toFixed(1).replace(".",",")+"%. La normalización reparte ese exceso proporcionalmente; es una referencia, no una cuota ofrecida ni el margen neto garantizado de la casa.","nhl-betano-odds__note"));
+  card.append(details);
+ }
  function renderCalendarProbabilities(data){
   const date=document.getElementById("daily-date")?.value;
   document.querySelectorAll(".daily-match[data-nhl-id]").forEach(row=>{
@@ -87,7 +109,7 @@
    }else{
     right.append(make("p","No hay pronóstico publicado para la fecha seleccionada. No se muestra una captura de otra fecha.","nba-game-disclosure__run-meta"));
    }
-   const rightCount=addDetailPanelContent(right,card,".nhl-market-label,.nhl-ml-grid,.nhl-minute-adjusted-ml,.nhl-forecast-card > .daily-source,.nhl-extra-markets","No hay porcentajes de pronóstico publicados para este partido.");
+   const rightCount=addDetailPanelContent(right,card,".nhl-market-label,.nhl-ml-grid,.nhl-betano-odds,.nhl-minute-adjusted-ml,.nhl-forecast-card > .daily-source,.nhl-extra-markets","No hay porcentajes de pronóstico publicados para este partido.");
    if(!rightCount&&game&&game.status!=="experimental_forecast"){
     const status=game.status==="not_pregame_at_capture"?"La captura se realizó después del inicio; no se genera pronóstico pregame.":"No hubo evidencia suficiente para generar un pronóstico.";
     right.append(make("p",status,"nba-game-disclosure__empty"));
@@ -158,6 +180,7 @@
     const side=make("div",undefined,"nhl-probability");side.append(make("span",team),make("strong",pct(value)));probabilities.append(side);
    }
    card.append(probabilities);
+   addMarketOdds(card,marketOdds,g);
    card.append(window.PulsoNhlMinuteML.create(g));
    card.append(window.PulsoNhlGoalieComparison.create(data,g));
    card.append(window.PulsoNhlContext.create(g));
@@ -226,6 +249,13 @@
  window.PulsoNhlGoalieComparison.ready.then(render);
  if(window.PulsoNhlInputs)window.PulsoNhlInputs.ready.then(render);
  render();
+ let marketOdds=null;
+ try{
+  const response=await fetch("./data/nhl-market-odds-latest.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const data=await response.json();
+  if(data.kind==="nhl_user_supplied_market_odds_v1"&&data.sport==="nhl"&&data.used_in_model===false&&Array.isArray(data.games))marketOdds=data;
+ }catch{}
  try{
   const response=await fetch("./data/nhl-daily-predictions-latest.json",{cache:"no-store"});
   if(!response.ok)throw new Error("HTTP "+response.status);
