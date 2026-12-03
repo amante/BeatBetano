@@ -20,12 +20,12 @@
   details.append(make("p","Captura recibida · "+(marketData.captured_at_label||"hora no indicada")+" · no se usó en el cálculo de PULSO.","nhl-betano-odds__source"));
   const table=make("table",undefined,"nhl-market-table nhl-betano-odds__table");
   const head=make("thead"),headRow=make("tr");
-  for(const label of ["Equipo","Cuota","Implícita con margen","Normalizada sin margen","PULSO − sin margen"])headRow.append(make("th",label));
+  for(const label of ["Equipo · cuota","Implícita con margen","Normalizada sin margen","PULSO − sin margen"])headRow.append(make("th",label));
   head.append(headRow);table.append(head);
   const body=make("tbody");
   for(const row of [[entry.home_name||game.home,entry.home_decimal,homeImplied,game.ml.home],[entry.away_name||game.away,entry.away_decimal,awayImplied,game.ml.away]]){
    const delta=(row[3]-row[2]/overround)*100,signed=(delta>0?"+":"")+delta.toFixed(1).replace(".",",")+" pp";
-   const tr=make("tr");tr.append(make("th",row[0]),make("td",row[1].toFixed(2)),make("td",pct(row[2])),make("td",pct(row[2]/overround)),make("td",signed));body.append(tr);
+   const tr=make("tr"),team=make("th");team.append(make("span",row[0]),make("small","Cuota "+row[1].toFixed(2)));tr.append(team,make("td",pct(row[2])),make("td",pct(row[2]/overround)),make("td",signed));body.append(tr);
   }
   table.append(body);const scroll=make("div",undefined,"nhl-table-scroll");scroll.append(table);details.append(scroll);
   const margin=(overround-1)*100;
