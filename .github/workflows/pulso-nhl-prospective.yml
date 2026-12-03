@@ -386,6 +386,7 @@ jobs:
             --pregame-evidence-dir "results/pulso/nhl/$DAY" \
             --run-id "${{ github.run_id }}" \
             --output "nhl/learning/pregame/run-${{ github.run_id }}.json"
+          cp "nhl/learning/pregame/run-${{ github.run_id }}.json" frontend/data/nhl-projected-lineups-latest.json
       - name: Compare projected skaters against previous-game participation
         run: |
           DAY="${{ inputs.day || needs.schedule-window.outputs.day }}"
@@ -517,6 +518,7 @@ jobs:
           git add -f nhl/learning/pregame/run-${{ github.run_id }}.json nhl/learning/pregame/run-${{ github.run_id }}.sources.json.gz
           git add -f frontend/data/nhl-minute-adjusted-ml.json frontend/data/nhl-absence-exposure.json frontend/data/pulso-nhl-research.json frontend/data/nhl-daily-predictions-latest.json frontend/data/nhl-complete-slate-latest.json frontend/data/nhl-ledger/run-${{ github.run_id }}.json frontend/data/nhl-baseline-latest.json frontend/data/nhl-rotowire-pregame-latest.json
           git add -f frontend/data/nhl-pregame-inputs/run-${{ github.run_id }}.json frontend/data/nhl-pregame-inputs-latest.json
+          git add -f frontend/data/nhl-projected-lineups-latest.json
           git add -f frontend/data/nhl-coverage/run-${{ github.run_id }}-collective_coverage.json frontend/data/nhl-prediction-snapshots/run-${{ github.run_id }}.json
           if compgen -G 'frontend/data/nhl-forecasts/run-${{ github.run_id }}/*.json' > /dev/null; then
             git add -f frontend/data/nhl-forecasts/run-${{ github.run_id }}/*.json
