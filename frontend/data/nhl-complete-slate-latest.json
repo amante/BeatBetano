@@ -2,7 +2,7 @@
   "kind": "nhl_daily_complete_slate_274",
   "date": "2026-12-02",
   "schedule_source_url": "https://api-web.nhle.com/v1/score/2026-12-02",
-  "schedule_captured_at": "2026-12-02T18:08:25.802065+00:00",
+  "schedule_captured_at": "2026-12-03T00:13:05.334565+00:00",
   "official_schedule_games": 3,
   "experimental_predicted_games": 3,
   "not_pregame_at_capture": 0,
@@ -13,7 +13,7 @@
       "home": "MTL",
       "away": "TBL",
       "start_utc": "2026-12-03T00:30:00Z",
-      "game_state_at_capture": "FUT",
+      "game_state_at_capture": "PRE",
       "forecast_status": "experimental_forecast",
       "markets": {
         "ml": {
@@ -49,7 +49,7 @@
           "rest_differential_days": -2,
           "coefficient_logit_per_day": 0.06,
           "logit_adjustment": -0.12,
-          "source_as_of_utc": "2026-12-02T18:08:30.197945+00:00",
+          "source_as_of_utc": "2026-12-03T00:13:07.786245+00:00",
           "probability_before": 0.53927133,
           "probability_after": 0.50935129,
           "probability_delta_percentage_points": -2.992
@@ -57,7 +57,7 @@
         "lineup_availability": {
           "module": "crs_lineup_availability",
           "status": "applied_experimental",
-          "source_as_of_utc": "2026-12-02T18:08:42.261985+00:00",
+          "source_as_of_utc": "2026-12-03T00:13:16.784635+00:00",
           "baseline_probability_home": 0.50935129,
           "scenario_probability_home": 0.54771055,
           "scenario_probability_away": 0.45228945,
@@ -87,8 +87,8 @@
       "forecast_status": "experimental_forecast",
       "markets": {
         "ml": {
-          "home": 0.5894245037570671,
-          "away": 0.4105754962429329
+          "home": 0.72134784,
+          "away": 0.27865216000000004
         },
         "rt": {
           "home": 0.4287491115849325,
@@ -119,18 +119,32 @@
           "rest_differential_days": 2,
           "coefficient_logit_per_day": 0.06,
           "logit_adjustment": 0.12,
-          "source_as_of_utc": "2026-12-02T18:08:30.197945+00:00",
+          "source_as_of_utc": "2026-12-03T00:13:07.786245+00:00",
           "probability_before": 0.56010466,
           "probability_after": 0.5894245,
           "probability_delta_percentage_points": 2.932
         },
         "lineup_availability": {
           "module": "crs_lineup_availability",
-          "status": "unavailable",
-          "reason": "scenario_incomplete:No complete team exposure scenario"
+          "status": "applied_experimental",
+          "source_as_of_utc": "2026-12-03T00:13:16.784635+00:00",
+          "baseline_probability_home": 0.5894245,
+          "scenario_probability_home": 0.72134784,
+          "scenario_probability_away": 0.27865216,
+          "probability_delta_home_percentage_points": 13.1923,
+          "adjusted_goal_expectations": {
+            "home": 4.469496541632385,
+            "away": 2.861518761862841
+          },
+          "validated": false,
+          "assumptions": [
+            "Historical goals/minute held constant under redistributed minutes.",
+            "Independent Poisson goals; home rate anchored to preceding model probability.",
+            "Out of projection is not treated as confirmed injury."
+          ]
         }
       },
-      "model_version": "outcome-only-206-rest-context-v1",
+      "model_version": "outcome-only-206-rest-lineup-scenario-v1",
       "official": false,
       "goalie_conditioned": false
     },
@@ -143,8 +157,8 @@
       "forecast_status": "experimental_forecast",
       "markets": {
         "ml": {
-          "home": 0.5215424110896586,
-          "away": 0.4784575889103414
+          "home": 0.60712696,
+          "away": 0.39287304
         },
         "rt": {
           "home": 0.4133523996782555,
@@ -175,18 +189,32 @@
           "rest_differential_days": 0,
           "coefficient_logit_per_day": 0.06,
           "logit_adjustment": 0.0,
-          "source_as_of_utc": "2026-12-02T18:08:30.197945+00:00",
+          "source_as_of_utc": "2026-12-03T00:13:07.786245+00:00",
           "probability_before": 0.52154241,
           "probability_after": 0.52154241,
           "probability_delta_percentage_points": 0.0
         },
         "lineup_availability": {
           "module": "crs_lineup_availability",
-          "status": "unavailable",
-          "reason": "scenario_incomplete:No complete team exposure scenario"
+          "status": "applied_experimental",
+          "source_as_of_utc": "2026-12-03T00:13:16.784635+00:00",
+          "baseline_probability_home": 0.52154241,
+          "scenario_probability_home": 0.60712696,
+          "scenario_probability_away": 0.39287304,
+          "probability_delta_home_percentage_points": 8.5585,
+          "adjusted_goal_expectations": {
+            "home": 3.3296264665959616,
+            "away": 2.6511435796820964
+          },
+          "validated": false,
+          "assumptions": [
+            "Historical goals/minute held constant under redistributed minutes.",
+            "Independent Poisson goals; home rate anchored to preceding model probability.",
+            "Out of projection is not treated as confirmed injury."
+          ]
         }
       },
-      "model_version": "outcome-only-206-rest-context-v1",
+      "model_version": "outcome-only-206-rest-lineup-scenario-v1",
       "official": false,
       "goalie_conditioned": false
     }
