@@ -80,7 +80,10 @@
  function appendRotowireEvidence(container,evidence,pair){
   if(!evidence||!Array.isArray(pair))return;
   const details=make("details",undefined,"nhl-rotowire-evidence");
+  details.open=true;
   details.append(make("summary","RotoWire · alineaciones y bajas (observación)"));
+  if(evidence.source?.captured_at_utc)details.append(make("p","Captura: "+dateLabel(evidence.source.captured_at_utc)));
+  if(evidence.source?.url){const source=make("a","Abrir RotoWire");source.href=evidence.source.url;source.target="_blank";source.rel="noopener noreferrer";details.append(source);}
   if(evidence.status!=="observed"){
    details.append(make("p","Captura o reconciliación de identidad no disponible para este partido."));
    container.append(details);return;
@@ -93,17 +96,19 @@
    const goalie=row.goalie;
    const goalieName=goalie?.resolved_name||goalie?.name||"Sin arquero identificado";
    const goalieStatus=goalie?.reported_status?" · "+goalie.reported_status:"";
-   card.append(make("p","🥅 "+goalieName+goalieStatus+" · observación RotoWire; confirmación independiente pendiente."));
+   const goalieIdentity=goalie?.player_id?"":" · identidad NHL sin conciliar";
+   card.append(make("p","🥅 "+goalieName+goalieStatus+goalieIdentity+" · estado informado por RotoWire."));
    for(const [field,label] of [["power_play_1","PP1"],["power_play_2","PP2"]]){
     const section=row[field],players=section?.players||[];
     const names=players.map(player=>(player.resolved_name||player.name||"Jugador")+
-      (player.player_id?"":" · ID pendiente"));
+      (player.player_id?"":" (identidad NHL sin conciliar)"));
     card.append(make("p",label+": "+(names.length?names.join(", "):"sin datos")));
    }
    const injuries=row.injuries?.players||[];
    const injuryText=injuries.length?injuries.map(player=>
     (player.resolved_name||player.name||"Jugador")+
-    (player.reported_status?" · "+player.reported_status:"")
+    (player.reported_status?" · "+player.reported_status:"")+
+    (player.player_id?"":" · identidad NHL sin conciliar")
    ).join(", "):"Sin bajas listadas";
    card.append(make("p","Disponibilidad reportada: "+injuryText));
    details.append(card);
@@ -116,6 +121,7 @@
   if(!selected)return;
   for(const card of root.querySelectorAll(".nhl-game-disclosure[data-nhl-id]")){
    const panel=card.querySelector(".nba-game-disclosure__run-panel");
+   const lineupPanel=card.querySelector(".nba-game-disclosure__lineup-panel");
    if(!panel)continue;
    const existing=panel.querySelector(".nhl-calendar-probability-panel");
    const record=matchingRecord(card,selected);
@@ -150,7 +156,11 @@
    assumptions.filter(text=>text.startsWith("Experimental only:")).forEach(text=>{
     section.append(make("p",text.replace("Experimental only: ","Ajuste experimental: "),"nhl-calendar-probability__note"));
    });
-   appendRotowireEvidence(section,record.latest.rotowire_pregame_evidence,pair);
+   const rotowireEvidence=record.latest.rotowire_pregame_evidence;
+   if(lineupPanel&&rotowireEvidence){
+    if(rotowireEvidence.status==="observed")lineupPanel.querySelectorAll(".nba-game-disclosure__empty").forEach(node=>node.remove());
+    appendRotowireEvidence(lineupPanel,rotowireEvidence,pair);
+   }
    panel.append(section);
   }
   const market=document.querySelector("#nhl-five-market .daily-empty");
