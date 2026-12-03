@@ -75,6 +75,35 @@ def _players(section, roster):
             "players": result, "text": section.get("text")}
 
 
+def _ordered_lineup_players(items, roster):
+    """Preserve RotoWire order and infer unit numbers from the NHL roster roles.
+
+    The page does not always print line numbers. Group forwards in listed
+    trios and defensemen in listed pairs, using the official roster only to
+    distinguish player roles. OUT/IR rows remain in the evidence but are not
+    counted as active projected units.
+    """
+    players = _players({"players": items}, roster)["players"]
+    forward_count = 0
+    defense_count = 0
+    excluded = {"OUT", "IR", "IR-LT", "IR-NR"}
+    for order, player in enumerate(players, 1):
+        player["provider_order"] = order
+        player["unit_assignment_source"] = "RotoWire listed order + NHL roster role"
+        role = player.get("position_group")
+        if player.get("reported_status") in excluded:
+            continue
+        if role == "forward":
+            forward_count += 1
+            player["projected_line_number"] = (forward_count - 1) // 3 + 1
+            player["line_slot_order"] = (forward_count - 1) % 3 + 1
+        elif role == "defense":
+            defense_count += 1
+            player["projected_pair_number"] = (defense_count - 1) // 2 + 1
+            player["pair_slot_order"] = (defense_count - 1) % 2 + 1
+    return players
+
+
 def _side(raw_side, roster):
     if not isinstance(raw_side, dict):
         raw_side = {}
@@ -89,9 +118,15 @@ def _side(raw_side, roster):
                 "source_text": goalie_raw.get("text"),
                 "officially_confirmed": False,
             }
+    players = _ordered_lineup_players(raw_side.get("players", []), roster)
     return {
         "capture_status": raw_side.get("status", "not_identified"),
-        "players": _players({"players": raw_side.get("players", [])}, roster)["players"],
+        "players": players,
+        "line_order": {
+            "forward_players_observed": sum(p.get("position_group") == "forward" for p in players),
+            "defense_players_observed": sum(p.get("position_group") == "defense" for p in players),
+            "interpretation": "Forward listing grouped in threes and defense listing in pairs; inferred from order, not a numbered label printed by RotoWire.",
+        },
         "goalie": goalie,
         "power_play_1": _players(raw_side.get("power_play_1"), roster),
         "power_play_2": _players(raw_side.get("power_play_2"), roster),
