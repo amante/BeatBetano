@@ -19,7 +19,7 @@ class ProjectedUnitHistoryTests(unittest.TestCase):
                         {"player_id": 3, "name": "C", "resolved_name": "C", "position_group": "forward", "projected_line_number": 1},
                         {"player_id": 4, "name": "D", "resolved_name": "D", "position_group": "defense", "projected_pair_number": 1},
                         {"player_id": 5, "name": "E", "resolved_name": "E", "position_group": "defense", "projected_pair_number": 1},
-                        {"player_id": 6, "name": "F", "resolved_name": "F", "position_group": "defense", "projected_pair_number": 1},
+                        {"player_id": 6, "name": "F", "resolved_name": "F", "position_group": "defense", "projected_pair_number": 2},
                     ]},
                     "BBB": {"status": "unavailable", "players": []},
                 },
