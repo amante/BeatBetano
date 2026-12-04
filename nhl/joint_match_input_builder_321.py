@@ -402,7 +402,7 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                         games_started=number(stat_rows_for_goalie[0],"gamesStarted") if stat_rows_for_goalie else 0
                         if games_started>team_games: raise ValueError("goalie starts exceed team games")
                         goalie_stats=g["metrics"]["season_to_date"]
-                        glist.append({"player_id":g["player_id"],"name":g["name"],"status":"observed","candidate_status":g.get("candidate_status"),"independently_confirmed_starter":False,"games_started_before_cutoff":games_started,"team_games_played_before_cutoff":team_games,"metrics":{"season_to_date":{"shots_against":goalie_stats["shots_against"],"saves":goalie_stats["saves"]}}})
+                        glist.append({"player_id":g["player_id"],"name":g["name"],"status":"observed","candidate_status":g.get("candidate_status"),"independently_confirmed_starter":False,"provider_confirmed_starter":False,"provider_status":None,"provider_confirmation_source":None,"games_started_before_cutoff":games_started,"team_games_played_before_cutoff":team_games,"metrics":{"season_to_date":{"shots_against":goalie_stats["shots_against"],"saves":goalie_stats["saves"]}}})
                     except (KeyError,TypeError,ValueError) as error:
                         fallback_reasons.append("Falta historial individual verificable de un portero.")
                         unknown.append(code+" goalie candidate omitted: "+str(error)[:120])
@@ -413,11 +413,29 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                     if saves_per_game<0: raise ValueError(code+" invalid team aggregate goalie proxy")
                     glist=[{"player_id":None,"name":"Promedio defensivo del equipo (sin portero identificado)","status":"observed","candidate_status":"team_aggregate_save_rate_proxy","independently_confirmed_starter":False,"games_started_before_cutoff":0,"team_games_played_before_cutoff":team_games,"starter_probability":None,"metrics":{"season_to_date":{"shots_against":shots_against,"saves":saves_per_game}}}]
                     fallback_reasons.append("Se usa la tasa defensiva oficial como referencia de portería, sin atribuirla a un jugador.")
-                candidate_starts=sum(g["games_started_before_cutoff"] for g in glist)
-                complete_start_coverage=(candidate_starts==team_games)
-                for g in glist:
-                    g["starter_probability"]=g["games_started_before_cutoff"]/team_games if complete_start_coverage else None
-                goalie_start_distribution={"status":"complete_empirical_share" if complete_start_coverage else "incomplete_candidate_coverage","method":"candidate_games_started_divided_by_team_games_played","team_games_played":team_games,"candidate_starts":candidate_starts,"probabilities_sum_to_one":complete_start_coverage}
+                rw_goalie=rw_side.get("goalie") if isinstance(rw_side,dict) else None
+                rw_status=str((rw_goalie or {}).get("reported_status") or "").strip().upper()
+                rw_goalie_id=(rw_goalie or {}).get("player_id")
+                rw_identity=(rw_goalie or {}).get("identity_status")
+                rw_confirmed=rw_status=="CONFIRMED" and type(rw_goalie_id) is int and rw_identity in ("exact","unique_initial_and_surname")
+                matched_provider_goalie=next((g for g in glist if g.get("player_id")==rw_goalie_id),None) if rw_confirmed else None
+                if rw_confirmed and matched_provider_goalie:
+                    for g in glist:
+                        selected=g is matched_provider_goalie
+                        g["provider_confirmed_starter"]=selected
+                        g["provider_status"]="CONFIRMED" if selected else None
+                        g["provider_confirmation_source"]="RotoWire" if selected else None
+                        g["starter_probability"]=1.0 if selected else 0.0
+                    candidate_starts=sum(g["games_started_before_cutoff"] for g in glist)
+                    goalie_start_distribution={"status":"source_confirmed_provider","method":"RotoWire_reported_CONFIRMED_identity_reconciled_to_same_team_goalie_history","source":"RotoWire","provider_status":"CONFIRMED","player_id":rw_goalie_id,"provider_confirmed":True,"independently_confirmed":False,"team_games_played":team_games,"candidate_starts":candidate_starts,"probabilities_sum_to_one":True}
+                else:
+                    if rw_confirmed:
+                        unknown.append(code+" RotoWire reports a confirmed goalie, but identity has no reconciled same-team history; goalie scenario remains historical/unresolved")
+                    candidate_starts=sum(g["games_started_before_cutoff"] for g in glist)
+                    complete_start_coverage=(candidate_starts==team_games)
+                    for g in glist:
+                        g["starter_probability"]=g["games_started_before_cutoff"]/team_games if complete_start_coverage else None
+                    goalie_start_distribution={"status":"complete_empirical_share" if complete_start_coverage else "incomplete_candidate_coverage","method":"candidate_games_started_divided_by_team_games_played","team_games_played":team_games,"candidate_starts":candidate_starts,"probabilities_sum_to_one":complete_start_coverage,"provider_confirmed":False,"independently_confirmed":False}
                 if groups.get("injuries") is None or groups.get("scratches") is None:
                     fallback_reasons.append("El reporte de disponibilidad está incompleto.")
                     unknown.append(code+" incomplete availability report")
