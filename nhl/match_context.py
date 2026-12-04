@@ -57,8 +57,9 @@ def editorial(raw, now):
             block[key] = [] if value.casefold() == 'none' else [s.strip() for s in value.split(',') if s.strip()]
             continue
         if block['scratches'] is not None or block['injuries'] is not None: continue
-        line = re.sub(r'\s+-\s+-\s+', ' -- ', line)
-        names = re.split(r'\s+(?:--|–|—|-)\s+', line)
+        # NHL.com separates skaters with a double hyphen; tolerate absent
+        # spacing around it (for example, "John Tavares-- William Nylander").
+        names = [part.strip() for part in re.split(r'\s*--\s*', line) if part.strip()]
         if len(names) == 3 and len(block['forwards']) < 4: block['forwards'].append(names)
         elif len(names) == 2 and len(block['defense']) < 3: block['defense'].append(names)
         elif len(names) == 1 and len(block['forwards']) == 4 and len(block['defense']) == 3 and len(block['goalies']) < 2:
@@ -191,8 +192,24 @@ def player_evidence(report, rosters, crosswalk, goalie_history, raw_article, as_
             groups = {}
             for field, role in [('forwards', 'forward'), ('defense', 'defense'), ('goalies', 'goalie')]:
                 raw = block.get(field) if block else None
-                if field == 'goalies': groups[field] = [resolve_name(n, role) for n in raw] if raw is not None else None
-                else: groups[field] = [[resolve_name(n, role) for n in line] for line in raw] if raw is not None else None
+                if field == 'goalies':
+                    groups[field] = [resolve_name(n, role) for n in raw] if raw is not None else None
+                elif raw is None:
+                    groups[field] = None
+                elif field == 'forwards':
+                    groups[field] = [
+                        [{**resolve_name(name, role), 'projected_line_number': line_number,
+                          'line_slot_order': slot_order}
+                         for slot_order, name in enumerate(line, 1)]
+                        for line_number, line in enumerate(raw, 1)
+                    ]
+                else:
+                    groups[field] = [
+                        [{**resolve_name(name, role), 'projected_pair_number': pair_number,
+                          'pair_slot_order': slot_order}
+                         for slot_order, name in enumerate(pair, 1)]
+                        for pair_number, pair in enumerate(raw, 1)
+                    ]
             for field in ('injuries', 'scratches'):
                 raw = block.get(field) if block else None
                 groups[field] = [resolve_name(n) for n in raw] if raw is not None else None
