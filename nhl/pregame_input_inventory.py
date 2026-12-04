@@ -314,13 +314,19 @@ def build(report, schedule, pregame, lineups, schedule_context, team_form,
         lineup_effect = (base_prediction or {}).get("module_effects", {}).get("lineup_availability", {})
         replacement = {"teams": {t: exposure_sides.get(t) for t in (fixture["away"], fixture["home"])},
                        "model_effect": lineup_effect}
-        replacement_ready = all(isinstance(exposure_sides.get(t), dict) and exposure_sides[t].get("status") == "conditional_replacement_scenario" for t in (fixture["away"], fixture["home"]))
+        exposure_statuses = [exposure_sides.get(t, {}).get("status") for t in (fixture["away"], fixture["home"])]
+        replacement_ready = all(status in ("conditional_replacement_scenario", "no_observed_changes") for status in exposure_statuses)
         lineup_applied = lineup_effect.get("status") == "applied_experimental"
-        rows.append(_row("Aportes perdidos y reemplazos", "injuries", "captured" if replacement_ready else "partial" if any(replacement.values()) else "missing",
+        lineup_block_reason = lineup_effect.get("reason") if lineup_effect.get("status") == "unavailable" else None
+        replacement_status = "blocked" if lineup_block_reason else "captured" if replacement_ready else "partial" if any(replacement.values()) else "missing"
+        replacement_note = ("Escenario experimental aplicado; ver bajas, reemplazos y fuentes por equipo." if lineup_applied else
+                            "Escenario bloqueado: falta o no coincide evidencia nominal pregame." if lineup_block_reason else
+                            "No hubo cambio de alineación observado." if replacement_ready else
+                            "Exposición parcial; no alcanza para un escenario.")
+        replacement_gap = lineup_block_reason or (None if replacement_ready else "Faltan historiales, identidades o evidencia de captura.")
+        rows.append(_row("Aportes perdidos y reemplazos", "injuries", replacement_status,
                          replacement, _source("nhl/absence_exposure.py", (exposure or {}).get("as_of_utc")),
-                         used=lineup_applied,
-                         use_note="La disponibilidad cambió ML en esta emisión mediante escenario experimental." if lineup_applied else "Hay exposición capturada, pero no modificó el porcentaje en esta emisión.",
-                         gap=None if replacement_ready else "La redistribución no puede calcularse con los historiales o minutos disponibles."))
+                         used=lineup_applied, use_note=replacement_note, gap=replacement_gap))
 
         scenario = scenarios.get(gid)
         if scenario and (not _identity_matches(scenario, fixture) or
