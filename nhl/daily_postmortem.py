@@ -213,7 +213,11 @@ def market_favorite_benchmark(rows):
   evidence=row.get('market_evidence') or {}
   counts[str(evidence.get('status') or 'not_captured')]+=1
   if evidence.get('status')!='favorite_direction_available':continue
-  favorite=evidence['favorite_team']
+  if row.get('actual') not in ('home','away') or not row.get('home') or not row.get('away'):
+   counts['invalid_forecast_identity']+=1;continue
+  favorite=evidence.get('favorite_team')
+  if not favorite:
+   counts['favorite_team_missing']+=1;continue
   actual_team=row['home'] if row.get('actual')=='home' else row['away']
   model_team=row['home'] if row.get('modal_class')=='home' else row['away']
   eligible.append({'game_id':row['game_id'],'model_version':row['model_version'],
@@ -595,7 +599,7 @@ def analyze(repo,day,get=fetch_json,now=None,get_report=None):
   probabilities=r['probabilities'];modal=max(probabilities,key=probabilities.get)
   source_classification=r.get('forecast_source_classification') or 'verified_legacy_frozen_ledger'
   source_verified=r.get('point_in_time_sources_verified') is True
-  row={'game_id':gid,'model_version':model,'market':market,'probabilities':probabilities,'actual':target,'modal_class':modal,'modal_correct':modal==target,
+  row={'game_id':gid,'home':r['home'],'away':r['away'],'model_version':model,'market':market,'probabilities':probabilities,'actual':target,'modal_class':modal,'modal_correct':modal==target,
    'brier':brier([probabilities[c] for c in CATEGORIES[market]],target,CATEGORIES[market]),'log_loss':-math.log(max(1e-12,probabilities[target])),
    'prediction_as_of_utc':r['prediction_as_of_utc'],'source_path':paths[key],'forecast_sha256':envelope['sha256'],
    'source_classification':source_classification,'point_in_time_sources_verified':source_verified,
