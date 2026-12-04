@@ -15,8 +15,6 @@ def scenario(side,team=None):
  evidence=dict(team_code=team,game_id=str(side.get('game_id')),current_lineup=dict(url=source.get('url'),sha256=source.get('sha256'),captured_at_utc=side.get('feature_as_of_utc')),previous_game_participation=dict(url=reference.get('url'),sha256=reference.get('sha256'),captured_at_utc=reference.get('retrieved_at')))
  if not side.get("out_of_projection") and not side.get("new_in_projection"):
   return dict(status="no_observed_changes",team_code=team,source_evidence=evidence,out_of_projection_players=[],replacement_players=[],projected_player_ids=sorted(p.get("player_id") for p in side.get("projected_players",[])))
- if not side.get('out_of_projection') and not side.get('new_in_projection'):
-  return dict(status='no_observed_changes',team_code=team,source_evidence=evidence,out_of_projection_players=[],replacement_players=[],projected_player_ids=sorted(p.get('player_id') for p in side.get('projected_players',[])))
  groups={k:[rates(e) for e in side[k]] for k in ('out_of_projection','new_in_projection','projected_players')}
  if any(r is None for rows in groups.values() for r in rows):return dict(status='blocked',reason='missing_individual_exposure')
  out,new,current=(groups[k] for k in ('out_of_projection','new_in_projection','projected_players'))
