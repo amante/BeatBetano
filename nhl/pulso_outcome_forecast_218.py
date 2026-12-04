@@ -3,7 +3,7 @@
 This is NOT fitted CRS/player/goalie model and never consumes betting odds.
 Historical training labels must be available and dated STRICTLY before fixture.
 """
-import argparse,csv,hashlib,json,math
+import argparse,csv,hashlib,json,math,re
 from collections import defaultdict
 from datetime import date,datetime,timezone
 from pathlib import Path
@@ -80,18 +80,49 @@ def _lineup_effect(fixture,row,asof,issued,baseline_home):
  teams=row.get("teams")
  if not isinstance(teams,dict) or fixture["home"] not in teams or fixture["away"] not in teams:
   return {"module":LINEUP_MODULE,"status":"unavailable","reason":"both_team_scenarios_required"}
+ for team in (fixture["home"],fixture["away"]):
+  side=teams[team]
+  if not isinstance(side,dict) or side.get("status") not in ("conditional_replacement_scenario","no_observed_changes"):
+   return {"module":LINEUP_MODULE,"status":"unavailable","reason":"lineup_scenario_not_source_attested:"+team}
+  evidence=side.get("source_evidence") or {}
+  if side.get("team_code")!=team or str(evidence.get("game_id"))!=str(fixture["game_id"]):
+   return {"module":LINEUP_MODULE,"status":"unavailable","reason":"lineup_team_or_game_identity_mismatch:"+team}
+  for source_name in ("current_lineup","previous_game_participation"):
+   source=evidence.get(source_name) or {};digest=source.get("sha256")
+   if not isinstance(source.get("url"),str) or not source["url"].startswith("https://") or not isinstance(digest,str) or not re.fullmatch(r"[a-f0-9]{64}",digest):
+    return {"module":LINEUP_MODULE,"status":"unavailable","reason":"lineup_source_url_or_digest_missing:"+team+":"+source_name}
+   try:captured=parse_utc(source.get("captured_at_utc"))
+   except (TypeError,ValueError):return {"module":LINEUP_MODULE,"status":"unavailable","reason":"lineup_source_capture_time_missing:"+team+":"+source_name}
+   if captured>parse_utc(issued) or captured>=start:
+    return {"module":LINEUP_MODULE,"status":"unavailable","reason":"lineup_source_capture_not_pregame:"+team+":"+source_name}
+  ids=side.get("projected_player_ids");out=side.get("out_of_projection_players");incoming=side.get("replacement_players")
+  if not isinstance(ids,list) or len(ids)!=18 or any(type(pid) is not int or pid<=0 for pid in ids) or len(ids)!=len(set(ids)):
+   return {"module":LINEUP_MODULE,"status":"unavailable","reason":"projected_player_identity_set_incomplete:"+team}
+  if not isinstance(out,list) or not isinstance(incoming,list):
+   return {"module":LINEUP_MODULE,"status":"unavailable","reason":"lineup_delta_players_missing:"+team}
+  for player in out+incoming:
+   if not isinstance(player,dict) or type(player.get("player_id")) is not int or player["player_id"]<=0 or not isinstance(player.get("name"),str) or not player["name"].strip():
+    return {"module":LINEUP_MODULE,"status":"unavailable","reason":"lineup_delta_player_identity_missing:"+team}
+  out_ids={player["player_id"] for player in out};incoming_ids={player["player_id"] for player in incoming};projected_ids=set(ids)
+  if out_ids&projected_ids or not incoming_ids<=projected_ids or out_ids&incoming_ids:
+   return {"module":LINEUP_MODULE,"status":"unavailable","reason":"lineup_delta_player_identity_mismatch:"+team}
+  if side["status"]=="no_observed_changes" and (out or incoming):
+   return {"module":LINEUP_MODULE,"status":"unavailable","reason":"no_change_status_conflicts_with_player_delta:"+team}
+  if side["status"]=="conditional_replacement_scenario" and not (out or incoming):
+   return {"module":LINEUP_MODULE,"status":"unavailable","reason":"empty_player_delta_cannot_adjust:"+team}
+ if all(teams[team].get("status")=="no_observed_changes" for team in (fixture["home"],fixture["away"])):
+  return {"module":LINEUP_MODULE,"status":"unavailable","reason":"no_observed_lineup_changes"}
  try:
-  result=adjust_lineup_ml({"ml":{"home":baseline_home}},teams[fixture["home"]],teams[fixture["away"]])
+  result=adjust_lineup_ml({"ml":{"home":baseline_home}},teams[fixture["home"]],teams[fixture["away"]],fixture["home"],fixture["away"])
  except (ValueError,KeyError,TypeError) as exc:
   return {"module":LINEUP_MODULE,"status":"unavailable","reason":"scenario_incomplete:"+str(exc)}
  return {"module":LINEUP_MODULE,"status":"applied_experimental","source_as_of_utc":asof.isoformat(),
-  "baseline_probability_home":round(result["baseline_ml_home"],8),
-  "scenario_probability_home":round(result["scenario_ml_home"],8),
-  "scenario_probability_away":round(result["scenario_ml_away"],8),
-  "probability_delta_home_percentage_points":round(result["delta_home_pp"],4),
+  "baseline_probability_home":round(result["baseline_ml_home"],8),"scenario_probability_home":round(result["scenario_ml_home"],8),
+  "scenario_probability_away":round(result["scenario_ml_away"],8),"probability_delta_home_percentage_points":round(result["delta_home_pp"],4),
   "adjusted_goal_expectations":result["adjusted_goals"],
+  "evidence_teams":{team:teams[team]["source_evidence"] for team in (fixture["home"],fixture["away"])},
+  "lineup_delta_players":{team:{"out_of_projection":teams[team]["out_of_projection_players"],"replacements":teams[team]["replacement_players"]} for team in (fixture["home"],fixture["away"])},
   "validated":False,"assumptions":["Historical goals/minute held constant under redistributed minutes.","Independent Poisson goals; home rate anchored to preceding model probability.","Out of projection is not treated as confirmed injury."]}
-
 def generate(fixtures,history,issued,source_sha256,schedule_context=None,lineup_exposure=None):
  now=parse_utc(issued)
  schedule_index,context_asof=_schedule_index(schedule_context,issued)
