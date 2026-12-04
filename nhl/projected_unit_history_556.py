@@ -151,7 +151,7 @@ def main():
     result = build(rotowire, history, args.cutoff_utc)
     target = Path(args.output)
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n")
+    target.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"games": len(result["games"]), "probability_effect": False}))
 
 
