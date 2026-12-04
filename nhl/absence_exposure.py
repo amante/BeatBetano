@@ -7,8 +7,16 @@ def rates(entry):
 def contribution(row,minutes):return {k:v*minutes if v is not None else None for k,v in row['per_minute'].items()}
 def totals(rows):
  return {k:sum(r[k] for r in rows) if all(r[k] is not None for r in rows) else None for k in METRICS}
-def scenario(side):
+def scenario(side,team=None):
  if side.get('status')!='projected_changes_observed_not_calibrated':return dict(status='blocked',reason=side.get('reason'))
+ if side.get('missing_history_ids'):return dict(status='blocked',reason='missing_player_history_for_lineup_delta')
+ def identities(key):return [dict(player_id=p.get('player_id'),name=p.get('name'),position_group=p.get('position_group')) for p in side.get(key,[])]
+ source=side.get('editorial_source') or {};reference=side.get('reference_source') or {}
+ evidence=dict(team_code=team,game_id=str(side.get('game_id')),current_lineup=dict(url=source.get('url'),sha256=source.get('sha256'),captured_at_utc=side.get('feature_as_of_utc')),previous_game_participation=dict(url=reference.get('url'),sha256=reference.get('sha256'),captured_at_utc=reference.get('retrieved_at')))
+ if not side.get("out_of_projection") and not side.get("new_in_projection"):
+  return dict(status="no_observed_changes",team_code=team,source_evidence=evidence,out_of_projection_players=[],replacement_players=[],projected_player_ids=sorted(p.get("player_id") for p in side.get("projected_players",[])))
+ if not side.get('out_of_projection') and not side.get('new_in_projection'):
+  return dict(status='no_observed_changes',team_code=team,source_evidence=evidence,out_of_projection_players=[],replacement_players=[],projected_player_ids=sorted(p.get('player_id') for p in side.get('projected_players',[])))
  groups={k:[rates(e) for e in side[k]] for k in ('out_of_projection','new_in_projection','projected_players')}
  if any(r is None for rows in groups.values() for r in rows):return dict(status='blocked',reason='missing_individual_exposure')
  out,new,current=(groups[k] for k in ('out_of_projection','new_in_projection','projected_players'))
@@ -25,10 +33,10 @@ def scenario(side):
   minutes=r['minutes']*factor if r['player_id'] in incoming else remaining*r['minutes']/retained_minutes if retained_minutes else 0
   allocated.append(dict(player_id=r['player_id'],name=r['name'],historical_minutes=r['minutes'],scenario_minutes=minutes,minutes_delta=minutes-r['minutes'],contribution=contribution(r,minutes)))
  lost=totals([contribution(r,r['minutes']) for r in out]);before=totals([contribution(r,r['minutes']) for r in retained+out]);after=totals([r['contribution'] for r in allocated])
- return dict(status='conditional_replacement_scenario',lost_minutes=removed_minutes,lost_historical_contribution=lost,incoming_historical_minutes=entry_minutes,incoming_historical_contribution=totals([contribution(r,r['minutes']) for r in new]),reference_minutes=baseline_minutes,allocated_minutes=sum(r['scenario_minutes'] for r in allocated),players=allocated,before=before,after=after,delta={k:after[k]-before[k] if before[k] is not None and after[k] is not None else None for k in METRICS},probability_delta=None,assumptions=['Incoming usage starts at its historical average; remaining budget is allocated proportionally to retained historical TOI.','Rates per minute are held constant; no line chemistry, opponent, special-team role or coach adjustment.','Reference budget is a sum of player historical averages, not verified regulation ice time.','Out of projection does not confirm injury.'])
+ return dict(status='conditional_replacement_scenario',team_code=team,source_evidence=evidence,out_of_projection_players=identities('out_of_projection'),replacement_players=identities('new_in_projection'),projected_player_ids=sorted(p.get('player_id') for p in side.get('projected_players',[])),lost_minutes=removed_minutes,lost_historical_contribution=lost,incoming_historical_minutes=entry_minutes,incoming_historical_contribution=totals([contribution(r,r['minutes']) for r in new]),reference_minutes=baseline_minutes,allocated_minutes=sum(r['scenario_minutes'] for r in allocated),players=allocated,before=before,after=after,delta={k:after[k]-before[k] if before[k] is not None and after[k] is not None else None for k in METRICS},probability_delta=None,assumptions=['Incoming usage starts at its historical average; remaining budget is allocated proportionally to retained historical TOI.','Rates per minute are held constant; no line chemistry, opponent, special-team role or coach adjustment.','Reference budget is a sum of player historical averages, not verified regulation ice time.','Out of projection does not confirm injury.'])
 
 def build(changes):
- return dict(kind='nhl_absence_exposure_v1',games=[dict(game_id=g['game_id'],teams={t:scenario(s) for t,s in g['teams'].items()}) for g in changes['games']],probabilities_modified=False)
+ return dict(kind='nhl_absence_exposure_v1',games=[dict(game_id=g['game_id'],teams={t:scenario(s,t) for t,s in g['teams'].items()}) for g in changes['games']],probabilities_modified=False)
 if __name__=='__main__':
  import argparse,json
  from pathlib import Path
