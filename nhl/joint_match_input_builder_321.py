@@ -1,5 +1,5 @@
 """Assemble strictly pregame, source-linked input bundles for NHL joint engine #320."""
-import argparse, hashlib, json, math
+import argparse, hashlib, json, math, re
 from datetime import datetime, timezone, date, timedelta
 from pathlib import Path
 from urllib.parse import urlencode
