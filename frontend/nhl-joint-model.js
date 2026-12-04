@@ -262,7 +262,7 @@
   return details;
  }
  function addScenario(game,scenario,index){
-  const card=make("article",undefined,"nhl-joint-scenario"),goalie=(g)=>g.name+(inRange(g.starter_probability)?" · titularidad histórica "+pct(g.starter_probability):g.starter_confirmed?" · confirmado":" · candidato");
+  const card=make("article",undefined,"nhl-joint-scenario"),goalie=(g)=>g.name+(g.provider_confirmed&&g.confirmation_source==="RotoWire"?" · confirmado por RotoWire":inRange(g.starter_probability)?" · peso experimental "+pct(g.starter_probability):" · candidato");
   card.append(make("h5","Escenario "+(index+1)+" · Local: "+goalie(scenario.home_goalie)+" · Visita: "+goalie(scenario.away_goalie)));
   card.append(make("p",goalProjectionText(game,scenario.expected_goals),"nhl-joint-goals"));const splitText=goalStrengthText(game,scenario.expected_goals_by_strength);if(splitText)card.append(make("p",splitText,"nhl-joint-footnote"));const ppText=ppImpactText(scenario.rotowire_pp_impact,game);if(ppText)card.append(make("p",ppText,"nhl-joint-footnote"));
   const m=scenario.markets,none=Math.max(0,1-m.first_to_three_goal_lead.home-m.first_to_three_goal_lead.away),grid=make("div",undefined,"nhl-joint-market-grid");

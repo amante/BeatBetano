@@ -884,7 +884,11 @@ def _goalie_scenarios(team):
         candidates.append({"id": goalie.get("player_id"), "name": goalie.get("name"),
                            "save_pct": saves / shots, "shots_faced": shots,
                            "source_status": goalie.get("candidate_status"),
-                           "starter_confirmed": bool(goalie.get("independently_confirmed_starter")),
+                           "starter_confirmed": bool(goalie.get("provider_confirmed_starter")),
+                           "provider_confirmed": bool(goalie.get("provider_confirmed_starter")),
+                           "provider_status": goalie.get("provider_status"),
+                           "confirmation_source": goalie.get("provider_confirmation_source"),
+                           "independently_confirmed": bool(goalie.get("independently_confirmed_starter")),
                            "starter_probability": probability})
     if not candidates:
         raise ValueError("No observed goalie rates")
