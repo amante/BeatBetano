@@ -20,6 +20,8 @@ on:
       - 'nhl/joint_goal_model.py'
       - 'nhl/goal_process.py'
       - 'nhl/joint_match_input_builder_321.py'
+      - 'nhl/projected_unit_history_556.py'
+      - 'nhl/tests/test_projected_unit_history_556.py'
       - 'nhl/return_to_play.py'
       - 'nhl/joint_match_engine_320.py'
       - 'nhl/division_rivalry.py'
@@ -131,7 +133,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - run: python -m unittest nhl.tests.test_pulso_fixture_identity_248 nhl.tests.test_pulso_goalie_history_251 nhl.tests.test_pulso_goalie_daily_253 nhl.tests.test_pulso_source_coverage_249 nhl.tests.test_pulso_individual_evidence_247 nhl.tests.test_joint_match_input_builder_321 nhl.tests.test_freeze_lineup_dataset nhl.tests.test_lineup_features nhl.tests.test_lineup_changes nhl.tests.test_prior_lineup_reference nhl.tests.test_skater_history nhl.tests.test_pulso_live_sporting_246 nhl.tests.test_pulso_sporting_core_245 nhl.tests.test_schedule_context nhl.tests.test_special_teams_capture nhl.tests.test_sporting_connections nhl.tests.test_all_goalie_pairings nhl.tests.test_goalie_ml_inference nhl.tests.test_player_evidence nhl.tests.test_match_context nhl.tests.test_pulso_prospective_capture nhl.tests.test_rotowire_pregame_capture_454 nhl.tests.test_pulso_209 nhl.tests.test_pulso_outcome_forecast_218 nhl.tests.test_pulso_goalie_integration_254 nhl.tests.test_pulso_goalie_states_255 nhl.tests.test_pulso_goalie_multisource_257 nhl.tests.test_pulso_goalie_scenarios_258 nhl.tests.test_pulso_goalie_conditioned_259 nhl.tests.test_pulso_goalie_candidates_260 nhl.tests.test_pulso_goalie_training_263 nhl.tests.test_pulso_historical_goalie_join_264 nhl.tests.test_pulso_historical_boxscores_265 nhl.tests.test_pulso_boxscore_schema_audit_266 nhl.tests.test_pulso_historical_features_267 nhl.tests.test_pulso_historical_sequential_268 nhl.tests.test_pulso_goalie_model_269 nhl.tests.test_pulso_goalie_ablation_270 nhl.tests.test_pulso_ml_decision_271 nhl.tests.test_pulso_ml_strong_baseline_272 nhl.tests.test_pulso_pregame_publication_273 nhl.tests.test_pulso_daily_slate_274 nhl.tests.test_prospective_capture_window nhl.tests.test_pulso_research_presentation_275 nhl.tests.test_pulso_prospective_monitor_276 -v
+      - run: python -m unittest nhl.tests.test_pulso_fixture_identity_248 nhl.tests.test_pulso_goalie_history_251 nhl.tests.test_pulso_goalie_daily_253 nhl.tests.test_pulso_source_coverage_249 nhl.tests.test_pulso_individual_evidence_247 nhl.tests.test_joint_match_input_builder_321 nhl.tests.test_projected_unit_history_556 nhl.tests.test_freeze_lineup_dataset nhl.tests.test_lineup_features nhl.tests.test_lineup_changes nhl.tests.test_prior_lineup_reference nhl.tests.test_skater_history nhl.tests.test_pulso_live_sporting_246 nhl.tests.test_pulso_sporting_core_245 nhl.tests.test_schedule_context nhl.tests.test_special_teams_capture nhl.tests.test_sporting_connections nhl.tests.test_all_goalie_pairings nhl.tests.test_goalie_ml_inference nhl.tests.test_player_evidence nhl.tests.test_match_context nhl.tests.test_pulso_prospective_capture nhl.tests.test_rotowire_pregame_capture_454 nhl.tests.test_pulso_209 nhl.tests.test_pulso_outcome_forecast_218 nhl.tests.test_pulso_goalie_integration_254 nhl.tests.test_pulso_goalie_states_255 nhl.tests.test_pulso_goalie_multisource_257 nhl.tests.test_pulso_goalie_scenarios_258 nhl.tests.test_pulso_goalie_conditioned_259 nhl.tests.test_pulso_goalie_candidates_260 nhl.tests.test_pulso_goalie_training_263 nhl.tests.test_pulso_historical_goalie_join_264 nhl.tests.test_pulso_historical_boxscores_265 nhl.tests.test_pulso_boxscore_schema_audit_266 nhl.tests.test_pulso_historical_features_267 nhl.tests.test_pulso_historical_sequential_268 nhl.tests.test_pulso_goalie_model_269 nhl.tests.test_pulso_goalie_ablation_270 nhl.tests.test_pulso_ml_decision_271 nhl.tests.test_pulso_ml_strong_baseline_272 nhl.tests.test_pulso_pregame_publication_273 nhl.tests.test_pulso_daily_slate_274 nhl.tests.test_prospective_capture_window nhl.tests.test_pulso_research_presentation_275 nhl.tests.test_pulso_prospective_monitor_276 -v
   capture:
     if: github.event_name != 'pull_request' && (github.event_name == 'workflow_dispatch' || needs.schedule-window.outputs.active == 'true')
     needs: schedule-window
@@ -536,6 +538,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v5
         with:
@@ -547,7 +550,87 @@ jobs:
         with:
           name: pulso-nhl-pregame-evidence-${{ github.run_id }}
           path: .
-      - name: Estimate return-to-play minutes from dated injury and NHL game-log evidence
+      - name: Download latest successful historical line and pair evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request, zipfile, io
+          from pathlib import Path
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                     "Accept": "application/vnd.github+json",
+                     "X-GitHub-Api-Version": "2022-11-28"}
+          def get(url):
+              try:
+                  request = urllib.request.Request(url, headers=headers)
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      return response.read()
+              except Exception as error:
+                  print("Historical artifact request unavailable:", type(error).__name__)
+                  return b"{}"
+          artifacts = json.loads(get(f"https://api.github.com/repos/{repo}/actions/artifacts?per_page=100"))
+          candidates = [row for row in artifacts.get("artifacts", [])
+                        if row.get("name") == "nhl-opponent-style-source-audit"
+                        and not row.get("expired")
+                        and row.get("workflow_run", {}).get("head_branch") == "main"]
+          candidates.sort(key=lambda row: row.get("created_at", ""), reverse=True)
+          report_path = Path("results/nhl/unit-history/report.json")
+          report_path.parent.mkdir(parents=True, exist_ok=True)
+          selected = None
+          for artifact in candidates:
+              run = artifact.get("workflow_run", {})
+              if not run.get("id"):
+                  continue
+              details = json.loads(get(f"https://api.github.com/repos/{repo}/actions/runs/{run['id']}"))
+              if details.get("conclusion") != "success":
+                  continue
+              archive = get(artifact["archive_download_url"])
+              try:
+                  with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
+                      names = [name for name in bundle.namelist()
+                               if name.endswith("/report.json") or name == "report.json"]
+                      if not names:
+                          continue
+                      payload = json.loads(bundle.read(names[0]))
+              except Exception as error:
+                  print("Could not open historical unit artifact:", type(error).__name__)
+                  continue
+              if payload.get("kind") != "nhl_gamecenter_opponent_style_source_audit_v1":
+                  continue
+              report_path.write_text(json.dumps(payload))
+              selected = {"run_id": run["id"], "artifact_id": artifact["id"],
+                          "created_at": artifact.get("created_at")}
+              break
+          if selected:
+              print("Historical unit evidence selected:", json.dumps(selected))
+          else:
+              print("No successful historical unit audit artifact is available; matchup history will be marked unavailable.")
+          PY
+      - name: Join projected RotoWire lines and pairs to prior 5v5 history
+        env:
+          REQUESTED_DAY: ${{ inputs.day || needs.schedule-window.outputs.day }}
+        run: |
+          DAY="${REQUESTED_DAY:-$(date -u +%F)}"
+          if [ -s "results/pulso/nhl/$DAY/rotowire_evidence_475.json" ] && [ -s "results/nhl/unit-history/report.json" ]; then
+            python -m nhl.projected_unit_history_556 \
+              --rotowire "results/pulso/nhl/$DAY/rotowire_evidence_475.json" \
+              --history "results/nhl/unit-history/report.json" \
+              --cutoff-utc "$(date -u +%FT%TZ)" \
+              --output "results/pulso/nhl/$DAY/projected_unit_history_556.json"
+          else
+            python - "$DAY" <<'PY'
+            import json, sys
+            from pathlib import Path
+            day = sys.argv[1]
+            path = Path("results/pulso/nhl") / day / "projected_unit_history_556.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps({"kind":"nhl_projected_unit_history_556",
+              "status":"historical_unit_report_unavailable","games":[],
+              "probability_effect":False,"official":False}, indent=2) + "\n")
+            PY
+          fi
         env:
           REQUESTED_DAY: ${{ inputs.day || needs.schedule-window.outputs.day }}
         run: |
@@ -580,10 +663,18 @@ jobs:
           from nhl.joint_match_engine_320 import run
           directory = Path("results/pulso/nhl") / os.environ["RUN_DAY"]
           batch = json.loads((directory / "joint_match_inputs_321.json").read_text())
+          unit_path = directory / "projected_unit_history_556.json"
+          unit_data = json.loads(unit_path.read_text()) if unit_path.is_file() else {}
+          unit_by_game = {str(row.get("game_id")): row for row in unit_data.get("games", [])}
           executed, blocked = [], list(batch["blocked_games"])
           for inputs in batch["games"]:
               try:
-                  executed.append(run(inputs))
+                  game_result = run(inputs)
+                  game_result["projected_unit_history"] = unit_by_game.get(
+                    str(inputs["game_id"]),
+                    {"status": unit_data.get("status", "historical_unit_evidence_unavailable"),
+                     "probability_effect": False, "official": False})
+                  executed.append(game_result)
               except (ValueError, KeyError, TypeError) as error:
                   blocked.append({"game_id": inputs["game_id"], "home": inputs["home"],
                     "away": inputs["away"], "reason": str(error)[:240]})
