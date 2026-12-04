@@ -87,7 +87,7 @@ def toi(value, *, allow_missing=False, label="TOI"):
             return numeric/60 if numeric>100 else float(numeric)
     raise ValueError("Invalid NHL time-on-ice value for " + label + ": " + repr(value))
 
-def build(report, context, changes, goalies, special, cutoff, division_history=None, division_history_source=None, return_to_play=None, rotowire=None):
+def build(report, context, changes, goalies, special, cutoff, division_history=None, division_history_source=None, return_to_play=None, rotowire=None, schedule_context=None):
     fixtures={str(g["game_id"]):g for g in report.get("games",[])}
     if len(fixtures)!=len(report.get("games",[])): raise ValueError("Duplicate schedule fixture")
     if context.get("kind")!="nhl_pregame_player_evidence_v1" or changes.get("kind")!="nhl_projected_lineup_changes_v1": raise ValueError("Wrong lineup evidence contract")
@@ -108,6 +108,45 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                           if isinstance(item,dict) and item.get("game_id") is not None}
         if len(rotowire_by_game)!=len(rotowire.get("games",[])):
             raise ValueError("Duplicate RotoWire fixture")
+    schedule_by_game={}
+    if schedule_context is not None:
+        if schedule_context.get("kind")!="nhl_official_schedule_context_v1":
+            raise ValueError("Wrong schedule-context evidence contract")
+        schedule_as_of=utc(schedule_context.get("as_of_utc"))
+        schedule_rows=schedule_context.get("games")
+        if not isinstance(schedule_rows,list):
+            raise ValueError("Missing captured schedule-context games")
+        for row in schedule_rows:
+            gid=str(row.get("game_id") or "")
+            fixture=fixtures.get(gid)
+            if not fixture or gid in schedule_by_game:
+                raise ValueError("Invalid or duplicate schedule-context fixture")
+            if (row.get("home"),row.get("away"),row.get("start_utc")) != (
+                    fixture.get("home"),fixture.get("away"),fixture.get("start_utc")):
+                raise ValueError("Schedule-context fixture identity mismatch")
+            start=utc(fixture["start_utc"])
+            if schedule_as_of>=start:
+                raise ValueError("Schedule context captured after puck drop")
+            sides=row.get("teams")
+            if not isinstance(sides,dict):
+                raise ValueError("Missing schedule-context team records")
+            for team in (fixture["home"],fixture["away"]):
+                side=sides.get(team)
+                if not isinstance(side,dict):
+                    raise ValueError("Missing schedule-context side")
+                if side.get("status")=="observed_schedule_context":
+                    source=side.get("source") or {}
+                    expected_prefix="https://api-web.nhle.com/v1/club-schedule-season/"+team+"/"
+                    if not str(source.get("url") or "").startswith(expected_prefix):
+                        raise ValueError("Unexpected official schedule URL")
+                    if not re.fullmatch(r"[a-f0-9]{64}",str(source.get("sha256") or "")):
+                        raise ValueError("Missing schedule-source digest")
+                    retrieved=utc(source.get("retrieved_at"))
+                    if retrieved>=start or retrieved>schedule_as_of:
+                        raise ValueError("Schedule source outside pregame capture window")
+            schedule_by_game[gid]=row
+        if set(schedule_by_game)!=set(fixtures):
+            raise ValueError("Schedule-context fixture coverage mismatch")
     if division_history is None:
         history_path=Path(__file__).resolve().parents[1]/"reports/nhl/goalie-candidate-2026-11-02/evidence/labels.csv"
         if history_path.is_file():
@@ -476,7 +515,11 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                     "rotowire_pregame":(rg.get("teams",{}).get(code) if rg else None),
                     "rotowire_market_observation":(rg.get("market_observation") if rg else None),
                     "rotowire_source":(rg.get("source") if rg else None),
-                    "schedule":{},"_unknown":unknown}
+                    "schedule":dict(schedule_by_game.get(gid,{}).get("teams",{}).get(code) or
+                         {"status":"source_unavailable","applied_to_probability":False},
+                         team_code=code,is_home=code==f["home"],
+                         feature_as_of_utc=(schedule_context or {}).get("as_of_utc"),
+                         probability_effect_applied=False),"_unknown":unknown}
             if any(sides[code]["lineup_coverage"]["mode"]=="team_aggregate_fallback" for code in sides):
                 combined_reasons=list(dict.fromkeys(reason for side in sides.values() for reason in side["lineup_coverage"].get("fallback_reasons",[])))
                 for code,side in sides.items():
@@ -502,7 +545,13 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                 if stamp>=start: raise ValueError("late RotoWire source")
                 manifest.append({"url":rg["source"]["url"],"sha256":rg["source"]["page_sha256"],"retrieved_at_utc":stamp.isoformat(),"provider":"RotoWire","source_role":"primary_pregame_observation"})
             for code in (f["home"],f["away"]):
-                for source in sides[code].get("return_to_play",{}).get("source_manifest",[]):
+                schedule_source=sides[code].get("schedule",{}).get("source") or {}
+             if schedule_source.get("url") and schedule_source.get("sha256"):
+                 stamp=utc(schedule_source.get("retrieved_at"))
+                 if stamp>=start: raise ValueError("late schedule-context source")
+                 manifest.append({"url":schedule_source["url"],"sha256":schedule_source["sha256"],
+                                  "retrieved_at_utc":stamp.isoformat(),"source_role":"rest_travel_home_context"})
+             for source in sides[code].get("return_to_play",{}).get("source_manifest",[]):
                     stamp=source.get("retrieved_at_utc") or source.get("retrieved_at")
                     if stamp and source.get("url"):
                         retrieved=utc(stamp)
@@ -552,12 +601,13 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
 def main():
     p=argparse.ArgumentParser()
     for key in ("report","context","changes","goalies","special-teams","output"):p.add_argument("--"+key,required=True)
-    p.add_argument("--cutoff",required=True);p.add_argument("--return-to-play");p.add_argument("--rotowire");a=p.parse_args()
+    p.add_argument("--cutoff",required=True);p.add_argument("--return-to-play");p.add_argument("--rotowire");p.add_argument("--schedule-context");a=p.parse_args()
     def read(path):return json.loads(Path(path).read_text())
     return_data=read(a.return_to_play) if a.return_to_play else None
     rotowire_data=read(a.rotowire) if a.rotowire else None
+    schedule_data=read(a.schedule_context) if a.schedule_context else None
     result=build(read(a.report),read(a.context),read(a.changes),read(a.goalies),read(a.special_teams),a.cutoff,
-                 return_to_play=return_data,rotowire=rotowire_data)
+                 return_to_play=return_data,rotowire=rotowire_data,schedule_context=schedule_data)
     out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps({"inputs":len(result["games"]),"blocked":len(result["blocked_games"]),"calibrated":False}))
 if __name__=="__main__":main()
