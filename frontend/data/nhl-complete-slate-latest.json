@@ -2,7 +2,7 @@
   "kind": "nhl_daily_complete_slate_274",
   "date": "2026-12-04",
   "schedule_source_url": "https://api-web.nhle.com/v1/score/2026-12-04",
-  "schedule_captured_at": "2026-12-04T03:53:52.452837+00:00",
+  "schedule_captured_at": "2026-12-04T10:10:01.921142+00:00",
   "official_schedule_games": 4,
   "experimental_predicted_games": 4,
   "not_pregame_at_capture": 0,
@@ -49,7 +49,7 @@
           "rest_differential_days": 0,
           "coefficient_logit_per_day": 0.06,
           "logit_adjustment": 0.0,
-          "source_as_of_utc": "2026-12-04T03:53:55.877139+00:00",
+          "source_as_of_utc": "2026-12-04T10:10:05.613711+00:00",
           "probability_before": 0.56862475,
           "probability_after": 0.56862475,
           "probability_delta_percentage_points": 0.0
@@ -105,7 +105,7 @@
           "rest_differential_days": 1,
           "coefficient_logit_per_day": 0.06,
           "logit_adjustment": 0.06,
-          "source_as_of_utc": "2026-12-04T03:53:55.877139+00:00",
+          "source_as_of_utc": "2026-12-04T10:10:05.613711+00:00",
           "probability_before": 0.58617167,
           "probability_after": 0.60064695,
           "probability_delta_percentage_points": 1.4475
@@ -161,7 +161,7 @@
           "rest_differential_days": 2,
           "coefficient_logit_per_day": 0.06,
           "logit_adjustment": 0.12,
-          "source_as_of_utc": "2026-12-04T03:53:55.877139+00:00",
+          "source_as_of_utc": "2026-12-04T10:10:05.613711+00:00",
           "probability_before": 0.48714975,
           "probability_after": 0.5171402,
           "probability_delta_percentage_points": 2.999
@@ -185,8 +185,8 @@
       "forecast_status": "experimental_forecast",
       "markets": {
         "ml": {
-          "home": 0.5558064635938685,
-          "away": 0.4441935364061314
+          "home": 0.5852006295575412,
+          "away": 0.41479937044245885
         },
         "rt": {
           "home": 0.4300289596792159,
@@ -210,8 +210,17 @@
       "module_effects": {
         "rest": {
           "module": "schedule_rest",
-          "status": "unavailable",
-          "reason": "away_previous_game_not_confirmed_complete"
+          "status": "applied",
+          "feature": "home_rest_days_minus_away_rest_days",
+          "home_rest_days": 2,
+          "away_rest_days": 0,
+          "rest_differential_days": 2,
+          "coefficient_logit_per_day": 0.06,
+          "logit_adjustment": 0.12,
+          "source_as_of_utc": "2026-12-04T10:10:05.613711+00:00",
+          "probability_before": 0.55580646,
+          "probability_after": 0.58520063,
+          "probability_delta_percentage_points": 2.9394
         },
         "lineup_availability": {
           "module": "crs_lineup_availability",
@@ -219,7 +228,7 @@
           "reason": "scenario_incomplete:No complete team exposure scenario"
         }
       },
-      "model_version": "outcome-only-206-frozen-params",
+      "model_version": "outcome-only-206-rest-context-v1",
       "official": false,
       "goalie_conditioned": false
     }

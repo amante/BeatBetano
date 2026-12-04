@@ -1,8 +1,8 @@
 {
   "kind": "nhl_goalie_ml_comparison_v1",
-  "run_id": "47262483718",
+  "run_id": "47313257359",
   "date": "2026-12-04",
-  "as_of_utc": "2026-12-04T03:54:09.458327+00:00",
+  "as_of_utc": "2026-12-04T10:10:15.643097+00:00",
   "games": [
     {
       "game_id": "2026020460",
@@ -19,20 +19,28 @@
       "reasons": [
         "missing_verified_same_run_inputs"
       ],
-      "computed_at_utc": "2026-12-04T03:54:09.458327+00:00",
+      "computed_at_utc": "2026-12-04T10:10:15.643097+00:00",
       "pairings": [
         {
           "home_goalie": {
             "player_id": 8473575,
             "name": "Semyon Varlamov",
-            "source": "ESPN/NHL roster",
-            "status": "candidate"
+            "source": "RotoWire",
+            "status": "CONFIRMED",
+            "provider_status": "CONFIRMED",
+            "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+            "captured_at_utc": "2026-12-04T10:10:03.490581+00:00",
+            "independent_confirmation": false
           },
           "away_goalie": {
             "player_id": 8482137,
             "name": "Yaroslav Askarov",
-            "source": "ESPN/NHL roster",
-            "status": "candidate"
+            "source": "RotoWire",
+            "status": "EXPECTED",
+            "provider_status": "EXPECTED",
+            "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+            "captured_at_utc": "2026-12-04T10:10:03.490581+00:00",
+            "independent_confirmation": false
           },
           "candidate_p_home": 0.5811588364495013,
           "candidate_p_away": 0.4188411635504987,
@@ -48,8 +56,8 @@
               "season_save_pct": 0.893333,
               "games": 9,
               "shots_against": 225,
-              "source": "ESPN/NHL roster",
-              "provider_status": "candidate"
+              "source": "RotoWire",
+              "provider_status": "CONFIRMED"
             },
             {
               "player_id": 8482137,
@@ -57,23 +65,68 @@
               "season_save_pct": 0.888112,
               "games": 20,
               "shots_against": 572,
-              "source": "ESPN/NHL roster",
-              "provider_status": "candidate"
+              "source": "RotoWire",
+              "provider_status": "EXPECTED"
+            }
+          ]
+        },
+        {
+          "home_goalie": {
+            "player_id": 8473575,
+            "name": "Semyon Varlamov",
+            "source": "RotoWire",
+            "status": "CONFIRMED",
+            "provider_status": "CONFIRMED",
+            "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+            "captured_at_utc": "2026-12-04T10:10:03.490581+00:00",
+            "independent_confirmation": false
+          },
+          "away_goalie": {
+            "player_id": 8477968,
+            "name": "Alex Nedeljkovic",
+            "source": "Daily Faceoff/NHL roster",
+            "status": "unconfirmed"
+          },
+          "candidate_p_home": 0.5910669651463771,
+          "candidate_p_away": 0.40893303485362287,
+          "recalibration_p_home": 0.5799903054982248,
+          "delta_vs_baseline_pp": 2.244221572641869,
+          "delta_vs_recalibration_pp": 1.1076659648152298,
+          "status": "experimental_goalie_ml_executed",
+          "reasons": [],
+          "goalie_quality": [
+            {
+              "player_id": 8473575,
+              "name": "Semyon Varlamov",
+              "season_save_pct": 0.893333,
+              "games": 9,
+              "shots_against": 225,
+              "source": "RotoWire",
+              "provider_status": "CONFIRMED"
+            },
+            {
+              "player_id": 8477968,
+              "name": "Alex Nedeljkovic",
+              "season_save_pct": 0.870166,
+              "games": 12,
+              "shots_against": 362,
+              "source": "Daily Faceoff/NHL roster",
+              "provider_status": "unconfirmed"
             }
           ]
         }
       ],
-      "scenario_count": 1,
+      "scenario_count": 2,
       "unresolved_editorial_candidates": {
         "NYI": [],
         "SJS": []
       },
-      "scenario_history_sha256": "43a77ead540a3c3377f71ab6720d3582ef2b71544ae190870635202eca9a0fe3",
-      "scenario_inputs_sha256": "9359322c52bd4a3caa9a4e9e235ddec03b0647c7fc6cf26724e0beb51202c2fc",
-      "baseline_forecast_sha256": "dbbed392dab07f63c26bc6005070394ab49f2370ac1b525c6cab31c62dffe10f",
-      "baseline_as_of_utc": "2026-12-04T03:54:09.187968+00:00",
+      "scenario_history_sha256": "baf6d47b0c3f84669828b72e8a694ea6dc8f6d3fc846b87a8c29e040891db9ba",
+      "scenario_inputs_sha256": "c0f385d934050c3d22bcc99129f72e6c5bf3a00d889f426f516ba05cec068575",
+      "baseline_forecast_sha256": "9ea8f15161b75675395d13ad2f8d573f8f4526045b05b64369adb57566c3a785",
+      "baseline_as_of_utc": "2026-12-04T10:10:14.559736+00:00",
       "scenario_interpretation": "conditional_if_each_named_pair_plays_not_a_weighted_or_confirmed_starter_forecast",
-      "model_sha256": "267145f5a54f283362a2a0aa9afd107c7d306bbaa4f4600251a3b582e40b76f4",
+      "model_sha256": "6859eac3fa1d9b6b42b922a05a372e4293c408435f0fc45528c55a64fd3df2b8",
       "scenario_only": true,
       "research_only_model": true
     },
@@ -92,26 +145,34 @@
       "reasons": [
         "missing_verified_same_run_inputs"
       ],
-      "computed_at_utc": "2026-12-04T03:54:09.458327+00:00",
+      "computed_at_utc": "2026-12-04T10:10:15.643097+00:00",
       "pairings": [
         {
           "home_goalie": {
             "player_id": 8480981,
             "name": "Joel Hofer",
-            "source": "ESPN/NHL roster",
-            "status": "candidate"
+            "source": "RotoWire",
+            "status": "EXPECTED",
+            "provider_status": "EXPECTED",
+            "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+            "captured_at_utc": "2026-12-04T10:10:03.490581+00:00",
+            "independent_confirmation": false
           },
           "away_goalie": {
             "player_id": 8482123,
             "name": "Drew Commesso",
-            "source": "ESPN/NHL roster",
-            "status": "candidate"
+            "source": "RotoWire",
+            "status": "EXPECTED",
+            "provider_status": "EXPECTED",
+            "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+            "captured_at_utc": "2026-12-04T10:10:03.490581+00:00",
+            "independent_confirmation": false
           },
-          "candidate_p_home": 0.6245571531575109,
-          "candidate_p_away": 0.3754428468424891,
+          "candidate_p_home": 0.6193105246502226,
+          "candidate_p_away": 0.3806894753497774,
           "recalibration_p_home": 0.6198958536093669,
-          "delta_vs_baseline_pp": 2.3910202835147443,
-          "delta_vs_recalibration_pp": 0.46612995481439823,
+          "delta_vs_baseline_pp": 1.8663574327859145,
+          "delta_vs_recalibration_pp": -0.05853289591443156,
           "status": "experimental_goalie_ml_executed",
           "reasons": [],
           "goalie_quality": [
@@ -121,17 +182,17 @@
               "season_save_pct": 0.917384,
               "games": 20,
               "shots_against": 581,
-              "source": "ESPN/NHL roster",
-              "provider_status": "candidate"
+              "source": "RotoWire",
+              "provider_status": "EXPECTED"
             },
             {
               "player_id": 8482123,
               "name": "Drew Commesso",
-              "season_save_pct": 0.901961,
-              "games": 2,
-              "shots_against": 51,
-              "source": "ESPN/NHL roster",
-              "provider_status": "candidate"
+              "season_save_pct": 0.911765,
+              "games": 3,
+              "shots_against": 68,
+              "source": "RotoWire",
+              "provider_status": "EXPECTED"
             }
           ]
         }
@@ -141,12 +202,12 @@
         "STL": [],
         "CHI": []
       },
-      "scenario_history_sha256": "43a77ead540a3c3377f71ab6720d3582ef2b71544ae190870635202eca9a0fe3",
-      "scenario_inputs_sha256": "9359322c52bd4a3caa9a4e9e235ddec03b0647c7fc6cf26724e0beb51202c2fc",
-      "baseline_forecast_sha256": "fbb529ac139ffc6f9c593a23f74ffe35f704568451417e111579b86b1654c919",
-      "baseline_as_of_utc": "2026-12-04T03:54:09.187968+00:00",
+      "scenario_history_sha256": "baf6d47b0c3f84669828b72e8a694ea6dc8f6d3fc846b87a8c29e040891db9ba",
+      "scenario_inputs_sha256": "c0f385d934050c3d22bcc99129f72e6c5bf3a00d889f426f516ba05cec068575",
+      "baseline_forecast_sha256": "7ee3cd65127cdd4d08c9f51ca164dc69883830e5582f26e418359832805a415b",
+      "baseline_as_of_utc": "2026-12-04T10:10:14.559736+00:00",
       "scenario_interpretation": "conditional_if_each_named_pair_plays_not_a_weighted_or_confirmed_starter_forecast",
-      "model_sha256": "267145f5a54f283362a2a0aa9afd107c7d306bbaa4f4600251a3b582e40b76f4",
+      "model_sha256": "6859eac3fa1d9b6b42b922a05a372e4293c408435f0fc45528c55a64fd3df2b8",
       "scenario_only": true,
       "research_only_model": true
     },
@@ -165,20 +226,28 @@
       "reasons": [
         "missing_verified_same_run_inputs"
       ],
-      "computed_at_utc": "2026-12-04T03:54:09.458327+00:00",
+      "computed_at_utc": "2026-12-04T10:10:15.643097+00:00",
       "pairings": [
         {
           "home_goalie": {
             "player_id": 8482447,
             "name": "Leevi Meril\u00e4inen",
-            "source": "ESPN/NHL roster",
-            "status": "candidate"
+            "source": "RotoWire",
+            "status": "EXPECTED",
+            "provider_status": "EXPECTED",
+            "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+            "captured_at_utc": "2026-12-04T10:10:03.490581+00:00",
+            "independent_confirmation": false
           },
           "away_goalie": {
             "player_id": 8479312,
             "name": "Alex Lyon",
-            "source": "ESPN/NHL roster",
-            "status": "candidate"
+            "source": "RotoWire",
+            "status": "EXPECTED",
+            "provider_status": "EXPECTED",
+            "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+            "captured_at_utc": "2026-12-04T10:10:03.490581+00:00",
+            "independent_confirmation": false
           },
           "candidate_p_home": 0.5094378984331914,
           "candidate_p_away": 0.4905621015668086,
@@ -194,8 +263,8 @@
               "season_save_pct": 0.884365,
               "games": 21,
               "shots_against": 614,
-              "source": "ESPN/NHL roster",
-              "provider_status": "candidate"
+              "source": "RotoWire",
+              "provider_status": "EXPECTED"
             },
             {
               "player_id": 8479312,
@@ -203,23 +272,154 @@
               "season_save_pct": 0.897059,
               "games": 5,
               "shots_against": 136,
-              "source": "ESPN/NHL roster",
-              "provider_status": "candidate"
+              "source": "RotoWire",
+              "provider_status": "EXPECTED"
+            }
+          ]
+        },
+        {
+          "home_goalie": {
+            "player_id": 8482447,
+            "name": "Leevi Meril\u00e4inen",
+            "source": "RotoWire",
+            "status": "EXPECTED",
+            "provider_status": "EXPECTED",
+            "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+            "captured_at_utc": "2026-12-04T10:10:03.490581+00:00",
+            "independent_confirmation": false
+          },
+          "away_goalie": {
+            "player_id": 8480045,
+            "name": "Ukko-Pekka Luukkonen",
+            "source": "Daily Faceoff/NHL roster",
+            "status": "unconfirmed"
+          },
+          "candidate_p_home": 0.5149376397912022,
+          "candidate_p_away": 0.4850623602087978,
+          "recalibration_p_home": 0.5152066630926485,
+          "delta_vs_baseline_pp": -0.22025581833783336,
+          "delta_vs_recalibration_pp": -0.026902330144629172,
+          "status": "experimental_goalie_ml_executed",
+          "reasons": [],
+          "goalie_quality": [
+            {
+              "player_id": 8482447,
+              "name": "Leevi Meril\u00e4inen",
+              "season_save_pct": 0.884365,
+              "games": 21,
+              "shots_against": 614,
+              "source": "RotoWire",
+              "provider_status": "EXPECTED"
+            },
+            {
+              "player_id": 8480045,
+              "name": "Ukko-Pekka Luukkonen",
+              "season_save_pct": 0.887387,
+              "games": 17,
+              "shots_against": 444,
+              "source": "Daily Faceoff/NHL roster",
+              "provider_status": "unconfirmed"
+            }
+          ]
+        },
+        {
+          "home_goalie": {
+            "player_id": 8480947,
+            "name": "Kevin Lankinen",
+            "source": "Daily Faceoff/NHL roster",
+            "status": "unconfirmed"
+          },
+          "away_goalie": {
+            "player_id": 8479312,
+            "name": "Alex Lyon",
+            "source": "RotoWire",
+            "status": "EXPECTED",
+            "provider_status": "EXPECTED",
+            "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+            "captured_at_utc": "2026-12-04T10:10:03.490581+00:00",
+            "independent_confirmation": false
+          },
+          "candidate_p_home": 0.48400873437770775,
+          "candidate_p_away": 0.5159912656222923,
+          "recalibration_p_home": 0.5152066630926485,
+          "delta_vs_baseline_pp": -3.31314635968728,
+          "delta_vs_recalibration_pp": -3.119792871494076,
+          "status": "experimental_goalie_ml_executed",
+          "reasons": [],
+          "goalie_quality": [
+            {
+              "player_id": 8480947,
+              "name": "Kevin Lankinen",
+              "season_save_pct": 0.839662,
+              "games": 10,
+              "shots_against": 237,
+              "source": "Daily Faceoff/NHL roster",
+              "provider_status": "unconfirmed"
+            },
+            {
+              "player_id": 8479312,
+              "name": "Alex Lyon",
+              "season_save_pct": 0.897059,
+              "games": 5,
+              "shots_against": 136,
+              "source": "RotoWire",
+              "provider_status": "EXPECTED"
+            }
+          ]
+        },
+        {
+          "home_goalie": {
+            "player_id": 8480947,
+            "name": "Kevin Lankinen",
+            "source": "Daily Faceoff/NHL roster",
+            "status": "unconfirmed"
+          },
+          "away_goalie": {
+            "player_id": 8480045,
+            "name": "Ukko-Pekka Luukkonen",
+            "source": "Daily Faceoff/NHL roster",
+            "status": "unconfirmed"
+          },
+          "candidate_p_home": 0.489507885781079,
+          "candidate_p_away": 0.5104921142189209,
+          "recalibration_p_home": 0.5152066630926485,
+          "delta_vs_baseline_pp": -2.7632312193501543,
+          "delta_vs_recalibration_pp": -2.56987773115695,
+          "status": "experimental_goalie_ml_executed",
+          "reasons": [],
+          "goalie_quality": [
+            {
+              "player_id": 8480947,
+              "name": "Kevin Lankinen",
+              "season_save_pct": 0.839662,
+              "games": 10,
+              "shots_against": 237,
+              "source": "Daily Faceoff/NHL roster",
+              "provider_status": "unconfirmed"
+            },
+            {
+              "player_id": 8480045,
+              "name": "Ukko-Pekka Luukkonen",
+              "season_save_pct": 0.887387,
+              "games": 17,
+              "shots_against": 444,
+              "source": "Daily Faceoff/NHL roster",
+              "provider_status": "unconfirmed"
             }
           ]
         }
       ],
-      "scenario_count": 1,
+      "scenario_count": 4,
       "unresolved_editorial_candidates": {
         "VAN": [],
         "BUF": []
       },
-      "scenario_history_sha256": "43a77ead540a3c3377f71ab6720d3582ef2b71544ae190870635202eca9a0fe3",
-      "scenario_inputs_sha256": "9359322c52bd4a3caa9a4e9e235ddec03b0647c7fc6cf26724e0beb51202c2fc",
-      "baseline_forecast_sha256": "cc0db74da41af8d1a7d9acf68aab14627e4c8e04cbd05e85c1dab844c53ed5a4",
-      "baseline_as_of_utc": "2026-12-04T03:54:09.187968+00:00",
+      "scenario_history_sha256": "baf6d47b0c3f84669828b72e8a694ea6dc8f6d3fc846b87a8c29e040891db9ba",
+      "scenario_inputs_sha256": "c0f385d934050c3d22bcc99129f72e6c5bf3a00d889f426f516ba05cec068575",
+      "baseline_forecast_sha256": "fbd9dcd20073dff6ac0cca303dd094824700c17439476693af04cee5c77b82ca",
+      "baseline_as_of_utc": "2026-12-04T10:10:14.559736+00:00",
       "scenario_interpretation": "conditional_if_each_named_pair_plays_not_a_weighted_or_confirmed_starter_forecast",
-      "model_sha256": "267145f5a54f283362a2a0aa9afd107c7d306bbaa4f4600251a3b582e40b76f4",
+      "model_sha256": "6859eac3fa1d9b6b42b922a05a372e4293c408435f0fc45528c55a64fd3df2b8",
       "scenario_only": true,
       "research_only_model": true
     },
@@ -228,7 +428,7 @@
       "home": "ANA",
       "away": "SEA",
       "start_utc": "2026-12-05T03:00:00Z",
-      "baseline_p_home": 0.5558064635938685,
+      "baseline_p_home": 0.5852006295575412,
       "candidate_p_home": null,
       "candidate_p_away": null,
       "recalibration_p_home": null,
@@ -238,26 +438,34 @@
       "reasons": [
         "missing_verified_same_run_inputs"
       ],
-      "computed_at_utc": "2026-12-04T03:54:09.458327+00:00",
+      "computed_at_utc": "2026-12-04T10:10:15.643097+00:00",
       "pairings": [
         {
           "home_goalie": {
             "player_id": 8480843,
             "name": "Lukas Dostal",
-            "source": "ESPN/NHL roster",
-            "status": "candidate"
+            "source": "RotoWire",
+            "status": "EXPECTED",
+            "provider_status": "EXPECTED",
+            "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+            "captured_at_utc": "2026-12-04T10:10:03.490581+00:00",
+            "independent_confirmation": false
           },
           "away_goalie": {
             "player_id": 8478916,
             "name": "Joey Daccord",
-            "source": "ESPN/NHL roster",
-            "status": "candidate"
+            "source": "RotoWire",
+            "status": "EXPECTED",
+            "provider_status": "EXPECTED",
+            "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+            "captured_at_utc": "2026-12-04T10:10:03.490581+00:00",
+            "independent_confirmation": false
           },
-          "candidate_p_home": 0.5468536053641628,
-          "candidate_p_away": 0.45314639463583717,
-          "recalibration_p_home": 0.563910618608012,
-          "delta_vs_baseline_pp": -0.8952858229705707,
-          "delta_vs_recalibration_pp": -1.7057013243849117,
+          "candidate_p_home": 0.5813457940311506,
+          "candidate_p_away": 0.4186542059688494,
+          "recalibration_p_home": 0.6007015554235836,
+          "delta_vs_baseline_pp": -0.3854835526390543,
+          "delta_vs_recalibration_pp": -1.9355761392433002,
           "status": "experimental_goalie_ml_executed",
           "reasons": [],
           "goalie_quality": [
@@ -267,17 +475,17 @@
               "season_save_pct": 0.855956,
               "games": 15,
               "shots_against": 361,
-              "source": "ESPN/NHL roster",
-              "provider_status": "candidate"
+              "source": "RotoWire",
+              "provider_status": "EXPECTED"
             },
             {
               "player_id": 8478916,
               "name": "Joey Daccord",
-              "season_save_pct": 0.884615,
-              "games": 15,
-              "shots_against": 364,
-              "source": "ESPN/NHL roster",
-              "provider_status": "candidate"
+              "season_save_pct": 0.886179,
+              "games": 16,
+              "shots_against": 369,
+              "source": "RotoWire",
+              "provider_status": "EXPECTED"
             }
           ]
         }
@@ -287,12 +495,12 @@
         "ANA": [],
         "SEA": []
       },
-      "scenario_history_sha256": "43a77ead540a3c3377f71ab6720d3582ef2b71544ae190870635202eca9a0fe3",
-      "scenario_inputs_sha256": "9359322c52bd4a3caa9a4e9e235ddec03b0647c7fc6cf26724e0beb51202c2fc",
-      "baseline_forecast_sha256": "3dba9e6f5f658506e68043f9003362762dc8ad659f7275d15dedd252a9522b47",
-      "baseline_as_of_utc": "2026-12-04T03:54:09.187968+00:00",
+      "scenario_history_sha256": "baf6d47b0c3f84669828b72e8a694ea6dc8f6d3fc846b87a8c29e040891db9ba",
+      "scenario_inputs_sha256": "c0f385d934050c3d22bcc99129f72e6c5bf3a00d889f426f516ba05cec068575",
+      "baseline_forecast_sha256": "73f6c447d65aecb9820bf52ab6715fbb831fdc0e484f426fe82b5815b6b683cf",
+      "baseline_as_of_utc": "2026-12-04T10:10:14.559736+00:00",
       "scenario_interpretation": "conditional_if_each_named_pair_plays_not_a_weighted_or_confirmed_starter_forecast",
-      "model_sha256": "267145f5a54f283362a2a0aa9afd107c7d306bbaa4f4600251a3b582e40b76f4",
+      "model_sha256": "6859eac3fa1d9b6b42b922a05a372e4293c408435f0fc45528c55a64fd3df2b8",
       "scenario_only": true,
       "research_only_model": true
     }
@@ -309,7 +517,7 @@
   ],
   "input_exclusions": [
     {
-      "run_id": "47262483718",
+      "run_id": "47313257359",
       "reason": "invalid_evidence",
       "detail": "Unexpected baseline version or market"
     }
