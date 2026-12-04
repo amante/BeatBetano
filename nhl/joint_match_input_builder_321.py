@@ -546,12 +546,12 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                 manifest.append({"url":rg["source"]["url"],"sha256":rg["source"]["page_sha256"],"retrieved_at_utc":stamp.isoformat(),"provider":"RotoWire","source_role":"primary_pregame_observation"})
             for code in (f["home"],f["away"]):
                 schedule_source=sides[code].get("schedule",{}).get("source") or {}
-             if schedule_source.get("url") and schedule_source.get("sha256"):
-                 stamp=utc(schedule_source.get("retrieved_at"))
-                 if stamp>=start: raise ValueError("late schedule-context source")
-                 manifest.append({"url":schedule_source["url"],"sha256":schedule_source["sha256"],
-                                  "retrieved_at_utc":stamp.isoformat(),"source_role":"rest_travel_home_context"})
-             for source in sides[code].get("return_to_play",{}).get("source_manifest",[]):
+                if schedule_source.get("url") and schedule_source.get("sha256"):
+                    stamp=utc(schedule_source.get("retrieved_at"))
+                    if stamp>=start: raise ValueError("late schedule-context source")
+                    manifest.append({"url":schedule_source["url"],"sha256":schedule_source["sha256"],
+                                     "retrieved_at_utc":stamp.isoformat(),"source_role":"rest_travel_home_context"})
+                for source in sides[code].get("return_to_play",{}).get("source_manifest",[]):
                     stamp=source.get("retrieved_at_utc") or source.get("retrieved_at")
                     if stamp and source.get("url"):
                         retrieved=utc(stamp)
