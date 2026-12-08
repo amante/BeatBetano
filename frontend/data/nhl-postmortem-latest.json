@@ -6,13 +6,13 @@
     "selection_policy": "Un único pronóstico congelado por partido/modelo/mercado: primera emisión válida antes del inicio; resultados NHL oficiales.",
     "paired_policy": "Solo ganador (ML), fuentes pregame verificadas y mismos game_id con resultado oficial; no se imputan modelos ni se promedian escenarios.",
     "coverage": {
-      "official_games": 279,
-      "forecast_games": 265,
-      "graded_forecast_games": 250,
-      "unpredicted_official_games": 14,
+      "official_games": 283,
+      "forecast_games": 268,
+      "graded_forecast_games": 253,
+      "unpredicted_official_games": 15,
       "ungraded_forecast_games": 15,
       "partially_graded_forecast_games": 0,
-      "verified_scored_ml_predictions": 171,
+      "verified_scored_ml_predictions": 174,
       "unverified_scored_ml_predictions": 226,
       "two_way_market_paired_predictions": 0
     },
@@ -362,6 +362,13 @@
         "matchup": "NJD @ CBJ",
         "status": "official_result_unavailable",
         "reason": "ValueError: Inconsistent chronological goal sequence; ValueError: Inconsistent chronological goal sequence"
+      },
+      {
+        "date": "2026-12-07",
+        "game_id": "2026020482",
+        "matchup": "COL @ NYI",
+        "status": "no_frozen_pregame_forecast",
+        "reason": "No se encontró un pronóstico pregame congelado para el partido."
       }
     ],
     "automatic_parameter_updates": false,
@@ -3346,8 +3353,8 @@
           "log_loss": 0.597857
         }
       ],
-      "revision_sha256": "45480a49cbff584550cf329e2b9bce07b1d10f11de1bc668e60a4ad9af7464a3",
-      "generated_at_utc": "2026-12-08T02:12:31.863509+00:00",
+      "revision_sha256": "7e27a30912dad8a28dc5458843d372c5bcc92893726e8713cb4ad79ff5956e1c",
+      "generated_at_utc": "2026-12-08T23:38:56.065410+00:00",
       "market_probability_comparison": {
         "provider": "the-odds-api",
         "scope": "two_way_multibook_no_vig_h2h",
@@ -3364,6 +3371,58 @@
         "model_market_agreement": 0,
         "evidence_status_counts": {
           "skipped_no_api_key": 8
+        },
+        "games": [],
+        "probabilities_modified": false,
+        "limitation": "Las métricas usan solo partidos con cuotas bilaterales, multicasa y capturadas antes de emitir el pronóstico y del inicio. No se usa este mercado para cambiar el modelo."
+      },
+      "player_props": {
+        "status": "no_frozen_player_forecasts",
+        "forecast_games": 0,
+        "graded_games": 0,
+        "forecast_players": 0,
+        "graded_players": 0,
+        "metrics": []
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "status": "complete",
+      "complete": true,
+      "official_games": 4,
+      "forecast_games": 3,
+      "graded_games": 3,
+      "market_forecasts_scored": 3,
+      "metrics": [
+        {
+          "model_version": "nhl-prior-day-standings",
+          "market": "ml",
+          "source_classification": "unvalidated_model_output",
+          "point_in_time_sources_verified": true,
+          "n": 3,
+          "modal_correct": 2,
+          "brier": 0.251362,
+          "log_loss": 0.696177
+        }
+      ],
+      "revision_sha256": "5d8f2126ef64ea56776729de3c20ea1ce8302fbfb9a052103417934be1064d6f",
+      "generated_at_utc": "2026-12-08T23:39:04.608617+00:00",
+      "market_probability_comparison": {
+        "provider": "the-odds-api",
+        "scope": "two_way_multibook_no_vig_h2h",
+        "status": "no_comparable_two_way_quotes",
+        "scored_forecasts": 0,
+        "bookmaker_quotes_total": 0,
+        "market_accuracy": null,
+        "market_brier": null,
+        "model_brier_on_market_sample": null,
+        "delta_brier_model_minus_market": null,
+        "market_log_loss": null,
+        "model_log_loss_on_market_sample": null,
+        "delta_log_loss_model_minus_market": null,
+        "model_market_agreement": 0,
+        "evidence_status_counts": {
+          "skipped_no_api_key": 3
         },
         "games": [],
         "probabilities_modified": false,
