@@ -15,7 +15,7 @@ STATUSES = (
     "applied_baseline",
     "applied_experimental",
 )
-VALIDATION_STATES = ("not_evaluated", "experimental")
+VALIDATION_STATES = ("not_evaluated", "experimental", "validated", "certified")
 
 
 def _probability(value):
@@ -42,12 +42,9 @@ def build_effect(module_id, status, *, entered_prediction, target_markets=(),
         raise ValueError("Applied status must match entered_prediction")
     if validation_state not in VALIDATION_STATES:
         raise ValueError("Unknown module validation state")
-    if (probability_before is None) != (probability_after is None):
-        raise ValueError("Both probabilities are required to calculate a module delta")
-    if probability_before is not None and (
-        not _probability(probability_before) or not _probability(probability_after)
-    ):
-        raise ValueError("Module effect probabilities must be finite and in [0, 1]")
+    for value in (probability_before, probability_after):
+        if value is not None and not _probability(value):
+            raise ValueError("Module effect probabilities must be finite and in [0, 1]")
     markets = list(dict.fromkeys(str(x) for x in target_markets if str(x)))
     if any(not x.strip() for x in markets):
         raise ValueError("Target markets cannot be blank")
