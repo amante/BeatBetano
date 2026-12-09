@@ -224,16 +224,29 @@ def _forecast_versions(chains):
             candidates[(version, model_code_sha256)].append((emitted, snap, forecast))
         for (version, model_code_sha256), rows in candidates.items():
             _, snap, forecast = max(rows, key=lambda item: item[0])
+            revision_history = [{
+                "revision": row_snap["revision"],
+                "stage": row_forecast["stage"],
+                "as_of_utc": row_snap["as_of_utc"],
+                "emitted_at_utc": row_snap["emitted_at_utc"],
+                "snapshot_sha256": row_snap["content_sha256"],
+                "probabilities": row_forecast["probabilities"],
+                "assumptions": row_forecast.get("assumptions", []),
+                "unresolved_inputs": row_forecast.get("unresolved_inputs", []),
+                "selected_for_scoring": row_snap["content_sha256"] == snap["content_sha256"],
+            } for _, row_snap, row_forecast in sorted(rows, key=lambda item: item[0])]
             selected.append({
                 "sport": sport,
                 "event": snap["events"][0],
                 "forecast": forecast,
                 "snapshot_sha256": snap["content_sha256"],
                 "emitted_at_utc": snap["emitted_at_utc"],
+                "as_of_utc": snap["as_of_utc"],
                 "model_version": version,
                 "model_code_sha256": model_code_sha256,
                 "stage": forecast["stage"],
                 "model_provenance": snap.get("model_provenance"),
+                "revision_history": revision_history,
             })
     return selected, issues
 
@@ -281,28 +294,91 @@ def evaluate(archive, history):
     exclusions.update(forecast_issues)
     pending = 0
     scored = defaultdict(list)
+    evaluation_rows = []
     bound_forecasts = 0
     for item in selected:
         sport, event = item["sport"], item["event"]
+        probabilities = item["forecast"]["probabilities"]
+        categories = CATEGORIES.get(sport, ("home", "away"))
+        ledger_row = {
+            "sport": sport,
+            "event_id": str(event["event_id"]),
+            "participants": event.get("participants", []),
+            "start_utc": event["start_utc"],
+            "prediction_as_of_utc": item["as_of_utc"],
+            "emitted_at_utc": item["emitted_at_utc"],
+            "snapshot_sha256": item["snapshot_sha256"],
+            "model_version": item["model_version"],
+            "model_code_sha256": item["model_code_sha256"],
+            "stage": item["stage"],
+            "probabilities": probabilities,
+            "revision_history": item["revision_history"],
+            "evaluation_status": None,
+            "reason": None,
+            "result": None,
+            "scoring": None,
+        }
         result, reason = _bind_result(sport, event, results_by_id, history)
         if result is None:
             exclusions[reason] += 1
+            ledger_row["evaluation_status"] = "unmatched"
+            ledger_row["reason"] = reason
+            evaluation_rows.append(ledger_row)
             continue
         bound_forecasts += 1
         outcome, reason = _final_result(sport, result)
         if reason:
+            ledger_row["result"] = {
+                "status": result.get("status"),
+                "completed": result.get("completed") is True,
+                "home_score": result.get("home_score"),
+                "away_score": result.get("away_score"),
+                "source_provider": result.get("source"),
+                "source_url": result.get("source_url") or result.get("url"),
+                "observed_at_utc": result.get("observed_at_utc") or result.get("updated_at_utc"),
+                "source_event_id": str(result.get("source_event_id") or result.get("id") or ""),
+                "source_record_sha256": digest(result),
+            }
             if reason in ("not_completed", "non_final_status"):
                 pending += 1
+                ledger_row["evaluation_status"] = "pending"
             else:
                 exclusions[reason] += 1
+                ledger_row["evaluation_status"] = "excluded"
+            ledger_row["reason"] = reason
+            evaluation_rows.append(ledger_row)
             continue
+        predicted = max(categories, key=lambda category: probabilities[category])
+        row_brier = sum((probabilities[category] - (1.0 if category == outcome else 0.0)) ** 2
+                        for category in categories) / len(categories)
+        row_log_loss = -math.log(max(1e-15, probabilities[outcome]))
         key = (sport, item["model_version"], item["model_code_sha256"], item["stage"])
         scored[key].append({
-            "probabilities": item["forecast"]["probabilities"],
+            "probabilities": probabilities,
             "outcome": outcome,
             "season": season_label(sport, event["start_utc"]),
             "model_provenance": item.get("model_provenance"),
         })
+        ledger_row["evaluation_status"] = "scored"
+        ledger_row["result"] = {
+            "status": result.get("status"),
+            "completed": True,
+            "home_score": result.get("home_score"),
+            "away_score": result.get("away_score"),
+            "winner": outcome,
+            "source_provider": result.get("source"),
+            "source_url": result.get("source_url") or result.get("url"),
+            "observed_at_utc": result.get("observed_at_utc") or result.get("updated_at_utc"),
+            "source_event_id": str(result.get("source_event_id") or result.get("id") or ""),
+            "source_record_sha256": digest(result),
+        }
+        ledger_row["scoring"] = {
+            "predicted_outcome": predicted,
+            "correct": predicted == outcome,
+            "brier": row_brier,
+            "log_loss": row_log_loss,
+        }
+        evaluation_rows.append(ledger_row)
     groups = []
     for (sport, version, model_code_sha256, stage), rows in sorted(scored.items()):
         provenance=[row.get("model_provenance") or {} for row in rows]
@@ -346,6 +422,7 @@ def evaluate(archive, history):
             "legacy_source_output_digest_scope_unverified": legacy_digest_scope_unverified,
         },
         "groups": groups,
+        "evaluations": sorted(evaluation_rows, key=lambda row: (row["start_utc"], row["sport"], row["event_id"])),
         "exclusion_counts": dict(sorted(exclusions.items())),
         "lineage_warnings": ([
             "Legacy source-output digests are not independently verifiable because older snapshots stored a slate digest beside one event payload; outer snapshot seals were verified."

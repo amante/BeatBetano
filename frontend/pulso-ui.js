@@ -35,7 +35,7 @@
  }
  function setupNavigation(){
   if(sport==="nhl")return;
-  const targets={overview:document.querySelector(".pulso-page-intro"),games:document.getElementById("daily-panel"),calibration:document.getElementById("model-module-status")};
+  const targets={overview:document.querySelector(".pulso-page-intro"),games:document.getElementById("daily-panel"),calibration:document.getElementById("forecast-evaluation-panel")};
   document.querySelectorAll(".nav[data-nav]").forEach(button=>button.addEventListener("click",()=>{
    const target=targets[button.dataset.nav];if(!target)return;
    document.querySelectorAll(".nav[data-nav]").forEach(item=>{item.classList.toggle("active",item===button);if(item===button)item.setAttribute("aria-current","page");else item.removeAttribute("aria-current")});
@@ -102,7 +102,7 @@
    const anchor=document.getElementById("daily-panel")||main.lastElementChild;anchor.insertAdjacentElement("afterend",bucket);
   }
   const content=bucket.querySelector(".pulso-accordion-content");
-  const primaryIds=new Set(["daily-panel","nba-runner","nba-results","progressive-forecasts","nhl-five-market","messages"]);
+  const primaryIds=new Set(["daily-panel","forecast-evaluation-panel","nba-runner","nba-results","progressive-forecasts","nhl-five-market","messages"]);
   [...main.children].forEach(node=>{
    if(node===bucket||primaryIds.has(node.id)||node.classList.contains("simulation-panel")||!node.matches(".panel,.forecast-panel"))return;
    content.append(node);
