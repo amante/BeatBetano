@@ -7,6 +7,12 @@ Only actual source observations qualify. No invented lineups.
 import argparse,json
 from datetime import datetime,timezone
 from pathlib import Path
+import sys
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+ sys.path.insert(0, str(PROJECT_ROOT))
+
 from multisport.source_quality import assess_source_quality
 
 PRIORITY={"nba_official":0,"team_official":1,"rotowire":2,"espn":3,"propedia":4,"other":5}
