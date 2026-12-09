@@ -20,11 +20,9 @@
   const render=(data)=>{
     if(!data||data.kind!=="sealed_forecast_outcome_evaluation"||!Array.isArray(data.groups))throw new Error("Formato de evaluación inválido");
     const scored=(data.evaluations||[]).filter(row=>row.evaluation_status==="scored");
-    const accurate=scored.filter(row=>row.scoring?.correct===true).length;
     const scoredCount=scored.length||data.groups.reduce((total,group)=>total+(group.metrics?.n||0),0);
     summary.replaceChildren(
       el("span",`Pronósticos evaluados: ${scoredCount}`,"forecast-evaluation-pill"),
-      el("span",`Acierto observado: ${scored.length?(100*accurate/scored.length).toLocaleString("es-CL",{maximumFractionDigits:1})+"%":"Detalle por partido pendiente"}`,"forecast-evaluation-pill"),
       el("span",`Pendientes: ${data.coverage?.pending_forecasts??0}`,"forecast-evaluation-pill"),
       el("span",`Cadenas verificadas: ${data.coverage?.verified_chains??0}`,"forecast-evaluation-pill")
     );
@@ -51,6 +49,12 @@
           history.append(el("p",`R${revision.revision} · ${stages[revision.stage]||revision.stage} · ${date(revision.as_of_utc)} · ${marketLine(revision.probabilities)}${marker}`,"forecast-evaluation-meta"));
         }
         card.append(history);
+        const proof=el("details",undefined,"forecast-evaluation-revisions");
+        proof.append(el("summary","Emisión congelada y fuente del resultado"));
+        proof.append(el("p",`Corte de predicción: ${date(row.prediction_as_of_utc)} · emisión: ${date(row.emitted_at_utc)}`,"forecast-evaluation-meta"));
+        proof.append(el("p",`Snapshot: ${row.snapshot_sha256||"sin hash"}`,"forecast-evaluation-meta"));
+        proof.append(el("p",`Resultado: ${result.source_provider||"proveedor sin nombre"} · ID ${result.source_event_id||"sin ID"} · registro ${result.source_record_sha256||"sin hash"}`,"forecast-evaluation-meta"));
+        card.append(proof);
         return card;
       }));
     }
