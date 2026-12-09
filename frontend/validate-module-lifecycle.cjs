@@ -2,8 +2,8 @@
 const fs = require("node:fs");
 const registry = JSON.parse(fs.readFileSync("frontend/data/model-modules.json", "utf8"));
 const sports = ["nba", "nfl", "nhl", "soccer", "tennis"];
-const fields = ["created", "connected", "affects_prediction"];
-if (registry.schema_version !== 1 || !registry.definitions || !registry.sports) throw new Error("Invalid lifecycle registry header");
+const fields = ["created", "connected", "can_change_candidate"];
+if (registry.schema_version !== 2 || !registry.definitions?.can_change_candidate || !registry.definitions?.observed_effect || !registry.sports) throw new Error("Invalid lifecycle registry header");
 for (const sport of sports) {
   const modules = registry.sports[sport]?.modules;
   if (!Array.isArray(modules) || modules.length === 0) throw new Error(`Missing module inventory: ${sport}`);
@@ -14,7 +14,7 @@ for (const sport of sports) {
     ids.add(module.id);
     for (const field of fields) if (typeof module[field] !== "boolean") throw new Error(`Missing boolean ${field}: ${sport}/${module.id}`);
     if (module.connected && !module.created) throw new Error(`Connected without created: ${sport}/${module.id}`);
-    if (module.affects_prediction && !module.connected) throw new Error(`Affects without connected: ${sport}/${module.id}`);
+    if (module.can_change_candidate && !module.connected) throw new Error(`Candidate capability without connected flow: ${sport}/${module.id}`);
   }
 }
 console.log("Module lifecycle inventory valid for all five sports.");
