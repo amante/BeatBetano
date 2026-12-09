@@ -5,8 +5,8 @@
     "created": "Hay una implementación ejecutable del módulo; una mención en la hoja de ruta no basta.",
     "connected": "La ejecución diaria incorpora su salida al paquete del pronóstico o a uno de sus mercados publicados; recopilarla por separado no basta.",
     "tracking": "El seguimiento y la calibración se evalúan con resultados prospectivos. No se deducen de las casillas estáticas del catálogo ni equivalen a certificación.",
-    "can_change_candidate": "La ruta implementada puede cambiar un candidato de probabilidad si se cumplen los controles por partido. Es capacidad condicional, no evidencia de uso en una corrida.",
-    "observed_effect": "El uso y delta observados pertenecen a la emisión de cada partido y se leen desde su registro de efectos; no se infieren de este catálogo."
+    "observed_effect": "El uso y delta observados pertenecen a la emisión de cada partido y se leen desde su registro de efectos; no se infieren de este catálogo.",
+    "can_change_probability": "La ruta implementada puede cambiar un candidato de probabilidad si se cumplen los controles por partido. Es capacidad condicional, no evidencia de uso en una corrida."
   },
   "sports": {
     "nba": {
@@ -20,7 +20,7 @@
           "evidence": "nba/lineup_live_collector.py; nba/injury_lineup_joint.py; .github/workflows/nba-auto-history.yml",
           "scope": "Los titulares reportados por RotoWire modifican los pesos de minutos del escenario con bajas oficiales usando minutos históricos del jugador cuando fue titular, cuando la fuente y los cinco IDs se resuelven.",
           "note": "Solo se marca influyente en partidos donde las cinco identidades, el historial de roles y el ajuste de disponibilidad pasaron sus controles.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "injury_report",
@@ -30,7 +30,7 @@
           "evidence": "nba/official_injury_pdf.py; nba/injury_lineup_joint.py; .github/workflows/nba-auto-history.yml",
           "scope": "Las bajas OUT con identidad oficial y única modifican el porcentaje candidato cuando hay reparto de minutos y producción histórica suficientes. El ajuste queda visible por partido y no está calibrado.",
           "note": "Afecta el candidato NBA experimental solo con evidencia oficial utilizable. Dudas y estados desconocidos no se tratan como ausencias.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "rotation_minutes",
@@ -40,7 +40,7 @@
           "evidence": "nba/rotation_efficiency_report.py; nba/joint_minutes_report.py; nba/availability_scenarios.py",
           "scope": "La redistribución de minutos por bajas oficiales entra en el cálculo de producción de reemplazos y cambia el porcentaje candidato cuando hay historia suficiente.",
           "note": "Afecta el candidato experimental mediante los minutos reasignados; roles y minutos no confirmados conservan sus límites explícitos.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "player_matchups",
@@ -50,7 +50,7 @@
           "evidence": "nba/player_matchup_probability.py; nba/pregame_module_bundle.py; nba/pulso_publication.py; .github/workflows/nba-auto-history.yml",
           "scope": "Enfrentamientos históricos atacante-defensor del equipo rival, emparejados con quintetos proyectados por posición; ajuste candidato solo cuando hay tres pares con muestra suficiente por lado y validación temporal disponible.",
           "note": "Las asignaciones del partido futuro son estimadas por posición, nunca confirmadas. El efecto es experimental, limitado y no calibrado.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "team_form",
@@ -60,7 +60,7 @@
           "evidence": "nba/challenger.py; nba/prospective.py",
           "scope": "Modifica los porcentajes del challenger NBA; sigue siendo candidato experimental, no pronóstico final integrado.",
           "note": "La fórmula usa diferencial reciente de puntos; calibración y validación siguen pendientes.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "rest",
@@ -70,7 +70,7 @@
           "evidence": "nba/challenger.py; nba/prospective.py",
           "scope": "El descanso modifica los porcentajes del challenger NBA experimental.",
           "note": "El descanso pasa a seguimiento y calibración; esto no certifica el pronóstico final.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "availability_impact",
@@ -80,7 +80,7 @@
           "evidence": "nba/availability_impact.py; nba/integrated_model.py",
           "scope": "La pérdida histórica de producción de bajas OUT y la ganancia estimada de los reemplazos alimentan un ajuste logístico limitado sobre la probabilidad base.",
           "note": "Afecta la salida experimental del candidato NBA cuando todos los controles pasan. No equivale a calibración ni certificación.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "travel",
@@ -90,7 +90,7 @@
           "evidence": "nba/travel_context.py; nba/pregame_module_bundle.py; nba/integrated_model.py; nba/pulso_publication.py",
           "scope": "El diferencial de distancia y cambio horario entra al porcentaje candidato solo si un ajuste aprendido de partidos anteriores mejora Brier y log loss en una ventana cronológica separada.",
           "note": "El efecto se limita por partido, requiere al menos 500 casos de entrenamiento y 100 de holdout; queda experimental, no calibrado ni aprobado.",
-          "can_change_candidate": true
+          "can_change_probability": true
         }
       ]
     },
@@ -105,7 +105,7 @@
           "evidence": "nhl/absence_exposure.py; nhl/minute_adjusted_ml.py; nhl/pulso_outcome_forecast_218.py; nhl/pulso_pregame_publication_273.py; frontend/nhl-five-market.js",
           "scope": "El escenario condicional de cambios de plantilla estima minutos y producción de salientes/entrantes; con escenarios completos y pregame de ambos equipos ajusta experimentalmente el mercado Ganador ML que se publica en PULSO.",
           "note": "Ajuste exploratorio, no validado: tasas históricas por minuto y Poisson independiente; el modelo ancla al ML previo. Salir de la proyección no confirma lesión. Si falta evidencia, no modifica el porcentaje y reporta el motivo.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "unit_ratings",
@@ -115,7 +115,7 @@
           "evidence": "nhl/joint_match_input_builder_321.py; nhl/joint_match_engine_320.py; .github/workflows/pulso-nhl-prospective.yml",
           "scope": "La composición de skaters identificados en líneas ofensivas y unidades defensivas entra por producción histórica individual y minutos proyectados; cambia goles esperados y porcentajes ML/RT/+3 del escenario integrado condicional.",
           "note": "Experimental y no calibrado. El modelo representa composición y despliegue de los jugadores; todavía no estima química entre compañeros ni supresión defensiva individual por pareja. Requiere cobertura de roster y TOI.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "goalie_daily",
@@ -125,7 +125,7 @@
           "evidence": "nhl/joint_match_input_builder_321.py; nhl/joint_match_engine_320.py; .github/workflows/pulso-nhl-prospective.yml",
           "scope": "La tasa histórica de atajadas de cada arquero candidato modifica los goles esperados y los porcentajes de cada escenario ML/RT/+3. Los candidatos se muestran por separado; solo se promedian cuando las participaciones históricas cubren ambos equipos.",
           "note": "Escenario condicional experimental, no calibrado ni sustituto del baseline. No se inventa titular. El candidato ML separado de SV% no fue aprobado en holdout y no se usa como modelo promocionado.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "special_teams",
@@ -135,7 +135,7 @@
           "evidence": "nhl/special_teams_capture.py; nhl/joint_match_input_builder_321.py; nhl/joint_match_engine_320.py; .github/workflows/pulso-nhl-prospective.yml",
           "scope": "La conversión PP propia, el PK rival, las oportunidades esperadas y los minutos PP proyectados modifican goles esperados y porcentajes ML/RT/+3. Con PP1/PP2 completos e identidades reconciliadas, el tiempo PP histórico por jugador reasigna el presupuesto de PP y modifica goles y asistencias individuales por situación.",
           "note": "Experimental y no calibrado. El componente agregado usa conteos oficiales previos al partido. El ajuste PP1/PP2 requiere ambas unidades, identidades dentro de la alineación e historial PP. Las asistencias individuales se distribuyen con puntos menos goles por EV/PP/PK y minutos proyectados. Si falta cobertura, se conserva el cálculo anterior; no se bloquea el juego ni se inventan datos.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "context",
@@ -145,7 +145,7 @@
           "evidence": "nhl/schedule_context.py; nhl/pulso_outcome_forecast_218.py; .github/workflows/pulso-nhl-prospective.yml",
           "scope": "Los días de descanso por calendario oficial modifican el mercado experimental de ganador (+/-0.06 en log-odds por día diferencial, limitado a cuatro días) cuando los últimos partidos de ambos equipos constan como final antes del pronóstico.",
           "note": "En el holdout cronológico de 554 partidos, descanso solo mejoró Brier 0.245709→0.245434 y log loss 0.684515→0.683972. Sigue experimental y sin intervalo de incertidumbre. La secuencia de gira, B2B, retorno a casa y cambio de huso horario se captura para evaluación cronológica; ninguno mueve probabilidades. No se infieren kilómetros ni efecto biológico del jet lag. La localía base está representada por resultados históricos separados local/visita; el ajuste residual y los árbitros siguen pendientes.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "team_rating",
@@ -155,7 +155,7 @@
           "evidence": "nhl/nhl_hoy.py",
           "scope": "Cambia statistical_p_home en el baseline exploratorio; final_probability permanece nulo.",
           "note": "Afecta el porcentaje candidato; no es un pronóstico final calibrado.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "division_rivalry",
@@ -165,7 +165,7 @@
           "evidence": "nhl/division_rivalry.py; nhl/joint_match_input_builder_321.py; nhl/joint_match_engine_320.py; frontend/nhl-joint-model.js; .github/workflows/pulso-nhl-prospective.yml",
           "scope": "La diferencia histórica de goles en tiempo regular de partidos divisionales frente a otros rivales, con ajuste adicional de rivalidad cuando hay muestra, cambia los goles esperados antes de calcular ML, tiempo regular y ventaja +3 en el motor integrado.",
           "note": "Experimental y no calibrado. Solo usa resultados oficiales de los dos años anteriores a la fecha del juego, con un mínimo de 12 partidos divisionales y 12 contra otros rivales por equipo. El efecto se reduce hacia cero y se limita a ±0,35 goles de diferencial; rivalidades Tier A requieren al menos 4 enfrentamientos. Sin muestra suficiente, no modifica porcentajes. El motor integrado sigue siendo condicional y no reemplaza el baseline oficial.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "goal_process_rt",
@@ -175,7 +175,7 @@
           "evidence": "nhl/pulso_outcome_forecast_218.py; nhl/pulso_research_presentation_275.py",
           "scope": "La publicación experimental en PULSO incluye el porcentaje del mercado de ganador en tiempo reglamentario.",
           "note": "La estimación se basa en resultados históricos agregados; no incorpora arqueros, bajas ni líneas.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "three_goal_lead",
@@ -185,7 +185,7 @@
           "evidence": "nhl/pulso_outcome_forecast_218.py; nhl/pulso_research_presentation_275.py",
           "scope": "La publicación experimental en PULSO incluye probabilidades de que cada equipo alcance +3.",
           "note": "La estimación se basa en resultados históricos agregados; no incorpora arqueros, bajas ni líneas.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "first_to_three_goal_lead",
@@ -195,7 +195,7 @@
           "evidence": "nhl/pulso_outcome_forecast_218.py; nhl/pulso_research_presentation_275.py",
           "scope": "La publicación experimental en PULSO incluye quién llega primero a +3 y la opción ninguno.",
           "note": "La estimación se basa en resultados históricos agregados; no incorpora arqueros, bajas ni líneas.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "rescue_probability",
@@ -205,7 +205,7 @@
           "evidence": "nhl/goal_process.py; nhl/joint_match_engine_320.py; frontend/nhl-joint-model.js; .github/workflows/pulso-nhl-prospective.yml",
           "scope": "El proceso de goles sigue secuencias de marcador y calcula la probabilidad de que cada equipo quede dos goles abajo en algún momento y aun así gane ML; entra al mismo motor y se muestra junto a ML, tiempo regular y +3.",
           "note": "Modelo de trayectoria experimental con goles Poisson independientes, no calibrado. La probabilidad de cada lado no es complementaria: ambos equipos pueden remontar en distintas trayectorias. Si termina empatado el tiempo regular, usa el mismo reparto 50/50 de prórroga del ML ilustrativo. No reemplaza el baseline ni es una recomendación de apuesta.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "fuertes_dual",
@@ -215,7 +215,7 @@
           "evidence": "nhl/goal_process.py; nhl/joint_match_engine_320.py; frontend/nhl-joint-model.js; .github/workflows/pulso-nhl-prospective.yml",
           "scope": "FUERTE estima ganar por 2+ goles en tiempo regular; DUAL estima ganar o empatar en tiempo regular (1X/X2). Ambas probabilidades se calculan de la distribución conjunta de goles esperados que incorpora las variables disponibles del escenario.",
           "note": "Probabilidades derivadas experimentales, sin calibración; FUERTE y DUAL son mercados, no etiquetas basadas en un umbral arbitrario. El porcentaje de cada mercado cambia cuando cambian las tasas de gol integradas. No son recomendaciones de apuesta.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "return_injury",
@@ -225,7 +225,7 @@
           "evidence": "nhl/return_to_play.py; nhl/joint_match_input_builder_321.py; nhl/joint_match_engine_320.py; .github/workflows/pulso-nhl-prospective.yml",
           "scope": "Detecta retornos proyectados solo con un reporte NHL.com de lesión fechado y alineación posterior; estima una rampa de minutos con el TOI oficial de los primeros tres partidos tras el regreso frente a los cinco previos. Reduce minutos de retorno y redistribuye dentro de la misma unidad, cambiando goles esperados y mercados del escenario.",
           "note": "Ajuste experimental sin calibración médica. Exige 20 jugadores distintos en la banda de duración, usa historial anterior a cada partido y limita el efecto a reducciones. Ausencia de alineación no se interpreta como lesión; sin muestra suficiente, no hay ajuste.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "opponent_style",
@@ -235,7 +235,7 @@
           "evidence": "nhl/opponent_style_profile.py; nhl/opponent_style_source_audit.py; nhl/historical_game_collector.py; nhl/opponent_style_walkforward.py; .github/workflows/nhl-full-historical-backfill.yml",
           "scope": "Genera perfiles descriptivos por equipo desde PBP y un challenger histórico walk-forward con volumen y distancia geométrica de tiros; compara goles esperados y ML contra un baseline usando solo partidos de fechas anteriores.",
           "note": "El archivo histórico completo debe regenerarse para incluir PBP de tiros. El walk-forward solo es elegible para investigación; el módulo sigue desconectado y no cambia porcentajes hasta revisar el holdout y obtener confirmación prospectiva.",
-          "can_change_candidate": false
+          "can_change_probability": false
         }
       ]
     },
@@ -250,7 +250,7 @@
           "evidence": "multisport/ROADMAP.md; nfl/nfl_hoy.py",
           "scope": "El modelo NFL informa que no verifica inactivos ni titulares oficiales.",
           "note": "Pendiente de crear.",
-          "can_change_candidate": false
+          "can_change_probability": false
         },
         {
           "id": "injury_observations",
@@ -260,7 +260,7 @@
           "evidence": "nfl/pregame_evidence.py",
           "scope": "Recolecta observaciones ESPN; el pronóstico no las consume ni ajusta porcentajes.",
           "note": "Captura auxiliar; no equivale a inactivos confirmados.",
-          "can_change_candidate": false
+          "can_change_probability": false
         },
         {
           "id": "snap_shares",
@@ -270,7 +270,7 @@
           "evidence": "multisport/ROADMAP.md",
           "scope": "Módulo de hoja de ruta.",
           "note": "Pendiente de creación.",
-          "can_change_candidate": false
+          "can_change_probability": false
         },
         {
           "id": "offensive_line",
@@ -280,7 +280,7 @@
           "evidence": "multisport/ROADMAP.md",
           "scope": "Módulo de hoja de ruta.",
           "note": "Pendiente de creación.",
-          "can_change_candidate": false
+          "can_change_probability": false
         },
         {
           "id": "secondary_matchups",
@@ -290,7 +290,7 @@
           "evidence": "multisport/ROADMAP.md",
           "scope": "Módulo de hoja de ruta.",
           "note": "Pendiente de creación.",
-          "can_change_candidate": false
+          "can_change_probability": false
         },
         {
           "id": "coverage_schemes",
@@ -300,7 +300,7 @@
           "evidence": "multisport/ROADMAP.md",
           "scope": "Módulo de hoja de ruta.",
           "note": "Pendiente de creación.",
-          "can_change_candidate": false
+          "can_change_probability": false
         },
         {
           "id": "weather",
@@ -310,7 +310,7 @@
           "evidence": "multisport/ROADMAP.md; nfl/nfl_hoy.py",
           "scope": "El pronóstico NFL declara el clima como evidencia faltante.",
           "note": "Pendiente de creación.",
-          "can_change_candidate": false
+          "can_change_probability": false
         },
         {
           "id": "defensive_returns",
@@ -320,7 +320,7 @@
           "evidence": "multisport/ROADMAP.md",
           "scope": "Módulo de hoja de ruta.",
           "note": "Pendiente de creación.",
-          "can_change_candidate": false
+          "can_change_probability": false
         },
         {
           "id": "game_management",
@@ -330,7 +330,7 @@
           "evidence": "multisport/ROADMAP.md",
           "scope": "Módulo de hoja de ruta.",
           "note": "Pendiente de creación.",
-          "can_change_candidate": false
+          "can_change_probability": false
         },
         {
           "id": "validated_props",
@@ -340,7 +340,7 @@
           "evidence": "multisport/ROADMAP.md; nfl/nfl_hoy.py",
           "scope": "No hay probabilidades de props en el modelo actual.",
           "note": "Pendiente de creación.",
-          "can_change_candidate": false
+          "can_change_probability": false
         }
       ]
     },
@@ -355,7 +355,7 @@
           "evidence": "multisport/ROADMAP.md",
           "scope": "El modelo Poisson existente no implementa una métrica xG separada.",
           "note": "Pendiente de creación.",
-          "can_change_candidate": false
+          "can_change_probability": false
         },
         {
           "id": "squad_unit_integrity",
@@ -365,7 +365,7 @@
           "evidence": "multisport/ROADMAP.md",
           "scope": "No se incluyen alineaciones ni disponibilidad actual en el modelo diario.",
           "note": "Pendiente de creación.",
-          "can_change_candidate": false
+          "can_change_probability": false
         },
         {
           "id": "three_way_poisson",
@@ -375,7 +375,7 @@
           "evidence": "soccer/poisson.py; multisport/daily_pipeline.py",
           "scope": "El Poisson existente genera las tres probabilidades del modelo base de fútbol.",
           "note": "Módulo base conectado; calibración y cobertura de ligas siguen en seguimiento.",
-          "can_change_candidate": true
+          "can_change_probability": true
         },
         {
           "id": "availability",
@@ -385,7 +385,7 @@
           "evidence": "multisport/ROADMAP.md; multisport/daily_pipeline.py",
           "scope": "El pronóstico diario declara disponibilidad como entrada no resuelta.",
           "note": "Pendiente de crear.",
-          "can_change_candidate": false
+          "can_change_probability": false
         },
         {
           "id": "tactical_mismatch",
@@ -395,7 +395,7 @@
           "evidence": "multisport/ROADMAP.md",
           "scope": "Módulo de hoja de ruta.",
           "note": "Pendiente de creación.",
-          "can_change_candidate": false
+          "can_change_probability": false
         }
       ]
     },
@@ -410,7 +410,7 @@
           "evidence": "multisport/ROADMAP.md",
           "scope": "No existe modelo de probabilidades de tenis en el pipeline diario.",
           "note": "Pendiente de creación.",
-          "can_change_candidate": false
+          "can_change_probability": false
         },
         {
           "id": "tournament_adaptation",
@@ -420,7 +420,7 @@
           "evidence": "multisport/ROADMAP.md",
           "scope": "No existe modelo de probabilidades de tenis en el pipeline diario.",
           "note": "Pendiente de creación.",
-          "can_change_candidate": false
+          "can_change_probability": false
         },
         {
           "id": "post_retirement_recovery",
@@ -430,7 +430,7 @@
           "evidence": "multisport/ROADMAP.md",
           "scope": "No existe modelo de probabilidades de tenis en el pipeline diario.",
           "note": "Pendiente de creación.",
-          "can_change_candidate": false
+          "can_change_probability": false
         },
         {
           "id": "surface_h2h",
@@ -440,7 +440,7 @@
           "evidence": "multisport/ROADMAP.md",
           "scope": "No existe modelo de probabilidades de tenis en el pipeline diario.",
           "note": "Pendiente de creación.",
-          "can_change_candidate": false
+          "can_change_probability": false
         },
         {
           "id": "fatigue_format",
@@ -450,7 +450,7 @@
           "evidence": "multisport/ROADMAP.md",
           "scope": "No existe modelo de probabilidades de tenis en el pipeline diario.",
           "note": "Pendiente de creación.",
-          "can_change_candidate": false
+          "can_change_probability": false
         }
       ]
     }
