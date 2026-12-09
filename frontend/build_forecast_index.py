@@ -42,7 +42,7 @@ def build(archive):
             events.append({'sport':identity[0],'event_id':identity[1],'participants':identity[2],
                            'start_utc':last['start_utc'],'initial':first,'latest':last,'history':history,
                            'delta':{k:last['probabilities'][k]-first['probabilities'][k] for k in first['probabilities']},
-                           'selection_status':'PASS','calibration_certified':False})
+                           'selection_status':'NOT_EVALUATED','calibration_certified':False})
         except (ValueError,KeyError,TypeError,OSError) as exc:
             errors.append({'sport':folder.parent.name,'archive_key':folder.name,'reason':str(exc)})
     events.sort(key=lambda x:(x['start_utc'],x['sport'],x['event_id']))
