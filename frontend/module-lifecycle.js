@@ -4,7 +4,7 @@
   const fields = [
     ["created", "Creado"],
     ["connected", "Conectado"],
-    ["can_change_candidate", "Puede cambiar candidato"]
+    ["can_change_probability", "Puede cambiar probabilidad"]
   ];
   const root = document.getElementById("model-module-status");
   if (!root) return;
@@ -26,7 +26,7 @@
     return svg;
   };
   const stage = (module) => {
-    if (module.can_change_candidate) return "Capacidad condicional";
+    if (module.can_change_probability) return "Capacidad condicional";
     if (module.created && module.connected) return "Conectado · efecto depende del partido";
     if (module.created) return "Creado · falta conectar";
     return "Pendiente de creación";
@@ -39,7 +39,7 @@
     }
     const modules = section.modules || [];
     const counts = Object.fromEntries(fields.map(([key]) => [key, modules.filter(m => m[key]).length]));
-    const candidateCapable = modules.filter(m => m.can_change_candidate === true).length;
+    const candidateCapable = modules.filter(m => m.can_change_probability === true).length;
     const header = root.querySelector("[data-module-lifecycle-header]");
     header.replaceChildren(
       el("div", "ESTADO DEL MODELO · " + labels[sport].toUpperCase(), "eyebrow"),
@@ -54,7 +54,7 @@
     const list = root.querySelector("[data-module-lifecycle-list]");
     list.replaceChildren(...modules.map(module => {
       const card = el("article", undefined, "module-lifecycle-card");
-      card.dataset.stage = module.can_change_candidate === true ? "candidate" : "open";
+      card.dataset.stage = module.can_change_probability === true ? "candidate" : "open";
       const top = el("div", undefined, "module-lifecycle-card__top");
       top.append(el("h3", module.name), el("span", stage(module), "module-lifecycle-stage"));
       const flags = el("div", undefined, "module-lifecycle-flags");
