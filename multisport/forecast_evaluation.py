@@ -334,6 +334,8 @@ def evaluate(archive, history):
                 "home_score": result.get("home_score"),
                 "away_score": result.get("away_score"),
                 "source_provider": result.get("source"),
+                "source_url": result.get("source_url") or result.get("url"),
+                "observed_at_utc": result.get("observed_at_utc") or result.get("updated_at_utc"),
                 "source_event_id": str(result.get("source_event_id") or result.get("id") or ""),
                 "source_record_sha256": digest(result),
             }
