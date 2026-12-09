@@ -57,7 +57,7 @@ def build_effect(module_id, status, *, entered_prediction, target_markets=(),
     else:
         raise ValueError("Evidence must be an object or list")
     delta = None
-    if probability_before is not None:
+    if probability_before is not None and probability_after is not None:
         delta = round((probability_after - probability_before) * 100.0, 6)
     return {
         "schema": "multisport_module_effect_v1",
