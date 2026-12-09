@@ -90,6 +90,100 @@ def player_matchup_context(snapshot, roster_feed, lineups):
             "probabilities_adjusted": False}
 
 
+
+def projected_starter_history(snapshot, roster_feed, lineups, player_history):
+    """Join RotoWire starters to strictly prior ESPN box-score history.
+
+    This is descriptive evidence only: projected status is preserved and no
+    probabilities or player availability claims are inferred from past stats.
+    """
+    from urllib.parse import urlparse
+
+    freeze = utc(snapshot["created_at_utc"])
+    rows = player_history.get("players", []) if isinstance(player_history, dict) else []
+    games = {}
+    for fixture in snapshot["predictions"]:
+        gid = str(fixture["game_id"])
+        tip = utc(fixture["tipoff_utc"])
+        lineup_game = lineups.get("games", {}).get(gid, {}).get("teams", {})
+        roster_game = roster_feed.get("games", {}).get(gid, {}).get("teams", {})
+        teams = {}
+        for team in (fixture["home_team"], fixture["away_team"]):
+            lineup = lineup_game.get(team, {})
+            source_url = lineup.get("source_url")
+            provider = (urlparse(str(source_url)).hostname or "").lower() if source_url else ""
+            observed = None
+            try:
+                observed = utc(lineup.get("observed_at_utc"))
+            except (TypeError, ValueError):
+                pass
+            status = lineup.get("lineup_status", "unavailable")
+            if not (provider.endswith("rotowire.com") and status in ("projected", "confirmed")
+                    and observed is not None and observed <= freeze and observed < tip):
+                teams[team] = {"status": "eligible_rotowire_pregame_lineup_unavailable",
+                    "lineup_status": status, "source_url": source_url,
+                    "observed_at_utc": lineup.get("observed_at_utc"), "players": []}
+                continue
+            roster_players = roster_game.get(team, {}).get("players", [])
+            roster_index = {}
+            for player in roster_players:
+                roster_index.setdefault(_name_key(player.get("player")), []).append(player)
+            player_rows = []
+            for name in lineup.get("starters", []):
+                matches = roster_index.get(_name_key(name), [])
+                roster_player = matches[0] if len(matches) == 1 else None
+                pid = str(roster_player.get("player_id")) if roster_player and roster_player.get("player_id") else None
+                historical = []
+                if pid:
+                    for row in rows:
+                        if str(row.get("player_id") or "") != pid:
+                            continue
+                        try:
+                            past_tip = utc(row["tipoff_utc"])
+                            observed_at = utc(row["observed_at_utc"])
+                        except (KeyError, TypeError, ValueError):
+                            continue
+                        if past_tip < tip and observed_at <= freeze:
+                            historical.append((past_tip, row))
+                historical.sort(key=lambda item: (item[0], str(item[1].get("game_id", ""))))
+                last10 = [row for _, row in historical[-10:]]
+
+                def averages(sample):
+                    result = {}
+                    for field in ("points", "rebounds", "assists", "minutes_played"):
+                        values = [row[field] for row in sample
+                            if type(row.get(field)) in (int, float) and math.isfinite(row[field])]
+                        result[field] = {"average": round(sum(values) / len(values), 2) if values else None,
+                                         "n": len(values)}
+                    return result
+
+                opponent_games = [row for row in last10 if row.get("opponent_team") ==
+                                  (fixture["away_team"] if team == fixture["home_team"] else fixture["home_team"])]
+                home_games = [row for row in last10 if row.get("is_home") is (team == fixture["home_team"])]
+                player_rows.append({
+                    "player": name, "player_id": pid,
+                    "identity_status": "unique_current_roster_match" if pid else "unresolved_or_ambiguous",
+                    "prior_games_n": len(last10),
+                    "prior_starts_n": sum(row.get("starter_reported_postgame") is True for row in last10),
+                    "recent_10": averages(last10),
+                    "vs_opponent_n": len(opponent_games), "vs_opponent": averages(opponent_games),
+                    "same_venue_role_n": len(home_games), "same_venue_role": averages(home_games),
+                    "history_is_postgame_observation": True,
+                })
+            teams[team] = {"status": "historical_starter_evidence_ready",
+                "lineup_status": status, "source_provider": lineup.get("source_provider"),
+                "source_url": source_url, "observed_at_utc": lineup.get("observed_at_utc"),
+                "starters_reported": len(lineup.get("starters", [])), "players": player_rows}
+        games[gid] = {"home_team": fixture["home_team"], "away_team": fixture["away_team"],
+                      "teams": teams, "probability_effect_applied": False}
+    return {"schema_version": 1, "snapshot_sha256": snapshot["content_sha256"],
+            "created_at_utc": snapshot["created_at_utc"], "games": games,
+            "probabilities_adjusted": False,
+            "limitations": ["RotoWire projected status is not official confirmation.",
+                "Player box-score history is descriptive and cannot establish current availability.",
+                "No opposing defender assignments or five-player on-court unit effects are inferred."]}
+
+
 def _same_probabilities(seed, issued):
     old = {str(p["game_id"]): p for p in seed.get("predictions", [])}
     for new in issued.get("predictions", []):
@@ -132,6 +226,7 @@ def build(seed, history, scoreboard, game_date, roster, lineups, sporting, offic
         player_history.get("players", []), emitted_at=issued["created_at_utc"],
         lineups=rebound_lineups)
     matchups = player_matchup_context(issued, rebound_roster, rebound_lineups)
+    starter_history = projected_starter_history(issued, rebound_roster, rebound_lineups, player_history)
     # Preserve the existing strict roster/matchup audit beside the richer
     # projected-position context. It remains non-verified unless human/source
     # evidence explicitly confirms positional assignments.
@@ -148,6 +243,7 @@ def build(seed, history, scoreboard, game_date, roster, lineups, sporting, offic
         minutes_data = minutes.get("games", {}).get(gid, {})
         impact_data = injury_impact.get("games", {}).get(gid, {})
         travel_data = travel.get("games", {}).get(gid, {})
+        starter_history_data = starter_history.get("games", {}).get(gid, {})
         injury_reconciliation_data = injury_reconciliation.get("games", {}).get(gid, {})
         injury_state = official.get("retrieval_status") or (
             "available" if official.get("official_document_retrieved") is True else "pending")
@@ -182,6 +278,9 @@ def build(seed, history, scoreboard, game_date, roster, lineups, sporting, offic
             "starting_lineups": {"connected": True, "affects_prediction": False,
                 "status": "available_not_used" if lineup_ready else "pending",
                 "entered_prediction": False, "data": lineup_data},
+            "projected_starter_history": {"connected": True, "affects_prediction": False,
+                "status": "available_not_used" if any(t.get("status") == "historical_starter_evidence_ready" for t in starter_history_data.get("teams", {}).values()) else "pending",
+                "entered_prediction": False, "data": starter_history_data},
             "player_matchups": {"connected": True, "affects_prediction": False,
                 "status": "available_not_used" if matchup_ready else "pending",
                 "entered_prediction": False, "data": matchup_data},
