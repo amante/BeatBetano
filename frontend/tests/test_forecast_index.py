@@ -31,7 +31,7 @@ class ForecastIndexTests(unittest.TestCase):
             self.assertEqual(e['latest']['probabilities']['home'],.6)
             self.assertAlmostEqual(e['delta']['home'],.05)
             self.assertEqual(len(e['history']),2)
-            self.assertEqual(e['selection_status'],'PASS')
+            self.assertEqual(e['selection_status'],'NOT_EVALUATED')
             self.assertFalse(e['calibration_certified'])
 
     def test_tampered_latest_never_falls_back_to_old_percentages(self):

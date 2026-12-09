@@ -27,7 +27,7 @@ class RevisionTests(unittest.TestCase):
                 self.assertIsNotNone(event['forecast'])
                 self.assertIsNone(event['final_probability'])
                 self.assertEqual(event['forecast']['stage'],stage)
-                self.assertEqual(event['forecast']['selection_status'],'PASS')
+                self.assertEqual(event['forecast']['selection_status'],'NOT_EVALUATED')
                 self.assertEqual(validate_report(r)['published_forecasts'],1)
                 self.assertEqual(validate_report(r)['verified_probabilities'],0)
 

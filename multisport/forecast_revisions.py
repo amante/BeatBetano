@@ -32,7 +32,7 @@ def validate_forecast(forecast, sport):
             raise ValueError('Forecast '+field+' must be explicit text lists')
     if forecast['unresolved_inputs'] and not forecast['assumptions']:
         raise ValueError('Unresolved inputs require declared assumptions')
-    if forecast.get('selection_status')!='PASS' or forecast.get('calibration_certified') is not False:
+    if forecast.get('selection_status') not in ('NOT_EVALUATED','PASS') or forecast.get('calibration_certified') is not False:
         raise ValueError('Forecast stages cannot certify or approve selections')
     return True
 
@@ -40,7 +40,7 @@ def validate_forecast(forecast, sport):
 def make_forecast(sport, probabilities, model_version, stage='initial', assumptions=(), unresolved_inputs=()):
     result={'stage':stage,'probabilities':copy.deepcopy(probabilities),
             'model_version':model_version,'assumptions':list(assumptions),
-            'unresolved_inputs':list(unresolved_inputs),'selection_status':'PASS',
+            'unresolved_inputs':list(unresolved_inputs),'selection_status':'NOT_EVALUATED',
             'calibration_certified':False}
     validate_forecast(result,sport)
     return result
