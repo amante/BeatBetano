@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from nhl.pulso_pregame_v7 import parse_utc
+from multisport.module_effects import build_effect, stable_module_id
 
 
 SUGGESTED = {
@@ -63,13 +64,42 @@ def _source(url=None, captured=None):
 def _row(label, category, status, value, source=None, used=False,
          use_note="No integrado al porcentaje base publicado.", gap=None,
          suggested_source_url=None):
+    source_row=source or _source()
+    entered=bool(used)
+    status_map={"missing":"missing","blocked":"blocked","partial":"captured_not_used"}
+    effect_status=("applied_baseline" if entered and label=="Historial previo usado por el baseline" else
+                   "applied_experimental" if entered else
+                   status_map.get(status,"captured_not_used"))
+    effect_data=value.get("model_effect",{}) if isinstance(value,dict) else {}
+    before=effect_data.get("probability_before")
+    after=effect_data.get("probability_after")
+    if before is None or after is None:
+        before=after=None
+    market_map={
+        "forecast":["moneyline"], "travel_leg":["moneyline"],
+        "goalie":["moneyline","regulation","plus3"],
+        "lines":["moneyline","regulation","plus3"],
+        "injuries":["moneyline","regulation","plus3"],
+        "special_teams":["moneyline","regulation","plus3"],
+        "rivalry":["moneyline","regulation","plus3"],
+    }
+    module_effect=build_effect(
+        stable_module_id(category+"_"+label), effect_status,
+        entered_prediction=entered,
+        target_markets=market_map.get(category,[]),
+        probability_before=before,probability_after=after,
+        evidence=source_row,
+        validation_state="experimental" if effect_status=="applied_experimental" else "not_evaluated",
+        reason=gap or use_note,
+    )
     return {
         "label": label,
         "category": category,
         "status": status,
         "value": value,
-        "source": source or _source(),
-        "used_in_base_probability": bool(used),
+        "source": source_row,
+        "used_in_base_probability": entered,
+        "module_effect": module_effect,
         "use_note": use_note,
         "gap": gap,
         "suggested_source_url": suggested_source_url if suggested_source_url is not None else SUGGESTED.get(category) if status != "captured" else None,
@@ -360,6 +390,7 @@ def build(report, schedule, pregame, lineups, schedule_context, team_form,
                          use_note="Aporta la base histórica; los ajustes pregame aplicados aparecen por separado en las filas de disponibilidad y descanso.",
                          gap=None if training_ok else "No se pudo vincular el registro congelado de entrenamiento."))
 
+        game["module_effects"] = [r["module_effect"] for r in rows]
         game["groups"] = [
             {"title": "Partido", "rows": [r for r in rows if r["category"] == "venue"]},
             {"title": "Alineaciones y portería", "rows": [r for r in rows if r["label"] in ("Delanteros / líneas de ataque", "Líneas de ataque", "Pares defensivos", "Power play 1", "Power play 2", "Arquero y confirmación")]},
