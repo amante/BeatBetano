@@ -54,6 +54,10 @@
         proof.append(el("p",`Corte de predicción: ${date(row.prediction_as_of_utc)} · emisión: ${date(row.emitted_at_utc)}`,"forecast-evaluation-meta"));
         proof.append(el("p",`Snapshot: ${row.snapshot_sha256||"sin hash"}`,"forecast-evaluation-meta"));
         proof.append(el("p",`Resultado: ${result.source_provider||"proveedor sin nombre"} · ID ${result.source_event_id||"sin ID"} · registro ${result.source_record_sha256||"sin hash"}`,"forecast-evaluation-meta"));
+        if(result.observed_at_utc)proof.append(el("p","Resultado capturado: "+date(result.observed_at_utc),"forecast-evaluation-meta"));
+        if(typeof result.source_url==="string"&&/^https:\/\//i.test(result.source_url)){
+          const link=el("a","Abrir fuente del resultado","forecast-evaluation-meta");link.href=result.source_url;link.target="_blank";link.rel="noopener noreferrer";proof.append(link);
+        }
         card.append(proof);
         return card;
       }));
