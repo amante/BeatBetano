@@ -7,6 +7,7 @@ Only actual source observations qualify. No invented lineups.
 import argparse,json
 from datetime import datetime,timezone
 from pathlib import Path
+from multisport.source_quality import assess_source_quality
 
 PRIORITY={"nba_official":0,"team_official":1,"rotowire":2,"espn":3,"propedia":4,"other":5}
 STATUSES={"confirmed","projected"}
@@ -52,18 +53,29 @@ def cascade(snapshot,sources,observed_at_utc=None):
     "sources_consistent":len({tuple(sorted(x["starters"])) for x in valid})<=1 if valid else None,
     "is_official_confirmation":bool(chosen and chosen["status"]=="confirmed" and chosen["provider"] in ("nba_official","team_official")),
     "minutes_adjustment_approved":False}
+   teams[team]["source_quality"]=assess_source_quality(
+    {"provider":chosen["provider"] if chosen else None,"source_url":chosen["source_url"] if chosen else None,
+     "captured_at_utc":chosen["observed_at_utc"] if chosen else None,
+     "provider_updated_at_utc":chosen.get("provider_updated_at_utc") if chosen else None},
+    event_start_utc=g["tipoff_utc"],cutoff_utc=as_of.isoformat(),
+    coverage_status="complete" if chosen else "missing",expected_count=5,
+    observed_count=len(chosen["starters"]) if chosen else 0,
+    identity_status="reconciled" if chosen else "unresolved",
+    conflict_status=("conflict" if teams[team]["sources_consistent"] is False else "none" if teams[team]["sources_consistent"] is True else "unknown"))
   result[gid]={"home_team":g["home_team"],"away_team":g["away_team"],"teams":teams}
  return {"snapshot_sha256":snapshot["content_sha256"],"games":result,"no_odds_input":True,
   "note":"This cascade uses normalized source observations; providers must be connected separately. Status confirmed from a third party remains attributed, not an official confirmation. Source conflicts disclosed."}
 def markdown(report):
  out=["## NBA | Cascada de quintetos","",
  "Confirmado no es lo mismo que proyectado. No hay cambios automáticos de probabilidad.","",
- "| Partido | Equipo | Estado | Fuente | Candidatos | Coincidencia | Quinteto |",
- "|---|---|---|---|---:|---|---|"]
+ "| Partido | Equipo | Estado | Fuente | Candidatos | Coincidencia | Calidad de fuente | Quinteto |",
+ "|---|---|---|---|---:|---|---|---|"]
  for game in report["games"].values():
   for team,info in game["teams"].items():
    players=", ".join(info["starters"]) if info["starters"] else "—"
-   out.append(f'| {game["away_team"]} @ {game["home_team"]} | {team} | {info["lineup_status"]} | {info["source_provider"] or "—"} | {info["candidate_count"]} | {info["sources_consistent"]} | {players} |')
+   quality=info.get("source_quality",{})
+   q=" · ".join((quality.get("freshness_status","unknown"),quality.get("coverage_status","unknown"),quality.get("identity_status","unknown"),quality.get("conflict_status","unknown")))
+   out.append(f'| {game["away_team"]} @ {game["home_team"]} | {team} | {info["lineup_status"]} | {info["source_provider"] or "—"} | {info["candidate_count"]} | {info["sources_consistent"]} | {q} | {players} |')
  return "\n".join(out)+"\n"
 def main():
  a=argparse.ArgumentParser()
