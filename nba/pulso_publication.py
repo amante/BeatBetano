@@ -235,8 +235,9 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
     raw_status=module.get('status')
     effect_status=("applied_baseline" if entered and module_id=="statistical_baseline" else
                    "applied_experimental" if entered else
-                   "blocked" if raw_status in ("blocked","failed") else
-                   "missing" if raw_status in ("pending","missing") else
+                   "not_applicable" if raw_status=="not_applicable" else
+                   "blocked" if raw_status in ("blocked","failed","error") else
+                   "missing" if raw_status in ("pending","missing","unavailable","not_captured") else
                    "captured_not_used")
     effect_rows.append(build_effect(
      module_id,effect_status,entered_prediction=entered,
