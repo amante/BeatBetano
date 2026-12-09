@@ -21,9 +21,10 @@
     if(!data||data.kind!=="sealed_forecast_outcome_evaluation"||!Array.isArray(data.groups))throw new Error("Formato de evaluación inválido");
     const scored=(data.evaluations||[]).filter(row=>row.evaluation_status==="scored");
     const accurate=scored.filter(row=>row.scoring?.correct===true).length;
+    const scoredCount=scored.length||data.groups.reduce((total,group)=>total+(group.metrics?.n||0),0);
     summary.replaceChildren(
-      el("span",`Pronósticos evaluados: ${scored.length}`,"forecast-evaluation-pill"),
-      el("span",`Acierto observado: ${scored.length?(100*accurate/scored.length).toLocaleString("es-CL",{maximumFractionDigits:1})+"%":"Sin detalle por partido"}`,"forecast-evaluation-pill"),
+      el("span",`Pronósticos evaluados: ${scoredCount}`,"forecast-evaluation-pill"),
+      el("span",`Acierto observado: ${scored.length?(100*accurate/scored.length).toLocaleString("es-CL",{maximumFractionDigits:1})+"%":"Detalle por partido pendiente"}`,"forecast-evaluation-pill"),
       el("span",`Pendientes: ${data.coverage?.pending_forecasts??0}`,"forecast-evaluation-pill"),
       el("span",`Cadenas verificadas: ${data.coverage?.verified_chains??0}`,"forecast-evaluation-pill")
     );
