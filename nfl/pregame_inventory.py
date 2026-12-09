@@ -25,6 +25,7 @@ def item(label,status,value=None,source=None,used=False,note="",gap=None):
     entered=bool(used)
     module_status=("applied_baseline" if entered and label=="Elo histórico" else
                    "applied_experimental" if entered else
+                   "not_applicable" if status=="not_applicable" else
                    "blocked" if status=="blocked" else
                    "missing" if status=="missing" else
                    "captured_not_used")
