@@ -140,6 +140,6 @@ El catálogo en `frontend/data/model-modules.json` describe el estado de impleme
 
 1. **Creado:** existe una implementación ejecutable; una mención en la hoja de ruta no basta.
 2. **Conectado:** la ejecución incorpora la salida al paquete del pronóstico o a uno de sus mercados; recopilarla en un archivo aislado no basta.
-3. **Puede cambiar candidato:** existe una ruta condicional que puede alterar un candidato si se cumplen sus controles. No afirma que esa ruta haya cambiado la probabilidad en una corrida concreta.
+3. **Puede cambiar probabilidad:** existe una ruta condicional que puede alterar un candidato si se cumplen sus controles. No afirma que esa ruta haya cambiado la probabilidad en una corrida concreta.
 
 El efecto real debe leerse desde el registro por partido y corrida (`multisport_module_effect_v1`): estado, evidencia, mercado y delta disponible. Si no hay par antes/después, no se atribuye un delta. “Capacidad” o “aplicado” no significan “validado” ni “certificado”; la validación requiere resultados prospectivos y comparación con el baseline.
