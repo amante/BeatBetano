@@ -66,7 +66,8 @@ def _row(label, category, status, value, source=None, used=False,
          suggested_source_url=None):
     source_row=source or _source()
     entered=bool(used)
-    status_map={"missing":"missing","blocked":"blocked","partial":"captured_not_used"}
+    status_map={"missing":"missing","blocked":"blocked","partial":"captured_not_used",
+                 "not_applicable":"not_applicable"}
     effect_status=("applied_baseline" if entered and label=="Historial previo usado por el baseline" else
                    "applied_experimental" if entered else
                    status_map.get(status,"captured_not_used"))
