@@ -631,6 +631,7 @@ jobs:
               "probability_effect":False,"official":False}, indent=2) + "\n")
             PY
           fi
+      - name: Estimate return-to-play minutes from dated injury and NHL game-log evidence
         env:
           REQUESTED_DAY: ${{ inputs.day || needs.schedule-window.outputs.day }}
         run: |
