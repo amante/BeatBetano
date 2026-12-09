@@ -6,7 +6,7 @@
   const keys=sport==="soccer"?["home","draw","away"]:["home","away"];
   return r&&Number.isInteger(r.revision)&&r.revision>0&&Object.hasOwn(stages,r.stage)&&date(r.emitted_at_utc)&&date(r.cutoff_utc)&&date(r.start_utc)&&
    Date.parse(r.cutoff_utc)<=Date.parse(r.emitted_at_utc)&&Date.parse(r.emitted_at_utc)<Date.parse(r.start_utc)&&
-   typeof r.model_version==="string"&&r.model_version.trim()&&typeof r.snapshot_sha256==="string"&&/^[a-f0-9]{64}$/.test(r.snapshot_sha256)&&r.calibration_certified===false&&r.selection_status==="PASS"&&
+   typeof r.model_version==="string"&&r.model_version.trim()&&typeof r.snapshot_sha256==="string"&&/^[a-f0-9]{64}$/.test(r.snapshot_sha256)&&r.calibration_certified===false&&["NOT_EVALUATED","PASS"].includes(r.selection_status)&&
    Array.isArray(r.assumptions)&&r.assumptions.every(x=>typeof x==="string")&&Array.isArray(r.unresolved_inputs)&&r.unresolved_inputs.every(x=>typeof x==="string")&&
    r.probabilities&&Object.keys(r.probabilities).length===keys.length&&keys.every(k=>typeof r.probabilities[k]==="number"&&Number.isFinite(r.probabilities[k])&&r.probabilities[k]>0&&r.probabilities[k]<1)&&
    Math.abs(keys.reduce((n,k)=>n+r.probabilities[k],0)-1)<1e-6;
