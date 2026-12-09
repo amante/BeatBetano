@@ -1,6 +1,7 @@
 """Publish NBA baseline plus a separately labeled injury research scenario."""
 import argparse,hashlib,json,math
 from pathlib import Path
+from multisport.module_effects import build_effect
 from datetime import datetime
 
 def digest(value):
@@ -220,7 +221,35 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
    score=score_games[gid];home_points=score.get('projected_home_points');away_points=score.get('projected_away_points')
    if type(home_points) in (int,float) and type(away_points) in (int,float) and math.isfinite(home_points) and math.isfinite(away_points):
     copy['point_projection']={'home_points':home_points,'away_points':away_points,'source':'probability_score_audit_exploratory_matchup_heuristic','created_at_utc':snapshot['created_at_utc'],'experimental':True,'calibrated':False,'model_probability_input':False}
-  if module_context:copy['supporting_modules']=modules
+  if module_context:
+   copy['supporting_modules']=modules
+   effect_rows=[]
+   for module_id,module in modules.items():
+    if not isinstance(module,dict):continue
+    entered=module.get('entered_prediction') is True
+    source_data=module.get('data') if isinstance(module.get('data'),dict) else {}
+    evidence={"source":source_data.get("source") or source_data.get("source_url"),
+              "observed_at_utc":source_data.get("observed_at_utc") or source_data.get("captured_at_utc"),
+              "capture_status":module.get("status")}
+    if not any(value is not None for value in evidence.values()):evidence={}
+    raw_status=module.get('status')
+    effect_status=("applied_baseline" if entered and module_id=="statistical_baseline" else
+                   "applied_experimental" if entered else
+                   "blocked" if raw_status in ("blocked","failed") else
+                   "missing" if raw_status in ("pending","missing") else
+                   "captured_not_used")
+    effect_rows.append(build_effect(
+     module_id,effect_status,entered_prediction=entered,
+     target_markets=["moneyline"] if module_id!="statistical_baseline" else ["moneyline"],
+     evidence=evidence,validation_state="experimental" if effect_status=="applied_experimental" else "not_evaluated",
+     reason=module.get("detail") or module.get("reason")))
+   copy['module_effects']=effect_rows
+  if candidate or travel or matchup:
+   copy['probability_adjustment_summary']={
+    "baseline_probability":baseline,"candidate_probability":model_home,
+    "delta_percentage_points":round((model_home-baseline)*100.0,6),
+    "adjustments_applied":[name for name,used in (('injury',injury_applied),('matchup',matchup_applied),('travel',travel_applied)) if used],
+    "validation_state":"experimental","calibrated":False}
   predictions.append(copy)
  research_count=sum(row.get('model_probability_status') in ('injury_adjusted_research_candidate','matchup_adjusted_research_candidate','travel_adjusted_research_candidate','combined_research_candidate') for row in predictions)
  return dict(kind='nba_pulso_research_publication_v1',run_id=str(run_id),snapshot_sha256=snapshot_digest,created_at_utc=snapshot['created_at_utc'],predictions=predictions,calibrated=False,availability_and_lineups_included=bool(module_context),modules_change_probabilities=research_count>0,research_scenarios_affect_probabilities=research_count,score_audit_status=score_audit_status,score_audit_warning=score_audit_warning,source='frozen_nba_prospective_snapshot')
