@@ -10,6 +10,7 @@ from pathlib import Path
 
 from nhl.pulso_pregame_v7 import parse_utc
 from multisport.module_effects import build_effect, stable_module_id
+from multisport.source_quality import assess_source_quality
 
 
 SUGGESTED = {
@@ -391,6 +392,21 @@ def build(report, schedule, pregame, lineups, schedule_context, team_form,
                          use_note="Aporta la base histórica; los ajustes pregame aplicados aparecen por separado en las filas de disponibilidad y descanso.",
                          gap=None if training_ok else "No se pudo vincular el registro congelado de entrenamiento."))
 
+        for row in rows:
+            source_row = row.get("source") or {}
+            value = row.get("value") if isinstance(row.get("value"), dict) else {}
+            status = row.get("status")
+            coverage = {"captured": "complete", "partial": "partial", "missing": "missing"}.get(status, "unknown")
+            players = value.get("players")
+            observed_count = len(players) if isinstance(players, list) else None
+            identity = "reconciled" if source_row.get("url") and source_row.get("captured_at_utc") and status in ("captured", "partial") else "unknown"
+            consistency = value.get("sources_consistent")
+            conflict = value.get("conflict")
+            conflict_status = "conflict" if conflict is True or consistency is False else "none" if conflict is False or consistency is True else "unknown"
+            row["source_quality"] = assess_source_quality(
+                source_row, event_start_utc=fixture.get("start_utc"), cutoff_utc=as_of,
+                coverage_status=coverage, observed_count=observed_count,
+                identity_status=identity, conflict_status=conflict_status)
         game["module_effects"] = [r["module_effect"] for r in rows]
         game["groups"] = [
             {"title": "Partido", "rows": [r for r in rows if r["category"] == "venue"]},
