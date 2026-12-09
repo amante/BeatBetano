@@ -5,6 +5,7 @@ This is descriptive evidence only; it never adjusts model percentages.
 import argparse, json
 from datetime import datetime, timezone
 from pathlib import Path
+from multisport.module_effects import build_effect, stable_module_id
 
 def utc(value):
     dt=datetime.fromisoformat(str(value).replace("Z","+00:00"))
@@ -20,8 +21,29 @@ def index(rows, name):
     return result
 
 def item(label,status,value=None,source=None,used=False,note="",gap=None):
-    return {"label":label,"status":status,"value":value,"source":source or {},
-            "used_in_base_probability":bool(used),"use_note":note,"gap":gap}
+    source_row=source or {}
+    entered=bool(used)
+    module_status=("applied_baseline" if entered and label=="Elo histórico" else
+                   "applied_experimental" if entered else
+                   "blocked" if status=="blocked" else
+                   "missing" if status=="missing" else
+                   "captured_not_used")
+    probability_after=None
+    if isinstance(value,dict):
+        candidate=value.get("home_probability")
+        if type(candidate) in (int,float):
+            probability_after=candidate
+    effect=build_effect(
+        stable_module_id(label), module_status, entered_prediction=entered,
+        target_markets=["moneyline"] if label=="Elo histórico" else [],
+        probability_after=probability_after,
+        evidence=source_row,
+        validation_state="not_evaluated",
+        reason=note or gap,
+    )
+    return {"label":label,"status":status,"value":value,"source":source_row,
+            "used_in_base_probability":entered,"use_note":note,"gap":gap,
+            "module_effect":effect}
 
 def build(slate,evidence,reconciled,run_id,generated_at=None):
     if any(x.get("sport")!="nfl" for x in (slate,evidence,reconciled)):
