@@ -4,7 +4,7 @@
   const fields = [
     ["created", "Creado"],
     ["connected", "Conectado"],
-    ["affects_prediction", "Afecta porcentajes"]
+    ["can_change_candidate", "Puede cambiar candidato"]
   ];
   const root = document.getElementById("model-module-status");
   if (!root) return;
@@ -26,8 +26,8 @@
     return svg;
   };
   const stage = (module) => {
-    if (fields.every(([key]) => module[key])) return "Seguimiento y calibración";
-    if (module.created && module.connected) return "Conectado · falta afectar porcentajes";
+    if (module.can_change_candidate) return "Capacidad condicional";
+    if (module.created && module.connected) return "Conectado · efecto depende del partido";
     if (module.created) return "Creado · falta conectar";
     return "Pendiente de creación";
   };
@@ -39,22 +39,22 @@
     }
     const modules = section.modules || [];
     const counts = Object.fromEntries(fields.map(([key]) => [key, modules.filter(m => m[key]).length]));
-    const closed = modules.filter(m => fields.every(([key]) => m[key])).length;
+    const candidateCapable = modules.filter(m => m.can_change_candidate === true).length;
     const header = root.querySelector("[data-module-lifecycle-header]");
     header.replaceChildren(
       el("div", "ESTADO DEL MODELO · " + labels[sport].toUpperCase(), "eyebrow"),
       el("h2", "Módulos y conexión con la predicción"),
-      el("p", "Un módulo solo pasa a seguimiento y calibración cuando está creado, conectado y cambia los porcentajes del mercado indicado.")
+      el("p", "Este catálogo describe capacidades del código y su conexión al flujo. No confirma que un módulo haya cambiado la probabilidad en la última corrida ni que esté validado; el efecto observado se revisa en el detalle de cada partido.")
     );
     const summary = root.querySelector("[data-module-lifecycle-summary]");
     summary.replaceChildren(
       ...fields.map(([key, label]) => el("span", `${label}: ${counts[key]}/${modules.length}`, "module-lifecycle-count")),
-      el("span", `Seguimiento: ${closed}/${modules.length}`, "module-lifecycle-count module-lifecycle-count--closed")
+      el("span", `Capacidad condicional: ${candidateCapable}/${modules.length}`, "module-lifecycle-count module-lifecycle-count--candidate")
     );
     const list = root.querySelector("[data-module-lifecycle-list]");
     list.replaceChildren(...modules.map(module => {
       const card = el("article", undefined, "module-lifecycle-card");
-      card.dataset.stage = stage(module) === "Seguimiento y calibración" ? "tracking" : "open";
+      card.dataset.stage = module.can_change_candidate === true ? "candidate" : "open";
       const top = el("div", undefined, "module-lifecycle-card__top");
       top.append(el("h3", module.name), el("span", stage(module), "module-lifecycle-stage"));
       const flags = el("div", undefined, "module-lifecycle-flags");
