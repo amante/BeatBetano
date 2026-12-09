@@ -134,12 +134,12 @@ snapshots remain create-only. No market odds, validation certifications or sport
 selection gates are changed by running these publication commands.
 
 
-## Módulos: creado, conectado y con efecto en probabilidades
+## Catálogo de capacidad y efecto observado
 
-PULSO mantiene un estado independiente por módulo y deporte:
+El catálogo en `frontend/data/model-modules.json` describe el estado de implementación a nivel de código y flujo:
 
 1. **Creado:** existe una implementación ejecutable; una mención en la hoja de ruta no basta.
-2. **Conectado:** la ejecución diaria incorpora su salida al paquete del pronóstico o a uno de sus mercados publicados. Recopilarla en un archivo aislado no basta.
-3. **Afecta porcentajes:** la salida entra en la fórmula de su mercado y puede cambiar sus probabilidades.
+2. **Conectado:** la ejecución incorpora la salida al paquete del pronóstico o a uno de sus mercados; recopilarla en un archivo aislado no basta.
+3. **Puede cambiar candidato:** existe una ruta condicional que puede alterar un candidato si se cumplen sus controles. No afirma que esa ruta haya cambiado la probabilidad en una corrida concreta.
 
-Solo los módulos con las tres etapas pasan a seguimiento y calibración. Eso no significa que estén certificados. La tabla visible en PULSO etiqueta el alcance de candidatos experimentales por separado del pronóstico final. El inventario transversal está en `frontend/data/model-modules.json` y se valida en CI.
+El efecto real debe leerse desde el registro por partido y corrida (`multisport_module_effect_v1`): estado, evidencia, mercado y delta disponible. Si no hay par antes/después, no se atribuye un delta. “Capacidad” o “aplicado” no significan “validado” ni “certificado”; la validación requiere resultados prospectivos y comparación con el baseline.
