@@ -39,7 +39,6 @@
     }
     const modules = section.modules || [];
     const counts = Object.fromEntries(fields.map(([key]) => [key, modules.filter(m => m[key]).length]));
-    const candidateCapable = modules.filter(m => m.can_change_probability === true).length;
     const header = root.querySelector("[data-module-lifecycle-header]");
     header.replaceChildren(
       el("div", "ESTADO DEL MODELO · " + labels[sport].toUpperCase(), "eyebrow"),
@@ -49,7 +48,7 @@
     const summary = root.querySelector("[data-module-lifecycle-summary]");
     summary.replaceChildren(
       ...fields.map(([key, label]) => el("span", `${label}: ${counts[key]}/${modules.length}`, "module-lifecycle-count")),
-      el("span", `Capacidad condicional: ${candidateCapable}/${modules.length}`, "module-lifecycle-count module-lifecycle-count--candidate")
+      el("span", "Efecto real: revisar registro por partido", "module-lifecycle-count module-lifecycle-count--candidate")
     );
     const list = root.querySelector("[data-module-lifecycle-list]");
     list.replaceChildren(...modules.map(module => {
