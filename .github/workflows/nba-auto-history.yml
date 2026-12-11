@@ -424,13 +424,14 @@ jobs:
         run: |
           python nba/pulso_publication.py --snapshot results/nba/prospective/snapshot_module_freeze.json --module-context results/nba/prospective/pregame_module_context.json --injury-adjustment results/nba/prospective/injury_probability.json --travel-adjustment results/nba/prospective/travel_probability.json --matchup-adjustment results/nba/prospective/player_matchup_probability.json $(test -s results/nba/prospective/player_stat_projections.json && echo "--player-stat-projections results/nba/prospective/player_stat_projections.json") $(test -s results/nba/prospective/probability_score_audit.json && echo "--score-audit results/nba/prospective/probability_score_audit.json") --rotowire-context results/nba/prospective/lineup_cascade.json --run-id "${{ github.run_id }}" --output frontend/data/nba-predictions-latest.json
           if [ -s frontend/data/nba-injury-status-calibration-latest.json ]; then python nba/injury_status_calibration.py attach --summary frontend/data/nba-injury-status-calibration-latest.json --publication frontend/data/nba-predictions-latest.json; fi
-          mkdir -p nba/learning/predictions
+          mkdir -p nba/learning/predictions nba/learning/prediction_traces
           cp results/nba/prospective/snapshot_module_freeze.json "nba/learning/predictions/run-${{ github.run_id }}.json"
+          cp frontend/data/nba-predictions-latest.json "nba/learning/prediction_traces/run-${{ github.run_id }}.json"
           mkdir -p nba/learning/injury_status/captures
           cp results/nba/prospective/injury_status_observations.json "nba/learning/injury_status/captures/run-${{ github.run_id }}.json"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f frontend/data/nba-predictions-latest.json "nba/learning/predictions/run-${{ github.run_id }}.json" nba/learning/injury_status/captures/
+          git add -f frontend/data/nba-predictions-latest.json "nba/learning/predictions/run-${{ github.run_id }}.json" "nba/learning/prediction_traces/run-${{ github.run_id }}.json" nba/learning/injury_status/captures/
           git commit -m 'data(nba): publish frozen pregame comparison'
           git pull --rebase origin main
           git push origin HEAD:main
