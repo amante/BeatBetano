@@ -608,6 +608,60 @@ jobs:
           else:
               print("No successful historical unit audit artifact is available; matchup history will be marked unavailable.")
           PY
+      - name: Download latest successful chronological opponent-style evaluation parameters
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import io, json, os, urllib.request, zipfile
+          from pathlib import Path
+
+          repo = os.environ['GITHUB_REPOSITORY']
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                     'Accept': 'application/vnd.github+json',
+                     'X-GitHub-Api-Version': '2022-11-28'}
+          def get(url):
+              request = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  return response.read()
+          destination = Path('results/nhl/unit-history/opponent_style_walkforward.json')
+          destination.parent.mkdir(parents=True, exist_ok=True)
+          try:
+              artifacts = json.loads(get(f'https://api.github.com/repos/{repo}/actions/artifacts?per_page=100'))
+          except Exception as error:
+              print('Opponent-style validation artifact listing unavailable:', type(error).__name__)
+              artifacts = {}
+          candidates = [row for row in artifacts.get('artifacts', [])
+                        if row.get('name', '').startswith('nhl-combined-historical-')
+                        and not row.get('expired')
+                        and row.get('workflow_run', {}).get('head_branch') == 'main']
+          candidates.sort(key=lambda row: row.get('created_at', ''), reverse=True)
+          for artifact in candidates:
+              run = artifact.get('workflow_run', {})
+              if not run.get('id'):
+                  continue
+              try:
+                  details = json.loads(get(f'https://api.github.com/repos/{repo}/actions/runs/{run[\"id\"]}'))
+                  if details.get('conclusion') != 'success':
+                      continue
+                  archive = get(artifact['archive_download_url'])
+                  with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
+                      name = next((name for name in bundle.namelist()
+                                   if name.endswith('/opponent_style_walkforward.json')), None)
+                      if not name:
+                          continue
+                      report = json.loads(bundle.read(name))
+                  if report.get('kind') != 'nhl_opponent_style_chronological_evaluation_v1':
+                      continue
+                  destination.write_text(json.dumps(report, indent=2) + '\\n', encoding='utf-8')
+                  print('Opponent-style walk-forward parameters loaded from run', run['id'])
+                  break
+              except Exception as error:
+                  print('Skipping unavailable opponent-style validation artifact:', type(error).__name__)
+          if not destination.is_file():
+              print('No successful chronological opponent-style validation artifact; candidate will be marked unavailable.')
+          PY
+
       - name: Join projected RotoWire lines and pairs to prior 5v5 history
         env:
           REQUESTED_DAY: ${{ inputs.day || needs.schedule-window.outputs.day }}
@@ -679,6 +733,16 @@ jobs:
           print(json.dumps({"executed":len(executed), "blocked":len(blocked),
             "official":False, "calibrated":False}))
           PY
+      - name: Connect opponent style as a separate experimental NHL candidate
+        env:
+          REQUESTED_DAY: ${{ inputs.day || needs.schedule-window.outputs.day }}
+        run: |
+          DAY="${REQUESTED_DAY:-$(date -u +%F)}"
+          python -m nhl.opponent_style_candidate \
+            --source-audit results/nhl/unit-history/report.json \
+            --validation results/nhl/unit-history/opponent_style_walkforward.json \
+            --joint-runs "results/pulso/nhl/$DAY/joint_match_runs_322.json" \
+            --output "results/pulso/nhl/$DAY/joint_match_runs_322.json"
       - uses: actions/upload-artifact@v6
         with:
           name: pulso-nhl-joint-model-${{ github.run_id }}
