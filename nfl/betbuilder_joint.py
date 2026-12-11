@@ -89,11 +89,13 @@ def choose(rng, players, key, snaps):
     return rng.choices(eligible, weights=weights, k=1)[0]
 
 
-def draw(config, rng):
-    scenario = rng.choices(config['scenarios'], weights=[s['weight'] for s in config['scenarios']], k=1)[0]
+def draw(config, rng, *, scenario_override=None, plays_override=None):
+    scenario = scenario_override if scenario_override is not None else rng.choices(config['scenarios'], weights=[s['weight'] for s in config['scenarios']], k=1)[0]
     stats = {p['player_id']: {m: (False if m == 'longest_reception_50_plus' else 0) for m in MARKETS} for p in config['players']}
     rosters = {t: [p for p in config['players'] if p['team'] == t and p['status'] == 'available'] for t in config['teams']}
-    plays = {t: max(1, min(150, round(rng.gauss(scenario['plays'][t]*scenario['pace_factor'], 5)))) for t in rosters}
+    plays = plays_override if plays_override is not None else {t: max(1, min(150, round(rng.gauss(scenario['plays'][t]*scenario['pace_factor'], 5)))) for t in rosters}
+    if set(plays) != set(rosters) or any(type(n) is not int or not 0 <= n <= 300 for n in plays.values()):
+        raise ValueError('Invalid team play-volume override')
     for team, players in rosters.items():
         for p in players:
             # Shared team volume; role uncertainty introduces positive covariance

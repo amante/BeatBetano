@@ -1,0 +1,32 @@
+name: Package B experimental models
+on:
+  pull_request:
+    paths:
+      - 'multisport/experiments/**'
+      - 'nfl/betbuilder_joint.py'
+      - 'nba/score_path.py'
+      - 'soccer/poisson.py'
+      - '.github/workflows/experimental-package-b.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'multisport/experiments/**'
+      - 'nfl/betbuilder_joint.py'
+      - 'nba/score_path.py'
+      - 'soccer/poisson.py'
+      - '.github/workflows/experimental-package-b.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s multisport/experiments/tests -v
+      - run: python -m unittest discover -s multisport/tests -v
+      - run: python -m unittest nfl.tests.test_betbuilder_joint -v
