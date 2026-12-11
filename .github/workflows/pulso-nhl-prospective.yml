@@ -641,7 +641,8 @@ jobs:
               if not run.get('id'):
                   continue
               try:
-                  details = json.loads(get(f'https://api.github.com/repos/{repo}/actions/runs/{run[\"id\"]}'))
+                  run_id = run.get('id')
+                  details = json.loads(get(f'https://api.github.com/repos/{repo}/actions/runs/{run_id}'))
                   if details.get('conclusion') != 'success':
                       continue
                   archive = get(artifact['archive_download_url'])
