@@ -1,5 +1,5 @@
 "use strict";
-const SPORTS=[["nba","NBA","🏀","Motor en desarrollo"],["nfl","NFL","🏈","Motor en desarrollo"],["nhl","NHL","🏒","Histórico y calibración"],["soccer","Fútbol","⚽","Motor pendiente"],["tennis","Tenis","🎾","Motor pendiente"]];
+const SPORTS=[["nba","NBA","🏀","Motor en desarrollo"],["nfl","NFL","🏈","Motor en desarrollo"],["nhl","NHL","🏒","Histórico y calibración"],["soccer","Fútbol","⚽","Motor pendiente"],["tennis","Tenis","🎾","Predictor experimental"]];
 let reports=[],section="overview",selectedSport="all";
 const $=id=>document.getElementById(id);
 function node(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
