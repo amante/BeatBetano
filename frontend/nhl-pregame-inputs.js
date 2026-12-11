@@ -55,6 +55,8 @@
     else if(url)item.append(el('small','Registro: '+url));
     if(row.suggested_source_url){const link=el('a','Revisar fuente sugerida');link.href=row.suggested_source_url;link.target='_blank';link.rel='noopener noreferrer';link.className='nhl-input-suggested';item.append(link);}
     if(row.source?.captured_at_utc){const time=el('small','Captura: '+row.source.captured_at_utc);item.append(time);}
+    const quality=row.source_quality;
+    if(quality){const f={fresh:'confirmada',stale:'atrasada',unknown:'desconocida'}[quality.freshness_status]||'desconocida';const c={complete:'completa',partial:'parcial',missing:'ausente',unknown:'sin determinar'}[quality.coverage_status]||'sin determinar';const i={reconciled:'reconciliada',partial:'parcial',unresolved:'sin resolver',not_applicable:'no aplica',unknown:'sin determinar'}[quality.identity_status]||'sin determinar';const x={none:'no observado',conflict:'detectado',unknown:'no evaluado'}[quality.conflict_status]||'no evaluado';item.append(el('small','Calidad · captura '+(quality.timing_status||'sin determinar')+' · frescura '+f+' · cobertura '+c+' · identidad del partido '+i+' · conflicto '+x,'nhl-input-quality'));}
     list.append(item);
    }
    section.append(list);root.append(section);

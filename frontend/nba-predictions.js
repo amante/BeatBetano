@@ -195,6 +195,8 @@
   lineupHead.append(el("h4","Quinteto inicial"),el("span",lineupLabel,"nba-lineup-badge "+(s.lineup_status==="confirmed"?"is-confirmed":"is-projected")));
   lineup.append(lineupHead);
   if(s.lineup_observed_at_utc)lineup.append(el("p","Fuente: "+provider+" · captura "+local(s.lineup_observed_at_utc),"nba-capture-time"));
+  const quality=s.lineup_source_quality;
+  if(quality){const freshness=quality.freshness_status==="fresh"?"confirmada":quality.freshness_status==="stale"?"atrasada":"desconocida";const conflict=quality.conflict_status==="conflict"?"detectado":quality.conflict_status==="none"?"no observado":"no evaluado";lineup.append(el("p","Calidad · captura "+(quality.timing_status||"sin determinar")+" · frescura "+freshness+" · cobertura "+(quality.coverage_status||"sin determinar")+" · identidad del partido "+(quality.identity_status||"sin determinar")+" · conflicto "+conflict,"nba-capture-time"));}
   if(starters.length){
    const court=el("div","");court.className="nba-lineup-court";
    const note=el("p","Quinteto listado · las posiciones individuales no vienen informadas por la fuente.");note.className="nba-lineup-court__note";
@@ -684,7 +686,7 @@
     const lineup=currentRunLineup(latest,team,g);
     const availability=currentRunAvailability(latest,team,g);
     const base=archived||{players:[],official_injury_status_verified:false};
-    const s={...base,...(availability?{players:availability.players,observed_at_utc:availability.observed_at_utc,availability_sources:availability.availability_sources,availability_source_provider:availability.availability_source_provider,source_url:availability.source_url}:{}),...(lineup?{provider_starters:lineup.starters,lineup_status:lineup.lineup_status,lineup_source_provider:"rotowire",lineup_source_url:lineup.source_url,lineup_observed_at_utc:lineup.observed_at_utc,observed_at_utc:availability?.observed_at_utc||lineup.observed_at_utc}:{})};
+    const s={...base,...(availability?{players:availability.players,observed_at_utc:availability.observed_at_utc,availability_sources:availability.availability_sources,availability_source_provider:availability.availability_source_provider,source_url:availability.source_url}:{}),...(lineup?{provider_starters:lineup.starters,lineup_status:lineup.lineup_status,lineup_source_provider:"rotowire",lineup_source_url:lineup.source_url,lineup_observed_at_utc:lineup.observed_at_utc,lineup_source_quality:lineup.source_quality,observed_at_utc:availability?.observed_at_utc||lineup.observed_at_utc}:{})};
     if(!s){card.append(el("p",teamName(team)+": disponibilidad pregame sin cobertura.","nba-coverage-empty"));continue;}
     try{card.append(sportingTeam(team,s));}catch{card.append(el("p","No se pudo desplegar la disponibilidad capturada para "+teamName(team)+".","nba-coverage-empty"));}
    }
