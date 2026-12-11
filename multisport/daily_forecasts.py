@@ -63,6 +63,9 @@ def publish(sport,source,archive,revision='unrecorded',final_window_minutes=30,l
             single['model_provenance']['forecast_model_version']=event['forecast']['model_version']
             single['model_provenance']['source_output_sha256']=single['source_output_sha256']
         if prior and utc(prior['as_of_utc'])==utc(report['as_of_utc']):
+            old_quality = prior['events'][0].get('quality_gate')
+            if old_quality and old_quality['evidence_sha256'] != event['quality_gate']['evidence_sha256']:
+                raise ValueError('Changed quality evidence with identical source cutoff')
             if prior['source_output_sha256']!=single['source_output_sha256']:
                 raise ValueError('Changed output with identical source cutoff')
             outputs.append({'event_id':event['event_id'],'status':'reused',
@@ -78,7 +81,8 @@ def publish(sport,source,archive,revision='unrecorded',final_window_minutes=30,l
                         'revision':frozen['revision'],'snapshot_sha256':frozen['content_sha256'],
                         'snapshot_path':str(path),'emission_kind':frozen['emission_kind']})
     return {'sport':sport,'as_of_utc':report['as_of_utc'],'events':outputs,
-            'forecast_publication_only':True,'selection_approval_changed':False}
+            'forecast_publication_only':True,'selection_approval_changed':False,
+            'quality_summary':{event['event_id']:event['quality_gate'] for event in report['events']}}
 
 
 def source_event(sport,source,event_id):

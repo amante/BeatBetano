@@ -25,12 +25,14 @@ class ContractTests(unittest.TestCase):
         r=report("soccer");e=r["events"][0]
         e.update(final_probability=.5,draw_probability=.3,away_probability=.2,
                  all_inputs_verified=True,independent_validation_passed=True,validation_report_ref="report.json")
-        self.assertEqual(validate_report(r)["verified_probabilities"],1)
+        with self.assertRaisesRegex(ValueError, "data quality gate"):
+            validate_report(r)
     def test_nba_complementary(self):
         r=report();e=r["events"][0]
         e.update(final_probability=.6,away_probability=.4,all_inputs_verified=True,
                  independent_validation_passed=True,validation_report_ref="report.json")
-        self.assertEqual(validate_report(r)["verified_probabilities"],1)
+        with self.assertRaisesRegex(ValueError, "data quality gate"):
+            validate_report(r)
     def test_duplicate_games_rejected(self):
         r=report();r["events"].append(dict(r["events"][0]))
         with self.assertRaises(ValueError):validate_report(r)

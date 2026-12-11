@@ -3,11 +3,12 @@
 No claim of certified official forecasts: raw pipeline forecasts remain
 research candidates until source lineage and independent validation exist.
 """
-import argparse,json,math
+import argparse,json,math,copy
 from pathlib import Path
 from datetime import datetime,timezone
 from multisport.model_registry import SPORTS
 from multisport.contract import validate_report
+from multisport.quality_gate import assess
 from multisport.forecast_revisions import make_forecast, snapshot, save_snapshot
 from multisport.data_lineage import digest, verify_manifest
 
@@ -97,6 +98,11 @@ def source_probabilities(sport, event):
         if event.get(key) is not None:
             p=event[key]
             if type(p) not in (int,float):raise ValueError('Invalid source forecast probability')
+            away_key = key.replace('home', 'away')
+            if away_key != key and event.get(away_key) is not None:
+                away = event[away_key]
+                if type(away) not in (int, float) or not math.isfinite(away) or abs(p + away - 1) > 1e-6:
+                    raise ValueError('Source home/away probabilities contradict each other')
             return {'home':p,'away':1-p},key
     illustrative=event.get('illustrative_ml')
     if isinstance(illustrative,dict) and illustrative.get('home') is not None:
@@ -116,6 +122,11 @@ def adapt(sport,source,revision="unrecorded",stage="initial"):
     games=source.get("predictions") if sport=="nba" else source.get("games",source.get("events")) if sport=="nhl" else source.get("events")
     if not isinstance(games,list):raise ValueError("Missing source event list")
     events=[]
+    quality_context = {
+        'source_input_declares_no_odds': source.get('odds_used') is False or source.get('odds_used_in_sport_model') is False,
+        'expected_event_ids': copy.deepcopy(source.get('expected_event_ids')),
+        'actual_event_ids': [str(x.get('event_id') or x.get('game_id')) for x in games],
+    }
     for x in games:
         gid=x.get("event_id") or x.get("game_id")
         start=x.get("start_utc") or x.get("tipoff_utc") or x.get("start_time_utc")
@@ -139,7 +150,6 @@ def adapt(sport,source,revision="unrecorded",stage="initial"):
             forecast['source_probability_field']=source_key
             forecast['source_classification']='illustrative' if source_key=='illustrative_ml' else 'unvalidated_model_output'
             if sport=='nhl' and isinstance(x.get('rotowire_pregame_evidence'),dict):
-                import copy
                 forecast['rotowire_pregame_evidence']=copy.deepcopy(x['rotowire_pregame_evidence'])
         # Publish source probabilities separately from certified production output.
         event_record={"event_id":str(gid),"start_utc":utc(start),
@@ -151,12 +161,16 @@ def adapt(sport,source,revision="unrecorded",stage="initial"):
                        "point_in_time_sources_verified":forecast.get("point_in_time_sources_verified",False) if forecast else False}
         if sport=="tennis" and x.get("home_player_id") and x.get("away_player_id"):
             event_record["participant_ids"]=[str(x["home_player_id"]),str(x["away_player_id"])]
+        event_record['quality_evidence'] = copy.deepcopy(x.get('quality_evidence', {}))
+        event_record['quality_gate'] = assess(sport, event_record, stamp, quality_context)
+        if event_record['quality_gate']['contradictions']:
+            raise ValueError('Data quality contradiction for ' + str(gid) + ': ' + '; '.join(event_record['quality_gate']['contradictions']))
         events.append(event_record)
     report={"sport":sport,"as_of_utc":stamp,"odds_used_in_sport_model":False,
             "events":events,"source_revision":revision,
             "verified_point_in_time_source":bool(events) and all(event.get("point_in_time_sources_verified") is True for event in events),
             "source_input_declares_no_odds":source.get("odds_used") is False or source.get("odds_used_in_sport_model") is False,
-            "automatic_promotion":False}
+            "automatic_promotion":False, "quality_context":quality_context}
     # The no-odds field is a publication policy, not an audit that the original
     # source really omitted prices. The original source must be audited.
     validate_report(report)

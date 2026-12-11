@@ -46,6 +46,10 @@ def validate_report(report):
         outcome=game.get("final_probability")
         if outcome is not None:
             if not probability(outcome):raise ValueError("Invalid final probability")
+            from multisport.quality_gate import assess
+            audit = assess(sport, game, report['as_of_utc'], report.get('quality_context', {}))
+            if audit['status'] != 'ready_for_review':
+                raise ValueError('Final probability blocked by data quality gate: ' + ', '.join(audit['missing'] + audit['contradictions']))
             if (game.get("all_inputs_verified") is not True or
                 game.get("independent_validation_passed") is not True or
                 not game.get("validation_report_ref")):
