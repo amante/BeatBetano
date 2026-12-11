@@ -370,7 +370,7 @@
      card.append(el("p",(hasUnvalidatedScenario?"Probabilidad base · Elo/Challenger: ":probabilityCalibrated?"Modelo base calibrado: ":"Modelo base (sin calibración certificada): ")+teamName(prediction.away_team)+" "+((1-modelHome)*100).toFixed(1)+"% · "+teamName(prediction.home_team)+" "+(modelHome*100).toFixed(1)+"%","nba-model-probability"));
     }
     const market=marketPanel(prediction,modelHome,prediction.point_projection);if(market)card.append(market);
-    const trace=prediction.probability_trace;
+    const trace=currentRun.probability_traces?.[String(prediction.game_id)];
     if(trace?.schema==="nba_game_probability_trace_v1"){
      const audit=el("details","");audit.className="nba-module-run-status nba-probability-trace";
      audit.append(el("summary","Trazabilidad: datos, candidato y porcentaje publicado"));
