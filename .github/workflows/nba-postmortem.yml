@@ -67,7 +67,39 @@ jobs:
         run: |
           test -s results/nba/settlement/input/prospective/snapshot.json
           NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-          python nba/settle_daily.py --snapshot results/nba/settlement/input/prospective/snapshot.json --as-of "$NOW" --output results/nba/settlement/postmortem.json
+          SNAPSHOT=results/nba/settlement/input/prospective/snapshot.json
+          if [ -s results/nba/settlement/input/prospective/snapshot_module_freeze.json ]; then SNAPSHOT=results/nba/settlement/input/prospective/snapshot_module_freeze.json; fi
+          TRACE="nba/learning/prediction_traces/run-${PREGAME_RUN}.json"
+          TRACE_ARGS=()
+          if [ -s "$TRACE" ]; then TRACE_ARGS+=(--trace "$TRACE"); fi
+          python nba/settle_daily.py --snapshot "$SNAPSHOT" --as-of "$NOW" --output results/nba/settlement/postmortem.json "${TRACE_ARGS[@]}"
+      - name: Publish postmortem and per-game input diagnostics
+        env:
+          AUDIT_RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p nba/learning/postmortems frontend/data
+          cp results/nba/settlement/postmortem.json "nba/learning/postmortems/run-${AUDIT_RUN_ID}.json"
+          cp results/nba/settlement/postmortem.json nba/learning/postmortems/latest.json
+          cp results/nba/settlement/postmortem.json frontend/data/nba-postmortem-latest.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          d=json.loads(Path("results/nba/settlement/postmortem.json").read_text())
+          x=d.get("input_diagnostics",{})
+          c=x.get("candidate_comparison",{})
+          print("### NBA · Diagnóstico de entradas por partido")
+          print(f"- Corrida de predicción: {x.get('trace_run_id') or 'sin traza'}")
+          print(f"- Trazas emparejadas: {x.get('settled_games_with_trace',0)} / {d.get('settled_games',0)} ({x.get('trace_status','sin datos')})")
+          print(f"- Brier oficial: {c.get('official_hybrid_brier')}")
+          print(f"- Brier experimental: {c.get('research_candidate_brier')}")
+          print("- La comparación experimental es descriptiva; no cambia ni certifica el porcentaje oficial.")
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "nba/learning/postmortems/run-${AUDIT_RUN_ID}.json" nba/learning/postmortems/latest.json frontend/data/nba-postmortem-latest.json
+          if ! git diff --cached --quiet; then git commit -m 'data(nba): publish per-game postmortem input diagnostics'; fi
+          git pull --rebase origin main
+          git push origin HEAD:main
       - name: Measure prospective team confidence against completed results
         env:
           AUDIT_RUN_ID: ${{ github.run_id }}
