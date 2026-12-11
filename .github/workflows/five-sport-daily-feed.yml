@@ -42,6 +42,7 @@ jobs:
             --fixtures frontend/data/daily.json \
             --archive frontend/data/forecast_archive \
             --workdir results/daily-models \
+            --results-history frontend/data/history.json \
             --summary frontend/data/forecast_status.json
       - name: Maintain chronological outcomes archive
         run: python frontend/merge_daily_history.py --daily frontend/data/daily.json --history frontend/data/history.json
