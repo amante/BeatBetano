@@ -336,7 +336,7 @@
    const selectedDay=document.getElementById("daily-date").value;
    const currentRows=currentRun.predictions.filter(p=>day(p.tipoff_utc)===selectedDay);
    const section=el("section","");section.className="nba-current-run";
-   section.append(el("h3","Probabilidad base y escenario por lesiones · corrida #"+currentRun.run_id));
+   section.append(el("h3","Probabilidad base y escenarios experimentales · corrida #"+currentRun.run_id));
    section.append(el("p","Generada "+local(currentRun.created_at_utc)+" · Los módulos pendientes no bloquean el cálculo base."));
    const injuryCalibration=currentRun.injury_status_calibration;
    if(injuryCalibration?.kind==="nba_injury_status_empirical_summary"){
@@ -370,6 +370,36 @@
      card.append(el("p",(hasUnvalidatedScenario?"Probabilidad base · Elo/Challenger: ":probabilityCalibrated?"Modelo base calibrado: ":"Modelo base (sin calibración certificada): ")+teamName(prediction.away_team)+" "+((1-modelHome)*100).toFixed(1)+"% · "+teamName(prediction.home_team)+" "+(modelHome*100).toFixed(1)+"%","nba-model-probability"));
     }
     const market=marketPanel(prediction,modelHome,prediction.point_projection);if(market)card.append(market);
+    const trace=prediction.probability_trace;
+    if(trace?.schema==="nba_game_probability_trace_v1"){
+     const audit=el("details","");audit.className="nba-module-run-status nba-probability-trace";
+     audit.append(el("summary","Trazabilidad: datos, candidato y porcentaje publicado"));
+     const selected=trace.selected_for_display_and_scoring||{};
+     const base=trace.baseline||{};
+     const candidate=trace.research_candidate||{};
+     const asPercent=value=>Number.isFinite(value)?(value*100).toFixed(1)+"%":"—";
+     audit.append(el("p","Porcentaje oficial usado y evaluado: "+asPercent(selected.home_probability)+" local · "+asPercent(selected.away_probability)+" visita · "+(selected.source==="frozen_hybrid_baseline"?"modelo base congelado":"candidato validado")+" · variación oficial "+(Number.isFinite(selected.delta_from_baseline_percentage_points)?selected.delta_from_baseline_percentage_points.toFixed(2):"—")+" pp.","nba-module-run-status__item"));
+     audit.append(el("p","Base: "+asPercent(base.home_probability)+" local. Candidato experimental: "+asPercent(candidate.home_probability)+" local · variación conjunta "+(Number.isFinite(candidate.delta_from_baseline_percentage_points)?(candidate.delta_from_baseline_percentage_points>0?"+":"")+candidate.delta_from_baseline_percentage_points.toFixed(2):"—")+" pp · "+(candidate.validation_state||"sin validar")+".","nba-module-run-status__item"));
+     const stageLabels={injury:"Lesiones y minutos",matchup:"Cruces",travel:"Viajes y descanso"};
+     for(const stage of trace.stages||[]){
+      audit.append(el("p",(stageLabels[stage.stage]||stage.stage)+": "+asPercent(stage.home_probability_before)+" → "+asPercent(stage.home_probability_after)+" local · "+(stage.delta_percentage_points>0?"+":"")+Number(stage.delta_percentage_points||0).toFixed(2)+" pp (candidato, no porcentaje oficial).","nba-module-run-status__item nba-module-run-status__item--research_scenario"));
+     }
+     const inputs=trace.inputs||[];
+     if(inputs.length){
+      audit.append(el("h5","Entradas por módulo"));
+      for(const input of inputs){
+       let line=(moduleNames[input.module_id]||input.module_id)+": "+(input.capture_status||"estado no informado");
+       line+=" · "+(input.evidence_present?"evidencia adjunta":"sin evidencia identificable");
+       line+=" · "+(input.entered_research_candidate?"participó en candidato":"no participó en candidato");
+       line+=" · "+(input.validation_state==="experimental"?"sin validar":"sin evaluación predictiva");
+       if(input.source)line+=" · fuente "+input.source;
+       if(input.observed_at_utc)line+=" · captura "+local(input.observed_at_utc);
+       audit.append(el("p",line,"nba-module-run-status__item"));
+      }
+     }else audit.append(el("p","La corrida no entregó contexto de módulos para este partido.","nba-module-run-status__item nba-module-run-status__item--pending"));
+     audit.append(el("p","La participación de varios módulos se informa en conjunto cuando no es posible atribuir un efecto independiente. El post mortem debe puntuar el porcentaje oficial seleccionado; el archivo de traza conserva también el candidato experimental.","nba-module-run-status__item"));
+     card.append(audit);
+    }
 
     if(["research_scenario","partial_research_scenario"].includes(injury?.status)){
      const partial=injury.status==="partial_research_scenario";
