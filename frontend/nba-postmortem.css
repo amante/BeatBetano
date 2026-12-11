@@ -1,0 +1,82 @@
+.nba-postmortem-panel {
+  display: grid;
+  gap: 1rem;
+  color: var(--text, #eaf4fb);
+}
+.nba-postmortem-panel h2,
+.nba-postmortem-panel h3,
+.nba-postmortem-panel h4 { margin: 0; }
+.nba-postmortem-intro,
+.nba-postmortem-muted,
+.nba-postmortem-footnote,
+.nba-postmortem-caveat,
+.nba-postmortem-trace-meta { color: var(--muted, #b6cbd8); line-height: 1.55; }
+.nba-postmortem-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: .7rem;
+}
+.nba-postmortem-summary-card,
+.nba-postmortem-comparison,
+.nba-postmortem-game {
+  border: 1px solid rgba(126, 190, 218, .28);
+  border-radius: 14px;
+  background: rgba(8, 35, 54, .52);
+}
+.nba-postmortem-summary-card {
+  display: grid;
+  gap: .45rem;
+  padding: .9rem 1rem;
+}
+.nba-postmortem-summary-card span { color: var(--muted, #b6cbd8); font-size: .88rem; }
+.nba-postmortem-summary-card strong { overflow-wrap: anywhere; }
+.nba-postmortem-comparison { padding: 1rem; }
+.nba-postmortem-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: .65rem;
+  font-size: .9rem;
+}
+.nba-postmortem-table th,
+.nba-postmortem-table td {
+  padding: .55rem .65rem;
+  border-bottom: 1px solid rgba(126, 190, 218, .18);
+  text-align: left;
+  vertical-align: top;
+}
+.nba-postmortem-table th { color: #9be9f7; font-weight: 650; }
+.nba-postmortem-caveat { margin: .75rem 0 0; }
+.nba-postmortem-games { display: grid; gap: .65rem; }
+.nba-postmortem-game { overflow: hidden; }
+.nba-postmortem-game > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .85rem 1rem;
+  cursor: pointer;
+  list-style-position: inside;
+}
+.nba-postmortem-matchup { font-weight: 700; }
+.nba-postmortem-score {
+  color: #9be9f7;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.nba-postmortem-game-body { padding: 0 1rem 1rem; }
+.nba-postmortem-metrics {
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) auto;
+  gap: .4rem .8rem;
+  margin: .4rem 0 1rem;
+}
+.nba-postmortem-metrics dt { color: var(--muted, #b6cbd8); }
+.nba-postmortem-metrics dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 650; }
+.nba-postmortem-trace-meta { font-size: .86rem; }
+.nba-postmortem-stages { margin: .4rem 0 1rem; padding-left: 1.3rem; }
+.nba-postmortem-missing { color: #ffd27c; }
+@media (max-width: 700px) {
+  .nba-postmortem-table { display: block; overflow-x: auto; white-space: nowrap; }
+  .nba-postmortem-game > summary { align-items: flex-start; flex-direction: column; gap: .35rem; }
+  .nba-postmortem-metrics { grid-template-columns: 1fr auto; }
+}
