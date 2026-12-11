@@ -400,8 +400,18 @@
       ]
     },
     "tennis": {
-      "inventory_state": "roadmap_audited",
+      "inventory_state": "audited",
       "modules": [
+        {
+          "id": "player_elo_baseline",
+          "name": "Elo general por jugador",
+          "created": true,
+          "connected": true,
+          "evidence": "tennis/player_elo.py; multisport/daily_pipeline.py; multisport/sport_adapters.py",
+          "scope": "Candidato base ATP/WTA separado; requiere 5 partidos previos capturados por jugador.",
+          "note": "Experimental y no certificado. Sin historial suficiente, retiene el porcentaje.",
+          "can_change_probability": true
+        },
         {
           "id": "ctl",
           "name": "Nivel de juego (CTL)",
