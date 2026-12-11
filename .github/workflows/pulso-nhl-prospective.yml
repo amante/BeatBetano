@@ -654,7 +654,7 @@ jobs:
                       report = json.loads(bundle.read(name))
                   if report.get('kind') != 'nhl_opponent_style_chronological_evaluation_v1':
                       continue
-                  destination.write_text(json.dumps(report, indent=2) + '\\n', encoding='utf-8')
+                  destination.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
                   print('Opponent-style walk-forward parameters loaded from run', run['id'])
                   break
               except Exception as error:
