@@ -48,11 +48,20 @@ def parse_event(event,sport,country=None,league=None):
   v=x.get("score")
   if isinstance(v,dict):v=v.get("displayValue") or v.get("value")
   return str(v) if v is not None else None
- return {"id":str(event.get("id")),"sport":sport,"country":country,"league":league,
+ def player_id(x):
+  athlete=x.get("athlete")
+  value=athlete.get("id") if isinstance(athlete,dict) else None
+  return str(value) if value is not None else None
+ result={"id":str(event.get("id")),"sport":sport,"country":country,"league":league,
    "competition":league or sport.upper(),"home":team(home),"away":team(away),
    "start_utc":dt,"status":status,"completed":bool(state.get("completed")),
    "home_score":score(home),"away_score":score(away),
    "source":"ESPN public scoreboard","source_event_id":str(event.get("id"))}
+ if sport=="tennis":
+  winner=next((x for x in competitors if x.get("winner") is True),None)
+  result.update({"home_player_id":player_id(home),"away_player_id":player_id(away),
+                 "winner_player_id":player_id(winner) if winner else None})
+ return result
 
 def collect(day,fetch=get_json):
  result={"date":day,"timezone":"America/Santiago","as_of_utc":datetime.now(ZoneInfo("UTC")).isoformat(),
