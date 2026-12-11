@@ -68,13 +68,12 @@ def soccer_source(games,as_of,cache):
                 'model_family':'soccer-existing-poisson'}}
 
 
-def generate_source(sport,games,as_of,workdir,archive):
+def generate_source(sport,games,as_of,workdir,archive,tennis_history=None):
     workdir=Path(workdir);workdir.mkdir(parents=True,exist_ok=True)
     if sport=='soccer':return soccer_source(games,as_of,workdir/'cache')
     if sport=='tennis':
-        return {'as_of_utc':as_of,'odds_used_in_sport_model':False,'events':[
-            {'event_id':g['id'],'start_utc':g['start_utc'],'home':g['home'],'away':g['away'],
-             'missing_baseline_reason':'No implemented tennis probability model'} for g in games]}
+        from tennis.player_elo import build_source
+        return build_source(games,as_of,tennis_history or [],os.environ.get('GITHUB_SHA'))
     # Keep legacy sport import paths isolated by invoking their real daily entrypoints.
     outputs=[]
     days=sorted({utc(g['start_utc']).astimezone(NBA_LEAGUE_TIME).date().isoformat() for g in games})
@@ -158,7 +157,7 @@ def coverage_bindings(sport, games, sources, publications):
     return bindings,sorted({str(g['id']) for g in games}-matched)
 
 
-def run(feed,archive,workdir,provider=generate_source):
+def run(feed,archive,workdir,provider=generate_source,results_history=None):
     Path(archive).mkdir(parents=True,exist_ok=True)
     now=datetime.now(timezone.utc).isoformat()
     # Latest runtime, not the collector's earlier clock, decides remaining fixtures.
@@ -171,7 +170,10 @@ def run(feed,archive,workdir,provider=generate_source):
         if not games:
             report['sports'][sport]={'status':'no_pending_fixtures','events':[]};continue
         try:
-            sources=provider(sport,games,sport_now,workdir,archive)
+            if sport=='tennis' and provider is generate_source:
+                sources=provider(sport,games,sport_now,workdir,archive,tennis_history=results_history or [])
+            else:
+                sources=provider(sport,games,sport_now,workdir,archive)
             if isinstance(sources,dict):sources=[sources]
             publications=[publish(sport,s,archive,revision='daily-'+sport,live_only=True) for s in sources]
             integration = []
@@ -199,8 +201,11 @@ def run(feed,archive,workdir,provider=generate_source):
 def main():
     p=argparse.ArgumentParser()
     for key in ('fixtures','archive','workdir','summary'):p.add_argument('--'+key,required=True)
+    p.add_argument('--results-history',default='frontend/data/history.json')
     a=p.parse_args()
-    report=run(json.loads(Path(a.fixtures).read_text()),a.archive,a.workdir)
+    history_path=Path(a.results_history)
+    results_history=json.loads(history_path.read_text()) if history_path.exists() else []
+    report=run(json.loads(Path(a.fixtures).read_text()),a.archive,a.workdir,results_history=results_history)
     output=Path(a.summary);output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(report,indent=2))
     print(json.dumps({'status':report['status'],'sports':{k:v['status'] for k,v in report['sports'].items()}}))
