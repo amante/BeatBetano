@@ -231,11 +231,11 @@
           "id": "opponent_style",
           "name": "Estilo y emparejamiento del rival",
           "created": true,
-          "connected": false,
-          "evidence": "nhl/opponent_style_profile.py; nhl/opponent_style_source_audit.py; nhl/historical_game_collector.py; nhl/opponent_style_walkforward.py; .github/workflows/nhl-full-historical-backfill.yml",
-          "scope": "Genera perfiles descriptivos por equipo desde PBP y un challenger histórico walk-forward con volumen y distancia geométrica de tiros; compara goles esperados y ML contra un baseline usando solo partidos de fechas anteriores.",
-          "note": "El archivo histórico completo debe regenerarse para incluir PBP de tiros. El walk-forward solo es elegible para investigación; el módulo sigue desconectado y no cambia porcentajes hasta revisar el holdout y obtener confirmación prospectiva.",
-          "can_change_probability": false
+          "connected": true,
+          "evidence": "nhl/opponent_style_profile.py; nhl/opponent_style_source_audit.py; nhl/opponent_style_walkforward.py; nhl/opponent_style_candidate.py; .github/workflows/nhl-full-historical-backfill.yml; .github/workflows/pulso-nhl-prospective.yml; frontend/nhl-joint-model.js",
+          "scope": "El perfil de estilo del rival y el emparejamiento de tiros se incorporan como escenario experimental separado dentro del resultado condicional NHL. Con datos pregame y parámetros walk-forward elegibles, calcula goles esperados y una probabilidad candidata por partido.",
+          "note": "Conectado al paquete de escenarios experimentales, no al porcentaje oficial publicado. La probabilidad oficial permanece intacta; el efecto candidato solo aparece con cobertura histórica previa al partido y parámetros de validación anteriores a la jornada. Aún requiere evaluación prospectiva antes de promoverse.",
+          "can_change_probability": true
         }
       ]
     },
