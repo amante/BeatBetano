@@ -1,0 +1,55 @@
+name: Tennis historical results backfill
+on:
+  workflow_dispatch:
+    inputs:
+      start_date:
+        description: 'First ESPN scoreboard date (YYYY-MM-DD)'
+        required: true
+        type: string
+      end_date:
+        description: 'Last ESPN scoreboard date (YYYY-MM-DD)'
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: tennis-history-backfill
+  cancel-in-progress: false
+jobs:
+  backfill:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Capture completed ESPN ATP and WTA matches
+        env:
+          TENNIS_START_DATE: ${{ inputs.start_date }}
+          TENNIS_END_DATE: ${{ inputs.end_date }}
+        run: |
+          python -m tennis.backfill_history \
+            --start-date "$TENNIS_START_DATE" \
+            --end-date "$TENNIS_END_DATE" \
+            --history frontend/data/history.json \
+            --summary results/tennis-backfill-summary.json
+      - name: Save run summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tennis-history-backfill-${{ github.run_id }}
+          path: results/tennis-backfill-summary.json
+          if-no-files-found: ignore
+          retention-days: 90
+      - name: Save backfilled results to main
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add frontend/data/history.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: backfill historical tennis results"
+            git push origin HEAD:main
+          fi
