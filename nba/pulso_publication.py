@@ -134,6 +134,7 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
     candidate=secondary
     selected_secondary=True
   model_home=baseline
+  probability_stages=[]
   injury_applied=False;travel_applied=False;matchup_applied=False
   travel=travel_games.get(gid)
   matchup=matchup_games.get(gid)
@@ -150,7 +151,9 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
         or not math.isfinite(home) or not math.isfinite(away)
         or not 0<home<1 or not 0<away<1 or not math.isclose(home+away,1,rel_tol=0,abs_tol=1e-10)):
      raise ValueError('Invalid injury research probability')
+    prior_model_home=model_home
     model_home=home;injury_applied=True
+    probability_stages.append({"stage":"injury","applied":True,"home_probability_before":prior_model_home,"home_probability_after":model_home,"delta_percentage_points":round((model_home-prior_model_home)*100.0,6)})
     official_used=(candidate.get('official_out_count',0)>0 or any(
      team.get('official_out_count',0)>0 for team in candidate.get('teams',{}).values()))
     secondary_used=(candidate.get('secondary_provider_out_count',0)>0 or candidate.get('secondary_consensus_out_count',0)>0)
@@ -189,6 +192,7 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
      raise ValueError('Invalid bounded matchup research probability')
     prior_model_home=model_home
     model_home=1.0/(1.0+math.exp(-(math.log(prior_model_home/(1.0-prior_model_home))+delta)))
+    probability_stages.append({"stage":"matchup","applied":True,"home_probability_before":prior_model_home,"home_probability_after":model_home,"delta_percentage_points":round((model_home-prior_model_home)*100.0,6)})
     matchup_applied=not math.isclose(model_home,prior_model_home,rel_tol=0,abs_tol=1e-12)
     module=modules.get('player_matchups')
     if isinstance(module,dict):
@@ -202,6 +206,7 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
      raise ValueError('Invalid bounded travel log-odds adjustment')
     prior_model_home=model_home
     model_home=1.0/(1.0+math.exp(-(math.log(prior_model_home/(1.0-prior_model_home))+delta)))
+    probability_stages.append({"stage":"travel","applied":True,"home_probability_before":prior_model_home,"home_probability_after":model_home,"delta_percentage_points":round((model_home-prior_model_home)*100.0,6)})
     travel_applied=not math.isclose(model_home,prior_model_home,rel_tol=0,abs_tol=1e-12)
     module=modules.get('travel_time_zones')
     if isinstance(module,dict):
@@ -251,6 +256,36 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
     "delta_percentage_points":round((model_home-baseline)*100.0,6),
     "adjustments_applied":[name for name,used in (('injury',injury_applied),('matchup',matchup_applied),('travel',travel_applied)) if used],
     "validation_state":"experimental","calibrated":False}
+  # A game-level ledger distinguishes collection, research participation, and the
+  # probability that was actually selected for display and prospective scoring.
+  trace_modules=[]
+  for module_id,module in modules.items():
+   if not isinstance(module,dict):continue
+   data=module.get('data') if isinstance(module.get('data'),dict) else {}
+   source=data.get('source') or data.get('source_url')
+   observed=data.get('observed_at_utc') or data.get('captured_at_utc')
+   trace_modules.append({
+    "module_id":module_id,"capture_status":module.get('status') or "not_reported",
+    "evidence_present":bool(data or source or observed),"source":source,
+    "observed_at_utc":observed,"entered_research_candidate":module.get('entered_prediction') is True,
+    "validation_state":"experimental" if module.get('entered_prediction') is True else "not_evaluated",
+    "detail":module.get('detail') or module.get('reason')})
+  trace_candidate=model_home
+  trace_calibrated=False
+  trace_selected=trace_candidate if trace_calibrated else baseline
+  copy['probability_trace']={
+   "schema":"nba_game_probability_trace_v1",
+   "baseline":{"home_probability":baseline,"away_probability":1.0-baseline,"source":"frozen_hybrid_baseline"},
+   "research_candidate":{"home_probability":trace_candidate,"away_probability":1.0-trace_candidate,
+    "delta_from_baseline_percentage_points":round((trace_candidate-baseline)*100.0,6),
+    "calibrated":trace_calibrated,"validation_state":"experimental" if probability_stages else "not_evaluated"},
+   "stages":probability_stages,
+   "inputs":trace_modules,
+   "selected_for_display_and_scoring":{"source":"research_candidate" if trace_calibrated else "frozen_hybrid_baseline",
+    "home_probability":trace_selected,"away_probability":1.0-trace_selected,
+    "delta_from_baseline_percentage_points":round((trace_selected-baseline)*100.0,6),
+    "reason":"challenger_not_calibrated_or_approved" if not trace_calibrated else "candidate_validated"},
+   "postmortem_ledger":"nba/learning/prediction_traces/run-"+str(run_id)+".json"}
   predictions.append(copy)
  research_count=sum(row.get('model_probability_status') in ('injury_adjusted_research_candidate','matchup_adjusted_research_candidate','travel_adjusted_research_candidate','combined_research_candidate') for row in predictions)
  return dict(kind='nba_pulso_research_publication_v1',run_id=str(run_id),snapshot_sha256=snapshot_digest,created_at_utc=snapshot['created_at_utc'],predictions=predictions,calibrated=False,availability_and_lineups_included=bool(module_context),modules_change_probabilities=research_count>0,research_scenarios_affect_probabilities=research_count,score_audit_status=score_audit_status,score_audit_warning=score_audit_warning,source='frozen_nba_prospective_snapshot')
