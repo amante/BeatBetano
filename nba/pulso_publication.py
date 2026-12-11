@@ -119,6 +119,7 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
    p=row[key]
    if type(p) not in (int,float) or not math.isfinite(p) or not 0<p<1:raise ValueError('Invalid probability')
  predictions=[]
+ probability_traces={}
  for row in snapshot['predictions']:
   gid=str(row['game_id']);copy=dict(row)
   baseline=row['hybrid_p_home']
@@ -273,7 +274,7 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
   trace_candidate=model_home
   trace_calibrated=False
   trace_selected=trace_candidate if trace_calibrated else baseline
-  copy['probability_trace']={
+  probability_traces[gid]={
    "schema":"nba_game_probability_trace_v1",
    "baseline":{"home_probability":baseline,"away_probability":1.0-baseline,"source":"frozen_hybrid_baseline"},
    "research_candidate":{"home_probability":trace_candidate,"away_probability":1.0-trace_candidate,
@@ -288,7 +289,7 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
    "postmortem_ledger":"nba/learning/prediction_traces/run-"+str(run_id)+".json"}
   predictions.append(copy)
  research_count=sum(row.get('model_probability_status') in ('injury_adjusted_research_candidate','matchup_adjusted_research_candidate','travel_adjusted_research_candidate','combined_research_candidate') for row in predictions)
- return dict(kind='nba_pulso_research_publication_v1',run_id=str(run_id),snapshot_sha256=snapshot_digest,created_at_utc=snapshot['created_at_utc'],predictions=predictions,calibrated=False,availability_and_lineups_included=bool(module_context),modules_change_probabilities=research_count>0,research_scenarios_affect_probabilities=research_count,score_audit_status=score_audit_status,score_audit_warning=score_audit_warning,source='frozen_nba_prospective_snapshot')
+ return dict(kind='nba_pulso_research_publication_v1',run_id=str(run_id),snapshot_sha256=snapshot_digest,created_at_utc=snapshot['created_at_utc'],predictions=predictions,probability_traces=probability_traces,calibrated=False,availability_and_lineups_included=bool(module_context),modules_change_probabilities=research_count>0,research_scenarios_affect_probabilities=research_count,score_audit_status=score_audit_status,score_audit_warning=score_audit_warning,source='frozen_nba_prospective_snapshot')
 
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--snapshot',required=True);p.add_argument('--run-id',required=True);p.add_argument('--output',required=True);p.add_argument('--module-context');p.add_argument('--injury-adjustment');p.add_argument('--travel-adjustment');p.add_argument('--matchup-adjustment');p.add_argument('--player-stat-projections');p.add_argument('--score-audit');p.add_argument('--rotowire-context');a=p.parse_args();out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True);context=json.loads(Path(a.module_context).read_text()) if a.module_context else None;adjustment=json.loads(Path(a.injury_adjustment).read_text()) if a.injury_adjustment else None;travel=json.loads(Path(a.travel_adjustment).read_text()) if a.travel_adjustment else None;matchup=json.loads(Path(a.matchup_adjustment).read_text()) if a.matchup_adjustment else None;stats=json.loads(Path(a.player_stat_projections).read_text()) if a.player_stat_projections else None;score=json.loads(Path(a.score_audit).read_text()) if a.score_audit and Path(a.score_audit).is_file() else None;markets=json.loads(Path(a.rotowire_context).read_text()) if a.rotowire_context and Path(a.rotowire_context).is_file() else None;out.write_text(json.dumps(build(json.loads(Path(a.snapshot).read_text()),a.run_id,context,adjustment,travel,matchup,stats,score,markets),indent=2,allow_nan=False))
