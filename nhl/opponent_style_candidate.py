@@ -6,7 +6,6 @@ target NHL schedule day.
 """
 import argparse
 import json
-import math
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -86,6 +85,7 @@ def _validation_config(report):
         return None, "invalid_walkforward_window"
     if type(alpha) not in (int, float) or alpha not in LOCATION_COEFFICIENTS:
         return None, "invalid_walkforward_coefficient"
+    tune = report.get("tune_window") or {}
     holdout = report.get("untouched_holdout") or {}
     baseline = holdout.get("baseline") or {}
     candidate = holdout.get("candidate") or {}
@@ -97,6 +97,8 @@ def _validation_config(report):
         "alpha": float(alpha),
         "holdout_games": holdout.get("games"),
         "holdout_from": holdout.get("from"),
+        "tune_through_exclusive": tune.get("through_exclusive"),
+        "validation_input_rows_sha256": report.get("input_rows_sha256"),
         "baseline_metrics": baseline,
         "candidate_metrics": candidate,
         "holdout_delta": delta,
@@ -126,6 +128,11 @@ def _score_game(game, target_day, source, validation, rows, excluded):
         except (TypeError, ValueError):
             continue
         prior.append(row)
+    if config.get("tune_through_exclusive") and config["tune_through_exclusive"] > target_day:
+        return {"status": "walkforward_tuning_uses_future_games",
+                "tune_through_exclusive": config["tune_through_exclusive"],
+                "target_schedule_day": target_day,
+                "candidate_probability": None, "official_probability_changed": False}
     if len(prior) < MIN_PRIOR_GAMES:
         return {"status": "insufficient_prior_style_history",
                 "prior_games": len(prior), "minimum_prior_games": MIN_PRIOR_GAMES,
@@ -140,7 +147,9 @@ def _score_game(game, target_day, source, validation, rows, excluded):
         history = []
         for prior_game in prior:
             if team in (prior_game["home"], prior_game["away"]):
-                history.append(_team_game_record(prior_game, team))
+                team_row = _team_game_record(prior_game, team)
+                team_row["game_id"] = prior_game["game_id"]
+                history.append(team_row)
         team_history[team] = history
     min_team_games = min(len(team_history[game["home"]]), len(team_history[game["away"]]))
     if min_team_games < 5:
@@ -182,11 +191,17 @@ def _score_game(game, target_day, source, validation, rows, excluded):
             game["home"]: round(baseline_rates[0], 4),
             game["away"]: round(baseline_rates[1], 4),
         },
+        "prior_game_ids": {
+            game["home"]: [row["game_id"] for row in team_history[game["home"]][-config["window"]:]],
+            game["away"]: [row["game_id"] for row in team_history[game["away"]][-config["window"]:]],
+        },
         "team_history_games": {
             game["home"]: rates[game["home"]]["history_games"],
             game["away"]: rates[game["away"]]["history_games"],
         },
         "prior_games_in_source": len(prior),
+        "validation_input_rows_sha256": config["validation_input_rows_sha256"],
+        "tune_through_exclusive": config["tune_through_exclusive"],
         "feature_window_games": config["window"],
         "close_location_coefficient": config["alpha"],
         "holdout": {
@@ -228,6 +243,10 @@ def connect(joint, source, validation):
         "source_games_eligible": len(rows),
         "source_games_excluded": excluded,
         "validation_report_available": validation.get("kind") == "nhl_opponent_style_chronological_evaluation_v1",
+        "source_created_at_utc": source.get("created_at_utc"),
+        "source_date_window": source.get("date_window"),
+        "validation_input_rows_sha256": validation.get("input_rows_sha256"),
+        "scope": "team-level shot-volume and near-goal-location profile; not player-defender assignments or NHL EDGE xG",
         "official_probabilities_changed": False,
         "production_approved": False,
         "odds_used": False,
@@ -246,7 +265,7 @@ def main():
     result = connect(_read(args.joint_runs), _read(args.source_audit), _read(args.validation))
     destination = Path(args.output)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    destination.write_text(json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps({"games_connected": result["opponent_style_module"]["games_connected"],
                       "experimental_candidates": result["opponent_style_module"]["experimental_candidates"],
                       "official_probabilities_changed": False}, indent=2))
