@@ -162,11 +162,18 @@ def _bind_result(sport, event, results_by_id, history):
     return None, "unmatched_event_id_and_start"
 
 
-def _final_result(sport, row):
+def _final_result(sport, row, event=None):
     if row.get("completed") is not True:
         return None, "not_completed"
     if str(row.get("status", "")).upper() not in FINAL_STATUSES[sport]:
         return None, "non_final_status"
+    if sport == "tennis":
+        ids=event.get("participant_ids") if isinstance(event,dict) else None
+        winner=str(row.get("winner_player_id") or "")
+        if isinstance(ids,list) and len(ids)==2 and all(str(value) for value in ids) and winner:
+            if winner==str(ids[0]):return "home",None
+            if winner==str(ids[1]):return "away",None
+        return None, "sport_specific_winner_not_available"
     try:
         home, away = float(row["home_score"]), float(row["away_score"])
     except (KeyError, TypeError, ValueError):
@@ -326,7 +333,7 @@ def evaluate(archive, history):
             evaluation_rows.append(ledger_row)
             continue
         bound_forecasts += 1
-        outcome, reason = _final_result(sport, result)
+        outcome, reason = _final_result(sport, result, event)
         if reason:
             ledger_row["result"] = {
                 "status": result.get("status"),

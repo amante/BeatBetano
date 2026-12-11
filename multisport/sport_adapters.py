@@ -142,13 +142,16 @@ def adapt(sport,source,revision="unrecorded",stage="initial"):
                 import copy
                 forecast['rotowire_pregame_evidence']=copy.deepcopy(x['rotowire_pregame_evidence'])
         # Publish source probabilities separately from certified production output.
-        events.append({"event_id":str(gid),"start_utc":utc(start),
+        event_record={"event_id":str(gid),"start_utc":utc(start),
                        "participants":[str(home),str(away)],
                        "official_baseline":None,"challenger":None,
                        "final_probability":None,"forecast":forecast,
-                       "forecast_unavailable_reason":None if forecast else "No source-model probability available",
+                       "forecast_unavailable_reason":x.get("missing_baseline_reason") if forecast is None else None,
                        "source_candidate_available":forecast is not None,
-                       "point_in_time_sources_verified":forecast.get("point_in_time_sources_verified",False) if forecast else False})
+                       "point_in_time_sources_verified":forecast.get("point_in_time_sources_verified",False) if forecast else False}
+        if sport=="tennis" and x.get("home_player_id") and x.get("away_player_id"):
+            event_record["participant_ids"]=[str(x["home_player_id"]),str(x["away_player_id"])]
+        events.append(event_record)
     report={"sport":sport,"as_of_utc":stamp,"odds_used_in_sport_model":False,
             "events":events,"source_revision":revision,
             "verified_point_in_time_source":bool(events) and all(event.get("point_in_time_sources_verified") is True for event in events),
