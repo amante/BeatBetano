@@ -51,11 +51,29 @@ def parse_counts(pp,pk,season):
 def collect(report,get=fetch):
     if report.get('data_kind')!='source_readiness_only' or report.get('official_predictions')!=0:raise ValueError('NHL source report required')
     capture=parse_utc(report['generated_at_utc'])
-    day=(capture.date()-timedelta(days=1)).isoformat();season=season_for(capture.date().isoformat())
-    score_url='https://api-web.nhle.com/v1/score/'+day
-    raw,at=get(score_url);score=json.loads(raw)
-    if score.get('currentDate')!=day or not isinstance(score.get('games'),list):raise ValueError('Invalid official cutoff-day scoreboard')
-    if any(g.get('gameState') not in ('OFF','FINAL') and g.get('gameScheduleState') not in ('PPD','CNCL') for g in score['games']):raise ValueError('Cutoff day still has unfinished games')
+    # A run can occur before the previous UTC date's slate is final. Walk
+    # back to the latest non-empty, fully completed official game date; season
+    # stats are then cut off at that date and the lag remains visible.
+    selected=None
+    for lag in range(1,8):
+        day=(capture.date()-timedelta(days=lag)).isoformat()
+        score_url='https://api-web.nhle.com/v1/score/'+day
+        raw,at=get(score_url);score=json.loads(raw)
+        if score.get('currentDate')!=day or not isinstance(score.get('games'),list):
+            raise ValueError('Invalid official cutoff-day scoreboard')
+        games=score['games']
+        complete=bool(games) and all(
+            g.get('gameState') in ('OFF','FINAL') or
+            g.get('gameScheduleState') in ('PPD','CNCL')
+            for g in games
+        )
+        if complete:
+            selected=(day,score_url,raw,at,score)
+            break
+    if selected is None:
+        raise ValueError('No completed official NHL slate found in the prior seven days')
+    day,score_url,raw,at,score=selected
+    season=season_for(day)
     archive={'score':raw.decode()};sources=[dict(url=score_url,sha256=hashlib.sha256(raw).hexdigest(),retrieved_at=at)];payloads={}
     for key,url in urls(day,season).items():
         raw,at=get(url);payloads[key]=json.loads(raw);archive[key]=raw.decode();sources.append(dict(url=url,sha256=hashlib.sha256(raw).hexdigest(),retrieved_at=at))
@@ -68,7 +86,7 @@ def collect(report,get=fetch):
         if not all(k in value for k in ('powerplay_goals','powerplay_opportunities','opponent_powerplay_goals','times_shorthanded')):
             errors.append(dict(team=team,reason='missing_complete_special_teams_counts'));continue
         selected[team]=value
-    result=dict(kind='nhl_dated_special_teams_counts_v1',as_of_utc=asof.isoformat(),source_capture_as_of=report['generated_at_utc'],effective_day=day,season=season,cutoff_day_completed=True,teams=selected,sources=sources,errors=errors,unmatched_source_teams=unmatched,probabilities_modified=False)
+    result=dict(kind='nhl_dated_special_teams_counts_v1',as_of_utc=asof.isoformat(),source_capture_as_of=report['generated_at_utc'],effective_day=day,season=season,cutoff_day_completed=True,cutoff_lag_days=(capture.date()-parse_utc(day+'T00:00:00Z').date()).days,teams=selected,sources=sources,errors=errors,unmatched_source_teams=unmatched,probabilities_modified=False)
     return result,archive
 
 
