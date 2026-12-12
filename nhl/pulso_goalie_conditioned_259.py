@@ -53,6 +53,7 @@ def integrate(scenarios, model=None):
         result = {k: game[k] for k in ("game_id", "home", "away", "scenario_count")}
         result["scenario_status"] = game.get("scenario_status", "pairings_ready" if game["scenario_count"] else "blocked_missing_goalie_identity")
         result["missing_goalie_teams"] = game.get("missing_goalie_teams", [])
+        result["experimental_goalie_input"] = game.get("experimental_goalie_input", {})
         pairs = []
         for pair in game["scenarios"]:
             h, a = pair["home_goalie"], pair["away_goalie"]
@@ -74,7 +75,13 @@ def integrate(scenarios, model=None):
                 status = "experimental_conditional_validated"
                 ready += 1
             pairs.append({"home_goalie": h, "away_goalie": a,
+                          "goalie_certainty": pair.get("goalie_certainty", {
+                              "home": {"level": "unresolved"}, "away": {"level": "unresolved"}}),
+                          "experimental_input": pair.get("experimental_input", True),
                           "probabilities": probabilities, "prediction_status": status,
+                          "probability_effect_status": (
+                              "conditional_forecast_available_base_delta_not_computed"
+                              if p is not None else "blocked_no_validated_conditional_model"),
                           "auto_pass": False, "official": False})
         result["scenarios"] = pairs
         output.append(result)
@@ -87,8 +94,13 @@ def integrate(scenarios, model=None):
             "fixture_coverage_complete": all(g["scenario_count"] > 0 for g in output),
             "validated_experimental_scenarios": ready,
             "blocked_scenarios": sum(g["scenario_count"] for g in output) - ready,
+            "experimental_goalie_input_connected": True,
+            "probability_effects_applied": 0,
+            "probability_effect_status": (
+                "conditional_forecasts_available_base_delta_not_computed"
+                if ready else "blocked_no_validated_conditional_model"),
             "official_predictions": 0, "odds_used": False,
-            "note": "Only independent, validated conditional sporting forecasts may fill percentages; missing calibration stays null."}
+            "note": "RotoWire certainty and provenance are exposed in each experimental pairing. Conditional percentages remain null until validated; no base-model delta is claimed."}
 
 def main():
     p = argparse.ArgumentParser()
