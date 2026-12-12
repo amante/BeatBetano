@@ -84,8 +84,8 @@
  function mainLines(row){
   const pair=displayPairing(row);if(!pair)return [];
   return [
-   {team:row.away,side:'away',goalie:pair.away_goalie,probability:pair.candidate_p_away},
-   {team:row.home,side:'home',goalie:pair.home_goalie,probability:pair.candidate_p_home}
+   {team:row.away,side:'away',goalie:pair.away_goalie,opponentGoalie:pair.home_goalie,probability:pair.candidate_p_away},
+   {team:row.home,side:'home',goalie:pair.home_goalie,opponentGoalie:pair.away_goalie,probability:pair.candidate_p_home}
   ].filter(line=>finite(line.probability)&&line.probability>=0&&line.probability<=1&&line.goalie?.name);
  }
  const api={select,reasons,pairings,displayPairing,mainLines};
@@ -114,8 +114,9 @@
     if(!line)continue;
     const group=make('span',undefined,'nhl-goalie-main-lines');
     const item=make('span',undefined,'nhl-goalie-main-line');
-    item.append(make('span','EXP · '+line.goalie.name+' · '+goalieStatusLabel(line.goalie)),make('strong',pct(line.probability)));
-    item.setAttribute('aria-label','Experimental con arquero '+line.goalie.name+' ('+goalieStatusLabel(line.goalie)+'): '+pct(line.probability));
+    item.append(make('span','EXP. COND. · '+line.goalie.name+' · '+goalieStatusLabel(line.goalie)),make('strong',pct(line.probability)));
+    item.setAttribute('aria-label','Experimental condicional con '+line.goalie.name+' ('+goalieStatusLabel(line.goalie)+'), junto a '+line.opponentGoalie.name+': '+pct(line.probability));
+    item.title='Probabilidad condicional a la pareja '+line.goalie.name+' y '+line.opponentGoalie.name+'.';
     group.append(item);target.append(group);
    }
   }
