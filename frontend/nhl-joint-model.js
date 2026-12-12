@@ -38,7 +38,7 @@
   }
   return data.blocked_games.every(x=>x&&x.game_id&&x.home&&x.away&&typeof x.reason==="string"&&(!x.category||["lineup_not_confirmed","other_input_unavailable"].includes(x.category)));
  }
- function goalieKey(value){return String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().trim();}
+ function goalieKey(value){return String(value||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().trim();}
  function scenarioSelection(game){
   const scenarios=game&&game.scenarios;if(!Array.isArray(scenarios))return {scenarios:[],confirmedSides:0};
   const confirmed={home:new Set(),away:new Set()};
