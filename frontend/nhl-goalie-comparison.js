@@ -87,15 +87,22 @@
   return goalie.name+(source?' · '+source+(state?' '+state:''):'');
  }
  function appendPairings(root,row,game){
-  const pairs=pairings(row);
+  const allPairs=pairings(row);
+  const selected=row?.selected_confirmed_pairing;
+  // When RotoWire reports both starters as CONFIRMED, show only that exact
+  // combination. Keep the full scenario grid when there is no confirmed pair.
+  const pairs=selected
+   ?allPairs.filter(pair=>pair.home_goalie.player_id===selected.home_goalie.player_id&&pair.away_goalie.player_id===selected.away_goalie.player_id)
+   :allPairs;
   const unresolved=Object.entries(row?.unresolved_editorial_candidates||{}).flatMap(([team,names])=>Array.isArray(names)?names.filter(n=>typeof n==='string').map(name=>team+' · '+name):[]);
   if(!pairs.length&&!unresolved.length)return;
   const section=make('details',undefined,'nhl-goalie-pairings');section.open=true;
-  section.append(make('summary','Ambos arqueros potenciales · '+pairs.length+' cruces'));
-  section.append(make('p','Cada escenario supone que juega esa pareja. No se elige un titular ni se promedian los cruces.','daily-source'));
+  section.append(make('summary',selected?'Pareja confirmada por RotoWire · 1 cruce':'Arqueros potenciales · '+pairs.length+' cruces'));
+  section.append(make('p',selected
+   ?'RotoWire reportó CONFIRMED a ambos arqueros; se muestra solo esa combinación. El estado de la fuente no equivale a confirmación directa del club.'
+   :'Cada escenario supone que juega esa pareja. No se elige un titular ni se promedian los cruces.','daily-source'));
   const grid=make('div',undefined,'nhl-goalie-pair-grid');
   for(const pair of pairs){
-   const selected=row.selected_confirmed_pairing;
    const isSelected=selected&&selected.home_goalie.player_id===pair.home_goalie.player_id&&selected.away_goalie.player_id===pair.away_goalie.player_id;
    const card=make('article',undefined,'nhl-goalie-pair'+(isSelected?' nhl-goalie-pair-selected':''));
    if(isSelected)card.append(make('strong','Pareja usada para comparación experimental · RotoWire confirmó ambos'));
