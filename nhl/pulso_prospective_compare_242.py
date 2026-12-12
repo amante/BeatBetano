@@ -68,6 +68,39 @@ def collect_challenger(paths):
     collected[gid]=rec
  return collected
 
+def calibration_diagnostics(paired, probability_key, bins=10):
+ """Exploratory reliability bins and grouped Brier decomposition."""
+ if not paired:
+  return {"n":0,"bins":[],"brier_decomposition":None}
+ groups=[[] for _ in range(bins)]
+ outcomes=[row["y_home_win"] for row in paired]
+ prevalence=sum(outcomes)/len(outcomes)
+ for row in paired:
+  p=row[probability_key]
+  index=min(bins-1,int(p*bins))
+  groups[index].append((p,row["y_home_win"]))
+ records=[]
+ reliability=resolution=within=0.0
+ for index,rows in enumerate(groups):
+  if not rows:continue
+  n=len(rows);weight=n/len(paired)
+  mean_p=sum(x for x,_ in rows)/n
+  mean_y=sum(y for _,y in rows)/n
+  variance=sum((x-mean_p)**2 for x,_ in rows)/n
+  reliability+=weight*(mean_p-mean_y)**2
+  resolution+=weight*(mean_y-prevalence)**2
+  within+=weight*variance
+  records.append({"lower":index/bins,"upper":(index+1)/bins,"n":n,
+      "mean_probability":round(mean_p,6),"observed_rate":round(mean_y,6),
+      "calibration_error":round(mean_p-mean_y,6)})
+ uncertainty=prevalence*(1-prevalence)
+ return {"n":len(paired),"bins":records,"brier_decomposition":{
+     "reliability":round(reliability,7),"resolution":round(resolution,7),
+     "uncertainty":round(uncertainty,7),"within_bin_variance":round(within,7),
+     "reconstructed_brier":round(reliability-resolution+uncertainty+within,7)},
+   "interpretation":"Exploratory; bins are descriptive and unreliable at small n."}
+
+
 def evaluate(baseline,challenger,finals):
  paired=[];pending=[];only_baseline=[];only_challenger=[]
  for gid in sorted(set(baseline)|set(challenger)):
@@ -94,9 +127,13 @@ def evaluate(baseline,challenger,finals):
                "challenger":round(sum(p["challenger"][k] for p in paired)/len(paired),7)}
    for k in ("brier","log_loss")}
   for v in metrics.values():v["delta_challenger_minus_baseline"]=round(v["challenger"]-v["baseline"],7)
+ calibration={
+  "baseline":calibration_diagnostics(paired,"baseline_probability"),
+  "challenger":calibration_diagnostics(paired,"challenger_probability"),
+ }
  return {"status":"prospective_paired_ml_evaluation","paired_completed":len(paired),
    "paired_awaiting_official_final":pending,"unpaired_baseline_only":only_baseline,
-   "unpaired_challenger_only":only_challenger,"metrics":metrics,"games":paired,
+   "unpaired_challenger_only":only_challenger,"metrics":metrics,"calibration":calibration,"games":paired,
    "source":"NHL official score API; final only","odds_used":False,"automatic_promotion":False,
    "limitations":"Matching pregame snapshots; provenance is repository run-specific filenames, not independent trusted timestamp attestation."}
 
