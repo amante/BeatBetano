@@ -15,6 +15,7 @@ from multisport.data_lineage import digest
 
 ROOT=Path(__file__).resolve().parents[1]
 NBA_LEAGUE_TIME=ZoneInfo('America/New_York')
+SOCCER_LEAGUE_TIME=ZoneInfo('Europe/London')
 
 
 def nba_history_window(history, as_of):
@@ -24,53 +25,114 @@ def nba_history_window(history, as_of):
     return start, end
 
 
-def soccer_source(games,as_of,cache):
+def _soccer_canonical(name):
+    # Exact presentation suffix normalization only; no fuzzy team matching.
+    return name.removesuffix(' FC').removesuffix(' AFC').removeprefix('AFC ')
+
+
+def _completed_epl_rows(results_history, teams, latest_static_date, cutoff_date, as_of):
+    """Use only already-final ESPN EPL results strictly before the target matchday."""
+    aliases={}
+    for name in teams:
+        aliases.setdefault(_soccer_canonical(name),[]).append(name)
+    rows=[]
+    seen={}
+    for item in results_history or []:
+        if (item.get('sport')!='soccer' or item.get('league')!='Premier League'
+                or item.get('country') not in (None,'England') or item.get('completed') is not True):
+            continue
+        try:
+            start=utc(item['start_utc'])
+            if start>=utc(as_of):
+                continue
+            local_date=start.astimezone(SOCCER_LEAGUE_TIME).date().isoformat()
+            if not (latest_static_date < local_date < cutoff_date):
+                continue
+            if item.get('status') not in ('STATUS_FULL_TIME','STATUS_FINAL','STATUS_FINAL_AET','STATUS_FINAL_PEN'):
+                continue
+            scores=[]
+            for field in ('home_score','away_score'):
+                value=item.get(field)
+                if isinstance(value,str) and value.isdigit():value=int(value)
+                if type(value) is not int or value<0:raise ValueError('invalid final score')
+                scores.append(value)
+            names=[]
+            for side in ('home','away'):
+                matches=aliases.get(_soccer_canonical(str(item.get(side,''))),[])
+                if len(matches)!=1:raise ValueError('unmapped or ambiguous team name')
+                names.append(matches[0])
+            if names[0]==names[1]:raise ValueError('same team on both sides')
+            key=(local_date,names[0],names[1])
+            row={'id':str(item.get('id') or item.get('source_event_id') or ':'.join(key)),
+                 'date':local_date,'home':names[0],'away':names[1],'hg':scores[0],'ag':scores[1]}
+            old=seen.get(key)
+            if old is not None and old!=row:
+                raise ValueError('conflicting finalized result for '+':'.join(key))
+            if old is None:
+                seen[key]=row
+                rows.append(row)
+        except (KeyError,TypeError,ValueError):
+            # A malformed or unresolvable row is excluded; it never becomes a model input.
+            continue
+    return sorted(rows,key=lambda row:(row['date'],row['id']))
+
+
+def soccer_source(games,as_of,cache,results_history=None):
     from soccer.data import load_history
     from soccer.poisson import fit,predict
-    rows,manifest=load_history(ROOT/'reports/soccer/base-2026-11-02/history')
+    static_rows,manifest=load_history(ROOT/'reports/soccer/base-2026-11-02/history')
     policy=json.loads((ROOT/'reports/soccer/base-2026-11-02/backtest.json').read_text())
     penalty=policy['selected_penalty']
-    key=digest({'manifest':manifest,'penalty':penalty,
-                'model_code':(ROOT/'soccer/poisson.py').read_text()})
+    latest_static_date=max(row['date'] for row in static_rows)
+    cutoff_date=min(utc(game['start_utc']).astimezone(SOCCER_LEAGUE_TIME).date().isoformat() for game in games)
+    cutoff_utc=datetime.combine(datetime.fromisoformat(cutoff_date).date(),datetime.min.time(),
+                                tzinfo=SOCCER_LEAGUE_TIME).astimezone(timezone.utc).isoformat()
+    dynamic_rows=_completed_epl_rows(results_history, {name for row in static_rows for name in (row['home'],row['away'])},
+                                     latest_static_date,cutoff_date,as_of)
+    rows=static_rows+dynamic_rows
+    model_code=(ROOT/'soccer/poisson.py').read_text()
+    key=digest({'manifest':manifest,'training_rows':rows,'penalty':penalty,'model_code':model_code,
+                'policy':'expanding-epl-history-strictly-before-target-local-matchday-v1'})
     path=Path(cache)/('soccer-model-'+key+'.json')
     if path.exists():model=json.loads(path.read_text())
     else:
         model=fit(rows,penalty)
         path.parent.mkdir(parents=True,exist_ok=True)
         with path.open('x') as f:json.dump(model,f)
-    def canonical(name):
-        # Exact presentation suffix normalization only; no fuzzy team matching.
-        return name.removesuffix(' FC').removesuffix(' AFC').removeprefix('AFC ')
     lookup={}
-    for name in model['teams']:lookup.setdefault(canonical(name),[]).append(name)
+    for name in model['teams']:lookup.setdefault(_soccer_canonical(name),[]).append(name)
     events=[]
     for game in games:
         e={'event_id':game['id'],'home':game['home'],'away':game['away'],'start_utc':game['start_utc'],
-           'model_version':'soccer-existing-poisson-'+key[:12],
-           'assumptions':['Existing Premier League season-frozen Poisson model; no current lineup adjustment.'],
+           'model_version':'soccer-epl-poisson-expanding-v1',
+           'assumptions':['Premier League Poisson model with fixed validation-selected regularization and finalized results strictly before the target UK matchday.','No lineup, availability or odds adjustment.'],
            'unresolved_inputs':['Confirmed lineup and current availability']}
-        names=[lookup.get(canonical(game[side]),[]) for side in ('home','away')]
+        names=[lookup.get(_soccer_canonical(game[side]),[]) for side in ('home','away')]
         if game.get('league')=='Premier League' and all(len(v)==1 for v in names):
-            e['probabilities']=predict(model,names[0][0],names[1][0],utc(game['start_utc']).date().isoformat())['probabilities']
+            target_date=utc(game['start_utc']).astimezone(SOCCER_LEAGUE_TIME).date().isoformat()
+            e['probabilities']=predict(model,names[0][0],names[1][0],target_date)['probabilities']
         else:e['missing_baseline_reason']='No supported league model or unique historical team mapping'
         events.append(e)
     training_latest_event_date=max((row['date'] for row in rows),default=None)
-    model_code=(ROOT/'soccer/poisson.py').read_text()
     return {'as_of_utc':as_of,'events':events,'odds_used_in_sport_model':False,
             'model_provenance':{
                 'model_code_sha256':digest(model_code),
-                'data_role':'completed_season_training_history',
+                'data_role':'completed_season_training_history_plus_point_in_time_finalized_results',
                 'training_data_sha256':digest(rows),
                 'training_manifest_sha256':digest(manifest),
-                'training_cutoff_utc':None,
+                'results_history_sha256':digest(results_history or []),
+                'dynamic_finalized_rows':len(dynamic_rows),
+                'results_capture_limit':'Shared results history has no per-row capture timestamp; only completed rows loaded before this run and before the UK matchday are eligible.',
+                'training_cutoff_utc':cutoff_utc,
+                'training_cutoff_local_date':cutoff_date,
                 'training_latest_event_date':training_latest_event_date,
                 'model_code_revision':os.environ.get('GITHUB_SHA') or None,
                 'model_family':'soccer-existing-poisson'}}
 
 
-def generate_source(sport,games,as_of,workdir,archive,tennis_history=None):
+def generate_source(sport,games,as_of,workdir,archive,tennis_history=None,results_history=None):
     workdir=Path(workdir);workdir.mkdir(parents=True,exist_ok=True)
-    if sport=='soccer':return soccer_source(games,as_of,workdir/'cache')
+    if sport=='soccer':return soccer_source(games,as_of,workdir/'cache',results_history=results_history)
     if sport=='tennis':
         from tennis.player_elo import build_source
         return build_source(games,as_of,tennis_history or [],os.environ.get('GITHUB_SHA'))
@@ -170,8 +232,9 @@ def run(feed,archive,workdir,provider=generate_source,results_history=None):
         if not games:
             report['sports'][sport]={'status':'no_pending_fixtures','events':[]};continue
         try:
-            if sport=='tennis' and provider is generate_source:
-                sources=provider(sport,games,sport_now,workdir,archive,tennis_history=results_history or [])
+            if provider is generate_source and sport in ('tennis','soccer'):
+                kwargs={'tennis_history':results_history or []} if sport=='tennis' else {'results_history':results_history or []}
+                sources=provider(sport,games,sport_now,workdir,archive,**kwargs)
             else:
                 sources=provider(sport,games,sport_now,workdir,archive)
             if isinstance(sources,dict):sources=[sources]
