@@ -13,7 +13,7 @@ def scenario(side,team=None):
  def identities(key):return [dict(player_id=p.get('player_id'),name=p.get('name'),position_group=p.get('position_group')) for p in side.get(key,[])]
  source=side.get('editorial_source') or {};reference=side.get('reference_source') or {}
  lineup_at=source.get('captured_at_utc') or side.get('feature_as_of_utc')
- evidence=dict(team_code=team,game_id=str(side.get('game_id')),current_lineup=dict(url=source.get('url'),sha256=source.get('sha256'),page_sha256=source.get('page_sha256'),provider=source.get('provider'),certainty=source.get('certainty'),official=source.get('official'),captured_at_utc=lineup_at),previous_game_participation=dict(url=reference.get('url'),sha256=reference.get('sha256'),captured_at_utc=reference.get('retrieved_at')))
+ evidence=dict(team_code=team,game_id=str(side.get('game_id')),current_lineup=dict(url=source.get('url'),sha256=source.get('sha256'),page_sha256=source.get('page_sha256'),provider=source.get('provider'),certainty=source.get('certainty'),reported_statuses=source.get('reported_statuses'),official=source.get('official'),captured_at_utc=lineup_at),previous_game_participation=dict(url=reference.get('url'),sha256=reference.get('sha256'),captured_at_utc=reference.get('retrieved_at')))
  groups={k:[rates(e) for e in side[k]] for k in ('out_of_projection','new_in_projection','projected_players')}
  if any(r is None for rows in groups.values() for r in rows):return dict(status='blocked',reason='missing_individual_exposure')
  out,new,current=(groups[k] for k in ('out_of_projection','new_in_projection','projected_players'))
