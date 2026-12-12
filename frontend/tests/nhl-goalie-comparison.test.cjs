@@ -1,5 +1,5 @@
 const test=require('node:test');const assert=require('node:assert/strict');
-const {select,reasons}=require('../nhl-goalie-comparison.js');
+const {select,reasons,mainLines,displayPairing}=require('../nhl-goalie-comparison.js');
 const game={game_id:'2026020232',home:'BOS',away:'VGK',start_utc:'2026-11-03T00:00:00Z',ml:{home:.55,away:.45}};
 const slate={run_id:'123',date:'2026-11-02'};
 const row={...game,baseline_p_home:.55,candidate_p_home:.6,candidate_p_away:.4,recalibration_p_home:.56,delta_vs_baseline_pp:5,delta_vs_recalibration_pp:4,status:'experimental_goalie_ml_executed',model_sha256:'model',evidence_sha256:'evidence',baseline_forecast_sha256:'forecast',feature_as_of_utc:'2026-11-02T20:00:00Z',baseline_as_of_utc:'2026-11-02T20:01:00Z',computed_at_utc:'2026-11-02T20:02:00Z'};
@@ -64,4 +64,12 @@ test('duplicate or incomplete pairing matrix is not silently displayed',()=>{
 });
 test('failed numerical evaluation is explained rather than treated as a zero delta',()=>{
  assert.match(reasons({reasons:['model_failed_incremental_evaluation']})[0],/no mejoró al modelo base/);
+});
+
+test('main schedule shows one experimental probability line per goalie instead of every cross',()=>{
+ const data=withPairings(true),lines=mainLines(data);
+ assert.equal(lines.length,2);
+ assert.deepEqual(lines.map(line=>[line.side,line.goalie.name,line.probability]),[['away','Away 3',.4],['home','Home 1',.6]]);
+ const confirmed=withPairings(true);confirmed.pairings[0].home_goalie.source='RotoWire';confirmed.pairings[0].home_goalie.provider_status='CONFIRMED';confirmed.pairings[0].away_goalie.source='RotoWire';confirmed.pairings[0].away_goalie.provider_status='CONFIRMED';confirmed.selected_confirmed_pairing=confirmed.pairings[0];
+ assert.equal(displayPairing(confirmed),confirmed.pairings[0]);
 });
