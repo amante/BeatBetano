@@ -5,6 +5,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from urllib.parse import urlencode
 from urllib.request import Request,urlopen
 from nhl.pulso_goalie_multisource_257 import TEAM_NAMES,norm
@@ -51,7 +52,12 @@ def parse_counts(pp,pk,season):
 def collect(report,get=fetch):
     if report.get('data_kind')!='source_readiness_only' or report.get('official_predictions')!=0:raise ValueError('NHL source report required')
     capture=parse_utc(report['generated_at_utc'])
-    day=(capture.date()-timedelta(days=1)).isoformat();season=season_for(capture.date().isoformat())
+    # NHL game dates follow the U.S. Eastern calendar. Using UTC midnight
+    # can accidentally query a slate that is still in progress after local
+    # midnight; freeze cumulative stats at the previous Eastern date.
+    eastern_today=capture.astimezone(ZoneInfo('America/New_York')).date()
+    day=(eastern_today-timedelta(days=1)).isoformat()
+    season=season_for(day)
     score_url='https://api-web.nhle.com/v1/score/'+day
     raw,at=get(score_url);score=json.loads(raw)
     if score.get('currentDate')!=day or not isinstance(score.get('games'),list):raise ValueError('Invalid official cutoff-day scoreboard')
@@ -68,7 +74,7 @@ def collect(report,get=fetch):
         if not all(k in value for k in ('powerplay_goals','powerplay_opportunities','opponent_powerplay_goals','times_shorthanded')):
             errors.append(dict(team=team,reason='missing_complete_special_teams_counts'));continue
         selected[team]=value
-    result=dict(kind='nhl_dated_special_teams_counts_v1',as_of_utc=asof.isoformat(),source_capture_as_of=report['generated_at_utc'],effective_day=day,season=season,cutoff_day_completed=True,teams=selected,sources=sources,errors=errors,unmatched_source_teams=unmatched,probabilities_modified=False)
+    result=dict(kind='nhl_dated_special_teams_counts_v1',as_of_utc=asof.isoformat(),source_capture_as_of=report['generated_at_utc'],effective_day=day,season=season,cutoff_day_completed=True,cutoff_lag_days=(capture.date()-parse_utc(day+'T00:00:00Z').date()).days,teams=selected,sources=sources,errors=errors,unmatched_source_teams=unmatched,probabilities_modified=False)
     return result,archive
 
 
