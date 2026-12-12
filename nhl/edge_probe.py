@@ -2,23 +2,35 @@
 import argparse
 import json
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 import requests
 
 ROOT = "https://api-web.nhle.com/v1/edge"
 STATS = "https://api.nhle.com/stats/rest/en"
-ENDPOINTS = {
-    "team_detail": "/team-detail/9/20252026/2",
-    "skater_detail": "/skater-detail/8482116/20252026/2",
-    "goalie_detail": "/goalie-detail/8476945/20252026/2",
-    "core_skater_summary": STATS + "/skater/summary?cayenneExp=seasonId=20252026&limit=2",
-    "core_goalie_summary": STATS + "/goalie/summary?cayenneExp=seasonId=20252026&limit=2",
-    "core_team_summary": STATS + "/team/summary?cayenneExp=seasonId=20252026&limit=2",
-}
+def endpoints(season):
+    if not isinstance(season, str) or len(season) != 8 or not season.isdigit() or int(season[4:]) != int(season[:4]) + 1:
+        raise ValueError("Season must use NHL YYYYyyyy format")
+    return {
+        "team_detail": f"/team-detail/9/{season}/2",
+        "skater_detail": f"/skater-detail/8482116/{season}/2",
+        "goalie_detail": f"/goalie-detail/8476945/{season}/2",
+        "core_skater_summary": STATS + f"/skater/summary?cayenneExp=seasonId={season}&limit=2",
+        "core_goalie_summary": STATS + f"/goalie/summary?cayenneExp=seasonId={season}&limit=2",
+        "core_team_summary": STATS + f"/team/summary?cayenneExp=seasonId={season}&limit=2",
+    }
 
-def run(fetch, pause=lambda: None):
+
+def current_season(today=None):
+    today = today or datetime.now(timezone.utc).date()
+    start = today.year if today.month >= 7 else today.year - 1
+    return f"{start}{start + 1}"
+
+
+def run(fetch, pause=lambda: None, season=None):
+    season = season or current_season()
     rows = []
-    for name, path in ENDPOINTS.items():
+    for name, path in endpoints(season).items():
         try:
             url = path if path.startswith("https://") else ROOT + path
             r = fetch(url)
@@ -43,7 +55,7 @@ def run(fetch, pause=lambda: None):
                          "url_path": path, "json_ok": False,
                          "error": type(e).__name__})
         pause()
-    return {"source": "NHL Stats REST and NHL EDGE", "purpose": "non-calibrated availability check",
+    return {"source": "NHL Stats REST and NHL EDGE", "season": season, "purpose": "non-calibrated availability check",
             "endpoint_results": rows, "usable": any(x["json_ok"] for x in rows)}
 
 def markdown(data):
@@ -63,10 +75,11 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--output", required=True)
     p.add_argument("--summary", required=True)
+    p.add_argument("--season", default=current_season(), help="NHL season in YYYYyyyy format; defaults to current UTC season")
     args = p.parse_args()
     # Explicitly slow down requests; never attempt bulk collection here.
     session = requests.Session()
-    data = run(lambda url: session.get(url, timeout=20), lambda: time.sleep(2))
+    data = run(lambda url: session.get(url, timeout=20), lambda: time.sleep(2), args.season)
     for path, content in ((args.output, json.dumps(data, indent=2)),
                           (args.summary, markdown(data))):
         dest = Path(path)
