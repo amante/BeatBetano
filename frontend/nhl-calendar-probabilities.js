@@ -91,8 +91,14 @@
   const base=gameFor(basePredictions,id,date),experimental=gameFor(experimentalPredictions,id,date);
   for(const team of pair){
    const target=summary.querySelector(".daily-team-"+team.side);if(!target)continue;
-   target.querySelectorAll(".nhl-inline-model-probability,.nhl-calendar-probability,.nba-match-probability").forEach(node=>node.remove());
-   for(const [data,label,kind] of [[base,"Base","base"],[experimental,"Experimental","experimental"]]){
+   const models=[[base,"Base","base"],[experimental,"Experimental","experimental"]];
+   const signature=models.map(([data,label,kind])=>{
+    const value=data?modelValue(team,data):null;
+    return [kind,Number.isFinite(value)?value:"—",data?.model_version||"",data?.prediction_as_of_utc||""].join(":");
+   }).join("|");
+   if(target.dataset.nhlModelComparison===signature)continue;
+   target.querySelectorAll(".nhl-inline-model-probability").forEach(node=>node.remove());
+   for(const [data,label,kind] of models){
     if(!data)continue;
     const value=modelValue(team,data);if(!Number.isFinite(value))continue;
     const badge=make("span",undefined,"nhl-inline-model-probability is-"+kind);
@@ -102,6 +108,9 @@
     badge.title=(label==="Base"?"Baseline comparativo NHL":"Challenger experimental en modo sombra")+(version?" · "+version:"")+(data.prediction_as_of_utc?" · captura "+dateLabel(data.prediction_as_of_utc):"");
     target.append(badge);
    }
+   // MutationObserver watches the calendar subtree; a stable signature prevents its
+   // own badges from triggering an endless remove/recreate/render cycle.
+   target.dataset.nhlModelComparison=signature;
   }
  }
  function probabilityFor(team,participants,probabilities){
