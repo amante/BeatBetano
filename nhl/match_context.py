@@ -41,7 +41,7 @@ def editorial(raw, now):
     if len(dates) != 1 or dates[0] > now:
         raise ValueError('Unverified article timestamp')
     parser = Text(); parser.feed(html)
-    lines = [re.sub(r'\\s+', ' ', x).strip() for x in ''.join(parser.parts).splitlines()]
+    lines = [re.sub(r'\s+', ' ', x).strip() for x in ''.join(parser.parts).splitlines()]
     eastern_day = dates[0].astimezone(ZoneInfo('America/New_York')).date()
     weekdays = {name: index for index, name in enumerate(
         ('MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'))}
@@ -56,7 +56,7 @@ def editorial(raw, now):
             slate_day = eastern_day + timedelta(days=(target - eastern_day.weekday()) % 7)
             matchup = None
             continue
-        game_heading = re.fullmatch(r'(.+?)\\s+\\([^)]*\\)\\s+at\\s+(.+?)\\s+\\([^)]*\\)', line, re.I)
+        game_heading = re.fullmatch(r'(.+?)\s+\([^)]*\)\s+at\s+(.+?)\s+\([^)]*\)', line, re.I)
         if game_heading:
             matchup = dict(away=game_heading[1].strip(), home=game_heading[2].strip(),
                            slate_date=slate_day.isoformat())
@@ -82,8 +82,8 @@ def editorial(raw, now):
             continue
         if block['scratches'] is not None or block['injuries'] is not None:
             continue
-        names = [part.strip() for part in re.split(r'\\s+(?:--|–|—|−)\\s+', line) if part.strip()]
-        if 1 <= len(names) <= 3 and all(re.fullmatch(r"[\\w .’'\\-]+", name) for name in names):
+        names = [part.strip() for part in re.split(r'\s+(?:--|–|—|−)\s+', line) if part.strip()]
+        if 1 <= len(names) <= 3 and all(re.fullmatch(r"[\w .’'\-]+", name) for name in names):
             block['units'].append(names)
     return dates[0], blocks
 
