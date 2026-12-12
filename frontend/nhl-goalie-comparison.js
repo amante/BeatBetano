@@ -104,10 +104,16 @@
    const id=String(rowElement.dataset.nhlId||'').replace(/^nhl[-_:]/,'');
    const game=data.date===selected?data.games?.find(item=>String(item.game_id||'').replace(/^nhl[-_:]/,'')===id):null;
    const lines=game?mainLines(game):[];
-   for(const line of lines){
-    const target=rowElement.querySelector('.daily-team-'+line.side);
+   for(const side of ['away','home']){
+    const target=rowElement.querySelector('.daily-team-'+side);
     const base=target?.querySelector('.nhl-inline-model-probability.is-base');
-    if(base&&base.dataset.goalieContext!==line.goalie.name){
+    const line=lines.find(item=>item.side===side);
+    if(!base)continue;
+    if(!line){
+     base.querySelector('.nhl-base-goalie-context')?.remove();
+     delete base.dataset.goalieContext;
+     base.title='Predicción Base; no incorpora información del arquero.';
+    }else if(base.dataset.goalieContext!==line.goalie.name){
      base.querySelector('.nhl-base-goalie-context')?.remove();
      base.append(make('span',' · '+line.goalie.name,'nhl-base-goalie-context'));
      base.dataset.goalieContext=line.goalie.name;
