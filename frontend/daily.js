@@ -281,12 +281,23 @@ async function load(){
  $("daily-date").value=sport==="nhl"?usDay():localDay();
  // NBA has a separate frozen-cohort source; do not load the legacy shared feed.
  if(sport==="nba"){fetch("./data/certification-readiness-latest.json",{cache:"no-store"}).then(response=>response.ok?response.json():null).then(renderCertificationReadiness).catch(()=>renderCertificationReadiness(null));return;}
- const entries=await Promise.allSettled(["./data/daily.json","./data/history.json","./data/predictions.json","./data/runtime-config.json","./data/nhl-complete-slate-latest.json","./data/nhl-schedule.json","./data/certification-readiness-latest.json","./data/nfl-pregame-inputs-latest.json"].map(async path=>{
+ const paths=["./data/daily.json","./data/history.json","./data/predictions.json","./data/runtime-config.json","./data/nhl-complete-slate-latest.json","./data/nhl-schedule.json","./data/certification-readiness-latest.json","./data/nfl-pregame-inputs-latest.json"];
+ const requests=paths.map(async path=>{
   const response=await fetch(path,{cache:"no-store"});if(!response.ok)throw Error(path+" "+response.status);return response.json();
- }));
+ });
+ if(sport==="nhl"){
+  $("daily-label").textContent="NHL · Cargando calendario oficial…";
+  $("daily-results").replaceChildren(make("p","Cargando calendario oficial NHL…","daily-empty"));
+  const [schedule,slate]=await Promise.allSettled([requests[5],requests[4]]);
+  nhlCalendar=schedule.status==="fulfilled"&&schedule.value?.kind==="nhl_calendar"&&Array.isArray(schedule.value.games)&&Array.isArray(schedule.value.included_dates)?schedule.value:null;
+  snapshot=nhlScheduleSnapshot(slate.status==="fulfilled"?slate.value:null);
+  feedFailure=[schedule,slate].map(result=>result.status==="rejected"?result.reason.message:"").filter(Boolean).join(" · ");
+  renderGames();
+ }
+ const entries=await Promise.allSettled(requests);
  const got=i=>entries[i].status==="fulfilled"?entries[i].value:null;
  const readiness=entries[6]?.status==="fulfilled"?entries[6].value:null;
- feedFailure=[0,...(sport==="nhl"?[4]:[])].map(i=>entries[i].status==="rejected"?entries[i].reason.message:"").filter(Boolean).join(" · ");
+ feedFailure=[0,...(sport==="nhl"?[4,5]:[])].map(i=>entries[i].status==="rejected"?entries[i].reason.message:"").filter(Boolean).join(" · ");
  nhlCalendar=got(5)?.kind==="nhl_calendar"&&Array.isArray(got(5).games)&&Array.isArray(got(5).included_dates)?got(5):null;
  snapshot=got(0)||nhlScheduleSnapshot(got(4));history=Array.isArray(got(1))?got(1):[];const p=got(2);
  predictions=Array.isArray(p)?p:Array.isArray(p?.predictions)?p.predictions:[];runtime=got(3)||{};nflPublication=got(7);
