@@ -65,17 +65,16 @@ def _completed_epl_rows(results_history, teams, latest_static_date, cutoff_date,
             key=(local_date,names[0],names[1])
             row={'id':str(item.get('id') or item.get('source_event_id') or ':'.join(key)),
                  'date':local_date,'home':names[0],'away':names[1],'hg':scores[0],'ag':scores[1]}
-            old=seen.get(key)
-            if old is not None and old!=row:
-                raise ValueError('conflicting finalized result for '+':'.join(key))
-            if old is None:
-                seen[key]=row
-                rows.append(row)
         except (KeyError,TypeError,ValueError):
-            # A malformed or unresolvable row is excluded; it never becomes a model input.
+            # Malformed or unresolvable rows never become model inputs.
             continue
+        old=seen.get(key)
+        if old is not None and old!=row:
+            raise ValueError('Conflicting finalized result for '+':'.join(key))
+        if old is None:
+            seen[key]=row
+            rows.append(row)
     return sorted(rows,key=lambda row:(row['date'],row['id']))
-
 
 def soccer_source(games,as_of,cache,results_history=None):
     from soccer.data import load_history
