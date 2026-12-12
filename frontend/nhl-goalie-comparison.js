@@ -15,6 +15,15 @@
   if(row.status==='experimental_goalie_scenarios_executed'){
    if(row.scenario_only!==true||!row.model_sha256||!row.scenario_history_sha256||!row.scenario_inputs_sha256||!row.baseline_forecast_sha256||!Array.isArray(row.pairings)||!row.pairings.some(p=>p.status==='experimental_goalie_ml_executed')||['candidate_p_home','candidate_p_away','recalibration_p_home','delta_vs_baseline_pp','delta_vs_recalibration_pp'].some(k=>row[k]!==null))return null;
    if(!Number.isFinite(Date.parse(row.computed_at_utc))||!Number.isFinite(Date.parse(row.baseline_as_of_utc))||Date.parse(row.baseline_as_of_utc)>Date.parse(row.computed_at_utc)||Date.parse(row.computed_at_utc)>=Date.parse(row.start_utc))return null;
+   const chosen=row.selected_confirmed_pairing;
+   if(chosen){
+    if(chosen.status!=='experimental_goalie_ml_executed'||chosen.selection_source!=='RotoWire'||chosen.selection_status!=='both_goalies_reported_confirmed'||chosen.independent_confirmation!==false)return null;
+    if(['home_goalie','away_goalie'].some(k=>chosen[k]?.source!=='RotoWire'||String(chosen[k]?.provider_status||chosen[k]?.status||'').toUpperCase()!=='CONFIRMED'))return null;
+    if(['candidate_p_home','candidate_p_away','recalibration_p_home'].some(k=>!finite(chosen[k])||chosen[k]<0||chosen[k]>1)||Math.abs(chosen.candidate_p_home+chosen.candidate_p_away-1)>1e-6)return null;
+    if(!finite(chosen.delta_vs_baseline_pp)||Math.abs(chosen.delta_vs_baseline_pp-100*(chosen.candidate_p_home-row.baseline_p_home))>1e-6)return null;
+    if(!finite(chosen.delta_vs_recalibration_pp)||Math.abs(chosen.delta_vs_recalibration_pp-100*(chosen.candidate_p_home-chosen.recalibration_p_home))>1e-6)return null;
+    if(!row.pairings.some(p=>p.status==='experimental_goalie_ml_executed'&&p.home_goalie?.player_id===chosen.home_goalie.player_id&&p.away_goalie?.player_id===chosen.away_goalie.player_id&&Math.abs(p.candidate_p_home-chosen.candidate_p_home)<1e-12))return null;
+   }
    return row;
   }
   if(row.status!=='experimental_goalie_ml_executed'||!row.model_sha256||!row.evidence_sha256||!row.baseline_forecast_sha256)return null;
@@ -86,7 +95,10 @@
   section.append(make('p','Cada escenario supone que juega esa pareja. No se elige un titular ni se promedian los cruces.','daily-source'));
   const grid=make('div',undefined,'nhl-goalie-pair-grid');
   for(const pair of pairs){
-   const card=make('article',undefined,'nhl-goalie-pair');
+   const selected=row.selected_confirmed_pairing;
+   const isSelected=selected&&selected.home_goalie.player_id===pair.home_goalie.player_id&&selected.away_goalie.player_id===pair.away_goalie.player_id;
+   const card=make('article',undefined,'nhl-goalie-pair'+(isSelected?' nhl-goalie-pair-selected':''));
+   if(isSelected)card.append(make('strong','Pareja usada para comparación experimental · RotoWire confirmó ambos'));
    for(const [team,goalie,value] of [[game.away,pair.away_goalie,pair.candidate_p_away],[game.home,pair.home_goalie,pair.candidate_p_home]]){
     const line=make('p',undefined,'nhl-goalie-pair-team');line.append(make('span',team+' · '+goalieLabel(goalie)),make('strong',finite(value)?pct(value):'Por calcular'));card.append(line);
     if(pair.status==='experimental_goalie_ml_executed')card.append(make('p',goalieQuality(pair,goalie),'daily-source'));
@@ -99,12 +111,37 @@
   for(const name of unresolved)section.append(make('p','Candidato pendiente de identidad: '+name,'daily-source'));
   root.append(section);
  }
+ function appendSelectedComparison(root,row,game){
+  const chosen=row.selected_confirmed_pairing;
+  if(!chosen)return false;
+  root.append(make('p','Comparación experimental · pareja de arqueros reportada CONFIRMED por RotoWire','nhl-goalie-state'));
+  const table=make('table',undefined,'nhl-market-table');
+  const head=make('thead'),tr=make('tr');
+  for(const label of ['Equipo','Base','Challenger con arqueros','Diferencia'])tr.append(make('th',label));
+  head.append(tr);table.append(head);
+  const body=make('tbody');
+  for(const [team,base,candidate,delta] of [
+   [game.away,1-row.baseline_p_home,chosen.candidate_p_away,-chosen.delta_vs_baseline_pp],
+   [game.home,row.baseline_p_home,chosen.candidate_p_home,chosen.delta_vs_baseline_pp]
+  ]){
+   const line=make('tr');
+   for(const [i,value] of [team,pct(base),pct(candidate),pp(delta)].entries())line.append(make(i===0?'th':'td',value));
+   body.append(line);
+  }
+  table.append(body);const scroll=make('div',undefined,'nhl-table-scroll');scroll.append(table);root.append(scroll);
+  root.append(make('p','Arquero local: '+goalieLabel(chosen.home_goalie)+' · '+goalieQuality(chosen,chosen.home_goalie),'daily-source'));
+  root.append(make('p','Arquero visita: '+goalieLabel(chosen.away_goalie)+' · '+goalieQuality(chosen,chosen.away_goalie),'daily-source'));
+  root.append(make('p','El challenger usa el porcentaje condicional de esta pareja y lo compara con la base congelada. Es experimental y su evaluación histórica no superó el modelo base; no se usa como predicción oficial.','daily-source'));
+  return true;
+ }
  api.create=(slate,game)=>{
   const row=select(data,slate,game),root=make('section',undefined,'nhl-goalie-comparison');
   root.append(make('h5','Comparación con arquero · ganador ML'));
   if(row?.status==='experimental_goalie_scenarios_executed'){
-   root.append(make('p','Escenarios condicionales con arqueros · experimentales','nhl-goalie-state'));
-   root.append(make('p','El cálculo usa el SV% de temporada de cada arquero identificado y su condición reportada por la fuente. La probabilidad principal no cambia: este candidato quedó por debajo del modelo base en su evaluación histórica.','daily-source'));
+   if(!appendSelectedComparison(root,row,game)){
+    root.append(make('p','Escenarios condicionales con arqueros · experimentales','nhl-goalie-state'));
+    root.append(make('p','Aún no hay una pareja única con ambos arqueros reportados CONFIRMED por RotoWire; por eso no se muestra un porcentaje challenger de partido.','daily-source'));
+   }
    appendPairings(root,row,game);
    return root;
   }

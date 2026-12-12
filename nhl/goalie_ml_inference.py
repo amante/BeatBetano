@@ -135,9 +135,37 @@ def infer_pairings(repository,run_id,game,scenarios,history,model,at):
             if not all(math.isfinite(v) and 0<=v<=1 for v in (candidate,control)):raise ValueError('Invalid conditional ML')
             row.update(candidate_p_home=candidate,candidate_p_away=1-candidate,recalibration_p_home=control,delta_vs_baseline_pp=100*(candidate-p),delta_vs_recalibration_pp=100*(candidate-control),goalie_quality=quality,status='experimental_goalie_ml_executed')
         result.append(row)
-    return dict(pairings=result,scenario_count=len(result),unresolved_editorial_candidates=sc.get('unresolved_editorial_candidates',{}),
+    confirmed={}
+    for side,team in (('home',game['home']),('away',game['away'])):
+        providers=[x for x in sc['goalie_candidates'].get(team,[])
+                   if x.get('source')=='RotoWire'
+                   and str(x.get('provider_status') or x.get('status') or '').upper()=='CONFIRMED']
+        if len(providers)==1:
+            confirmed[side]=providers[0]
+    selected=None
+    selection_status='not_selected_unique_roto_wire_confirmed_goalies_required'
+    if set(confirmed)=={'home','away'}:
+        matches=[x for x in result
+                 if x['home_goalie']['player_id']==confirmed['home']['player_id']
+                 and x['away_goalie']['player_id']==confirmed['away']['player_id']
+                 and x['status']=='experimental_goalie_ml_executed']
+        if len(matches)==1:
+            chosen=matches[0]
+            selected={k:chosen[k] for k in (
+                'home_goalie','away_goalie','candidate_p_home','candidate_p_away',
+                'recalibration_p_home','delta_vs_baseline_pp','delta_vs_recalibration_pp',
+                'goalie_quality','status')}
+            selected['selection_source']='RotoWire'
+            selected['selection_status']='both_goalies_reported_confirmed'
+            selected['independent_confirmation']=False
+            selection_status='selected_unique_pair_reported_confirmed_by_rotowire'
+        else:
+            selection_status='confirmed_pair_forecast_unavailable'
+    return dict(pairings=result,scenario_count=len(result),
+        selected_confirmed_pairing=selected,selected_pairing_status=selection_status,
+        unresolved_editorial_candidates=sc.get('unresolved_editorial_candidates',{}),
         scenario_history_sha256=digest(history),scenario_inputs_sha256=digest(scenarios),baseline_forecast_sha256=envelope['sha256'],baseline_as_of_utc=baseline['prediction_as_of_utc'],
-        scenario_interpretation='conditional_if_each_named_pair_plays_not_a_weighted_or_confirmed_starter_forecast')
+        scenario_interpretation='conditional_if_named_pair_plays; unique_RotoWire_confirmed_pair_selected_for_experimental_comparison_only')
 
 
 def infer(repository, run_id, slate, model=None, at=None, scenarios=None, scenario_history=None):
