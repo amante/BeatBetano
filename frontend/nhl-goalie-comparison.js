@@ -84,8 +84,8 @@
  function mainLines(row){
   const pair=displayPairing(row);if(!pair)return [];
   return [
-   {team:row.away,side:'away',goalie:pair.away_goalie,opponentGoalie:pair.home_goalie,probability:pair.candidate_p_away},
-   {team:row.home,side:'home',goalie:pair.home_goalie,opponentGoalie:pair.away_goalie,probability:pair.candidate_p_home}
+   {team:row.away,side:'away',goalie:pair.away_goalie,opponentGoalie:pair.home_goalie,probability:pair.candidate_p_away,baseProbability:1-row.baseline_p_home},
+   {team:row.home,side:'home',goalie:pair.home_goalie,opponentGoalie:pair.away_goalie,probability:pair.candidate_p_home,baseProbability:row.baseline_p_home}
   ].filter(line=>finite(line.probability)&&line.probability>=0&&line.probability<=1&&line.goalie?.name);
  }
  const api={select,reasons,pairings,displayPairing,mainLines};
@@ -105,27 +105,37 @@
    const game=data.date===selected?data.games?.find(item=>String(item.game_id||'').replace(/^nhl[-_:]/,'')===id):null;
    const lines=game?mainLines(game):[];
    for(const side of ['away','home']){
-    const target=rowElement.querySelector('.daily-team-'+side);if(!target)continue;
+    const target=rowElement.querySelector('.daily-team-'+side);
+    const base=target?.querySelector('.nhl-inline-model-probability.is-base');
     const line=lines.find(item=>item.side===side);
-    const signature=line?[line.goalie.player_id,line.goalie.name,goalieStatusLabel(line.goalie),line.probability].join(':'):'';
-    if(target.dataset.nhlGoalieLine===signature)continue;
-    target.querySelector(':scope > .nhl-goalie-main-lines')?.remove();
-    target.dataset.nhlGoalieLine=signature;
-    if(!line)continue;
-    const group=make('span',undefined,'nhl-goalie-main-lines');
-    const item=make('span',undefined,'nhl-goalie-main-line');
-    item.append(make('span','EXP. COND. · '+line.goalie.name+' · '+goalieStatusLabel(line.goalie)),make('strong',pct(line.probability)));
-    item.setAttribute('aria-label','Experimental condicional con '+line.goalie.name+' ('+goalieStatusLabel(line.goalie)+'), junto a '+line.opponentGoalie.name+': '+pct(line.probability));
-    item.title='Probabilidad condicional a la pareja '+line.goalie.name+' y '+line.opponentGoalie.name+'.';
-    group.append(item);target.append(group);
+    if(!base)continue;
+    if(!line){
+     base.querySelector('.nhl-base-goalie-context')?.remove();
+     delete base.dataset.goalieContext;
+     base.title='Predicción Base; no incorpora información del arquero.';
+    }else if(base.dataset.goalieContext!==line.goalie.name){
+     base.querySelector('.nhl-base-goalie-context')?.remove();
+     base.append(make('span',' · '+line.goalie.name,'nhl-base-goalie-context'));
+     base.dataset.goalieContext=line.goalie.name;
+     base.title='Predicción Base; no incorpora al arquero. El nombre identifica el arquero del escenario experimental.';
+    }
    }
+   const signature=lines.map(line=>[line.side,line.goalie.player_id,line.goalie.name,goalieStatusLabel(line.goalie),line.probability].join(':')).join('|');
+   if(rowElement.dataset.nhlGoaliePairLine===signature)continue;
+   rowElement.querySelector(':scope > .nhl-goalie-main-pair')?.remove();
+   rowElement.dataset.nhlGoaliePairLine=signature;
+   if(lines.length!==2)continue;
+   const group=make('div',undefined,'nhl-goalie-main-pair');
+   for(const [index,line] of lines.entries()){
+    if(index)group.append(make('span','|','nhl-goalie-main-pair__divider'));
+    const item=make('span',undefined,'nhl-goalie-main-line');
+    item.append(make('span','EXPERIMENTAL · '+line.goalie.name+' · '+goalieStatusLabel(line.goalie)),make('strong',pct(line.probability)));
+    item.setAttribute('aria-label','Experimental condicional: '+line.team+' '+pct(line.probability)+' con '+line.goalie.name+' ('+goalieStatusLabel(line.goalie)+'), junto a '+line.opponentGoalie.name);
+    item.title='Probabilidad experimental condicional a la pareja '+line.goalie.name+' y '+line.opponentGoalie.name+'.';
+    group.append(item);
+   }
+   rowElement.append(group);
   }
- }
- document.addEventListener?.('pulso:date-change',renderMainGoalieLines);
- document.getElementById?.('daily-date')?.addEventListener?.('change',renderMainGoalieLines);
- const calendarRoot=document.getElementById?.('daily-results');
- if(calendarRoot&&typeof MutationObserver!=='undefined'&&calendarRoot.querySelectorAll){
-  new MutationObserver(renderMainGoalieLines).observe(calendarRoot,{childList:true,subtree:true});
  }
  const goalieQuality=(pair,goalie)=>{
   const row=(pair.goalie_quality||[]).find(x=>x.player_id===goalie.player_id);
