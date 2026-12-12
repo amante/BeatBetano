@@ -399,11 +399,19 @@ jobs:
             --run-id "${{ github.run_id }}" \
             --output "nhl/learning/pregame/run-${{ github.run_id }}.json"
           cp "nhl/learning/pregame/run-${{ github.run_id }}.json" frontend/data/nhl-projected-lineups-latest.json
-      - name: Compare projected skaters against previous-game participation
+      - name: Bridge reconciled RotoWire lines into the Experimental lineup scenario
         run: |
           DAY="${{ inputs.day || needs.schedule-window.outputs.day }}"
           DAY="${DAY:-$(date -u +%F)}"
-          python -m nhl.lineup_changes --evidence "nhl/learning/pregame/run-${{ github.run_id }}.json" --reference "results/pulso/nhl/$DAY/prior_lineup_reference.json" --history "results/pulso/nhl/$DAY/skater_history.json" --output "results/pulso/nhl/$DAY/lineup_changes.json"
+          python -m nhl.rotowire_lineup_bridge \
+            --report "results/pulso/nhl/$DAY/report.json" \
+            --rotowire "results/pulso/nhl/$DAY/rotowire_evidence_475.json" \
+            --output "results/pulso/nhl/$DAY/rotowire_lineup_evidence.json"
+      - name: Compare RotoWire projected skaters against previous-game participation
+        run: |
+          DAY="${{ inputs.day || needs.schedule-window.outputs.day }}"
+          DAY="${DAY:-$(date -u +%F)}"
+          python -m nhl.lineup_changes --evidence "results/pulso/nhl/$DAY/rotowire_lineup_evidence.json" --reference "results/pulso/nhl/$DAY/prior_lineup_reference.json" --history "results/pulso/nhl/$DAY/skater_history.json" --output "results/pulso/nhl/$DAY/lineup_changes.json"
       - name: Quantify absent contributions and conditional replacement minutes
         run: |
           DAY="${{ inputs.day || needs.schedule-window.outputs.day }}"
