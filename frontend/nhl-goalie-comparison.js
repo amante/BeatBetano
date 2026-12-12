@@ -123,7 +123,7 @@
    for(const [index,line] of lines.entries()){
     if(index)group.append(make('span','|','nhl-goalie-main-pair__divider'));
     const item=make('span',undefined,'nhl-goalie-main-line');
-    item.append(make('span','EXPERIMENTAL · '+line.team+' '+pct(line.probability)+' — '+line.goalie.name+' · '+goalieStatusLabel(line.goalie)),make('strong',pct(line.probability)));
+    item.append(make('span','EXPERIMENTAL · '+line.goalie.name+' · '+goalieStatusLabel(line.goalie)),make('strong',pct(line.probability)));
     item.setAttribute('aria-label','Experimental condicional: '+line.team+' '+pct(line.probability)+' con '+line.goalie.name+' ('+goalieStatusLabel(line.goalie)+'), junto a '+line.opponentGoalie.name);
     item.title='Probabilidad experimental condicional a la pareja '+line.goalie.name+' y '+line.opponentGoalie.name+'.';
     group.append(item);
