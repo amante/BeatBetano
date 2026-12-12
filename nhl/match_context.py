@@ -30,6 +30,7 @@ def article_matches_fixture(published, start, max_age_hours=24):
 
 
 def editorial(raw, now):
+    """Parse NHL.com lineup units while retaining their matchup and day headings."""
     html = raw.decode('utf-8')
     dates = []
     for script in re.findall(r'<script[^>]*type="application/ld[^>]*>(.*?)</script>', html, re.S):
@@ -37,32 +38,64 @@ def editorial(raw, now):
         except ValueError: continue
         if isinstance(obj, dict) and obj.get('@type') == 'NewsArticle':
             dates.append(datetime.fromisoformat(obj['dateModified'].replace('Z', '+00:00')))
-    if len(dates) != 1 or dates[0] > now: raise ValueError('Unverified article timestamp')
+    if len(dates) != 1 or dates[0] > now:
+        raise ValueError('Unverified article timestamp')
     parser = Text(); parser.feed(html)
     lines = [re.sub(r'\s+', ' ', x).strip() for x in ''.join(parser.parts).splitlines()]
+    eastern_day = dates[0].astimezone(ZoneInfo('America/New_York')).date()
+    weekdays = {name: index for index, name in enumerate(
+        ('MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'))}
+    slate_day = eastern_day
+    matchup = None
     blocks, block = {}, None
-    for line in lines:
+    for raw_line in lines:
+        line = raw_line.lstrip('# ').strip()
+        day_heading = re.fullmatch(r'(MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY|SUNDAY)', line, re.I)
+        if day_heading:
+            target = weekdays[day_heading[1].upper()]
+            slate_day = eastern_day + timedelta(days=(target - eastern_day.weekday()) % 7)
+            matchup = None
+            continue
+        game_heading = re.fullmatch(r'(.+?)\s+\([^)]*\)\s+at\s+(.+?)\s+\([^)]*\)', line, re.I)
+        if game_heading:
+            matchup = dict(away=game_heading[1].strip(), home=game_heading[2].strip(),
+                           slate_date=slate_day.isoformat())
+            block = None
+            continue
         heading = re.fullmatch(r'(.+?) projected lineup', line, re.I)
         if heading:
             name = heading[1].casefold()
             if name in blocks: raise ValueError('Ambiguous editorial heading')
-            block = dict(forwards=[], defense=[], goalies=[], injuries=None, scratches=None)
+            block = dict(units=[], forwards=[], defense=[], goalies=[], injuries=None,
+                         scratches=None, matchup=matchup)
             blocks[name] = block
             continue
-        if block is None or not line: continue
-        if line == 'Status report': block = None; continue
+        if block is None or not line:
+            continue
+        if line == 'Status report':
+            block = None
+            continue
         if line.startswith(('Scratched:', 'Injured:')):
             key = 'scratches' if line.startswith('Scratched:') else 'injuries'
             value = line.split(':', 1)[1].strip()
             block[key] = [] if value.casefold() == 'none' else [s.strip() for s in value.split(',') if s.strip()]
             continue
-        if block['scratches'] is not None or block['injuries'] is not None: continue
-        line = re.sub(r'\s+-\s+-\s+', ' -- ', line)
-        names = re.split(r'\s+(?:--|–|—|-)\s+', line)
-        if len(names) == 3 and len(block['forwards']) < 4: block['forwards'].append(names)
-        elif len(names) == 2 and len(block['defense']) < 3: block['defense'].append(names)
-        elif len(names) == 1 and len(block['forwards']) == 4 and len(block['defense']) == 3 and len(block['goalies']) < 2:
-            if re.fullmatch(r"[\w .’'\-]+", line): block['goalies'].append(line)
+        if block['scratches'] is not None or block['injuries'] is not None:
+            continue
+        names = [part.strip() for part in re.split(r'\s+(?:--|–|—|−)\s+', line) if part.strip()]
+        if 1 <= len(names) <= 3 and all(re.fullmatch(r"[\w .’'\-]+", name) for name in names):
+            block['units'].append(names)
+            # Preserve the historical shape consumed by context-only readers.
+            # The model resolver below classifies ambiguous two-player units
+            # against official roster positions instead of relying on this hint.
+            if len(names) == 3 and len(block['forwards']) < 4:
+                block['forwards'].append(names)
+            elif len(names) == 2 and len(block['forwards']) < 4:
+                block['forwards'].append(names)
+            elif len(names) == 2 and len(block['defense']) < 3:
+                block['defense'].append(names)
+            elif len(names) == 1 and len(block['forwards']) == 4 and len(block['defense']) == 3 and len(block['goalies']) < 2:
+                block['goalies'].append(names[0])
     return dates[0], blocks
 
 
@@ -243,7 +276,23 @@ def player_evidence(report, rosters, crosswalk, goalie_history, raw_article, as_
             skipped.append(gid); continue
         codes = (fixture['home'], fixture['away'])
         day = start.astimezone(ZoneInfo('America/Santiago')).date()
-        mapped = published and article_matches_fixture(published, start) and all(team_block(t) for t in codes)
+        editorial_blocks = {team: team_block(team) for team in codes}
+        matchup = editorial_blocks[codes[0]].get('matchup') if editorial_blocks[codes[0]] else None
+        eastern_start = start.astimezone(ZoneInfo('America/New_York'))
+        exact_matchup = bool(matchup
+            and editorial_blocks[codes[1]] and editorial_blocks[codes[1]].get('matchup') == matchup
+            and matchup.get('slate_date') == eastern_start.date().isoformat()
+            and re.sub(r'[^a-z0-9]', '', TEAM_NAMES[codes[1]].casefold()).endswith(
+                re.sub(r'[^a-z0-9]', '', matchup.get('away', '').casefold()))
+            and re.sub(r'[^a-z0-9]', '', TEAM_NAMES[codes[0]].casefold()).endswith(
+                re.sub(r'[^a-z0-9]', '', matchup.get('home', '').casefold())))
+        # Legacy two-team fixtures used by context-only/backfill consumers have
+        # no matchup heading. Admit only a page containing exactly those two
+        # unique team blocks; real multi-game slates still require exact headers.
+        legacy_pair = bool(not any(b and b.get('matchup') for b in blocks.values())
+            and len(blocks) == 2 and all(editorial_blocks.values()))
+        mapped = bool(published and article_matches_fixture(published, start)
+            and all(editorial_blocks.values()) and (exact_matchup or legacy_pair))
         rw_game = rotowire_games.get(gid)
         rw_source = (rw_game or {}).get('source') or {}
         sides = {}
@@ -253,7 +302,6 @@ def player_evidence(report, rosters, crosswalk, goalie_history, raw_article, as_
             players = roster.get('players', []) if roster else []
             rw_side = ((rw_game or {}).get('teams') or {}).get(team)
             rw_block = _rotowire_block(rw_side, roster) if roster else None
-            use_rotowire = rw_block is not None
             identities = {}
             for p in players:
                 identities.setdefault(normalized(p['full_name']), []).append(p)
@@ -292,7 +340,49 @@ def player_evidence(report, rosters, crosswalk, goalie_history, raw_article, as_
                         match, method = near[0], 'unique_single_character_correction'
                 return dict(name=name, player_id=match['player_id'] if match else None,
                     identity_resolved=match is not None, identity_match_method=method)
-            block = rw_block if use_rotowire else team_block(team) if mapped else None
+            editorial_raw = editorial_blocks.get(team) if mapped else None
+            editorial_block = None
+            if editorial_raw:
+                editorial_block = dict(forwards=[], defense=[], goalies=[],
+                    injuries=editorial_raw.get('injuries'), scratches=editorial_raw.get('scratches'),
+                    units=editorial_raw.get('units', []))
+                for unit in editorial_block['units']:
+                    preferred = 'forward' if len(unit) >= 2 else 'goalie'
+                    candidate = [resolve_name(name, preferred) for name in unit]
+                    if len(unit) == 2 and not all(item['identity_resolved'] for item in candidate):
+                        candidate = [resolve_name(name, 'defense') for name in unit]
+                    if not all(item['identity_resolved'] for item in candidate):
+                        continue
+                    groups_for_unit = {next(p['position_group'] for p in players
+                        if str(p['player_id']) == str(item['player_id'])) for item in candidate}
+                    if groups_for_unit == {'forward'}:
+                        editorial_block['forwards'].append(unit)
+                    elif groups_for_unit == {'defense'}:
+                        editorial_block['defense'].append(unit)
+                    elif groups_for_unit == {'goalie'} and len(unit) == 1:
+                        editorial_block['goalies'].append(unit[0])
+                editorial_block['forwards'].sort(key=lambda line: editorial_raw['units'].index(line))
+                editorial_block['defense'].sort(key=lambda line: editorial_raw['units'].index(line))
+            def candidate_quality(candidate):
+                if not candidate:
+                    return (0, False)
+                resolved_ids = []
+                captured = 0
+                for field, role in [('forwards', 'forward'), ('defense', 'defense')]:
+                    for unit in candidate.get(field) or []:
+                        for name in unit:
+                            player = resolve_name(name, role)
+                            if player['identity_resolved']:
+                                resolved_ids.append(player['player_id'])
+                                captured += 1
+                complete = (captured == 18 and len(set(resolved_ids)) == 18
+                    and len(candidate.get('forwards') or []) == 4
+                    and len(candidate.get('defense') or []) == 3)
+                return (captured, complete)
+            rw_quality = candidate_quality(rw_block)
+            editorial_quality = candidate_quality(editorial_block)
+            use_rotowire = bool(rw_block and (rw_quality[1] or rw_quality[0] > editorial_quality[0]))
+            block = rw_block if use_rotowire else editorial_block or rw_block
             groups = {}
             for field, role in [('forwards', 'forward'), ('defense', 'defense'), ('goalies', 'goalie')]:
                 raw = block.get(field) if block else None
@@ -300,10 +390,14 @@ def player_evidence(report, rosters, crosswalk, goalie_history, raw_article, as_
                 else: groups[field] = [[resolve_name(n, role) for n in line] for line in raw] if raw is not None else None
             for field in ('injuries', 'scratches'):
                 raw = block.get(field) if block else None
+                if raw is None and rw_block:
+                    raw = rw_block.get(field)
+                if raw is None and editorial_block:
+                    raw = editorial_block.get(field)
                 groups[field] = [resolve_name(n) for n in raw] if raw is not None else None
-            if use_rotowire:
+            if rw_block:
                 for field in ('power_play_1', 'power_play_2'):
-                    raw = (block.get('power_play') or {}).get(field)
+                    raw = (rw_block.get('power_play') or {}).get(field)
                     groups[field] = [resolve_name(n) for n in raw] if raw is not None else None
             else:
                 groups['power_play_1'] = groups['power_play_2'] = None
@@ -323,10 +417,12 @@ def player_evidence(report, rosters, crosswalk, goalie_history, raw_article, as_
             source = None
             if use_rotowire:
                 source = dict(provider='RotoWire', url=rw_source.get('url'), sha256=rw_source.get('card_sha256'),
-                    page_sha256=rw_source.get('page_sha256'), captured_at_utc=rw_source.get('captured_at_utc'))
-            elif mapped:
+                    page_sha256=rw_source.get('page_sha256'), captured_at_utc=rw_source.get('captured_at_utc'),
+                    lineup_status='provider_observed')
+            elif editorial_block and mapped:
                 source = dict(provider='NHL.com', url=URL, sha256=hashlib.sha256(raw_article).hexdigest(),
-                    captured_at_utc=as_of, published_at_utc=published.isoformat())
+                    captured_at_utc=as_of, published_at_utc=published.isoformat(),
+                    matchup=matchup, lineup_status='editorial_projection_not_confirmed')
             if source: team_sources[team] = source
             candidates = [g for g in crosswalk.get('observations', []) if str(g.get('nhl_game_id'))==gid and g.get('team')==team and g.get('usable_pregame_identity') is True and not g.get('validation_errors') and g.get('matchup_verified') is True]
             usable = []
@@ -387,7 +483,7 @@ def player_evidence(report, rosters, crosswalk, goalie_history, raw_article, as_
             blockers += ['projected_not_confirmed_availability', 'incremental_effect_not_fitted_or_validated']
             sides[team] = dict(projected=groups, projected_skaters_identity_complete=complete,
                 lineup_capture_status=lineup_capture_status, lineup_source=source,
-                provider_status_observations=rw_block.get('player_status_observations', []) if use_rotowire else [],
+                provider_status_observations=rw_block.get('player_status_observations', []) if rw_block else [],
                 goalie_provider_observation=dict(name=rw_goalie.get('resolved_name') or rw_goalie.get('name'),
                     status=rw_goalie.get('reported_status'), source='RotoWire', independently_confirmed=False) if rw_goalie_present else None,
                 projected_skaters_identity_coverage=dict(captured=len(skaters), resolved=len(ids), unresolved_names=unresolved_skaters),
