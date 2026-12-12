@@ -106,14 +106,17 @@ def build(report, rotowire, feature_as_of_utc=None):
                 and p.get("identity_status") in ("exact", "unique_initial_and_surname")
             ]
             ids = [p["player_id"] for p in active]
-            forwards = _line_groups(active, "forward", "projected_line_number", "line_slot_order", 3)
-            defense = _line_groups(active, "defense", "projected_pair_number", "pair_slot_order", 2)
             complete = (
                 len(ids) == 18 and len(set(ids)) == 18
                 and len([p for p in active if p.get("position_group") == "forward"]) == 12
                 and len([p for p in active if p.get("position_group") == "defense"]) == 6
-                and len(forwards) == 4 and len(defense) == 3
             )
+            try:
+                forwards = _line_groups(active, "forward", "projected_line_number", "line_slot_order", 3)
+                defense = _line_groups(active, "defense", "projected_pair_number", "pair_slot_order", 2)
+                complete = complete and len(forwards) == 4 and len(defense) == 3
+            except ValueError:
+                forwards, defense, complete = [], [], False
             injuries = observed.get("injuries") or {}
             injury_rows = injuries.get("players", []) if isinstance(injuries, dict) else []
             side["status"] = "observed" if complete else "partial"
