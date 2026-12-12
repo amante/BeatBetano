@@ -1,0 +1,62 @@
+{
+  "sha256": "d2e3b0ad5abd793fd5cc216e31ec13b3222043d9b1bc747ca7090d0054c1753d",
+  "payload": {
+    "run_id": "48906824309",
+    "source_report": {
+      "generated_at_utc": "2026-12-12T00:35:41.331261+00:00",
+      "date": "2026-12-11",
+      "data_kind": "source_readiness_only",
+      "game_count": 1,
+      "games": [
+        {
+          "sport": "nhl",
+          "game_id": "2026020513",
+          "home": "SJS",
+          "away": "LAK",
+          "start_utc": "2026-12-12T03:00:00Z",
+          "status": "unavailable",
+          "probabilities": null,
+          "readiness_issues": [
+            "roster_snapshot_not_connected",
+            "goalie_identity_and_confirmation_not_verified",
+            "team_rate_model_not_calibrated"
+          ],
+          "goalie_provider_observations": {
+            "SJS": {
+              "status": "unknown",
+              "source_count": 0
+            },
+            "LAK": {
+              "status": "unknown",
+              "source_count": 0
+            }
+          },
+          "odds_used_in_model": false,
+          "official": false
+        }
+      ],
+      "official_predictions": 0,
+      "goalie_identity_audit": {
+        "observations": 8,
+        "source_confirmed": 8,
+        "error_roster_missing": 6,
+        "error_source_after_start": 6,
+        "error_goalie_name_missing": 6,
+        "identity_linked": 2,
+        "fixture_linked": 2,
+        "pregame_identity_usable": 2
+      },
+      "official_roster_teams_captured": 2,
+      "roster_capture_errors": {},
+      "nhlcom_editorial_lineup_blocks": 14,
+      "nhlcom_editorial_source_error": null,
+      "limitations": [
+        "NHL official schedule is not a player lineup or goalie confirmation.",
+        "ESPN assertions are provider observations, not independently verified starting-goalie declarations.",
+        "No trained team goal rate is used; all game probabilities remain unavailable."
+      ]
+    }
+  },
+  "immutable_by_policy": true,
+  "storage": "git append-only filename; protected branch permissions required"
+}

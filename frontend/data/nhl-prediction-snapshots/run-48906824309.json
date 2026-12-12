@@ -1,0 +1,156 @@
+{
+  "kind": "nhl_prospective_snapshot_276",
+  "run_id": "48906824309",
+  "date": "2026-12-11",
+  "slate": {
+    "kind": "nhl_research_daily_presentation_275",
+    "date": "2026-12-11",
+    "source_schedule": "https://api-web.nhle.com/v1/score/2026-12-11",
+    "run_id": "48906824309",
+    "official_schedule_games": 4,
+    "experimental_predicted_games": 1,
+    "games": [
+      {
+        "game_id": "2026020510",
+        "home": "DET",
+        "away": "NYR",
+        "start_utc": "2026-12-12T00:00:00Z",
+        "status": "not_pregame_at_capture",
+        "ml": null,
+        "previous_ml": null,
+        "ml_change": null,
+        "ml_trend": null,
+        "rt": null,
+        "home_plus3": null,
+        "away_plus3": null,
+        "first_to_plus3": null,
+        "home_win_ml": null,
+        "away_win_ml": null,
+        "goalie_A_vs_B_probabilities": null,
+        "goalies_confirmed": false,
+        "module_effects": {},
+        "model": null,
+        "probability_status": "not_available"
+      },
+      {
+        "game_id": "2026020511",
+        "home": "PHI",
+        "away": "CGY",
+        "start_utc": "2026-12-12T00:00:00Z",
+        "status": "not_pregame_at_capture",
+        "ml": null,
+        "previous_ml": null,
+        "ml_change": null,
+        "ml_trend": null,
+        "rt": null,
+        "home_plus3": null,
+        "away_plus3": null,
+        "first_to_plus3": null,
+        "home_win_ml": null,
+        "away_win_ml": null,
+        "goalie_A_vs_B_probabilities": null,
+        "goalies_confirmed": false,
+        "module_effects": {},
+        "model": null,
+        "probability_status": "not_available"
+      },
+      {
+        "game_id": "2026020512",
+        "home": "CAR",
+        "away": "NYI",
+        "start_utc": "2026-12-12T00:00:00Z",
+        "status": "not_pregame_at_capture",
+        "ml": null,
+        "previous_ml": null,
+        "ml_change": null,
+        "ml_trend": null,
+        "rt": null,
+        "home_plus3": null,
+        "away_plus3": null,
+        "first_to_plus3": null,
+        "home_win_ml": null,
+        "away_win_ml": null,
+        "goalie_A_vs_B_probabilities": null,
+        "goalies_confirmed": false,
+        "module_effects": {},
+        "model": null,
+        "probability_status": "not_available"
+      },
+      {
+        "game_id": "2026020513",
+        "home": "SJS",
+        "away": "LAK",
+        "start_utc": "2026-12-12T03:00:00Z",
+        "status": "experimental_forecast",
+        "ml": {
+          "home": 0.5110303441908836,
+          "away": 0.48896965580911644
+        },
+        "previous_ml": {
+          "home": 0.5110303441908836,
+          "away": 0.48896965580911644
+        },
+        "ml_change": {
+          "home": 0.0,
+          "away": 0.0
+        },
+        "ml_trend": {
+          "home": "unchanged",
+          "away": "unchanged"
+        },
+        "rt": {
+          "home": 0.36734239251503675,
+          "draw": 0.24909355143260245,
+          "away": 0.38356405605236077
+        },
+        "home_plus3": 0.169169692694539,
+        "away_plus3": 0.23661146807731692,
+        "first_to_plus3": {
+          "home": 0.19431135638334937,
+          "away": 0.24144822107947655,
+          "none": 0.5642404225371741
+        },
+        "home_win_ml": 0.5110303441908836,
+        "away_win_ml": 0.48896965580911644,
+        "goalie_A_vs_B_probabilities": null,
+        "goalies_confirmed": false,
+        "module_effects": {
+          "rest": {
+            "module": "schedule_rest",
+            "status": "applied",
+            "feature": "home_rest_days_minus_away_rest_days",
+            "home_rest_days": 1,
+            "away_rest_days": 1,
+            "rest_differential_days": 0,
+            "coefficient_logit_per_day": 0.06,
+            "logit_adjustment": 0.0,
+            "source_as_of_utc": "2026-12-12T00:35:43.448637+00:00",
+            "probability_before": 0.51103034,
+            "probability_after": 0.51103034,
+            "probability_delta_percentage_points": 0.0
+          },
+          "lineup_availability": {
+            "module": "crs_lineup_availability",
+            "status": "unavailable",
+            "reason": "empty_player_delta_cannot_adjust:SJS"
+          }
+        },
+        "model": "outcome-only-206-rest-context-v1",
+        "probability_status": "research_experimental_not_official"
+      }
+    ],
+    "official": false,
+    "odds_used": false,
+    "limitations": [
+      "Outcome-only research baseline, not validated full NHL model",
+      "No goalie-conditioned A/B probabilities",
+      "RT includes regulation draw",
+      "home_plus3 and away_plus3 are not complementary events",
+      "First-to-+3 includes neither team",
+      "Rest adjusts the ML market only when both prior fixtures are confirmed completed; missing rest leaves that probability unchanged",
+      "Lineup availability can adjust ML only as an unvalidated conditional scenario when both team exposures are complete and pregame; goalie, travel, officials and special teams are not incorporated"
+    ]
+  },
+  "slate_sha256": "f802b2e8546d296b15d0dc3ddf1052de601c3f6929aeafedecda690a42a35d2e",
+  "official": false
+}
