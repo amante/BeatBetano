@@ -7,7 +7,7 @@
  const key=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
  const pct=value=>(100*value).toLocaleString("es-CL",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
  const dateLabel=value=>new Date(value).toLocaleString("es-CL",{timeZone:"America/Santiago",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
- let records=null;
+ let records=null,basePredictions=null,experimentalPredictions=null;
  function valid(data){
   return data&&data.kind==="progressive_forecast_index"&&Array.isArray(data.events)&&Array.isArray(data.errors)&&
    data.events.every(e=>typeof e.sport==="string"&&typeof e.event_id==="string"&&Array.isArray(e.participants)&&e.participants.length===2&&
@@ -76,6 +76,33 @@
   }
   summary.querySelector(".nhl-run-history")?.remove();
   summary.append(section);
+ }
+ function gameFor(data,id,date){
+  if(!data||!Array.isArray(data.games))return null;
+  return data.games.find(game=>String(game.game_id||"").replace(/^nhl[-_:]/,"")===String(id||"").replace(/^nhl[-_:]/,"")&&game.start_utc&&day(game.start_utc)===date)||null;
+ }
+ function modelValue(team,game){
+  if(team.code===game.home&&Number.isFinite(game.p_home_ml))return game.p_home_ml;
+  if(team.code===game.away&&Number.isFinite(game.p_away_ml))return game.p_away_ml;
+  return null;
+ }
+ function addModelComparison(summary,pair,id,date){
+  if(!summary)return;
+  const base=gameFor(basePredictions,id,date),experimental=gameFor(experimentalPredictions,id,date);
+  for(const team of pair){
+   const target=summary.querySelector(".daily-team-"+team.side);if(!target)continue;
+   target.querySelectorAll(".nhl-inline-model-probability,.nhl-calendar-probability,.nba-match-probability").forEach(node=>node.remove());
+   for(const [data,label,kind] of [[base,"Base","base"],[experimental,"Experimental","experimental"]]){
+    if(!data)continue;
+    const value=modelValue(team,data);if(!Number.isFinite(value))continue;
+    const badge=make("span",undefined,"nhl-inline-model-probability is-"+kind);
+    badge.append(make("span",label,"nhl-inline-model-probability__label"),make("strong",Math.round(value*1000)/10+"%"));
+    const version=data.model_version||"";
+    badge.setAttribute("aria-label",team.label+": predicción "+label+" "+pct(value)+(version?" · "+version:""));
+    badge.title=(label==="Base"?"Baseline comparativo NHL":"Challenger experimental en modo sombra")+(version?" · "+version:"")+(data.prediction_as_of_utc?" · captura "+dateLabel(data.prediction_as_of_utc):"");
+    target.append(badge);
+   }
+  }
  }
  function probabilityFor(team,participants,probabilities){
   const participantIndex=participants.findIndex(value=>key(value)===key(team.label)||Boolean(team.code&&String(value).toUpperCase()===team.code));
@@ -182,7 +209,7 @@
    if(!rows.children.length)continue;
    section.append(rows);
    addRunHistory(card.querySelector(":scope > summary"),record,pair,eventParticipants);
-   addSummaryProbabilities(card.querySelector(":scope > summary"),record,pair,eventParticipants);
+   addModelComparison(card.querySelector(":scope > summary"),pair,card.dataset.nhlId,selected);
    const model=record.latest.model_version||"Modelo experimental";
    const isExperimentalLinePair=model.includes("line-pair-experimental");
    section.append(make("p",(isExperimentalLinePair?"🧪 Experimental · líneas/parejas 5v5 influyen · ":"")+model+" · "+(Array.isArray(record.history)?record.history.length:1)+" corrida"+((Array.isArray(record.history)?record.history.length:1)===1?"":"s")+" · Sin calibración certificada.","nhl-calendar-probability__note"));
@@ -208,6 +235,10 @@
   const observer=new MutationObserver(()=>render());
   observer.observe(root,{childList:true,subtree:true});
  }
+ Promise.all([
+  fetch("./data/nhl-baseline-latest.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null),
+  fetch("./data/nhl-shadow/latest.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)
+ ]).then(([base,challenger])=>{basePredictions=base&&base.kind==="published_experimental_outcome_baseline"&&Array.isArray(base.games)?base:null;experimentalPredictions=challenger&&challenger.kind==="prospective_challenger_shadow"&&Array.isArray(challenger.games)?challenger:null;render();});
  fetch(ROOT,{cache:"no-store"}).then(response=>{
   if(!response.ok)throw Error("No se pudo cargar el registro de probabilidades.");
   return response.json();
