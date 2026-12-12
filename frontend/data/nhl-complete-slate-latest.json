@@ -1,81 +1,190 @@
 {
   "kind": "nhl_daily_complete_slate_274",
-  "date": "2026-12-11",
-  "schedule_source_url": "https://api-web.nhle.com/v1/score/2026-12-11",
-  "schedule_captured_at": "2026-12-12T00:35:40.843729+00:00",
-  "official_schedule_games": 4,
-  "experimental_predicted_games": 1,
-  "not_pregame_at_capture": 3,
+  "date": "2026-12-12",
+  "schedule_source_url": "https://api-web.nhle.com/v1/score/2026-12-12",
+  "schedule_captured_at": "2026-12-12T16:25:51.137658+00:00",
+  "official_schedule_games": 13,
+  "experimental_predicted_games": 13,
+  "not_pregame_at_capture": 0,
   "pregame_forecast_unavailable": 0,
   "games": [
     {
-      "game_id": "2026020510",
-      "home": "DET",
-      "away": "NYR",
-      "start_utc": "2026-12-12T00:00:00Z",
-      "game_state_at_capture": "LIVE",
-      "forecast_status": "not_pregame_at_capture",
-      "markets": null,
-      "module_effects": {},
-      "model_version": null,
-      "official": false,
-      "goalie_conditioned": false
-    },
-    {
-      "game_id": "2026020511",
-      "home": "PHI",
-      "away": "CGY",
-      "start_utc": "2026-12-12T00:00:00Z",
-      "game_state_at_capture": "LIVE",
-      "forecast_status": "not_pregame_at_capture",
-      "markets": null,
-      "module_effects": {},
-      "model_version": null,
-      "official": false,
-      "goalie_conditioned": false
-    },
-    {
-      "game_id": "2026020512",
-      "home": "CAR",
-      "away": "NYI",
-      "start_utc": "2026-12-12T00:00:00Z",
-      "game_state_at_capture": "LIVE",
-      "forecast_status": "not_pregame_at_capture",
-      "markets": null,
-      "module_effects": {},
-      "model_version": null,
-      "official": false,
-      "goalie_conditioned": false
-    },
-    {
-      "game_id": "2026020513",
-      "home": "SJS",
-      "away": "LAK",
-      "start_utc": "2026-12-12T03:00:00Z",
+      "game_id": "2026020514",
+      "home": "BOS",
+      "away": "NJD",
+      "start_utc": "2026-12-12T18:00:00Z",
       "game_state_at_capture": "FUT",
       "forecast_status": "experimental_forecast",
       "markets": {
         "ml": {
-          "home": 0.5110303441908836,
-          "away": 0.48896965580911644
+          "home": 0.52056407,
+          "away": 0.47943592999999995
         },
         "rt": {
-          "home": 0.36734239251503675,
-          "draw": 0.24909355143260245,
-          "away": 0.38356405605236077
+          "home": 0.4476267312088208,
+          "draw": 0.19953855774751297,
+          "away": 0.35283471104366626
         },
         "first3": {
-          "home": 0.19431135638334937,
-          "away": 0.24144822107947655,
-          "none": 0.5642404225371741
+          "home": 0.3025667821255102,
+          "away": 0.2038312109694329,
+          "none": 0.49360200690505684
         },
         "home3": {
-          "yes": 0.169169692694539,
-          "no": 0.8308303073054609
+          "yes": 0.31381699102993094,
+          "no": 0.686183008970069
         },
         "away3": {
-          "yes": 0.23661146807731692,
-          "no": 0.7633885319226831
+          "yes": 0.20800252794564916,
+          "no": 0.7919974720543509
+        }
+      },
+      "module_effects": {
+        "rest": {
+          "module": "schedule_rest",
+          "status": "applied",
+          "feature": "home_rest_days_minus_away_rest_days",
+          "home_rest_days": 1,
+          "away_rest_days": 2,
+          "rest_differential_days": -1,
+          "coefficient_logit_per_day": 0.06,
+          "logit_adjustment": -0.06,
+          "source_as_of_utc": "2026-12-12T16:25:57.174377+00:00",
+          "probability_before": 0.54412963,
+          "probability_after": 0.52921145,
+          "probability_delta_percentage_points": -1.4918
+        },
+        "lineup_availability": {
+          "module": "crs_lineup_availability",
+          "status": "applied_experimental",
+          "source_as_of_utc": "2026-12-12T16:26:16.811703+00:00",
+          "baseline_probability_home": 0.52921145,
+          "scenario_probability_home": 0.52056407,
+          "scenario_probability_away": 0.47943593,
+          "probability_delta_home_percentage_points": -0.8647,
+          "adjusted_goal_expectations": {
+            "home": 4.17708710086523,
+            "away": 4.027040687056923
+          },
+          "evidence_teams": {
+            "BOS": {
+              "team_code": "BOS",
+              "game_id": "2026020514",
+              "current_lineup": {
+                "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+                "sha256": "872d2150e578c1be9149c7d3eb55094894983d141069ac8db8dc3258f5dcb9e1",
+                "page_sha256": null,
+                "provider": "NHL.com",
+                "captured_at_utc": "2026-12-12T16:26:16.549184+00:00"
+              },
+              "previous_game_participation": {
+                "url": "https://api-web.nhle.com/v1/gamecenter/2026020502/boxscore",
+                "sha256": "491f47a79deccf94ac9ff1baaa5c87de1552bbb4655c7dd0bc5022cf2f0e53d6",
+                "captured_at_utc": "2026-12-12T16:25:57.980143+00:00"
+              }
+            },
+            "NJD": {
+              "team_code": "NJD",
+              "game_id": "2026020514",
+              "current_lineup": {
+                "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+                "sha256": "872d2150e578c1be9149c7d3eb55094894983d141069ac8db8dc3258f5dcb9e1",
+                "page_sha256": null,
+                "provider": "NHL.com",
+                "captured_at_utc": "2026-12-12T16:26:16.549184+00:00"
+              },
+              "previous_game_participation": {
+                "url": "https://api-web.nhle.com/v1/gamecenter/2026020496/boxscore",
+                "sha256": "1f5dca6d95cf3d38ace1fd98157b7c716226f9b8d12fef396f7c1fdadec7a712",
+                "captured_at_utc": "2026-12-12T16:25:58.016471+00:00"
+              }
+            }
+          },
+          "lineup_delta_players": {
+            "BOS": {
+              "out_of_projection": [
+                {
+                  "player_id": 8477507,
+                  "name": "N. Zadorov",
+                  "position_group": "defense"
+                }
+              ],
+              "replacements": [
+                {
+                  "player_id": 8481219,
+                  "name": "Jonathan Aspirot",
+                  "position_group": "defense"
+                }
+              ]
+            },
+            "NJD": {
+              "out_of_projection": [
+                {
+                  "player_id": 8476474,
+                  "name": "S. Noesen",
+                  "position_group": "forward"
+                },
+                {
+                  "player_id": 8479362,
+                  "name": "R. Tufte",
+                  "position_group": "forward"
+                }
+              ],
+              "replacements": [
+                {
+                  "player_id": 8477511,
+                  "name": "Anthony Mantha",
+                  "position_group": "forwards"
+                },
+                {
+                  "player_id": 8483695,
+                  "name": "Amadeus Lombardi",
+                  "position_group": "forwards"
+                }
+              ]
+            }
+          },
+          "validated": false,
+          "assumptions": [
+            "Historical goals/minute held constant under redistributed minutes.",
+            "Independent Poisson goals; home rate anchored to preceding model probability.",
+            "Out of projection is not treated as confirmed injury."
+          ]
+        }
+      },
+      "model_version": "outcome-only-206-rest-lineup-scenario-v1",
+      "official": false,
+      "goalie_conditioned": false
+    },
+    {
+      "game_id": "2026020515",
+      "home": "CBJ",
+      "away": "MTL",
+      "start_utc": "2026-12-12T18:00:00Z",
+      "game_state_at_capture": "FUT",
+      "forecast_status": "experimental_forecast",
+      "markets": {
+        "ml": {
+          "home": 0.5362951348331725,
+          "away": 0.4637048651668275
+        },
+        "rt": {
+          "home": 0.40196339729921826,
+          "draw": 0.2543045825295292,
+          "away": 0.3437320201712526
+        },
+        "first3": {
+          "home": 0.2599585776474769,
+          "away": 0.20144256396588486,
+          "none": 0.5385988583866382
+        },
+        "home3": {
+          "yes": 0.25683026721175495,
+          "no": 0.743169732788245
+        },
+        "away3": {
+          "yes": 0.20614536251756302,
+          "no": 0.7938546374824371
         }
       },
       "module_effects": {
@@ -88,15 +197,631 @@
           "rest_differential_days": 0,
           "coefficient_logit_per_day": 0.06,
           "logit_adjustment": 0.0,
-          "source_as_of_utc": "2026-12-12T00:35:43.448637+00:00",
-          "probability_before": 0.51103034,
-          "probability_after": 0.51103034,
+          "source_as_of_utc": "2026-12-12T16:25:57.174377+00:00",
+          "probability_before": 0.53629513,
+          "probability_after": 0.53629513,
           "probability_delta_percentage_points": 0.0
         },
         "lineup_availability": {
           "module": "crs_lineup_availability",
           "status": "unavailable",
-          "reason": "empty_player_delta_cannot_adjust:SJS"
+          "reason": "empty_player_delta_cannot_adjust:CBJ"
+        }
+      },
+      "model_version": "outcome-only-206-rest-context-v1",
+      "official": false,
+      "goalie_conditioned": false
+    },
+    {
+      "game_id": "2026020516",
+      "home": "TBL",
+      "away": "PIT",
+      "start_utc": "2026-12-12T20:30:00Z",
+      "game_state_at_capture": "FUT",
+      "forecast_status": "experimental_forecast",
+      "markets": {
+        "ml": {
+          "home": 0.5987951348331726,
+          "away": 0.4012048651668274
+        },
+        "rt": {
+          "home": 0.46446339729921826,
+          "draw": 0.21561410633905304,
+          "away": 0.31992249636172876
+        },
+        "first3": {
+          "home": 0.3185523276474769,
+          "away": 0.21706756396588486,
+          "none": 0.46438010838663824
+        },
+        "home3": {
+          "yes": 0.334955267211755,
+          "no": 0.665044732788245
+        },
+        "away3": {
+          "yes": 0.2180501244223249,
+          "no": 0.7819498755776751
+        }
+      },
+      "module_effects": {
+        "rest": {
+          "module": "schedule_rest",
+          "status": "applied",
+          "feature": "home_rest_days_minus_away_rest_days",
+          "home_rest_days": 1,
+          "away_rest_days": 1,
+          "rest_differential_days": 0,
+          "coefficient_logit_per_day": 0.06,
+          "logit_adjustment": 0.0,
+          "source_as_of_utc": "2026-12-12T16:25:57.174377+00:00",
+          "probability_before": 0.59879513,
+          "probability_after": 0.59879513,
+          "probability_delta_percentage_points": 0.0
+        },
+        "lineup_availability": {
+          "module": "crs_lineup_availability",
+          "status": "unavailable",
+          "reason": "lineup_scenario_not_source_attested:TBL"
+        }
+      },
+      "model_version": "outcome-only-206-rest-context-v1",
+      "official": false,
+      "goalie_conditioned": false
+    },
+    {
+      "game_id": "2026020517",
+      "home": "MIN",
+      "away": "WPG",
+      "start_utc": "2026-12-12T20:30:00Z",
+      "game_state_at_capture": "FUT",
+      "forecast_status": "experimental_forecast",
+      "markets": {
+        "ml": {
+          "home": 0.5381236195313692,
+          "away": 0.4618763804686308
+        },
+        "rt": {
+          "home": 0.40858769216978175,
+          "draw": 0.250589608798564,
+          "away": 0.34082269903165424
+        },
+        "first3": {
+          "home": 0.2472308137460636,
+          "away": 0.22754662598919576,
+          "none": 0.5252225602647407
+        },
+        "home3": {
+          "yes": 0.23974291695585687,
+          "no": 0.7602570830441431
+        },
+        "away3": {
+          "yes": 0.2260205459636672,
+          "no": 0.773979454036333
+        }
+      },
+      "module_effects": {
+        "rest": {
+          "module": "schedule_rest",
+          "status": "applied",
+          "feature": "home_rest_days_minus_away_rest_days",
+          "home_rest_days": 1,
+          "away_rest_days": 1,
+          "rest_differential_days": 0,
+          "coefficient_logit_per_day": 0.06,
+          "logit_adjustment": 0.0,
+          "source_as_of_utc": "2026-12-12T16:25:57.174377+00:00",
+          "probability_before": 0.53812362,
+          "probability_after": 0.53812362,
+          "probability_delta_percentage_points": 0.0
+        },
+        "lineup_availability": {
+          "module": "crs_lineup_availability",
+          "status": "unavailable",
+          "reason": "lineup_scenario_not_source_attested:WPG"
+        }
+      },
+      "model_version": "outcome-only-206-rest-context-v1",
+      "official": false,
+      "goalie_conditioned": false
+    },
+    {
+      "game_id": "2026020518",
+      "home": "BUF",
+      "away": "ANA",
+      "start_utc": "2026-12-13T00:00:00Z",
+      "game_state_at_capture": "FUT",
+      "forecast_status": "experimental_forecast",
+      "markets": {
+        "ml": {
+          "home": 0.5673447041660118,
+          "away": 0.4326552958339882
+        },
+        "rt": {
+          "home": 0.4512157314318615,
+          "draw": 0.23277845617187484,
+          "away": 0.3160058123962637
+        },
+        "first3": {
+          "home": 0.29785757150877074,
+          "away": 0.1773124372578464,
+          "none": 0.5248299912333828
+        },
+        "home3": {
+          "yes": 0.30731301194122773,
+          "no": 0.6926869880587723
+        },
+        "away3": {
+          "yes": 0.1877295009077186,
+          "no": 0.8122704990922813
+        }
+      },
+      "module_effects": {
+        "rest": {
+          "module": "schedule_rest",
+          "status": "applied",
+          "feature": "home_rest_days_minus_away_rest_days",
+          "home_rest_days": 1,
+          "away_rest_days": 1,
+          "rest_differential_days": 0,
+          "coefficient_logit_per_day": 0.06,
+          "logit_adjustment": 0.0,
+          "source_as_of_utc": "2026-12-12T16:25:57.174377+00:00",
+          "probability_before": 0.5673447,
+          "probability_after": 0.5673447,
+          "probability_delta_percentage_points": 0.0
+        },
+        "lineup_availability": {
+          "module": "crs_lineup_availability",
+          "status": "unavailable",
+          "reason": "lineup_scenario_not_source_attested:BUF"
+        }
+      },
+      "model_version": "outcome-only-206-rest-context-v1",
+      "official": false,
+      "goalie_conditioned": false
+    },
+    {
+      "game_id": "2026020519",
+      "home": "TOR",
+      "away": "VGK",
+      "start_utc": "2026-12-13T00:00:00Z",
+      "game_state_at_capture": "FUT",
+      "forecast_status": "experimental_forecast",
+      "markets": {
+        "ml": {
+          "home": 0.5509655740203727,
+          "away": 0.4490344259796273
+        },
+        "rt": {
+          "home": 0.4055020754217081,
+          "draw": 0.240965502159532,
+          "away": 0.35353242241876
+        },
+        "first3": {
+          "home": 0.25406742588276776,
+          "away": 0.21926083866382373,
+          "none": 0.5266717354534085
+        },
+        "home3": {
+          "yes": 0.24902789332297398,
+          "no": 0.750972106677026
+        },
+        "away3": {
+          "yes": 0.2197184668813644,
+          "no": 0.7802815331186357
+        }
+      },
+      "module_effects": {
+        "rest": {
+          "module": "schedule_rest",
+          "status": "applied",
+          "feature": "home_rest_days_minus_away_rest_days",
+          "home_rest_days": 2,
+          "away_rest_days": 1,
+          "rest_differential_days": 1,
+          "coefficient_logit_per_day": 0.06,
+          "logit_adjustment": 0.06,
+          "source_as_of_utc": "2026-12-12T16:25:57.174377+00:00",
+          "probability_before": 0.53608037,
+          "probability_after": 0.55096557,
+          "probability_delta_percentage_points": 1.4885
+        },
+        "lineup_availability": {
+          "module": "crs_lineup_availability",
+          "status": "unavailable",
+          "reason": "lineup_scenario_not_source_attested:TOR"
+        }
+      },
+      "model_version": "outcome-only-206-rest-context-v1",
+      "official": false,
+      "goalie_conditioned": false
+    },
+    {
+      "game_id": "2026020520",
+      "home": "OTT",
+      "away": "EDM",
+      "start_utc": "2026-12-13T00:00:00Z",
+      "game_state_at_capture": "FUT",
+      "forecast_status": "experimental_forecast",
+      "markets": {
+        "ml": {
+          "home": 0.5422475157855535,
+          "away": 0.4577524842144465
+        },
+        "rt": {
+          "home": 0.43172530206112303,
+          "draw": 0.21561410633905304,
+          "away": 0.352660591599824
+        },
+        "first3": {
+          "home": 0.2443335776474769,
+          "away": 0.22097381396588486,
+          "none": 0.5346926083866382
+        },
+        "home3": {
+          "yes": 0.2359969338784216,
+          "no": 0.7640030661215783
+        },
+        "away3": {
+          "yes": 0.22102631489851537,
+          "no": 0.7789736851014847
+        }
+      },
+      "module_effects": {
+        "rest": {
+          "module": "schedule_rest",
+          "status": "applied",
+          "feature": "home_rest_days_minus_away_rest_days",
+          "home_rest_days": 1,
+          "away_rest_days": 1,
+          "rest_differential_days": 0,
+          "coefficient_logit_per_day": 0.06,
+          "logit_adjustment": 0.0,
+          "source_as_of_utc": "2026-12-12T16:25:57.174377+00:00",
+          "probability_before": 0.54224752,
+          "probability_after": 0.54224752,
+          "probability_delta_percentage_points": 0.0
+        },
+        "lineup_availability": {
+          "module": "crs_lineup_availability",
+          "status": "unavailable",
+          "reason": "lineup_scenario_not_source_attested:OTT"
+        }
+      },
+      "model_version": "outcome-only-206-rest-context-v1",
+      "official": false,
+      "goalie_conditioned": false
+    },
+    {
+      "game_id": "2026020521",
+      "home": "DET",
+      "away": "FLA",
+      "start_utc": "2026-12-13T00:00:00Z",
+      "game_state_at_capture": "FUT",
+      "forecast_status": "experimental_forecast",
+      "markets": {
+        "ml": {
+          "home": 0.5238693726622937,
+          "away": 0.4761306273377063
+        },
+        "rt": {
+          "home": 0.43546971027216863,
+          "draw": 0.1954304109703583,
+          "away": 0.36909987875747313
+        },
+        "first3": {
+          "home": 0.28672844568366956,
+          "away": 0.23680498605871741,
+          "none": 0.476466568257613
+        },
+        "home3": {
+          "yes": 0.2924051597176375,
+          "no": 0.7075948402823624
+        },
+        "away3": {
+          "yes": 0.23607306413500345,
+          "no": 0.7639269358649966
+        }
+      },
+      "module_effects": {
+        "rest": {
+          "module": "schedule_rest",
+          "status": "applied",
+          "feature": "home_rest_days_minus_away_rest_days",
+          "home_rest_days": 0,
+          "away_rest_days": 1,
+          "rest_differential_days": -1,
+          "coefficient_logit_per_day": 0.06,
+          "logit_adjustment": -0.06,
+          "source_as_of_utc": "2026-12-12T16:25:57.174377+00:00",
+          "probability_before": 0.53880931,
+          "probability_after": 0.52386937,
+          "probability_delta_percentage_points": -1.494
+        },
+        "lineup_availability": {
+          "module": "crs_lineup_availability",
+          "status": "unavailable",
+          "reason": "lineup_scenario_not_source_attested:DET"
+        }
+      },
+      "model_version": "outcome-only-206-rest-context-v1",
+      "official": false,
+      "goalie_conditioned": false
+    },
+    {
+      "game_id": "2026020522",
+      "home": "CHI",
+      "away": "UTA",
+      "start_utc": "2026-12-13T00:00:00Z",
+      "game_state_at_capture": "FUT",
+      "forecast_status": "experimental_forecast",
+      "markets": {
+        "ml": {
+          "home": 0.4828259328519111,
+          "away": 0.5171740671480889
+        },
+        "rt": {
+          "home": 0.38479201625011045,
+          "draw": 0.22025544298793437,
+          "away": 0.3949525407619552
+        },
+        "first3": {
+          "home": 0.20755579797579105,
+          "away": 0.25414455959405635,
+          "none": 0.5382996424301527
+        },
+        "home3": {
+          "yes": 0.1871722232198812,
+          "no": 0.8128277767801187
+        },
+        "away3": {
+          "yes": 0.24634568581627564,
+          "no": 0.7536543141837243
+        }
+      },
+      "module_effects": {
+        "rest": {
+          "module": "schedule_rest",
+          "status": "applied",
+          "feature": "home_rest_days_minus_away_rest_days",
+          "home_rest_days": 1,
+          "away_rest_days": 1,
+          "rest_differential_days": 0,
+          "coefficient_logit_per_day": 0.06,
+          "logit_adjustment": 0.0,
+          "source_as_of_utc": "2026-12-12T16:25:57.174377+00:00",
+          "probability_before": 0.48282593,
+          "probability_after": 0.48282593,
+          "probability_delta_percentage_points": -0.0
+        },
+        "lineup_availability": {
+          "module": "crs_lineup_availability",
+          "status": "unavailable",
+          "reason": "lineup_scenario_not_source_attested:CHI"
+        }
+      },
+      "model_version": "outcome-only-206-rest-context-v1",
+      "official": false,
+      "goalie_conditioned": false
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "game_state_at_capture": "FUT",
+      "forecast_status": "experimental_forecast",
+      "markets": {
+        "ml": {
+          "home": 0.5925246297045937,
+          "away": 0.40747537029540626
+        },
+        "rt": {
+          "home": 0.44660625444207536,
+          "draw": 0.22454267776762446,
+          "away": 0.3288510677903002
+        },
+        "first3": {
+          "home": 0.2599585776474769,
+          "away": 0.18581756396588486,
+          "none": 0.5542238583866382
+        },
+        "home3": {
+          "yes": 0.25683026721175495,
+          "no": 0.743169732788245
+        },
+        "away3": {
+          "yes": 0.1942406006128011,
+          "no": 0.805759399387199
+        }
+      },
+      "module_effects": {
+        "rest": {
+          "module": "schedule_rest",
+          "status": "applied",
+          "feature": "home_rest_days_minus_away_rest_days",
+          "home_rest_days": 2,
+          "away_rest_days": 1,
+          "rest_differential_days": 1,
+          "coefficient_logit_per_day": 0.06,
+          "logit_adjustment": 0.06,
+          "source_as_of_utc": "2026-12-12T16:25:57.174377+00:00",
+          "probability_before": 0.5779618,
+          "probability_after": 0.59252463,
+          "probability_delta_percentage_points": 1.4563
+        },
+        "lineup_availability": {
+          "module": "crs_lineup_availability",
+          "status": "unavailable",
+          "reason": "lineup_scenario_not_source_attested:DAL"
+        }
+      },
+      "model_version": "outcome-only-206-rest-context-v1",
+      "official": false,
+      "goalie_conditioned": false
+    },
+    {
+      "game_id": "2026020524",
+      "home": "COL",
+      "away": "WSH",
+      "start_utc": "2026-12-13T02:00:00Z",
+      "game_state_at_capture": "FUT",
+      "forecast_status": "experimental_forecast",
+      "markets": {
+        "ml": {
+          "home": 0.5825767553537166,
+          "away": 0.41742324464628344
+        },
+        "rt": {
+          "home": 0.4506297342118238,
+          "draw": 0.20554456375351898,
+          "away": 0.3438257020346573
+        },
+        "first3": {
+          "home": 0.29861421295554974,
+          "away": 0.22754662598919576,
+          "none": 0.4738391610552545
+        },
+        "home3": {
+          "yes": 0.30852598573892565,
+          "no": 0.6914740142610744
+        },
+        "away3": {
+          "yes": 0.2260205459636672,
+          "no": 0.773979454036333
+        }
+      },
+      "module_effects": {
+        "rest": {
+          "module": "schedule_rest",
+          "status": "applied",
+          "feature": "home_rest_days_minus_away_rest_days",
+          "home_rest_days": 3,
+          "away_rest_days": 1,
+          "rest_differential_days": 2,
+          "coefficient_logit_per_day": 0.06,
+          "logit_adjustment": 0.12,
+          "source_as_of_utc": "2026-12-12T16:25:57.174377+00:00",
+          "probability_before": 0.55313863,
+          "probability_after": 0.58257676,
+          "probability_delta_percentage_points": 2.9438
+        },
+        "lineup_availability": {
+          "module": "crs_lineup_availability",
+          "status": "unavailable",
+          "reason": "lineup_scenario_not_source_attested:COL"
+        }
+      },
+      "model_version": "outcome-only-206-rest-context-v1",
+      "official": false,
+      "goalie_conditioned": false
+    },
+    {
+      "game_id": "2026020525",
+      "home": "LAK",
+      "away": "VAN",
+      "start_utc": "2026-12-13T03:00:00Z",
+      "game_state_at_capture": "FUT",
+      "forecast_status": "experimental_forecast",
+      "markets": {
+        "ml": {
+          "home": 0.5366000511218543,
+          "away": 0.46339994887814573
+        },
+        "rt": {
+          "home": 0.4373044954866387,
+          "draw": 0.25582736446084375,
+          "away": 0.30686814005251756
+        },
+        "first3": {
+          "home": 0.2816905349517877,
+          "away": 0.18334368651679733,
+          "none": 0.5349657785314149
+        },
+        "home3": {
+          "yes": 0.285849533182405,
+          "no": 0.714150466817595
+        },
+        "away3": {
+          "yes": 0.19240970600569213,
+          "no": 0.8075902939943079
+        }
+      },
+      "module_effects": {
+        "rest": {
+          "module": "schedule_rest",
+          "status": "applied",
+          "feature": "home_rest_days_minus_away_rest_days",
+          "home_rest_days": 0,
+          "away_rest_days": 1,
+          "rest_differential_days": -1,
+          "coefficient_logit_per_day": 0.06,
+          "logit_adjustment": -0.06,
+          "source_as_of_utc": "2026-12-12T16:25:57.174377+00:00",
+          "probability_before": 0.55148253,
+          "probability_after": 0.53660005,
+          "probability_delta_percentage_points": -1.4882
+        },
+        "lineup_availability": {
+          "module": "crs_lineup_availability",
+          "status": "unavailable",
+          "reason": "lineup_scenario_not_source_attested:LAK"
+        }
+      },
+      "model_version": "outcome-only-206-rest-context-v1",
+      "official": false,
+      "goalie_conditioned": false
+    },
+    {
+      "game_id": "2026020526",
+      "home": "SEA",
+      "away": "NSH",
+      "start_utc": "2026-12-13T03:00:00Z",
+      "game_state_at_capture": "FUT",
+      "forecast_status": "experimental_forecast",
+      "markets": {
+        "ml": {
+          "home": 0.5574705548022334,
+          "away": 0.4425294451977666
+        },
+        "rt": {
+          "home": 0.4313164715345429,
+          "draw": 0.22588724470036473,
+          "away": 0.3427962837650924
+        },
+        "first3": {
+          "home": 0.28956455069981923,
+          "away": 0.21877675738293909,
+          "none": 0.4916586919172417
+        },
+        "home3": {
+          "yes": 0.2963758489718787,
+          "no": 0.7036241510281213
+        },
+        "away3": {
+          "yes": 0.21935581379012326,
+          "no": 0.7806441862098769
+        }
+      },
+      "module_effects": {
+        "rest": {
+          "module": "schedule_rest",
+          "status": "applied",
+          "feature": "home_rest_days_minus_away_rest_days",
+          "home_rest_days": 1,
+          "away_rest_days": 1,
+          "rest_differential_days": 0,
+          "coefficient_logit_per_day": 0.06,
+          "logit_adjustment": 0.0,
+          "source_as_of_utc": "2026-12-12T16:25:57.174377+00:00",
+          "probability_before": 0.55747055,
+          "probability_after": 0.55747055,
+          "probability_delta_percentage_points": 0.0
+        },
+        "lineup_availability": {
+          "module": "crs_lineup_availability",
+          "status": "unavailable",
+          "reason": "lineup_scenario_not_source_attested:SEA"
         }
       },
       "model_version": "outcome-only-206-rest-context-v1",
