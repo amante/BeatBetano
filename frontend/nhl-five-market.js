@@ -104,7 +104,8 @@
    addDetailPanelContent(left,card,".nhl-goalie-comparison,.nhl-match-context,.nhl-absence-exposure,.nhl-pregame-input-inventory","No hay una captura disponible de porteros, alineaciones o bajas para este partido.");
    right.replaceChildren(make("h4","Corrida y probabilidades"));
    if(game){
-    const runLabel=["Pronóstico PULSO · experimental · no certificado","Captura "+data.date,data.run_id?"corrida #"+data.run_id:null].filter(Boolean).join(" · ");
+    const availabilityApplied=game.module_effects?.lineup_availability?.status==="applied_experimental";
+     const runLabel=[availabilityApplied?"Escenario experimental de disponibilidad · no certificado":"Base vigente · modelo NHL no certificado","Modelo "+(game.model||"versión no identificada"),"Captura "+data.date,data.run_id?"corrida #"+data.run_id:null].filter(Boolean).join(" · ");
     right.append(make("p",runLabel,"nba-game-disclosure__run-meta"));
    }else{
     right.append(make("p","No hay pronóstico publicado para la fecha seleccionada. No se muestra una captura de otra fecha.","nba-game-disclosure__run-meta"));
@@ -143,8 +144,8 @@
  root.replaceChildren(make("h3","Pronósticos de la jornada"));
  const source=make("p","Cargando captura…","daily-source");
  const meta=make("div",undefined,"nhl-market-meta");
- meta.append(make("span","Experimental · sin certificar","nhl-experimental-badge"),source);root.append(meta);
- const note=make("p","Pronóstico PULSO experimental; todavía no hay un modelo NHL certificado. El escenario de disponibilidad y minutos se muestra aparte y no reemplaza este porcentaje.","nhl-probability-note");
+ meta.append(make("span","Base vigente · sin certificar","nhl-experimental-badge"),source);root.append(meta);
+ const note=make("p","Este es el modelo base vigente de NHL y todavía no cuenta con certificación predictiva. El challenger experimental se identifica por separado junto a cada partido; los escenarios de disponibilidad también se muestran aparte.","nhl-probability-note");
  root.append(note);
  const date=document.getElementById("daily-date").value;
  if(!published){source.textContent=loadError?"No se pudo cargar la publicación: "+loadError:"Cargando captura…";return;}
@@ -174,7 +175,7 @@
    heading.append(identity,make("span",pending?"Por comenzar":"Captura pregame","nhl-upcoming"));card.append(heading);
    const valid=g.ml&&g.rt&&g.first_to_plus3&&typeof g.home_plus3==="number"&&typeof g.away_plus3==="number";
    if(!valid){card.append(make("p","Mercados incompletos: no se muestran probabilidades parciales."));root.append(card);continue;}
-   card.append(make("div",g.module_effects?.lineup_availability?.status==="applied_experimental"?"Pronóstico PULSO · experimental y sin certificar · ajuste experimental de disponibilidad":"Pronóstico PULSO · experimental y sin certificar","nhl-market-label"));
+   card.append(make("div",g.module_effects?.lineup_availability?.status==="applied_experimental"?"Escenario experimental de disponibilidad aplicado · sin certificar":"Base vigente · modelo de investigación sin certificar","nhl-market-label"));
    const probabilities=make("div",undefined,"nhl-ml-grid");
    for(const [team,value] of [[g.away,g.ml.away],[g.home,g.ml.home]]){
     const side=make("div",undefined,"nhl-probability");side.append(make("span",team),make("strong",pct(value)));probabilities.append(side);
@@ -198,7 +199,7 @@
    }
    const lineup=g.module_effects?.lineup_availability;
    if(lineup){
-    let message="Disponibilidad no aplicada: "+(lineup.reason||"faltan escenarios completos y previos al partido para ambos equipos")+"; se conserva el porcentaje base.";
+    let message="Disponibilidad no aplicada: "+(lineup.reason||"faltan escenarios completos y previos al partido para ambos equipos")+"; el modelo conserva la probabilidad Base mostrada arriba."
     if(lineup.status==="applied_experimental"){
      const delta=Number(lineup.probability_delta_home_percentage_points);
      const signed=(delta>0?"+":"")+delta.toFixed(2).replace(".",",")+" pp";

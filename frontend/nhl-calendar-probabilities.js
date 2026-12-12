@@ -203,7 +203,10 @@
    panel.querySelectorAll(".nba-game-disclosure__empty").forEach(node=>node.remove());
    const eventParticipants=record.participants;
    const section=make("div",undefined,"nhl-calendar-probability-panel");
-   section.append(make("p","Probabilidad de ganador · "+dateLabel(record.latest.emitted_at_utc),"nhl-calendar-probability__meta"));
+   const model=record.latest.model_version||"versión no identificada";
+   const currentBase=gameFor(basePredictions,id,date),currentExperimental=gameFor(experimentalPredictions,id,date);
+   const archiveRole=currentBase?.model_version===model?"Base vigente":currentExperimental?.model_version===model?"Experimental · challenger":"Historial archivado · versión anterior";
+   section.append(make("p",archiveRole+" · "+model+" · emisión "+dateLabel(record.latest.emitted_at_utc),"nhl-calendar-probability__meta"));
    const rows=make("div",undefined,"nhl-calendar-probability__rows");
    for(const team of pair){
     const participantIndex=eventParticipants.findIndex(value=>key(value)===key(team.label)||Boolean(team.code&&String(value).toUpperCase()===team.code));
@@ -222,9 +225,12 @@
    if(!rows.children.length)continue;
    section.append(rows);
    addRunHistory(card.querySelector(":scope > summary"),record,pair,eventParticipants);
-   const model=record.latest.model_version||"Modelo experimental";
    const isExperimentalLinePair=model.includes("line-pair-experimental");
-   section.append(make("p",(isExperimentalLinePair?"🧪 Experimental · líneas/parejas 5v5 influyen · ":"")+model+" · "+(Array.isArray(record.history)?record.history.length:1)+" corrida"+((Array.isArray(record.history)?record.history.length:1)===1?"":"s")+" · Sin calibración certificada.","nhl-calendar-probability__note"));
+   const archiveNote=archiveRole==="Historial archivado · versión anterior"
+    ?"Esta emisión pertenece a otra versión; no es la Base vigente ni el challenger Experimental indicados junto a los equipos."
+    :archiveRole==="Base vigente"?"Esta emisión corresponde al modelo Base vigente."
+    :"Esta emisión corresponde al challenger Experimental vigente.";
+   section.append(make("p",(isExperimentalLinePair?"🧪 Challenger de líneas/parejas 5v5 · ":"")+model+" · "+(Array.isArray(record.history)?record.history.length:1)+" corrida"+((Array.isArray(record.history)?record.history.length:1)===1?"":"s")+" · Sin calibración certificada. "+archiveNote,"nhl-calendar-probability__note"));
    const assumptions=Array.isArray(record.latest.assumptions)?record.latest.assumptions:[];
    assumptions.filter(text=>text.startsWith("Experimental only:")).forEach(text=>{
     section.append(make("p",text.replace("Experimental only: ","Ajuste experimental: "),"nhl-calendar-probability__note"));
