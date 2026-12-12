@@ -20,7 +20,7 @@
    p(row,"Congelado: "+new Date(g.prediction_as_of_utc).toLocaleString("es-CL",{dateStyle:"medium",timeStyle:"short"}));
    block.append(row);
   });
- }catch(_){p(section("Baseline ML"),"Aún no se ha publicado una captura verificable de la predicción Base.");}
+ }catch(_){p(section("Predicción Base · ML"),"Aún no se ha publicado una captura verificable de la predicción Base.");}
  try{
   const latest=await get("./data/nhl-shadow/latest.json");
   if(latest.kind!=="prospective_challenger_shadow" || !Array.isArray(latest.games))throw new Error("Formato shadow inválido");
