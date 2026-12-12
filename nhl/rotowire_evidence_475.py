@@ -119,18 +119,41 @@ def _side(raw_side, roster):
                 "officially_confirmed": False,
             }
     players = _ordered_lineup_players(raw_side.get("players", []), roster)
+    power_play_1 = _players(raw_side.get("power_play_1"), roster)
+    power_play_2 = _players(raw_side.get("power_play_2"), roster)
+    injuries = _players(raw_side.get("injuries"), roster)
+
+    def coverage(items):
+        rows = items if isinstance(items, list) else []
+        statuses = [row.get("identity_status", "missing_name") for row in rows]
+        return {
+            "observations": len(rows),
+            "resolved": sum(status in ("exact", "unique_initial_and_surname") for status in statuses),
+            "ambiguous": statuses.count("ambiguous"),
+            "unresolved": sum(status not in ("exact", "unique_initial_and_surname", "ambiguous") for status in statuses),
+            "unresolved_names": [row.get("name") for row in rows if row.get("identity_status") not in ("exact", "unique_initial_and_surname")],
+        }
+
+    goalie_coverage = coverage([goalie] if goalie else [])
     return {
         "capture_status": raw_side.get("status", "not_identified"),
         "players": players,
+        "identity_coverage_by_section": {
+            "projected_players": coverage(players),
+            "power_play_1": coverage(power_play_1.get("players", [])),
+            "power_play_2": coverage(power_play_2.get("players", [])),
+            "injuries": coverage(injuries.get("players", [])),
+            "goalie": goalie_coverage,
+        },
         "line_order": {
             "forward_players_observed": sum(p.get("position_group") == "forward" for p in players),
             "defense_players_observed": sum(p.get("position_group") == "defense" for p in players),
             "interpretation": "Forward listing grouped in threes and defense listing in pairs; inferred from order, not a numbered label printed by RotoWire.",
         },
         "goalie": goalie,
-        "power_play_1": _players(raw_side.get("power_play_1"), roster),
-        "power_play_2": _players(raw_side.get("power_play_2"), roster),
-        "injuries": _players(raw_side.get("injuries"), roster),
+        "power_play_1": power_play_1,
+        "power_play_2": power_play_2,
+        "injuries": injuries,
     }
 
 
