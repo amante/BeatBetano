@@ -62,19 +62,62 @@ def _source(url=None, captured=None):
     return {"url": url, "captured_at_utc": captured}
 
 
+def _evidence_certainty(value, status):
+    """Expose provider certainty without promoting it to independent confirmation."""
+    reported=set()
+    independent=False
+    stack=[value]
+    while stack:
+        node=stack.pop()
+        if isinstance(node, dict):
+            for key in ("reported_status", "provider_status", "status_observation", "level"):
+                item=node.get(key)
+                if isinstance(item, str) and item.strip():
+                    reported.add(item.strip().upper())
+            independent |= any(node.get(key) is True for key in
+                               ("independent_confirmation", "independently_confirmed",
+                                "confirmacion_independiente", "officially_confirmed"))
+            stack.extend(node.values())
+        elif isinstance(node, list):
+            stack.extend(node)
+    if independent:
+        level="independently_confirmed"
+    elif "CONFIRMED" in reported:
+        level="provider_reported_confirmed"
+    elif reported.intersection({"LIKELY", "EXPECTED", "PROBABLE"}):
+        level="provider_reported_probable"
+    elif reported.intersection({"OUT", "IR", "IR-LT", "IR-NR", "DOUBTFUL"}):
+        level="provider_reported_unavailable"
+    elif status in ("captured", "partial"):
+        level="observed_not_independently_confirmed"
+    else:
+        level=status
+    return {"level":level,"reported_statuses":sorted(reported),
+            "independent_confirmation":independent}
+
+
 def _row(label, category, status, value, source=None, used=False,
-         use_note="No integrado al porcentaje base publicado.", gap=None,
-         suggested_source_url=None):
+         use_note="Evidencia capturada; no se integró a una probabilidad.",
+         gap=None, suggested_source_url=None, probability_scope=None):
     source_row=source or _source()
     entered=bool(used)
+    if probability_scope is None and entered:
+        probability_scope=("base" if label=="Historial previo usado por el baseline"
+                           else "experimental")
+    if probability_scope not in (None, "base", "experimental"):
+        raise ValueError("Unknown probability scope")
+    if not entered and probability_scope is not None:
+        raise ValueError("An unapplied input cannot claim a probability scope")
     status_map={"missing":"missing","blocked":"blocked","partial":"captured_not_used",
                  "not_applicable":"not_applicable"}
-    effect_status=("applied_baseline" if entered and label=="Historial previo usado por el baseline" else
-                   "applied_experimental" if entered else
+    effect_status=("applied_baseline" if entered and probability_scope=="base" else
+                   "applied_experimental" if entered and probability_scope=="experimental" else
                    status_map.get(status,"captured_not_used"))
     effect_data=value.get("model_effect",{}) if isinstance(value,dict) else {}
-    before=effect_data.get("probability_before")
-    after=effect_data.get("probability_after")
+    before=effect_data.get("probability_before",effect_data.get(
+        "baseline_probability_home",effect_data.get("baseline_ml_home")))
+    after=effect_data.get("probability_after",effect_data.get(
+        "scenario_probability_home",effect_data.get("scenario_ml_home")))
     if before is None or after is None:
         before=after=None
     market_map={
@@ -100,7 +143,10 @@ def _row(label, category, status, value, source=None, used=False,
         "status": status,
         "value": value,
         "source": source_row,
-        "used_in_base_probability": entered,
+        "used_in_base_probability": entered and probability_scope=="base",
+        "used_in_experimental_probability": entered and probability_scope=="experimental",
+        "probability_scope": probability_scope,
+        "evidence_certainty": _evidence_certainty(value,status),
         "module_effect": module_effect,
         "use_note": use_note,
         "gap": gap,
@@ -408,6 +454,20 @@ def build(report, schedule, pregame, lineups, schedule_context, team_form,
                 coverage_status=coverage, observed_count=observed_count,
                 identity_status=identity, conflict_status=conflict_status)
         game["module_effects"] = [r["module_effect"] for r in rows]
+        experimental_effects=[effect for effect in game["module_effects"]
+                              if effect["status"]=="applied_experimental"]
+        game["probability_effect_summary"] = {
+            "base_modules_applied":[effect["module_id"] for effect in game["module_effects"]
+                                    if effect["status"]=="applied_baseline"],
+            "experimental_modules_applied":[effect["module_id"] for effect in experimental_effects],
+            "experimental_modules_with_delta":[effect["module_id"] for effect in experimental_effects
+                                               if effect["delta_percentage_points"] is not None],
+            "experimental_modules_without_delta":[effect["module_id"] for effect in experimental_effects
+                                                  if effect["delta_percentage_points"] is None],
+            "experimental_probability_changed":any(
+                effect["delta_percentage_points"] not in (None,0)
+                for effect in experimental_effects),
+        }
         game["groups"] = [
             {"title": "Partido", "rows": [r for r in rows if r["category"] == "venue"]},
             {"title": "Alineaciones y portería", "rows": [r for r in rows if r["label"] in ("Delanteros / líneas de ataque", "Líneas de ataque", "Pares defensivos", "Power play 1", "Power play 2", "Arquero y confirmación")]},
