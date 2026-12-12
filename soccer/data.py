@@ -34,5 +34,5 @@ def load_history(directory, source_file='en.1.json'):
         if len(teams) != 20 or {(r['home'], r['away']) for r in games} != expected:
             raise ValueError('Incomplete double round-robin: ' + path.stem)
         rows.extend(games)
-        manifest.append(dict(season=path.stem, games=len(games), teams=len(teams), sha256=hashlib.sha256(raw).hexdigest(), source='https://github.com/openfootball/football.json/blob/master/' + path.stem + '/en.1.json'))
+        manifest.append(dict(season=path.stem, games=len(games), teams=len(teams), sha256=hashlib.sha256(raw).hexdigest(), source='https://github.com/openfootball/football.json/blob/master/' + path.stem + '/' + source_file))
     return rows, manifest
