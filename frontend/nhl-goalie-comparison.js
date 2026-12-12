@@ -132,7 +132,8 @@
     group.append(row);
    };
    addRow('BASE','baseProbability','base');
-   addRow('EXPERIMENTAL','probability','experimental');
+   addRow('EXP. ARQUEROS','probability','experimental');
+   group.append(make('p','Exp. equipos y Exp. arqueros son modelos independientes; no se promedian y pueden diferir.','nhl-goalie-probability-note'));
    rowElement.append(group);
   }
  }

@@ -91,7 +91,7 @@
   const base=gameFor(basePredictions,id,date),experimental=gameFor(experimentalPredictions,id,date);
   for(const team of pair){
    const target=summary.querySelector(".daily-team-"+team.side);if(!target)continue;
-   const models=[[base,"Base","base"],[experimental,"Experimental","experimental"]];
+   const models=[[base,"Base","base"],[experimental,"Exp. equipos","experimental"]];
    const signature=models.map(([data,label,kind])=>{
     const value=data?modelValue(team,data):null;
     return [kind,Number.isFinite(value)?value:"—",data?.model_version||"",data?.prediction_as_of_utc||""].join(":");
@@ -103,10 +103,15 @@
     if(!data)continue;
     const value=modelValue(team,data);if(!Number.isFinite(value))continue;
     const badge=make("span",undefined,"nhl-inline-model-probability is-"+kind);
-    badge.append(make("span",label,"nhl-inline-model-probability__label"),make("strong",Math.round(value*1000)/10+"%"));
+    const evidence=kind==="experimental"?(experimental?.evidence||[]).find(item=>item.team===team.code):null;
+    const age=Number.isFinite(evidence?.age_days)?evidence.age_days:null;
+    const shownLabel=kind==="experimental"&&age!==null&&age>14?"Exp. equipo · "+age+" d":label;
+    badge.append(make("span",shownLabel,"nhl-inline-model-probability__label"),make("strong",Math.round(value*1000)/10+"%"));
     const version=data.model_version||"";
-    badge.setAttribute("aria-label",team.label+": predicción "+label+" "+pct(value)+(version?" · "+version:""));
-    badge.title=(label==="Base"?"Baseline comparativo NHL":"Challenger experimental en modo sombra")+(version?" · "+version:"")+(data.prediction_as_of_utc?" · captura "+dateLabel(data.prediction_as_of_utc):"");
+    const staleDetail=evidence?.history_last_date?" · historial hasta "+evidence.history_last_date+(age!==null?" · "+age+" días de antigüedad":""):"";
+    if(kind==="experimental"&&age!==null&&age>14)badge.classList.add("is-stale-data");
+    badge.setAttribute("aria-label",team.label+": "+(kind==="experimental"?"challenger de equipos":"predicción "+label)+" "+pct(value)+(version?" · "+version:"")+staleDetail);
+    badge.title=(label==="Base"?"Baseline comparativo NHL":"Challenger de equipos; no condicionado por arquero")+(version?" · "+version:"")+(data.prediction_as_of_utc?" · captura "+dateLabel(data.prediction_as_of_utc):"")+staleDetail;
     badges.push(badge);
    }
    group.replaceChildren(...badges);
