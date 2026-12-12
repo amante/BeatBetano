@@ -1,0 +1,4543 @@
+{
+  "kind": "nhl_daily_postmortem",
+  "date": "2026-12-10",
+  "timezone": "America/Santiago",
+  "pipeline_code_sha256": "88cd5ba4f9edcc50bc6c72ccdfa04a60d53d7314c451adeed3e3ebad57256b16",
+  "status": "complete",
+  "complete": true,
+  "official_games": 11,
+  "forecast_games": 11,
+  "graded_games": 11,
+  "market_forecasts_scored": 66,
+  "player_props": {
+    "kind": "nhl_player_props_postmortem_v1",
+    "status": "partial",
+    "forecast_games": 11,
+    "graded_games": 0,
+    "forecast_players": 0,
+    "graded_players": 0,
+    "selection_policy": "latest valid pregame player forecast captured before puck drop; postgame revisions are rejected",
+    "scenario_policy": "grade scenario probabilities only when both official starters match a recorded goalie scenario; otherwise retain alternatives without blending them",
+    "metrics": [],
+    "players": [],
+    "source_errors": {},
+    "automatic_parameter_updates": false,
+    "calibration_status": "observations_only_pending_independent_validation",
+    "limitations": [
+      "Players absent from the official boxscore are not assigned zero statistics.",
+      "DNP rows are excluded from accuracy metrics.",
+      "Unmatched goalie scenarios are retained but not averaged."
+    ]
+  },
+  "unpredicted_games": [],
+  "source_forecast_files": 88,
+  "unique_forecast_issuances": 66,
+  "unverified_forecast_count": 0,
+  "source_warnings": [],
+  "selection_policy": "earliest valid pregame issuance per game/model/market",
+  "pending_game_ids": [],
+  "source_errors": {},
+  "gamecenter_report_errors": {},
+  "games": [
+    {
+      "game_id": "2026020499",
+      "home": "BUF",
+      "away": "EDM",
+      "start_utc": "2026-12-11T00:00:00Z",
+      "state": "OFF",
+      "home_score": 1,
+      "away_score": 3,
+      "prediction_available": true,
+      "outcomes": {
+        "game_id": "2026020499",
+        "date": "2026-12-10",
+        "home": "BUF",
+        "away": "EDM",
+        "ml_winner": "away",
+        "rt_home_goals": 1,
+        "rt_away_goals": 3,
+        "rt_result": "away",
+        "overtime_or_shootout": false,
+        "shootout": false,
+        "home_reached_plus3": false,
+        "away_reached_plus3": true,
+        "first_to_plus3": "away",
+        "first_plus3_event_id": "897",
+        "home_final_goals": 1,
+        "away_final_goals": 3,
+        "goal_events_played": 4,
+        "data_class": "POSTGAME_LABELS_NOT_PREGAME_FEATURES",
+        "outcome_scope": "full_pbp"
+      },
+      "official_reports": {
+        "game_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020499.HTM",
+          "sha256": "dd6669d47d82ef6ce2d59a19bb0da1589601894ad4fdc23b77f597031ea28f9f",
+          "bytes": 33614
+        },
+        "event_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020499.HTM",
+          "sha256": "65e15a1a9ddb5d86a2ee0a02e2a680bcf7c4a1924db9603b030a2f9487e5d1de",
+          "bytes": 77981
+        },
+        "full_play_by_play": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/PL020499.HTM",
+          "sha256": "0d3808dfef87411f7a8b62ce9a0fa41cda9e4f7a4a94e2028b9b92f28af5969f",
+          "bytes": 1245206
+        },
+        "faceoff_comparison": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FC020499.HTM",
+          "sha256": "ccb523bcb0087385450517486b5bb3e4b5a229cf19faa8327011161a2472941b",
+          "bytes": 41502
+        },
+        "faceoff_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FS020499.HTM",
+          "sha256": "1befc98d0f6e58e380f647b68b7b59ae4c2a1f588efbbdcea1eec2595138544f",
+          "bytes": 45386
+        },
+        "time_on_ice_away": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TV020499.HTM",
+          "sha256": "2892f0f7e7732ad5a82c96e37da3d73e335a736ba8dd84eeb7d2e5e86e76e375",
+          "bytes": 232993
+        },
+        "time_on_ice_home": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TH020499.HTM",
+          "sha256": "7aa18f8f1e44543c5ca30c070b0efb043a69a7a50b0c0fba501e1e858607eef5",
+          "bytes": 214558
+        },
+        "shot_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/SS020499.HTM",
+          "sha256": "5883752280c8c89490f998ca94ad77651c55229c0bd703c61898f318872f5916",
+          "bytes": 67608
+        },
+        "roster_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/RO020499.HTM",
+          "sha256": "ae5cdc8719e968b0d2baebb3fba6d04fead716b6fc924d68fecb63bce4fa0dee",
+          "bytes": 16958
+        },
+        "shift_chart": {
+          "status": "covered_by_time_on_ice_reports"
+        }
+      },
+      "official_stats": {
+        "shots_on_goal": {
+          "away": 29,
+          "home": 26
+        },
+        "hits": {
+          "away": 29,
+          "home": 24
+        },
+        "blocked_shots": {
+          "away": 18,
+          "home": 11
+        },
+        "giveaways": {
+          "away": 10,
+          "home": 13
+        },
+        "takeaways": {
+          "away": 1,
+          "home": 4
+        },
+        "penalty_minutes": {
+          "away": 8,
+          "home": 8
+        },
+        "power_play": {
+          "away": "67% (2/3)",
+          "home": "0% (0/4)"
+        },
+        "faceoff_pct": {
+          "away": 50.9,
+          "home": 49.1
+        }
+      }
+    },
+    {
+      "game_id": "2026020500",
+      "home": "MTL",
+      "away": "ANA",
+      "start_utc": "2026-12-11T00:00:00Z",
+      "state": "OFF",
+      "home_score": 3,
+      "away_score": 4,
+      "prediction_available": true,
+      "outcomes": {
+        "game_id": "2026020500",
+        "date": "2026-12-10",
+        "home": "MTL",
+        "away": "ANA",
+        "ml_winner": "away",
+        "rt_home_goals": 3,
+        "rt_away_goals": 3,
+        "rt_result": "draw",
+        "overtime_or_shootout": true,
+        "shootout": false,
+        "home_reached_plus3": false,
+        "away_reached_plus3": false,
+        "first_to_plus3": null,
+        "first_plus3_event_id": null,
+        "home_final_goals": 3,
+        "away_final_goals": 4,
+        "goal_events_played": 7,
+        "data_class": "POSTGAME_LABELS_NOT_PREGAME_FEATURES",
+        "outcome_scope": "full_pbp"
+      },
+      "official_reports": {
+        "game_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020500.HTM",
+          "sha256": "46d15105621d5887b357b1137173ac491e2863fb4eb32c33e1b3ef5ec2b1e219",
+          "bytes": 36632
+        },
+        "event_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020500.HTM",
+          "sha256": "6c753e9ea665a23be2f5b43c6d7a46e6850daf496fd51127905b800f0d3c4f6f",
+          "bytes": 76794
+        },
+        "full_play_by_play": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/PL020500.HTM",
+          "sha256": "e44e72b21d1b03418f7dc1d06fe8938b048c02f57296bcdf6bccef8a68144fa7",
+          "bytes": 1245843
+        },
+        "faceoff_comparison": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FC020500.HTM",
+          "sha256": "724642e7b5c0dd5a8168e37d9529afeb830827bebfc39ab0048f7fd8e4b23c92",
+          "bytes": 31804
+        },
+        "faceoff_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FS020500.HTM",
+          "sha256": "a05f18274e294e3eff9df600ba6403e394157d8c9f108b8d7a47a91ba56fc39a",
+          "bytes": 35526
+        },
+        "time_on_ice_away": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TV020500.HTM",
+          "sha256": "bc8016133718f6a10e61c95b8546fdd777ff19a1486bb7e57144cc2ccdf7dc2d",
+          "bytes": 240012
+        },
+        "time_on_ice_home": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TH020500.HTM",
+          "sha256": "7c46928954f9041fa68b4dc57d1c9d04182fb6c031cdc0cc1eec1b81d4613319",
+          "bytes": 223153
+        },
+        "shot_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/SS020500.HTM",
+          "sha256": "d1f3c21a1d1e95a8ffe6811b9888adb53f64185abff81b66daa2376b77fd79f1",
+          "bytes": 89324
+        },
+        "roster_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/RO020500.HTM",
+          "sha256": "e14e97cabff7a0ce50e4bafc31b72f7331a0083c828b36ddbfca724621c17948",
+          "bytes": 17202
+        },
+        "shift_chart": {
+          "status": "covered_by_time_on_ice_reports"
+        }
+      },
+      "official_stats": {
+        "shots_on_goal": {
+          "away": 24,
+          "home": 23
+        },
+        "hits": {
+          "away": 28,
+          "home": 32
+        },
+        "blocked_shots": {
+          "away": 15,
+          "home": 17
+        },
+        "giveaways": {
+          "away": 10,
+          "home": 23
+        },
+        "takeaways": {
+          "away": 0,
+          "home": 7
+        },
+        "penalty_minutes": {
+          "away": 11,
+          "home": 9
+        },
+        "power_play": {
+          "away": "0% (0/2)",
+          "home": "67% (2/3)"
+        },
+        "faceoff_pct": {
+          "away": 30.4,
+          "home": 69.6
+        }
+      }
+    },
+    {
+      "game_id": "2026020501",
+      "home": "OTT",
+      "away": "VGK",
+      "start_utc": "2026-12-11T00:00:00Z",
+      "state": "OFF",
+      "home_score": 5,
+      "away_score": 2,
+      "prediction_available": true,
+      "outcomes": {
+        "game_id": "2026020501",
+        "date": "2026-12-10",
+        "home": "OTT",
+        "away": "VGK",
+        "ml_winner": "home",
+        "rt_home_goals": 5,
+        "rt_away_goals": 2,
+        "rt_result": "home",
+        "overtime_or_shootout": false,
+        "shootout": false,
+        "home_reached_plus3": true,
+        "away_reached_plus3": false,
+        "first_to_plus3": "home",
+        "first_plus3_event_id": "1031",
+        "home_final_goals": 5,
+        "away_final_goals": 2,
+        "goal_events_played": 7,
+        "data_class": "POSTGAME_LABELS_NOT_PREGAME_FEATURES",
+        "outcome_scope": "full_pbp"
+      },
+      "official_reports": {
+        "game_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020501.HTM",
+          "sha256": "8dac2afb23ff2b9accde777b109dad69097a36e477218d2288e9afc1a8ed7c6e",
+          "bytes": 36201
+        },
+        "event_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020501.HTM",
+          "sha256": "fa0f2c1e5352496bbcce0b54f143de982a8c4741373625f678e57976701d97d6",
+          "bytes": 76842
+        },
+        "full_play_by_play": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/PL020501.HTM",
+          "sha256": "d2d93ce28d64470afead1c8ed956b5ec35c65b949296ee71e0d4b83dbc33e8aa",
+          "bytes": 1124103
+        },
+        "faceoff_comparison": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FC020501.HTM",
+          "sha256": "d14d00acd369a1465b2eb7a57123cb1d04af0fce59f5dcdfc16043b6aee2ae52",
+          "bytes": 36899
+        },
+        "faceoff_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FS020501.HTM",
+          "sha256": "4d76d4bb50404d6bd7c55bfcad0301c60058152a9fd015becc88ec969167cb87",
+          "bytes": 41571
+        },
+        "time_on_ice_away": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TV020501.HTM",
+          "sha256": "e46c1c3f8a8c2f471d816ef620249da75ba3cf629e556d8b3506488bdd0f8655",
+          "bytes": 215659
+        },
+        "time_on_ice_home": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TH020501.HTM",
+          "sha256": "4ec9fe108530251349eb21c81ae7ca98939b61a309b13992683b7bc10c06d60e",
+          "bytes": 214907
+        },
+        "shot_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/SS020501.HTM",
+          "sha256": "2eab19f129f5a4e0a0b568aa78b0d6d525d9789db00d5626be8b63361ca10434",
+          "bytes": 63632
+        },
+        "roster_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/RO020501.HTM",
+          "sha256": "c83a1084b9f9bb136bc8661a0ff469afdf8e24c2e1b8c970af34248dc81c947e",
+          "bytes": 16684
+        },
+        "shift_chart": {
+          "status": "covered_by_time_on_ice_reports"
+        }
+      },
+      "official_stats": {
+        "shots_on_goal": {
+          "away": 17,
+          "home": 17
+        },
+        "hits": {
+          "away": 34,
+          "home": 17
+        },
+        "blocked_shots": {
+          "away": 14,
+          "home": 14
+        },
+        "giveaways": {
+          "away": 14,
+          "home": 15
+        },
+        "takeaways": {
+          "away": 1,
+          "home": 6
+        },
+        "penalty_minutes": {
+          "away": 4,
+          "home": 8
+        },
+        "power_play": {
+          "away": "0% (0/4)",
+          "home": "0% (0/2)"
+        },
+        "faceoff_pct": {
+          "away": 52.0,
+          "home": 48.0
+        }
+      }
+    },
+    {
+      "game_id": "2026020502",
+      "home": "TBL",
+      "away": "BOS",
+      "start_utc": "2026-12-11T00:00:00Z",
+      "state": "OFF",
+      "home_score": 1,
+      "away_score": 5,
+      "prediction_available": true,
+      "outcomes": {
+        "game_id": "2026020502",
+        "date": "2026-12-10",
+        "home": "TBL",
+        "away": "BOS",
+        "ml_winner": "away",
+        "rt_home_goals": 1,
+        "rt_away_goals": 5,
+        "rt_result": "away",
+        "overtime_or_shootout": false,
+        "shootout": false,
+        "home_reached_plus3": false,
+        "away_reached_plus3": true,
+        "first_to_plus3": "away",
+        "first_plus3_event_id": "753",
+        "home_final_goals": 1,
+        "away_final_goals": 5,
+        "goal_events_played": 6,
+        "data_class": "POSTGAME_LABELS_NOT_PREGAME_FEATURES",
+        "outcome_scope": "full_pbp"
+      },
+      "official_reports": {
+        "game_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020502.HTM",
+          "sha256": "c8c86e5ca85e33b3da2856d6a3f5c0ed6f19890301471e54ee5c50e2422f4561",
+          "bytes": 39358
+        },
+        "event_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020502.HTM",
+          "sha256": "a60b09370cb9484a70729a05ddcacaf9e08a44598685c877ca041c5d003dfcf0",
+          "bytes": 76878
+        },
+        "full_play_by_play": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/PL020502.HTM",
+          "sha256": "a89bd7a3161356a78d79341c674727927c10a233aef198747931746173f95c52",
+          "bytes": 1263515
+        },
+        "faceoff_comparison": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FC020502.HTM",
+          "sha256": "76dd04b0fa7a124584617633cc006e2bbb0953b8ef3c1ac532d7a6f3fdee09ba",
+          "bytes": 48628
+        },
+        "faceoff_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FS020502.HTM",
+          "sha256": "008b81ca5072ae7e83065e7182ba4c9f60c27780ee7a4cf2a4975e38de9c2343",
+          "bytes": 43169
+        },
+        "time_on_ice_away": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TV020502.HTM",
+          "sha256": "97ee5c0cd3097c4ee4de09d51dbe1cf076444a1cee8561c27908a3ba79f21c21",
+          "bytes": 206672
+        },
+        "time_on_ice_home": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TH020502.HTM",
+          "sha256": "e8e4daf95d27c9e8b6366b2f1ed841584073bb7b54d6a64fd730faf2e189df41",
+          "bytes": 204766
+        },
+        "shot_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/SS020502.HTM",
+          "sha256": "68408fed2a643b9f2787355e79d899f662e837162533356492af9a65b4b74736",
+          "bytes": 78003
+        },
+        "roster_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/RO020502.HTM",
+          "sha256": "0171b2964992e2a80f4577bb71c3c90f8f8bb3c9cde599ec71f82bff6d2393e4",
+          "bytes": 17076
+        },
+        "shift_chart": {
+          "status": "covered_by_time_on_ice_reports"
+        }
+      },
+      "official_stats": {
+        "shots_on_goal": {
+          "away": 30,
+          "home": 35
+        },
+        "hits": {
+          "away": 23,
+          "home": 23
+        },
+        "blocked_shots": {
+          "away": 20,
+          "home": 9
+        },
+        "giveaways": {
+          "away": 16,
+          "home": 12
+        },
+        "takeaways": {
+          "away": 4,
+          "home": 3
+        },
+        "penalty_minutes": {
+          "away": 34,
+          "home": 22
+        },
+        "power_play": {
+          "away": "50% (1/2)",
+          "home": "0% (0/3)"
+        },
+        "faceoff_pct": {
+          "away": 54.1,
+          "home": 45.9
+        }
+      }
+    },
+    {
+      "game_id": "2026020503",
+      "home": "FLA",
+      "away": "PIT",
+      "start_utc": "2026-12-11T00:00:00Z",
+      "state": "OFF",
+      "home_score": 2,
+      "away_score": 0,
+      "prediction_available": true,
+      "outcomes": {
+        "game_id": "2026020503",
+        "date": "2026-12-10",
+        "home": "FLA",
+        "away": "PIT",
+        "ml_winner": "home",
+        "rt_home_goals": 2,
+        "rt_away_goals": 0,
+        "rt_result": "home",
+        "overtime_or_shootout": false,
+        "shootout": false,
+        "home_reached_plus3": false,
+        "away_reached_plus3": false,
+        "first_to_plus3": null,
+        "first_plus3_event_id": null,
+        "home_final_goals": 2,
+        "away_final_goals": 0,
+        "goal_events_played": 2,
+        "data_class": "POSTGAME_LABELS_NOT_PREGAME_FEATURES",
+        "outcome_scope": "full_pbp"
+      },
+      "official_reports": {
+        "game_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020503.HTM",
+          "sha256": "9ba413d0dba74f7ab9d751673a32c062cc69edcc5ca4edd48551087655334787",
+          "bytes": 31237
+        },
+        "event_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020503.HTM",
+          "sha256": "5c14091b2db7496267d2644b24df98684b5acfecaf9218b6f40703eade3c285e",
+          "bytes": 76894
+        },
+        "full_play_by_play": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/PL020503.HTM",
+          "sha256": "316ff75531fdfd327786705be60fd69c5a97c3cad1362600865d5a9d193f8029",
+          "bytes": 1248377
+        },
+        "faceoff_comparison": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FC020503.HTM",
+          "sha256": "ad222eac237641bc4b44fb87a19babc08d0337695da188f8e45f5d05e443f4eb",
+          "bytes": 40289
+        },
+        "faceoff_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FS020503.HTM",
+          "sha256": "425db4eac796d1323e9e306d8585179fe930918afd585f915f5c5757d959a7a3",
+          "bytes": 42291
+        },
+        "time_on_ice_away": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TV020503.HTM",
+          "sha256": "e9280e54f509cc761ee4d10ee3ce6a17bb7b2798fb8a1e2c7e7ec67331e65bd3",
+          "bytes": 210739
+        },
+        "time_on_ice_home": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TH020503.HTM",
+          "sha256": "d1180869ea919d5c46bb53f1b5b0e75107aeb98d4f3e325a76d13e430bc23dde",
+          "bytes": 214995
+        },
+        "shot_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/SS020503.HTM",
+          "sha256": "8db991a0838df16befdf072659234fc11ada77fc22fe0cd96330c471cfa632a4",
+          "bytes": 80110
+        },
+        "roster_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/RO020503.HTM",
+          "sha256": "8af3fefd2037f9a47350d452fa94667ba89b42f5492361e3cee43133f66cccb9",
+          "bytes": 17021
+        },
+        "shift_chart": {
+          "status": "covered_by_time_on_ice_reports"
+        }
+      },
+      "official_stats": {
+        "shots_on_goal": {
+          "away": 25,
+          "home": 28
+        },
+        "hits": {
+          "away": 11,
+          "home": 26
+        },
+        "blocked_shots": {
+          "away": 8,
+          "home": 12
+        },
+        "giveaways": {
+          "away": 20,
+          "home": 15
+        },
+        "takeaways": {
+          "away": 4,
+          "home": 5
+        },
+        "penalty_minutes": {
+          "away": 6,
+          "home": 10
+        },
+        "power_play": {
+          "away": "0% (0/3)",
+          "home": "0% (0/1)"
+        },
+        "faceoff_pct": {
+          "away": 39.0,
+          "home": 61.0
+        }
+      }
+    },
+    {
+      "game_id": "2026020504",
+      "home": "NYI",
+      "away": "CGY",
+      "start_utc": "2026-12-11T00:00:00Z",
+      "state": "OFF",
+      "home_score": 2,
+      "away_score": 3,
+      "prediction_available": true,
+      "outcomes": {
+        "game_id": "2026020504",
+        "date": "2026-12-10",
+        "home": "NYI",
+        "away": "CGY",
+        "ml_winner": "away",
+        "rt_home_goals": 2,
+        "rt_away_goals": 3,
+        "rt_result": "away",
+        "overtime_or_shootout": false,
+        "shootout": false,
+        "home_reached_plus3": false,
+        "away_reached_plus3": false,
+        "first_to_plus3": null,
+        "first_plus3_event_id": null,
+        "home_final_goals": 2,
+        "away_final_goals": 3,
+        "goal_events_played": 5,
+        "data_class": "POSTGAME_LABELS_NOT_PREGAME_FEATURES",
+        "outcome_scope": "full_pbp"
+      },
+      "official_reports": {
+        "game_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020504.HTM",
+          "sha256": "0524bf4f30029b7f0ee214b4cac04015ac0b8d226c8da87f979c4b13c6d4897f",
+          "bytes": 35104
+        },
+        "event_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020504.HTM",
+          "sha256": "96e0647e3ef3dd6dfd1e5b16195796d95239e61f9346b277addbf0ea86442c4d",
+          "bytes": 77864
+        },
+        "full_play_by_play": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/PL020504.HTM",
+          "sha256": "eeabef4fd65e49b3d56229b5eeb3ff49b503a737a43e96aaf7a0ecf2e00bcbac",
+          "bytes": 1324501
+        },
+        "faceoff_comparison": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FC020504.HTM",
+          "sha256": "640a6ee5522dfcb5123a3ecf0e9fe570532471fbe355bf2a9bee663db1f24b98",
+          "bytes": 49945
+        },
+        "faceoff_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FS020504.HTM",
+          "sha256": "c3525dfaa21db3b5e243c5fef1be156fb6fe0463e43738a0347217e3b8a7eeff",
+          "bytes": 45594
+        },
+        "time_on_ice_away": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TV020504.HTM",
+          "sha256": "e516a29c90e120df46b7eb8fbc205785f06d55951158c511abefcf3961c75bdf",
+          "bytes": 223538
+        },
+        "time_on_ice_home": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TH020504.HTM",
+          "sha256": "c96d7cc5af7d849d18a7cd5ec53e0e3ee8b1738228f7c19d91dc17c3149b0e5b",
+          "bytes": 209860
+        },
+        "shot_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/SS020504.HTM",
+          "sha256": "eaac440fc8de187aabc2b93d9a05491d18603ae303001ea765df0715c46c0ee9",
+          "bytes": 86251
+        },
+        "roster_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/RO020504.HTM",
+          "sha256": "d40347735800be07f88e3723826047ab54ec927f9773c1162e24e81ad619153b",
+          "bytes": 17205
+        },
+        "shift_chart": {
+          "status": "covered_by_time_on_ice_reports"
+        }
+      },
+      "official_stats": {
+        "shots_on_goal": {
+          "away": 25,
+          "home": 41
+        },
+        "hits": {
+          "away": 21,
+          "home": 21
+        },
+        "blocked_shots": {
+          "away": 21,
+          "home": 10
+        },
+        "giveaways": {
+          "away": 17,
+          "home": 11
+        },
+        "takeaways": {
+          "away": 5,
+          "home": 5
+        },
+        "penalty_minutes": {
+          "away": 11,
+          "home": 9
+        },
+        "power_play": {
+          "away": "0% (0/3)",
+          "home": "0% (0/3)"
+        },
+        "faceoff_pct": {
+          "away": 55.7,
+          "home": 44.3
+        }
+      }
+    },
+    {
+      "game_id": "2026020505",
+      "home": "CBJ",
+      "away": "MIN",
+      "start_utc": "2026-12-11T00:00:00Z",
+      "state": "OFF",
+      "home_score": 7,
+      "away_score": 4,
+      "prediction_available": true,
+      "outcomes": {
+        "game_id": "2026020505",
+        "date": "2026-12-10",
+        "home": "CBJ",
+        "away": "MIN",
+        "ml_winner": "home",
+        "rt_home_goals": 7,
+        "rt_away_goals": 4,
+        "rt_result": "home",
+        "overtime_or_shootout": false,
+        "shootout": false,
+        "home_reached_plus3": true,
+        "away_reached_plus3": false,
+        "first_to_plus3": "home",
+        "first_plus3_event_id": "416",
+        "home_final_goals": 7,
+        "away_final_goals": 4,
+        "goal_events_played": 11,
+        "data_class": "POSTGAME_LABELS_NOT_PREGAME_FEATURES",
+        "outcome_scope": "full_pbp"
+      },
+      "official_reports": {
+        "game_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020505.HTM",
+          "sha256": "da4470f0715a7d4fee3069eefe4411200ff454cdefccba417ba6960f9a863f1f",
+          "bytes": 40010
+        },
+        "event_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020505.HTM",
+          "sha256": "dfee026614de5dd9da363b002b4c22d538c68951547caea0ecdec4969432fe0c",
+          "bytes": 76709
+        },
+        "full_play_by_play": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/PL020505.HTM",
+          "sha256": "8e5ab7fe10959df023990fdfe2756dde99e1784a963ce9f9552bf01d2a3600a6",
+          "bytes": 1294484
+        },
+        "faceoff_comparison": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FC020505.HTM",
+          "sha256": "9522c8bd8cfb059bf56e51a46793acb0575808822db201337ec35aedc0a759ea",
+          "bytes": 45553
+        },
+        "faceoff_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FS020505.HTM",
+          "sha256": "57b4e03ce550e68d66c114f6cef17e9cdb2ed869d5de4540ab8327c451c4adb3",
+          "bytes": 46288
+        },
+        "time_on_ice_away": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TV020505.HTM",
+          "sha256": "97c5b28a5e76026354ca9607310398e0f001b3f1adeebdc8792d0f1c278caf36",
+          "bytes": 204136
+        },
+        "time_on_ice_home": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TH020505.HTM",
+          "sha256": "e9c8ec023fcde4fe45f91aecefbd0daf68114c24557ce01f6326024c93008283",
+          "bytes": 210625
+        },
+        "shot_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/SS020505.HTM",
+          "sha256": "767dae7def0f836bbf944a1b8e6189e0d4de70ce8c4d7eaec27abf67bfb392cf",
+          "bytes": 73889
+        },
+        "roster_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/RO020505.HTM",
+          "sha256": "87a82a0ce18e77d21627c280066aa6286da0632c2936a558a10037413202cd5d",
+          "bytes": 17034
+        },
+        "shift_chart": {
+          "status": "covered_by_time_on_ice_reports"
+        }
+      },
+      "official_stats": {
+        "shots_on_goal": {
+          "away": 37,
+          "home": 23
+        },
+        "hits": {
+          "away": 23,
+          "home": 17
+        },
+        "blocked_shots": {
+          "away": 9,
+          "home": 18
+        },
+        "giveaways": {
+          "away": 20,
+          "home": 28
+        },
+        "takeaways": {
+          "away": 5,
+          "home": 2
+        },
+        "penalty_minutes": {
+          "away": 6,
+          "home": 2
+        },
+        "power_play": {
+          "away": "0% (0/1)",
+          "home": "67% (2/3)"
+        },
+        "faceoff_pct": {
+          "away": 56.9,
+          "home": 43.1
+        }
+      }
+    },
+    {
+      "game_id": "2026020506",
+      "home": "WPG",
+      "away": "CHI",
+      "start_utc": "2026-12-11T00:00:00Z",
+      "state": "OFF",
+      "home_score": 5,
+      "away_score": 2,
+      "prediction_available": true,
+      "outcomes": {
+        "game_id": "2026020506",
+        "date": "2026-12-10",
+        "home": "WPG",
+        "away": "CHI",
+        "ml_winner": "home",
+        "rt_home_goals": 5,
+        "rt_away_goals": 2,
+        "rt_result": "home",
+        "overtime_or_shootout": false,
+        "shootout": false,
+        "home_reached_plus3": true,
+        "away_reached_plus3": false,
+        "first_to_plus3": "home",
+        "first_plus3_event_id": "165",
+        "home_final_goals": 5,
+        "away_final_goals": 2,
+        "goal_events_played": 7,
+        "data_class": "POSTGAME_LABELS_NOT_PREGAME_FEATURES",
+        "outcome_scope": "full_pbp"
+      },
+      "official_reports": {
+        "game_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020506.HTM",
+          "sha256": "42997684795255b22f16e7a347d5beefe4d8c68f6e620d60e5bee2f40afdd123",
+          "bytes": 34999
+        },
+        "event_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020506.HTM",
+          "sha256": "f6e4a53ba050b9317ee92a86357c210a1a77cdffad2acf78e9e4dc4f2efc0b8f",
+          "bytes": 76797
+        },
+        "full_play_by_play": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/PL020506.HTM",
+          "sha256": "0b125aee4f25e1a5a24ab8f201ad5a4fee4217bb8d3de982df0e7dc61a762257",
+          "bytes": 1203488
+        },
+        "faceoff_comparison": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FC020506.HTM",
+          "sha256": "1e40587d25893599f7360d184e78ec8a3eb2046b34b34d2a08ade3d0d042ea4f",
+          "bytes": 43150
+        },
+        "faceoff_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FS020506.HTM",
+          "sha256": "4c35e6176eaf6690da6d2d346931572c56fcf2344a2fd2b689a2ca8eb4c3c1c8",
+          "bytes": 41770
+        },
+        "time_on_ice_away": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TV020506.HTM",
+          "sha256": "2209de1d5eec8c240cf7848b9fe77fd3d24167eea43ed5846ac6143142505eca",
+          "bytes": 213397
+        },
+        "time_on_ice_home": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TH020506.HTM",
+          "sha256": "1a98fc366a909552457612203120c6d94baa42b24a73125de697117cf023a338",
+          "bytes": 196928
+        },
+        "shot_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/SS020506.HTM",
+          "sha256": "6977daed4d4d59f8988dff1d91752e82d47afebbdc663fed49dea5b76c53c3a6",
+          "bytes": 78004
+        },
+        "roster_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/RO020506.HTM",
+          "sha256": "4fc66d602ed17349789ce4d30205c7390da9827c1f7a78212c48526663963275",
+          "bytes": 17154
+        },
+        "shift_chart": {
+          "status": "covered_by_time_on_ice_reports"
+        }
+      },
+      "official_stats": {
+        "shots_on_goal": {
+          "away": 28,
+          "home": 33
+        },
+        "hits": {
+          "away": 17,
+          "home": 19
+        },
+        "blocked_shots": {
+          "away": 16,
+          "home": 8
+        },
+        "giveaways": {
+          "away": 12,
+          "home": 20
+        },
+        "takeaways": {
+          "away": 2,
+          "home": 4
+        },
+        "penalty_minutes": {
+          "away": 2,
+          "home": 4
+        },
+        "power_play": {
+          "away": "0% (0/2)",
+          "home": "0% (0/1)"
+        },
+        "faceoff_pct": {
+          "away": 42.6,
+          "home": 57.4
+        }
+      }
+    },
+    {
+      "game_id": "2026020507",
+      "home": "UTA",
+      "away": "STL",
+      "start_utc": "2026-12-11T02:00:00Z",
+      "state": "OFF",
+      "home_score": 3,
+      "away_score": 1,
+      "prediction_available": true,
+      "outcomes": {
+        "game_id": "2026020507",
+        "date": "2026-12-10",
+        "home": "UTA",
+        "away": "STL",
+        "ml_winner": "home",
+        "rt_home_goals": 3,
+        "rt_away_goals": 1,
+        "rt_result": "home",
+        "overtime_or_shootout": false,
+        "shootout": false,
+        "home_reached_plus3": false,
+        "away_reached_plus3": false,
+        "first_to_plus3": null,
+        "first_plus3_event_id": null,
+        "home_final_goals": 3,
+        "away_final_goals": 1,
+        "goal_events_played": 4,
+        "data_class": "POSTGAME_LABELS_NOT_PREGAME_FEATURES",
+        "outcome_scope": "full_pbp"
+      },
+      "official_reports": {
+        "game_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020507.HTM",
+          "sha256": "49bb1b9df83ea8a71e70f025d49c858708257ec1e8d5d3c101e923e5b1065d77",
+          "bytes": 34005
+        },
+        "event_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020507.HTM",
+          "sha256": "ab4298e9a43075802f1d55ee4fb17f80ecec17b93c9540b8f95e8620f2610a23",
+          "bytes": 78010
+        },
+        "full_play_by_play": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/PL020507.HTM",
+          "sha256": "e86ad7338b27e9f89e7985ec523e7e3a3e699f817982821a5dc5c8e7ecf032fc",
+          "bytes": 1272988
+        },
+        "faceoff_comparison": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FC020507.HTM",
+          "sha256": "d0bbe2975876bebb8bd8d18c16eb1e76f8c47caba9d6c04acd5aa97ed4969ac9",
+          "bytes": 40828
+        },
+        "faceoff_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FS020507.HTM",
+          "sha256": "1de5ad9f654f16ad2a7458820af28c1dfbb8d794b3bf612ae24f22e9bf8aee3d",
+          "bytes": 40729
+        },
+        "time_on_ice_away": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TV020507.HTM",
+          "sha256": "f04c136d1edfc8f2cbdf1ab98e32249af6480e73d1fd10ca9881cbf9cb976b2a",
+          "bytes": 218049
+        },
+        "time_on_ice_home": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TH020507.HTM",
+          "sha256": "72e625aba1ec18f8393d682083c3e6cc0d0a5a328ddaa6b4b6c33d61924d2f99",
+          "bytes": 216133
+        },
+        "shot_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/SS020507.HTM",
+          "sha256": "3351282010801b30e4a7ee46690685bb89c07a13a2f41df18240597094ae74fa",
+          "bytes": 71775
+        },
+        "roster_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/RO020507.HTM",
+          "sha256": "ab4c23ae52e0705dbc58b553ccd03a686c4de0eda620fc7380d6f8b57f8fbeec",
+          "bytes": 16831
+        },
+        "shift_chart": {
+          "status": "covered_by_time_on_ice_reports"
+        }
+      },
+      "official_stats": {
+        "shots_on_goal": {
+          "away": 26,
+          "home": 24
+        },
+        "hits": {
+          "away": 20,
+          "home": 26
+        },
+        "blocked_shots": {
+          "away": 10,
+          "home": 13
+        },
+        "giveaways": {
+          "away": 10,
+          "home": 10
+        },
+        "takeaways": {
+          "away": 7,
+          "home": 4
+        },
+        "penalty_minutes": {
+          "away": 8,
+          "home": 6
+        },
+        "power_play": {
+          "away": "33% (1/3)",
+          "home": "33% (1/3)"
+        },
+        "faceoff_pct": {
+          "away": 40.0,
+          "home": 60.0
+        }
+      }
+    },
+    {
+      "game_id": "2026020508",
+      "home": "VAN",
+      "away": "NSH",
+      "start_utc": "2026-12-11T02:00:00Z",
+      "state": "OFF",
+      "home_score": 1,
+      "away_score": 5,
+      "prediction_available": true,
+      "outcomes": {
+        "game_id": "2026020508",
+        "date": "2026-12-10",
+        "home": "VAN",
+        "away": "NSH",
+        "ml_winner": "away",
+        "rt_home_goals": 1,
+        "rt_away_goals": 5,
+        "rt_result": "away",
+        "overtime_or_shootout": false,
+        "shootout": false,
+        "home_reached_plus3": false,
+        "away_reached_plus3": true,
+        "first_to_plus3": "away",
+        "first_plus3_event_id": "303",
+        "home_final_goals": 1,
+        "away_final_goals": 5,
+        "goal_events_played": 6,
+        "data_class": "POSTGAME_LABELS_NOT_PREGAME_FEATURES",
+        "outcome_scope": "full_pbp"
+      },
+      "official_reports": {
+        "game_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020508.HTM",
+          "sha256": "5a264b01375b908269a6bd915ec1422f1431ca889da4b443abf6849d7448ccc3",
+          "bytes": 34085
+        },
+        "event_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020508.HTM",
+          "sha256": "4ce1e90812f167853a7f21d1ce5c5a2960a021ef990b82b02a25759266a1d072",
+          "bytes": 76892
+        },
+        "full_play_by_play": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/PL020508.HTM",
+          "sha256": "322ea3dd81957f8ebaa71aa3d1ce1463d25549e259d94c67776785bb9d23c633",
+          "bytes": 1097595
+        },
+        "faceoff_comparison": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FC020508.HTM",
+          "sha256": "68fadfb8e4db4cff2ab108ec8f0d28dc4273206a3a6d503dc804646c105f86c9",
+          "bytes": 37440
+        },
+        "faceoff_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FS020508.HTM",
+          "sha256": "c474661d7cff8ee86a985d0817305b71e4421ccc8891d509c0967e60d990f700",
+          "bytes": 37950
+        },
+        "time_on_ice_away": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TV020508.HTM",
+          "sha256": "1abc44183fd87e96ab495d4739e3b7a042e5fc0766e72d6aac061d646b1df618",
+          "bytes": 205984
+        },
+        "time_on_ice_home": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TH020508.HTM",
+          "sha256": "f395e4c60cda448ea75db23d92f7b15faf0a7f7be0ac1d3d8a61a474ef5e950c",
+          "bytes": 221030
+        },
+        "shot_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/SS020508.HTM",
+          "sha256": "5495d8e2829af27a904c89a8dd2553b9200f9a8febd45b3efd6bc9bf5f9c9be0",
+          "bytes": 75974
+        },
+        "roster_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/RO020508.HTM",
+          "sha256": "338fc056482003d4eb14ed77ee2e51dd69f3d5453ec9079bb7391afc458a3c0b",
+          "bytes": 17185
+        },
+        "shift_chart": {
+          "status": "covered_by_time_on_ice_reports"
+        }
+      },
+      "official_stats": {
+        "shots_on_goal": {
+          "away": 26,
+          "home": 28
+        },
+        "hits": {
+          "away": 13,
+          "home": 19
+        },
+        "blocked_shots": {
+          "away": 15,
+          "home": 14
+        },
+        "giveaways": {
+          "away": 16,
+          "home": 13
+        },
+        "takeaways": {
+          "away": 7,
+          "home": 3
+        },
+        "penalty_minutes": {
+          "away": 7,
+          "home": 9
+        },
+        "power_play": {
+          "away": "50% (1/2)",
+          "home": "0% (0/1)"
+        },
+        "faceoff_pct": {
+          "away": 54.0,
+          "home": 46.0
+        }
+      }
+    },
+    {
+      "game_id": "2026020509",
+      "home": "SEA",
+      "away": "WSH",
+      "start_utc": "2026-12-11T02:30:00Z",
+      "state": "OFF",
+      "home_score": 3,
+      "away_score": 6,
+      "prediction_available": true,
+      "outcomes": {
+        "game_id": "2026020509",
+        "date": "2026-12-10",
+        "home": "SEA",
+        "away": "WSH",
+        "ml_winner": "away",
+        "rt_home_goals": 3,
+        "rt_away_goals": 6,
+        "rt_result": "away",
+        "overtime_or_shootout": false,
+        "shootout": false,
+        "home_reached_plus3": false,
+        "away_reached_plus3": true,
+        "first_to_plus3": "away",
+        "first_plus3_event_id": "707",
+        "home_final_goals": 3,
+        "away_final_goals": 6,
+        "goal_events_played": 9,
+        "data_class": "POSTGAME_LABELS_NOT_PREGAME_FEATURES",
+        "outcome_scope": "full_pbp"
+      },
+      "official_reports": {
+        "game_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020509.HTM",
+          "sha256": "57edcc533f7cdab229b330a234628a7cb33a15c65a85b473b7bce81a2c700579",
+          "bytes": 37584
+        },
+        "event_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020509.HTM",
+          "sha256": "959de3f32518a2ddd814409b350c1d51440ab81f27cf3188d64f2c24fffac964",
+          "bytes": 76763
+        },
+        "full_play_by_play": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/PL020509.HTM",
+          "sha256": "3489727f2a6f7b681414cd40a2d1e5bef29c2283e87beead0edf1e83f166151e",
+          "bytes": 1184954
+        },
+        "faceoff_comparison": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FC020509.HTM",
+          "sha256": "6d1fc7345242538fc8955f1384085aa073d4706f136541b3e5397077150c63ef",
+          "bytes": 36386
+        },
+        "faceoff_summary": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/FS020509.HTM",
+          "sha256": "0db46161b4ef8a517a8534e8ef045a4367446188e4e10a42559ea53e474cffd9",
+          "bytes": 37614
+        },
+        "time_on_ice_away": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TV020509.HTM",
+          "sha256": "9f0774b7f50812d93edff8a0952e42cb4f5b034421b1242d6a5388e7ee76ad8b",
+          "bytes": 207900
+        },
+        "time_on_ice_home": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/TH020509.HTM",
+          "sha256": "73015a32a042dfc38e0a31f9a4d21313d5bb163c7684de4a94927ed539564618",
+          "bytes": 206494
+        },
+        "shot_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/SS020509.HTM",
+          "sha256": "a9fea27c9230262753d9636d3a9e590190f249b018573e1d1770570102020f16",
+          "bytes": 67699
+        },
+        "roster_report": {
+          "status": "captured",
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/RO020509.HTM",
+          "sha256": "b6fbeab699a05e28ce4ecc8054e4b75e3680b110b06d8f169acf5974d5ae9ad9",
+          "bytes": 17030
+        },
+        "shift_chart": {
+          "status": "covered_by_time_on_ice_reports"
+        }
+      },
+      "official_stats": {
+        "shots_on_goal": {
+          "away": 37,
+          "home": 12
+        },
+        "hits": {
+          "away": 18,
+          "home": 14
+        },
+        "blocked_shots": {
+          "away": 10,
+          "home": 26
+        },
+        "giveaways": {
+          "away": 8,
+          "home": 12
+        },
+        "takeaways": {
+          "away": 4,
+          "home": 4
+        },
+        "penalty_minutes": {
+          "away": 7,
+          "home": 11
+        },
+        "power_play": {
+          "away": "0% (0/3)",
+          "home": "100% (1/1)"
+        },
+        "faceoff_pct": {
+          "away": 54.1,
+          "home": 45.9
+        }
+      }
+    }
+  ],
+  "market_scores": [
+    {
+      "game_id": "2026020499",
+      "home": "BUF",
+      "away": "EDM",
+      "model_version": "nhl-prior-day-standings",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.465882,
+        "away": 0.534118
+      },
+      "actual": "away",
+      "modal_class": "away",
+      "modal_correct": true,
+      "brier": 0.217046037924,
+      "log_loss": 0.6271384906502809,
+      "prediction_as_of_utc": "2026-12-10T09:32:26.794206+00:00",
+      "source_path": "frontend/data/forecast_archive/nhl/ae9244cc28fd230084c74ee16ba0a3c53dac0f54553ec0a3eb66433b381b1c4f/000001.json",
+      "forecast_sha256": "6101888783a5443021bdee2f5deab239057bcfc4098aa6a44510c92126eddb44",
+      "source_classification": "unvalidated_model_output",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": "8d2e704f4ab4cf95f72169abb8d5e5174b2ddeee570271cde8030e392ab701d4",
+      "source_output_sha256": "5f00164de7343e6554dc53629bef195d1aa838d8236324941c99fef6c0941220",
+      "market_evidence": {
+        "provider": "RotoWire",
+        "favorite_team": "EDM",
+        "quoted_team": "EDM",
+        "american_odds": -120,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+        "status": "favorite_direction_available"
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "skipped_no_api_key",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020499",
+      "home": "BUF",
+      "away": "EDM",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "away3",
+      "probabilities": {
+        "yes": 0.22168609494298858,
+        "no": 0.7783139050570115
+      },
+      "actual": "yes",
+      "modal_class": "no",
+      "modal_correct": false,
+      "brier": 0.6057725348050946,
+      "log_loss": 1.5064928844757635,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020499-away3.json",
+      "forecast_sha256": "f95673cbd07917143e196892a44d97fc332731c8f4f70e64ad5a58aa182f6b21",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020499",
+      "home": "BUF",
+      "away": "EDM",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "first3",
+      "probabilities": {
+        "home": 0.26489959167746696,
+        "away": 0.22184037794222167,
+        "none": 0.5132600303803113
+      },
+      "actual": "away",
+      "modal_class": "none",
+      "modal_correct": false,
+      "brier": 0.3130466832859971,
+      "log_loss": 1.5057971740057552,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020499-first3.json",
+      "forecast_sha256": "64cf9fc2b336aea7988c78ea08c84a5036aea46bb37d11181846cdb0ac438787",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020499",
+      "home": "BUF",
+      "away": "EDM",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "home3",
+      "probabilities": {
+        "yes": 0.2634105303908741,
+        "no": 0.7365894696091259
+      },
+      "actual": "no",
+      "modal_class": "no",
+      "modal_correct": true,
+      "brier": 0.06938510752080161,
+      "log_loss": 0.30572457101535594,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020499-home3.json",
+      "forecast_sha256": "45c049dd899ee4dbff4c109d3ff7223b33b4f67c3cfc807cf0969ef7de37e964",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020499",
+      "home": "BUF",
+      "away": "EDM",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "rt",
+      "probabilities": {
+        "home": 0.42405881042548454,
+        "draw": 0.21327265591021438,
+        "away": 0.3626685336643011
+      },
+      "actual": "away",
+      "modal_class": "home",
+      "modal_correct": false,
+      "brier": 0.21050083281336196,
+      "log_loss": 1.0142659922761912,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020499-rt.json",
+      "forecast_sha256": "c7990f1e4376c738263145d83bdb285259d8ce6e6ae388a0313c75885098ea0f",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020499",
+      "home": "BUF",
+      "away": "EDM",
+      "model_version": "outcome-only-206-rest-context-v1",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.5646046681099851,
+        "away": 0.4353953318900149
+      },
+      "actual": "away",
+      "modal_class": "home",
+      "modal_correct": false,
+      "brier": 0.31877843125158645,
+      "log_loss": 0.8315008516677022,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020499-ml.json",
+      "forecast_sha256": "726c129492a9da45fbc0afdb58b703f6ff58e5bb2762a171a6b6202928fe02f6",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020500",
+      "home": "MTL",
+      "away": "ANA",
+      "model_version": "nhl-prior-day-standings",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.531624,
+        "away": 0.468376
+      },
+      "actual": "away",
+      "modal_class": "home",
+      "modal_correct": false,
+      "brier": 0.282624077376,
+      "log_loss": 0.7584838868291983,
+      "prediction_as_of_utc": "2026-12-10T09:32:26.801369+00:00",
+      "source_path": "frontend/data/forecast_archive/nhl/236a5cc090764cd88faa92cf8ffb1e8d63dc8c660e3d1975edc169dcc4839fc9/000001.json",
+      "forecast_sha256": "fcf550cff366d8a8fd58ec327964b950386abb1e2a8e0dc1bd72ac8496f20824",
+      "source_classification": "unvalidated_model_output",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": "27d8be7ca2719d44f368ed9df87e6b22a53258f7a2a119bd0bf4b9c5371c8e9b",
+      "source_output_sha256": "821efc8ac1b183280ab61855601164c6c86332f86e16e0d7f16ca1094f0dd69f",
+      "market_evidence": {
+        "provider": "RotoWire",
+        "favorite_team": "MTL",
+        "quoted_team": "MTL",
+        "american_odds": -160,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+        "status": "favorite_direction_available"
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "skipped_no_api_key",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020500",
+      "home": "MTL",
+      "away": "ANA",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "away3",
+      "probabilities": {
+        "yes": 0.21146837331127943,
+        "no": 0.7885316266887207
+      },
+      "actual": "no",
+      "modal_class": "no",
+      "modal_correct": true,
+      "brier": 0.04471887291091861,
+      "log_loss": 0.23758276344211904,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020500-away3.json",
+      "forecast_sha256": "8890e0e9cd18e488b98b8d79ae4117a295bffd2b44e5409cb02cb4b45e0b8341",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020500",
+      "home": "MTL",
+      "away": "ANA",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "first3",
+      "probabilities": {
+        "home": 0.28618441975779796,
+        "away": 0.20454979134344953,
+        "none": 0.5092657888987525
+      },
+      "actual": "none",
+      "modal_class": "none",
+      "modal_correct": true,
+      "brier": 0.12152073506530665,
+      "log_loss": 0.6747852201363974,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020500-first3.json",
+      "forecast_sha256": "acfa8e77bf895205c0ab5fe78272c3644d31271c32f019f82a7dba14ad3bea49",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020500",
+      "home": "MTL",
+      "away": "ANA",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "home3",
+      "probabilities": {
+        "yes": 0.29176897049045053,
+        "no": 0.7082310295095494
+      },
+      "actual": "no",
+      "modal_class": "no",
+      "modal_correct": true,
+      "brier": 0.08512913214105741,
+      "log_loss": 0.34498492565028643,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020500-home3.json",
+      "forecast_sha256": "95816cae69af0abb40a3580907ef4f9808b4e5daebad7c7fbb5d9283e70e1335",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020500",
+      "home": "MTL",
+      "away": "ANA",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "rt",
+      "probabilities": {
+        "home": 0.4245094999778556,
+        "draw": 0.25651732857543563,
+        "away": 0.3189731714467088
+      },
+      "actual": "draw",
+      "modal_class": "home",
+      "modal_correct": false,
+      "brier": 0.27823956079427575,
+      "log_loss": 1.3605590588542689,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020500-rt.json",
+      "forecast_sha256": "1a9f6030eaadebb4c66809a072ec58ecc68bd076cc9d45bfa5430c4bb430985d",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020500",
+      "home": "MTL",
+      "away": "ANA",
+      "model_version": "outcome-only-206-rest-context-v1",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.5614099860651216,
+        "away": 0.4385900139348784
+      },
+      "actual": "away",
+      "modal_class": "home",
+      "modal_correct": false,
+      "brier": 0.31518117245364,
+      "log_loss": 0.824190211303878,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020500-ml.json",
+      "forecast_sha256": "23b5f1e9ab3ec8244df6023268b0a6c5dd59707e9c00b429a7deac34bb0e8bed",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020501",
+      "home": "OTT",
+      "away": "VGK",
+      "model_version": "nhl-prior-day-standings",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.534904,
+        "away": 0.46509599999999995
+      },
+      "actual": "home",
+      "modal_class": "home",
+      "modal_correct": true,
+      "brier": 0.21631428921599996,
+      "log_loss": 0.6256679874396156,
+      "prediction_as_of_utc": "2026-12-10T09:32:26.808314+00:00",
+      "source_path": "frontend/data/forecast_archive/nhl/41af710a25da241b2b919b623b4509aa36f59e9cce9aef35a58fc02eb08a85d3/000001.json",
+      "forecast_sha256": "0d5e3572dc4ba548232b9c4c1af38e6b9a399a932ae3518d52786cef2ff7738d",
+      "source_classification": "unvalidated_model_output",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": "cf0586674d5a2b9842d7a259bd8c3cf3ca5d72a86aa381f6c317ffe1eaa68940",
+      "source_output_sha256": "242745155224017b8a012e0a95d36b401e778a355b84c0297e2301535e9030fc",
+      "market_evidence": {
+        "provider": "RotoWire",
+        "favorite_team": "OTT",
+        "quoted_team": "OTT",
+        "american_odds": -125,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+        "status": "favorite_direction_available"
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "skipped_no_api_key",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020501",
+      "home": "OTT",
+      "away": "VGK",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "away3",
+      "probabilities": {
+        "yes": 0.19959893710949903,
+        "no": 0.8004010628905011
+      },
+      "actual": "no",
+      "modal_class": "no",
+      "modal_correct": true,
+      "brier": 0.039839735695241726,
+      "log_loss": 0.2226423483242887,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020501-away3.json",
+      "forecast_sha256": "7a1e30b0d08db6bfe9c6ef805fa5d9ae85fa321e8805f4bbd814793a6a8a9c12",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020501",
+      "home": "OTT",
+      "away": "VGK",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "first3",
+      "probabilities": {
+        "home": 0.2589470656721949,
+        "away": 0.19287663959247675,
+        "none": 0.5481762947353284
+      },
+      "actual": "home",
+      "modal_class": "none",
+      "modal_correct": false,
+      "brier": 0.29561936656203003,
+      "log_loss": 1.3511316178150001,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020501-first3.json",
+      "forecast_sha256": "b0143168751560dc1eddcc598860b567260352d5e329d747779a4261db833971",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020501",
+      "home": "OTT",
+      "away": "VGK",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "home3",
+      "probabilities": {
+        "yes": 0.25549954043863704,
+        "no": 0.7445004595613629
+      },
+      "actual": "yes",
+      "modal_class": "no",
+      "modal_correct": false,
+      "brier": 0.5542809342870806,
+      "log_loss": 1.364534668014606,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020501-home3.json",
+      "forecast_sha256": "8332503f1c673273a239f9d3efd3235b670eb64a332246faead81a589340d98f",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020501",
+      "home": "OTT",
+      "away": "VGK",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "rt",
+      "probabilities": {
+        "home": 0.4215421409274105,
+        "draw": 0.24168053332321013,
+        "away": 0.3367773257493794
+      },
+      "actual": "home",
+      "modal_class": "home",
+      "modal_correct": true,
+      "brier": 0.16881398068304623,
+      "log_loss": 0.8638355280622718,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020501-rt.json",
+      "forecast_sha256": "0efd205031edccb7ca62ae1e76f9ff8f638463dafc943f1ee54ec8a43e2acdf9",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020501",
+      "home": "OTT",
+      "away": "VGK",
+      "model_version": "outcome-only-206-rest-context-v1",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.5554752679642314,
+        "away": 0.4445247320357686
+      },
+      "actual": "home",
+      "modal_class": "home",
+      "modal_correct": true,
+      "brier": 0.19760223739147187,
+      "log_loss": 0.5879311930101864,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020501-ml.json",
+      "forecast_sha256": "bea732c3f22be310e529d4d155bffc99372cf0943e55e207316eca506a94e30b",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020502",
+      "home": "TBL",
+      "away": "BOS",
+      "model_version": "nhl-prior-day-standings",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.522037,
+        "away": 0.477963
+      },
+      "actual": "away",
+      "modal_class": "home",
+      "modal_correct": false,
+      "brier": 0.27252262936899996,
+      "log_loss": 0.7382219553444096,
+      "prediction_as_of_utc": "2026-12-10T09:32:26.815181+00:00",
+      "source_path": "frontend/data/forecast_archive/nhl/7a57420401e76999bc2519f5aa96260f709b8233ab73144b05af88ac9ffb38f5/000001.json",
+      "forecast_sha256": "167b338890579ac6847b0609278e5e61d5d32cba1254443e3c2c33938b0d2dcc",
+      "source_classification": "unvalidated_model_output",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": "6596de8217e5493b37bead11251bdf7411e9dd90a22ccc31aa6d85201ca6bb0a",
+      "source_output_sha256": "9871ff31eb1b1cf18a387ed53e879f87de54d84687c65e45048f6ceb0e5c5b4f",
+      "market_evidence": {
+        "provider": "RotoWire",
+        "favorite_team": "TBL",
+        "quoted_team": "TBL",
+        "american_odds": -150,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+        "status": "favorite_direction_available"
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "skipped_no_api_key",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020502",
+      "home": "TBL",
+      "away": "BOS",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "away3",
+      "probabilities": {
+        "yes": 0.19482042330119753,
+        "no": 0.8051795766988026
+      },
+      "actual": "yes",
+      "modal_class": "no",
+      "modal_correct": false,
+      "brier": 0.6483141507328628,
+      "log_loss": 1.635677050860672,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020502-away3.json",
+      "forecast_sha256": "f8992c389ecd606dbb73f660ca5515595ba8418c68a9a1d37b8a1dc9ec667ca1",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020502",
+      "home": "TBL",
+      "away": "BOS",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "first3",
+      "probabilities": {
+        "home": 0.32764468971668265,
+        "away": 0.18654626029516283,
+        "none": 0.48580904998815444
+      },
+      "actual": "away",
+      "modal_class": "none",
+      "modal_correct": false,
+      "brier": 0.3350228207965731,
+      "log_loss": 1.6790760261781275,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020502-first3.json",
+      "forecast_sha256": "3f94b1fb68c314e9b49775b09d6a3a1e73e84ab01e0fd0e08172b57712be1d57",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020502",
+      "home": "TBL",
+      "away": "BOS",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "home3",
+      "probabilities": {
+        "yes": 0.3471801638987275,
+        "no": 0.6528198361012725
+      },
+      "actual": "no",
+      "modal_class": "no",
+      "modal_correct": true,
+      "brier": 0.12053406620474731,
+      "log_loss": 0.4264540896093433,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020502-home3.json",
+      "forecast_sha256": "a9eb47cad2674730a03845ff37943069b025db544ae2df0d549280334b5e00df",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020502",
+      "home": "TBL",
+      "away": "BOS",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "rt",
+      "probabilities": {
+        "home": 0.47779015370906663,
+        "draw": 0.21924280516394573,
+        "away": 0.3029670411269877
+      },
+      "actual": "away",
+      "modal_class": "home",
+      "modal_correct": false,
+      "brier": 0.254068594784252,
+      "log_loss": 1.194131254547671,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020502-rt.json",
+      "forecast_sha256": "5d9085eb4638427693e0d4ff7d068096655f91e75ceac9fa37d792fd693675cc",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020502",
+      "home": "TBL",
+      "away": "BOS",
+      "model_version": "outcome-only-206-rest-context-v1",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.6178311689373323,
+        "away": 0.38216883106266775
+      },
+      "actual": "away",
+      "modal_class": "home",
+      "modal_correct": false,
+      "brier": 0.3817153533104704,
+      "log_loss": 0.9618928018811875,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020502-ml.json",
+      "forecast_sha256": "1f12da5edf01063489539291c1a07ae0de89194ac5ae8ac04031dd358060ab67",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020503",
+      "home": "FLA",
+      "away": "PIT",
+      "model_version": "nhl-prior-day-standings",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.5964,
+        "away": 0.40359999999999996
+      },
+      "actual": "home",
+      "modal_class": "home",
+      "modal_correct": true,
+      "brier": 0.16289295999999998,
+      "log_loss": 0.5168436960915537,
+      "prediction_as_of_utc": "2026-12-10T09:32:26.822274+00:00",
+      "source_path": "frontend/data/forecast_archive/nhl/da75bda1792ee5a013bb3b58db360f88348ac209bfbd5a7202b854c7dc215855/000001.json",
+      "forecast_sha256": "1a424f39d11402e6887dd60b1add4ef1a8731b60fa41cdae5a88205f5c895f1a",
+      "source_classification": "unvalidated_model_output",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": "a231bde5f7261322095e395f2bcc90a9be23e019be718ed79a293693d0b00e09",
+      "source_output_sha256": "d52f668ddb69f542ad1bd896bc5a73c6de62fca1432b050edf5f97736487873a",
+      "market_evidence": {
+        "provider": "RotoWire",
+        "favorite_team": "FLA",
+        "quoted_team": "FLA",
+        "american_odds": -180,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+        "status": "favorite_direction_available"
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "skipped_no_api_key",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020503",
+      "home": "FLA",
+      "away": "PIT",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "away3",
+      "probabilities": {
+        "yes": 0.22234982576617116,
+        "no": 0.7776501742338289
+      },
+      "actual": "no",
+      "modal_class": "no",
+      "modal_correct": true,
+      "brier": 0.04943944501824667,
+      "log_loss": 0.2514785034398617,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020503-away3.json",
+      "forecast_sha256": "65190b42f6d72bc45ce7da8a7e4823f99970374eb71cd42d81aa4bccc46e4e93",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020503",
+      "home": "FLA",
+      "away": "PIT",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "first3",
+      "probabilities": {
+        "home": 0.28562754282580344,
+        "away": 0.22271376525695483,
+        "none": 0.4916586919172417
+      },
+      "actual": "none",
+      "modal_class": "none",
+      "modal_correct": true,
+      "brier": 0.129865133319642,
+      "log_loss": 0.7099705188372083,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020503-first3.json",
+      "forecast_sha256": "e7ae3e8c244d2af25201cd870ccc0e00c0fc0d4853e0cfb323df97ce930adf06",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020503",
+      "home": "FLA",
+      "away": "PIT",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "home3",
+      "probabilities": {
+        "yes": 0.2911126910771418,
+        "no": 0.7088873089228581
+      },
+      "actual": "no",
+      "modal_class": "no",
+      "modal_correct": true,
+      "brier": 0.08474659890617542,
+      "log_loss": 0.3440587087742111,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020503-home3.json",
+      "forecast_sha256": "35878bc83cdba1b9599d067141f24012f69d7e6a313533883c508b6eee260cc8",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020503",
+      "home": "FLA",
+      "away": "PIT",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "rt",
+      "probabilities": {
+        "home": 0.4313164715345429,
+        "draw": 0.22888125667641263,
+        "away": 0.33980227178904454
+      },
+      "actual": "home",
+      "modal_class": "home",
+      "modal_correct": true,
+      "brier": 0.1637510563728973,
+      "log_loss": 0.8409131856227441,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020503-rt.json",
+      "forecast_sha256": "5d700beab8b5d6f87f632cce60874baa70418dfd7f09808bac1b3363270ef9e9",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020503",
+      "home": "FLA",
+      "away": "PIT",
+      "model_version": "outcome-only-206-rest-context-v1",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.5784286386345687,
+        "away": 0.4215713613654313
+      },
+      "actual": "home",
+      "modal_class": "home",
+      "modal_correct": true,
+      "brier": 0.17772241272350303,
+      "log_loss": 0.5474400958180939,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020503-ml.json",
+      "forecast_sha256": "7687ead82a12bdd04bc6f0db4407e34f0a86d88e6e814dac8899d6ad90312c20",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020504",
+      "home": "NYI",
+      "away": "CGY",
+      "model_version": "nhl-prior-day-standings",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.611233,
+        "away": 0.388767
+      },
+      "actual": "away",
+      "modal_class": "home",
+      "modal_correct": false,
+      "brier": 0.37360578028900004,
+      "log_loss": 0.9447750865412806,
+      "prediction_as_of_utc": "2026-12-10T09:32:26.829354+00:00",
+      "source_path": "frontend/data/forecast_archive/nhl/0eba5c567abb995b6764c8dcdf677b6af04fb69d7ca7c59948b24777590606b3/000001.json",
+      "forecast_sha256": "a411e92dc73508b16e11e6fce0d229535fda38de1048fbd9b0ea9a5c345552ec",
+      "source_classification": "unvalidated_model_output",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": "63861fb4782e66e76bff43be2ad7c8f73f1ab4c1a841dff2a26f6cdfb3759b78",
+      "source_output_sha256": "1fd59eb869af14ba1bba31b6971fcfd9681c6918acd39a6c932f054a3db52a2c",
+      "market_evidence": {
+        "provider": "RotoWire",
+        "favorite_team": "NYI",
+        "quoted_team": "NYI",
+        "american_odds": -170,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+        "status": "favorite_direction_available"
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "skipped_no_api_key",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020504",
+      "home": "NYI",
+      "away": "CGY",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "away3",
+      "probabilities": {
+        "yes": 0.20438575390988376,
+        "no": 0.7956142460901163
+      },
+      "actual": "no",
+      "modal_class": "no",
+      "modal_correct": true,
+      "brier": 0.04177353640131154,
+      "log_loss": 0.22864082606645778,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020504-away3.json",
+      "forecast_sha256": "bc72609470b12953d3854c9c61de8985bbd1a19664bae1e6118d2c88c22d241b",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020504",
+      "home": "NYI",
+      "away": "CGY",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "first3",
+      "probabilities": {
+        "home": 0.293501558573835,
+        "away": 0.19515471013884458,
+        "none": 0.5113437312873205
+      },
+      "actual": "none",
+      "modal_class": "none",
+      "modal_correct": true,
+      "brier": 0.12100449157561506,
+      "log_loss": 0.6707132509480763,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020504-first3.json",
+      "forecast_sha256": "1d5001fd8aaa01a57ad65b09191ca2e8dafe4f0059b02dcecb97b93cf45106b6",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020504",
+      "home": "NYI",
+      "away": "CGY",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "home3",
+      "probabilities": {
+        "yes": 0.30163900686661554,
+        "no": 0.6983609931333844
+      },
+      "actual": "no",
+      "modal_class": "no",
+      "modal_correct": true,
+      "brier": 0.09098609046347816,
+      "log_loss": 0.35901912777283446,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020504-home3.json",
+      "forecast_sha256": "da18f365a384feb5caecc06796e5302d04f1632d08b8c0c0b8ee72720ec26041",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020504",
+      "home": "NYI",
+      "away": "CGY",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "rt",
+      "probabilities": {
+        "home": 0.44329251943873454,
+        "draw": 0.216905208772221,
+        "away": 0.33980227178904454
+      },
+      "actual": "away",
+      "modal_class": "home",
+      "modal_correct": false,
+      "brier": 0.22647238923925608,
+      "log_loss": 1.0793913841014262,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020504-rt.json",
+      "forecast_sha256": "c269fde8d3ba64dc77e306de00ac2a5db93d76fdec8f8ca91b069e50c7233eb2",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020504",
+      "home": "NYI",
+      "away": "CGY",
+      "model_version": "outcome-only-206-rest-context-v1",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.5781565872594528,
+        "away": 0.42184341274054715
+      },
+      "actual": "away",
+      "modal_class": "home",
+      "modal_correct": false,
+      "brier": 0.3342650393914973,
+      "log_loss": 0.8631210936623918,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020504-ml.json",
+      "forecast_sha256": "7a40e55695d8aa763352a6b6921959f3cef1a35933ed1186b67d796d0f8069a7",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020505",
+      "home": "CBJ",
+      "away": "MIN",
+      "model_version": "nhl-prior-day-standings",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.441154,
+        "away": 0.558846
+      },
+      "actual": "home",
+      "modal_class": "away",
+      "modal_correct": false,
+      "brier": 0.3123088517159999,
+      "log_loss": 0.818361258144431,
+      "prediction_as_of_utc": "2026-12-10T09:32:26.836316+00:00",
+      "source_path": "frontend/data/forecast_archive/nhl/71ec8f048449f10614c00d74119765f60684f436b7bd9b1ee9a88b4034c7c883/000001.json",
+      "forecast_sha256": "2d6c98bc1934b4d4982e2190385d7aca10d696ec60caf95cf74013ac1aef0a4f",
+      "source_classification": "unvalidated_model_output",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": "11b35859eb3f814ac7e3b2aaf7c4b39f615882d8608fe0be8fafb4ac7bd46abf",
+      "source_output_sha256": "15136efe18b7ea97a49380c97c48aa375ea819eb866b5b226319082176fd0dbe",
+      "market_evidence": {
+        "provider": "RotoWire",
+        "favorite_team": "MIN",
+        "quoted_team": "MIN",
+        "american_odds": -150,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+        "status": "favorite_direction_available"
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "skipped_no_api_key",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020505",
+      "home": "CBJ",
+      "away": "MIN",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "away3",
+      "probabilities": {
+        "yes": 0.23607306413500345,
+        "no": 0.7639269358649966
+      },
+      "actual": "no",
+      "modal_class": "no",
+      "modal_correct": true,
+      "brier": 0.05573049161008944,
+      "log_loss": 0.26928312807336835,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020505-away3.json",
+      "forecast_sha256": "e7f5017715a882498253fd18e326e564bf50bbcb18981f06241e87f5cbf1521a",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020505",
+      "home": "CBJ",
+      "away": "MIN",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "first3",
+      "probabilities": {
+        "home": 0.2713438302990542,
+        "away": 0.24065113990487125,
+        "none": 0.4880050297960746
+      },
+      "actual": "home",
+      "modal_class": "none",
+      "modal_correct": false,
+      "brier": 0.2756672312956784,
+      "log_loss": 1.304368515790163,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020505-first3.json",
+      "forecast_sha256": "c3351fa276de44b740e0e1965a806862a35dd43a0bd76fa9669563db868c6a9c",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020505",
+      "home": "CBJ",
+      "away": "MIN",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "home3",
+      "probabilities": {
+        "yes": 0.2719969964523314,
+        "no": 0.7280030035476686
+      },
+      "actual": "yes",
+      "modal_class": "no",
+      "modal_correct": false,
+      "brier": 0.5299883731744267,
+      "log_loss": 1.301964255201772,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020505-home3.json",
+      "forecast_sha256": "5ec6a88b8d1492f1aa8980efd89d554a7fecdfd69d7fe51243337816d1a050de",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020505",
+      "home": "CBJ",
+      "away": "MIN",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "rt",
+      "probabilities": {
+        "home": 0.40017559262510977,
+        "draw": 0.24543041097035828,
+        "away": 0.35439399640453195
+      },
+      "actual": "home",
+      "modal_class": "home",
+      "modal_correct": true,
+      "brier": 0.18187350366643087,
+      "log_loss": 0.9158518466355982,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020505-rt.json",
+      "forecast_sha256": "c980b51f3a11c145cd8ddcaeefb45fd80f60fdcb2f3f32dab83fb6f5ebe0a1c9",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020505",
+      "home": "CBJ",
+      "away": "MIN",
+      "model_version": "outcome-only-206-rest-context-v1",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.5390424824584945,
+        "away": 0.4609575175415055
+      },
+      "actual": "home",
+      "modal_class": "home",
+      "modal_correct": true,
+      "brier": 0.21248183297802734,
+      "log_loss": 0.6179608940018806,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020505-ml.json",
+      "forecast_sha256": "83f1f59004281809ac988762af3174d34398b9915d861dc9edcdaa8a5918bb78",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020506",
+      "home": "WPG",
+      "away": "CHI",
+      "model_version": "nhl-prior-day-standings",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.611266,
+        "away": 0.388734
+      },
+      "actual": "home",
+      "modal_class": "home",
+      "modal_correct": true,
+      "brier": 0.15111412275600003,
+      "log_loss": 0.4922230626665167,
+      "prediction_as_of_utc": "2026-12-10T09:32:26.843172+00:00",
+      "source_path": "frontend/data/forecast_archive/nhl/59febc7b7689cf74be3b2c52bed711312e5b6da1bdf8a61f9de67660d1fa4631/000001.json",
+      "forecast_sha256": "3725a2e02627acffc23e2fc5cbefaa03b80c2b6e0c2d19920f464ee62e707d81",
+      "source_classification": "unvalidated_model_output",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": "bba80bdf28901b71cb4f1f0aefd514c64fd4bd1bf0fc9c571b15a2778277b79e",
+      "source_output_sha256": "f43721c7dc23a51463512bd1982518052a89ae83f63576e3d04842e4c786aa28",
+      "market_evidence": {
+        "provider": "RotoWire",
+        "favorite_team": "WPG",
+        "quoted_team": "WPG",
+        "american_odds": -235,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+        "status": "favorite_direction_available"
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "skipped_no_api_key",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020506",
+      "home": "WPG",
+      "away": "CHI",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "away3",
+      "probabilities": {
+        "yes": 0.19540371798174003,
+        "no": 0.8045962820182601
+      },
+      "actual": "no",
+      "modal_class": "no",
+      "modal_correct": true,
+      "brier": 0.03818261300108737,
+      "log_loss": 0.21741464038408553,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020506-away3.json",
+      "forecast_sha256": "2efb629b7d5ed9b91937c4e2e725401bda1c89bed5805ec1b93968e2d41d4eb1",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020506",
+      "home": "WPG",
+      "away": "CHI",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "first3",
+      "probabilities": {
+        "home": 0.3131865979439137,
+        "away": 0.1872806943908131,
+        "none": 0.4995327076652732
+      },
+      "actual": "home",
+      "modal_class": "none",
+      "modal_correct": false,
+      "brier": 0.2521065445875866,
+      "log_loss": 1.1609561065092833,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020506-first3.json",
+      "forecast_sha256": "92e129ca89eaef9fc50ef1db44f614e1ed2f8b4f61bd190ebd6dc0fa83cc15ca",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020506",
+      "home": "WPG",
+      "away": "CHI",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "home3",
+      "probabilities": {
+        "yes": 0.3279547963402997,
+        "no": 0.6720452036597002
+      },
+      "actual": "yes",
+      "modal_class": "no",
+      "modal_correct": false,
+      "brier": 0.45164475576200797,
+      "log_loss": 1.1148794961311674,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020506-home3.json",
+      "forecast_sha256": "2fcf349755392e775367af32a67293feb41c60a3b5e7b0ec237f74b798f7f1eb",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020506",
+      "home": "WPG",
+      "away": "CHI",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "rt",
+      "probabilities": {
+        "home": 0.4852086871034052,
+        "draw": 0.216905208772221,
+        "away": 0.29788610412437383
+      },
+      "actual": "home",
+      "modal_class": "home",
+      "modal_correct": true,
+      "brier": 0.13359803215223928,
+      "log_loss": 0.72317619790227,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020506-rt.json",
+      "forecast_sha256": "2aacc5c828318014eb1bb05717c75d8eebd5e97e3a62d5c75674809281021be3",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020506",
+      "home": "WPG",
+      "away": "CHI",
+      "model_version": "outcome-only-206-rest-context-v1",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.5963927104908562,
+        "away": 0.4036072895091438
+      },
+      "actual": "home",
+      "modal_class": "home",
+      "modal_correct": true,
+      "brier": 0.16289884414491784,
+      "log_loss": 0.5168559186832576,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020506-ml.json",
+      "forecast_sha256": "73f41589cc567adeaf2f900dab20900bc9dac1fb3474296ad71deece42d4fc1b",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020507",
+      "home": "UTA",
+      "away": "STL",
+      "model_version": "nhl-prior-day-standings",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.499959,
+        "away": 0.500041
+      },
+      "actual": "home",
+      "modal_class": "away",
+      "modal_correct": false,
+      "brier": 0.25004100168099996,
+      "log_loss": 0.6932291839221292,
+      "prediction_as_of_utc": "2026-12-10T09:32:26.850277+00:00",
+      "source_path": "frontend/data/forecast_archive/nhl/169914942d3220ae5664cbb5817a1abc4dd6c6d088cff77ebc3a1c594209ab36/000001.json",
+      "forecast_sha256": "efd2f8b36736d587e1f2afc5394b14c275b7dd3b7c68f1338ccb8e9275cae337",
+      "source_classification": "unvalidated_model_output",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": "282dddb41ca34812d25a3e1b4cb87c619388db38c0a49f85e9adc03139956216",
+      "source_output_sha256": "71c30c1dfb2add265f719db00c20ffc2affb381cf5ce584ca4288d96846263f6",
+      "market_evidence": {
+        "provider": "RotoWire",
+        "favorite_team": "UTA",
+        "quoted_team": "UTA",
+        "american_odds": -130,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+        "status": "favorite_direction_available"
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "skipped_no_api_key",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020507",
+      "home": "UTA",
+      "away": "STL",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "away3",
+      "probabilities": {
+        "yes": 0.20974579643552588,
+        "no": 0.7902542035644742
+      },
+      "actual": "no",
+      "modal_class": "no",
+      "modal_correct": true,
+      "brier": 0.04399329912237305,
+      "log_loss": 0.23540060861618628,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020507-away3.json",
+      "forecast_sha256": "dee2163487930cc628960a1fdf810c1df40b9f6061c10d2242c23ebf9f10047c",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020507",
+      "home": "UTA",
+      "away": "STL",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "first3",
+      "probabilities": {
+        "home": 0.25705645442256503,
+        "away": 0.20615410343241775,
+        "none": 0.5367894421450172
+      },
+      "actual": "none",
+      "modal_class": "none",
+      "modal_correct": true,
+      "brier": 0.1077138520102162,
+      "log_loss": 0.6221493616532991,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020507-first3.json",
+      "forecast_sha256": "6730e291788840bc6c2ff373055b44248781067623131b51c33bc04c16889e9b",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020507",
+      "home": "UTA",
+      "away": "STL",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "home3",
+      "probabilities": {
+        "yes": 0.2529393262023924,
+        "no": 0.7470606737976075
+      },
+      "actual": "no",
+      "modal_class": "no",
+      "modal_correct": true,
+      "brier": 0.06397830273972029,
+      "log_loss": 0.2916088738577826,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020507-home3.json",
+      "forecast_sha256": "8b5c6051138697335428a56f43a7e8a68e13a13a5f4a6c7fb398cd14d859717f",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020507",
+      "home": "UTA",
+      "away": "STL",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "rt",
+      "probabilities": {
+        "home": 0.42405881042548454,
+        "draw": 0.21924280516394573,
+        "away": 0.3566983844105698
+      },
+      "actual": "home",
+      "modal_class": "home",
+      "modal_correct": true,
+      "brier": 0.16900313296859149,
+      "log_loss": 0.8578831295349767,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020507-rt.json",
+      "forecast_sha256": "e3b8008269989f7050e4f3470d1b679c9ced3d0768377f89c92f1f89316c0b91",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020507",
+      "home": "UTA",
+      "away": "STL",
+      "model_version": "outcome-only-206-rest-context-v1",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.5822156016456299,
+        "away": 0.4177843983543701
+      },
+      "actual": "home",
+      "modal_class": "home",
+      "modal_correct": true,
+      "brier": 0.174543803508323,
+      "log_loss": 0.5409144502872594,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020507-ml.json",
+      "forecast_sha256": "982ade99a471bca8447ce7b7020db148fe556146312d8f6ea61e7c4a89df3bdf",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020508",
+      "home": "VAN",
+      "away": "NSH",
+      "model_version": "nhl-prior-day-standings",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.410158,
+        "away": 0.589842
+      },
+      "actual": "away",
+      "modal_class": "away",
+      "modal_correct": true,
+      "brier": 0.168229584964,
+      "log_loss": 0.5279005745564567,
+      "prediction_as_of_utc": "2026-12-10T09:32:26.857454+00:00",
+      "source_path": "frontend/data/forecast_archive/nhl/229698f243209915f1f839eb98f9df8c30599b1667ec8988b5c1be3a16193c95/000001.json",
+      "forecast_sha256": "dc7524d6d28be039882ee3ba1f62054bd8e3f07040fc1d4e05baad5dd269c998",
+      "source_classification": "unvalidated_model_output",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": "7dfbc39aeb0062e55230cdaa79e71cd3f1956dabe91bf99c59b531c78d6a6aa7",
+      "source_output_sha256": "713cbc1efe8b8538a4daa4cc19298f212f41a35ec70a965752d912a88592d52b",
+      "market_evidence": {
+        "provider": "RotoWire",
+        "favorite_team": "NSH",
+        "quoted_team": "NSH",
+        "american_odds": -225,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+        "status": "favorite_direction_available"
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "skipped_no_api_key",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020508",
+      "home": "VAN",
+      "away": "NSH",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "away3",
+      "probabilities": {
+        "yes": 0.2395965427041826,
+        "no": 0.7604034572958174
+      },
+      "actual": "yes",
+      "modal_class": "no",
+      "modal_correct": false,
+      "brier": 0.578213417867432,
+      "log_loss": 1.428798842293268,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020508-away3.json",
+      "forecast_sha256": "9b2cf132021589be88740420e101d8d3ff8da3cc236bb455ec34f669e1eff44a",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020508",
+      "home": "VAN",
+      "away": "NSH",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "first3",
+      "probabilities": {
+        "home": 0.268821160304918,
+        "away": 0.24536978970692755,
+        "none": 0.48580904998815444
+      },
+      "actual": "away",
+      "modal_class": "none",
+      "modal_correct": false,
+      "brier": 0.2925806678550141,
+      "log_loss": 1.4049888606122707,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020508-first3.json",
+      "forecast_sha256": "0586fcd7de1a4256414e1dd54b93f2e6a0523481102e5ed1e257e67ca5e88683",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020508",
+      "home": "VAN",
+      "away": "NSH",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "home3",
+      "probabilities": {
+        "yes": 0.26864613248511493,
+        "no": 0.7313538675148851
+      },
+      "actual": "no",
+      "modal_class": "no",
+      "modal_correct": true,
+      "brier": 0.07217074449920992,
+      "log_loss": 0.31285784947694834,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020508-home3.json",
+      "forecast_sha256": "0270f8f94429ec5b3b4ecac7407d8cf7d585494b897aae26919818b44d24ddda",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020508",
+      "home": "VAN",
+      "away": "NSH",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "rt",
+      "probabilities": {
+        "home": 0.40316328803742485,
+        "draw": 0.2222278797908114,
+        "away": 0.3746088321717638
+      },
+      "actual": "away",
+      "modal_class": "home",
+      "modal_correct": false,
+      "brier": 0.20101332672501068,
+      "log_loss": 0.9818729116426116,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020508-rt.json",
+      "forecast_sha256": "c5192ad51fb0d85fa1c3e75f6d982cd85506fd1d9835b30cf0dcbdc85a40cc48",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020508",
+      "home": "VAN",
+      "away": "NSH",
+      "model_version": "outcome-only-206-rest-context-v1",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.531963401226009,
+        "away": 0.46803659877399095
+      },
+      "actual": "away",
+      "modal_class": "home",
+      "modal_correct": false,
+      "brier": 0.2829850602439439,
+      "log_loss": 0.7592087836136194,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020508-ml.json",
+      "forecast_sha256": "fd301d0703414b57a608b1679099f96ac21066db8ec78e0fc7acbc681cfb6be8",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020509",
+      "home": "SEA",
+      "away": "WSH",
+      "model_version": "nhl-prior-day-standings",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.512779,
+        "away": 0.487221
+      },
+      "actual": "away",
+      "modal_class": "home",
+      "modal_correct": false,
+      "brier": 0.262942302841,
+      "log_loss": 0.7190374600671008,
+      "prediction_as_of_utc": "2026-12-10T09:32:26.864487+00:00",
+      "source_path": "frontend/data/forecast_archive/nhl/742d2c5a92d152e9a4aa569623edd9c155070247aafdf6d7b74dae7f4011f66c/000001.json",
+      "forecast_sha256": "5575e6487d34f96b06dd1a6340dd48f36720f1f1ecd14dc473aaa9ed59b45a00",
+      "source_classification": "unvalidated_model_output",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": "a6c91f84e025481c04ab2c47fdff6af27b8ccf814e85012dc57184bc5497457b",
+      "source_output_sha256": "33f5f9b97c6eb89e369d53e118d1cdb38b5d0e1b5ea664170e4ef561549381e4",
+      "market_evidence": {
+        "provider": "RotoWire",
+        "favorite_team": "WSH",
+        "quoted_team": "WSH",
+        "american_odds": -180,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "source_url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+        "status": "favorite_direction_available"
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "skipped_no_api_key",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020509",
+      "home": "SEA",
+      "away": "WSH",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "away3",
+      "probabilities": {
+        "yes": 0.25079771628283487,
+        "no": 0.7492022837171651
+      },
+      "actual": "yes",
+      "modal_class": "no",
+      "modal_correct": false,
+      "brier": 0.5613040619270155,
+      "log_loss": 1.3831085759951522,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020509-away3.json",
+      "forecast_sha256": "c8b6d7e3fa04a453befa4058dae81cf0f1d0294f02413b2d7b4983f5501b889f",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020509",
+      "home": "SEA",
+      "away": "WSH",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "first3",
+      "probabilities": {
+        "home": 0.2442436344355321,
+        "away": 0.260195620536772,
+        "none": 0.495560745027696
+      },
+      "actual": "away",
+      "modal_class": "none",
+      "modal_correct": false,
+      "brier": 0.2841819749492183,
+      "log_loss": 1.3463215441876835,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020509-first3.json",
+      "forecast_sha256": "d83085cf06bba7ec711211087e4a6233ae6b891b0943bc2c9956b9df1b1c931d",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020509",
+      "home": "SEA",
+      "away": "WSH",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "home3",
+      "probabilities": {
+        "yes": 0.23569899630136676,
+        "no": 0.7643010036986332
+      },
+      "actual": "no",
+      "modal_class": "no",
+      "modal_correct": true,
+      "brier": 0.055554016857471716,
+      "log_loss": 0.26879358350815913,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020509-home3.json",
+      "forecast_sha256": "02bbdf2498ed677f4351fd08df326dca9dba588606dc2938880347512aec817f",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020509",
+      "home": "SEA",
+      "away": "WSH",
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "rt",
+      "probabilities": {
+        "home": 0.4037942816040281,
+        "draw": 0.20616367388530668,
+        "away": 0.3900420445106652
+      },
+      "actual": "away",
+      "modal_class": "home",
+      "modal_correct": false,
+      "brier": 0.19253399658357653,
+      "log_loss": 0.9415007392315382,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020509-rt.json",
+      "forecast_sha256": "4d31d0a90d0244c26fcf2ca079f6bb1f3ed813d1922e1e8199fb3f4f74a39a8e",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    },
+    {
+      "game_id": "2026020509",
+      "home": "SEA",
+      "away": "WSH",
+      "model_version": "outcome-only-206-rest-context-v1",
+      "market": "ml",
+      "probabilities": {
+        "home": 0.4916131158486371,
+        "away": 0.5083868841513629
+      },
+      "actual": "away",
+      "modal_class": "away",
+      "modal_correct": true,
+      "brier": 0.24168345567440547,
+      "log_loss": 0.6765125382856878,
+      "prediction_as_of_utc": "2026-12-10T23:02:40.818166+00:00",
+      "source_path": "frontend/data/nhl-forecasts/run-48668321118/2026020509-ml.json",
+      "forecast_sha256": "01d9c811a4847774096fe6babda455321792823ff0f6bf4aaa1dcbc67fcbf175",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "source_archive_content_sha256": null,
+      "source_output_sha256": null,
+      "market_evidence": {
+        "provider": "RotoWire",
+        "status": "not_captured",
+        "favorite_team": null,
+        "quoted_team": null,
+        "american_odds": null,
+        "captured_at_utc": null,
+        "source_url": null
+      },
+      "market_odds_evidence": {
+        "provider": "the-odds-api",
+        "status": "not_captured",
+        "home_probability_no_vig": null,
+        "away_probability_no_vig": null,
+        "captured_at_utc": null,
+        "source_url": null,
+        "bookmaker_count": 0
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "model_version": "nhl-prior-day-standings",
+      "market": "ml",
+      "source_classification": "unvalidated_model_output",
+      "point_in_time_sources_verified": true,
+      "n": 11,
+      "modal_correct": 5,
+      "brier": 0.242695,
+      "log_loss": 0.678353
+    },
+    {
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "away3",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "n": 11,
+      "modal_correct": 7,
+      "brier": 0.246117,
+      "log_loss": 0.692411
+    },
+    {
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "first3",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "n": 11,
+      "modal_correct": 4,
+      "brier": 0.229848,
+      "log_loss": 1.130023
+    },
+    {
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "home3",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "n": 11,
+      "modal_correct": 8,
+      "brier": 0.198036,
+      "log_loss": 0.584989
+    },
+    {
+      "model_version": "outcome-only-206-frozen-params",
+      "market": "rt",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "n": 11,
+      "modal_correct": 5,
+      "brier": 0.19817,
+      "log_loss": 0.979398
+    },
+    {
+      "model_version": "outcome-only-206-rest-context-v1",
+      "market": "ml",
+      "source_classification": "verified_legacy_frozen_ledger",
+      "point_in_time_sources_verified": true,
+      "n": 11,
+      "modal_correct": 6,
+      "brier": 0.254533,
+      "log_loss": 0.702503
+    }
+  ],
+  "paired_ml_comparison": null,
+  "market_benchmark": {
+    "provider": "RotoWire",
+    "scope": "favorite_direction_only",
+    "status": "available",
+    "scored_games": 11,
+    "favorite_correct": 7,
+    "favorite_accuracy": 0.636364,
+    "model_agreement_games": 9,
+    "model_disagreement_games": 2,
+    "model_correct_on_disagreements": 0,
+    "market_favorite_correct_on_disagreements": 2,
+    "evidence_status_counts": {
+      "favorite_direction_available": 11,
+      "not_captured": 11
+    },
+    "games": [
+      {
+        "game_id": "2026020499",
+        "model_version": "nhl-prior-day-standings",
+        "favorite_team": "EDM",
+        "quoted_team": "EDM",
+        "american_odds": -120,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "prediction_as_of_utc": "2026-12-10T09:32:26.794206+00:00",
+        "model_pick": "EDM",
+        "actual_winner": "EDM",
+        "market_favorite_correct": true,
+        "model_favorite_agrees": true,
+        "model_correct": true
+      },
+      {
+        "game_id": "2026020500",
+        "model_version": "nhl-prior-day-standings",
+        "favorite_team": "MTL",
+        "quoted_team": "MTL",
+        "american_odds": -160,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "prediction_as_of_utc": "2026-12-10T09:32:26.801369+00:00",
+        "model_pick": "MTL",
+        "actual_winner": "ANA",
+        "market_favorite_correct": false,
+        "model_favorite_agrees": true,
+        "model_correct": false
+      },
+      {
+        "game_id": "2026020501",
+        "model_version": "nhl-prior-day-standings",
+        "favorite_team": "OTT",
+        "quoted_team": "OTT",
+        "american_odds": -125,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "prediction_as_of_utc": "2026-12-10T09:32:26.808314+00:00",
+        "model_pick": "OTT",
+        "actual_winner": "OTT",
+        "market_favorite_correct": true,
+        "model_favorite_agrees": true,
+        "model_correct": true
+      },
+      {
+        "game_id": "2026020502",
+        "model_version": "nhl-prior-day-standings",
+        "favorite_team": "TBL",
+        "quoted_team": "TBL",
+        "american_odds": -150,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "prediction_as_of_utc": "2026-12-10T09:32:26.815181+00:00",
+        "model_pick": "TBL",
+        "actual_winner": "BOS",
+        "market_favorite_correct": false,
+        "model_favorite_agrees": true,
+        "model_correct": false
+      },
+      {
+        "game_id": "2026020503",
+        "model_version": "nhl-prior-day-standings",
+        "favorite_team": "FLA",
+        "quoted_team": "FLA",
+        "american_odds": -180,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "prediction_as_of_utc": "2026-12-10T09:32:26.822274+00:00",
+        "model_pick": "FLA",
+        "actual_winner": "FLA",
+        "market_favorite_correct": true,
+        "model_favorite_agrees": true,
+        "model_correct": true
+      },
+      {
+        "game_id": "2026020504",
+        "model_version": "nhl-prior-day-standings",
+        "favorite_team": "NYI",
+        "quoted_team": "NYI",
+        "american_odds": -170,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "prediction_as_of_utc": "2026-12-10T09:32:26.829354+00:00",
+        "model_pick": "NYI",
+        "actual_winner": "CGY",
+        "market_favorite_correct": false,
+        "model_favorite_agrees": true,
+        "model_correct": false
+      },
+      {
+        "game_id": "2026020505",
+        "model_version": "nhl-prior-day-standings",
+        "favorite_team": "MIN",
+        "quoted_team": "MIN",
+        "american_odds": -150,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "prediction_as_of_utc": "2026-12-10T09:32:26.836316+00:00",
+        "model_pick": "MIN",
+        "actual_winner": "CBJ",
+        "market_favorite_correct": false,
+        "model_favorite_agrees": true,
+        "model_correct": false
+      },
+      {
+        "game_id": "2026020506",
+        "model_version": "nhl-prior-day-standings",
+        "favorite_team": "WPG",
+        "quoted_team": "WPG",
+        "american_odds": -235,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "prediction_as_of_utc": "2026-12-10T09:32:26.843172+00:00",
+        "model_pick": "WPG",
+        "actual_winner": "WPG",
+        "market_favorite_correct": true,
+        "model_favorite_agrees": true,
+        "model_correct": true
+      },
+      {
+        "game_id": "2026020507",
+        "model_version": "nhl-prior-day-standings",
+        "favorite_team": "UTA",
+        "quoted_team": "UTA",
+        "american_odds": -130,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "prediction_as_of_utc": "2026-12-10T09:32:26.850277+00:00",
+        "model_pick": "STL",
+        "actual_winner": "UTA",
+        "market_favorite_correct": true,
+        "model_favorite_agrees": false,
+        "model_correct": false
+      },
+      {
+        "game_id": "2026020508",
+        "model_version": "nhl-prior-day-standings",
+        "favorite_team": "NSH",
+        "quoted_team": "NSH",
+        "american_odds": -225,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "prediction_as_of_utc": "2026-12-10T09:32:26.857454+00:00",
+        "model_pick": "NSH",
+        "actual_winner": "NSH",
+        "market_favorite_correct": true,
+        "model_favorite_agrees": true,
+        "model_correct": true
+      },
+      {
+        "game_id": "2026020509",
+        "model_version": "nhl-prior-day-standings",
+        "favorite_team": "WSH",
+        "quoted_team": "WSH",
+        "american_odds": -180,
+        "captured_at_utc": "2026-12-10T09:32:25.847962+00:00",
+        "prediction_as_of_utc": "2026-12-10T09:32:26.864487+00:00",
+        "model_pick": "SEA",
+        "actual_winner": "WSH",
+        "market_favorite_correct": true,
+        "model_favorite_agrees": false,
+        "model_correct": false
+      }
+    ],
+    "probability_metrics": null,
+    "limitation": "RotoWire lineup capture provides a single quoted moneyline side, not a complete two-way market. No market probability, no-vig estimate, Brier score, or log loss is inferred."
+  },
+  "market_probability_comparison": {
+    "provider": "the-odds-api",
+    "scope": "two_way_multibook_no_vig_h2h",
+    "status": "no_comparable_two_way_quotes",
+    "scored_forecasts": 0,
+    "bookmaker_quotes_total": 0,
+    "market_accuracy": null,
+    "market_brier": null,
+    "model_brier_on_market_sample": null,
+    "delta_brier_model_minus_market": null,
+    "market_log_loss": null,
+    "model_log_loss_on_market_sample": null,
+    "delta_log_loss_model_minus_market": null,
+    "model_market_agreement": 0,
+    "evidence_status_counts": {
+      "not_captured": 11,
+      "skipped_no_api_key": 11
+    },
+    "games": [],
+    "probabilities_modified": false,
+    "limitation": "Las métricas usan solo partidos con cuotas bilaterales, multicasa y capturadas antes de emitir el pronóstico y del inicio. No se usa este mercado para cambiar el modelo."
+  },
+  "source_hashes": {
+    "https://api-web.nhle.com/v1/gamecenter/2026020499/boxscore": "652ee8dd57b23d45c303f6202d0e740cd26f8c223f8e872b341ab69e9dc1e774",
+    "https://api-web.nhle.com/v1/gamecenter/2026020499/play-by-play": "8bde69f5952d858fcafff6ad38287d5c55954b66e656562ec3da3bf58e3bc6f8",
+    "https://api-web.nhle.com/v1/gamecenter/2026020500/boxscore": "8db034534f994ed62292d0495c761fff227cc91adac873db9da76aca3585971a",
+    "https://api-web.nhle.com/v1/gamecenter/2026020500/play-by-play": "3d3e77e5661817880235cd0d57a2ca9a1f7647ffbdce63e67e7e30774e9cd4e4",
+    "https://api-web.nhle.com/v1/gamecenter/2026020501/boxscore": "8ec9849e96d2c86a01db6ca13665ca45247421fd7f9677822fb7767d412b2748",
+    "https://api-web.nhle.com/v1/gamecenter/2026020501/play-by-play": "03baf7ca22b6544c2357938802ab5619c943ebf0e49defff1f95c3c7de075649",
+    "https://api-web.nhle.com/v1/gamecenter/2026020502/boxscore": "55af569d918d7b1ddb973d242380ad4ddb4c57c60c4f75236f356c0fc68d312e",
+    "https://api-web.nhle.com/v1/gamecenter/2026020502/play-by-play": "c08f3e3038a96ae82fd18b6333da3a84f85fbccc615780b4c0b207d51948d17e",
+    "https://api-web.nhle.com/v1/gamecenter/2026020503/boxscore": "c70d431bdb3722b9b1f2c0a005ecc538774ed1e48fe7c224f2d075a481da6a71",
+    "https://api-web.nhle.com/v1/gamecenter/2026020503/play-by-play": "0f1f251485e30a5dcf37b5abdc534fde3f2b842c5d8f64f654f62b093c56ce39",
+    "https://api-web.nhle.com/v1/gamecenter/2026020504/boxscore": "923404e0bec3f8f886ab9a9059d26a93d2b8c98f0e82af01b3032a7a238ed4fb",
+    "https://api-web.nhle.com/v1/gamecenter/2026020504/play-by-play": "8d357317645a314f3aa75dc6b2a7d8c8f6394670b0e9e0dcbef9005bdc4fc30e",
+    "https://api-web.nhle.com/v1/gamecenter/2026020505/boxscore": "740aa7ad930aff3beda8b6140ac3c1c341c363d7d9f78f70e27ef922b8b6f627",
+    "https://api-web.nhle.com/v1/gamecenter/2026020505/play-by-play": "44e9cbe653a9a846462d63d7d326c1777dd66ef9361951d9b0212e8e5179d5a2",
+    "https://api-web.nhle.com/v1/gamecenter/2026020506/boxscore": "3edac49c84aa2e74af35bab81b6fa1c1bef076903b66907164ee40a5306d2fa3",
+    "https://api-web.nhle.com/v1/gamecenter/2026020506/play-by-play": "fc3661dfc5933e736c422f0acfcaf5ac76c138a5c8543da67dfbd3f728798051",
+    "https://api-web.nhle.com/v1/gamecenter/2026020507/boxscore": "c7b22854c2dc0dfe59c4b9a2af67abaa5fa5b976d4c8efca917225cdf6e13abc",
+    "https://api-web.nhle.com/v1/gamecenter/2026020507/play-by-play": "222c4517f3fee1212620cdbe7c1af0711e6ba86f3cb07255e05a7bb0479c2458",
+    "https://api-web.nhle.com/v1/gamecenter/2026020508/boxscore": "965e64ae528374dd61520bb514b9c319956127e407334fd80e179866ff366cea",
+    "https://api-web.nhle.com/v1/gamecenter/2026020508/play-by-play": "ea0f75321fc3f9927d606db358401bb2f122d72a985edc585837d146f81c26d7",
+    "https://api-web.nhle.com/v1/gamecenter/2026020509/boxscore": "5e953f44a7fde058c474b157ce9b07bfd2b6623787fc9631362130cfee6cf67b",
+    "https://api-web.nhle.com/v1/gamecenter/2026020509/play-by-play": "e898d18da2e974dfed8ac17492b064c6f431c6d9603ad196705348ebb8c65fb4",
+    "https://api-web.nhle.com/v1/score/2026-12-09": "651be755dd0f9bc2b54687172a37432a2dbef12181acaa3ecc4855742ea66b01",
+    "https://api-web.nhle.com/v1/score/2026-12-10": "03bc9a9b501fc9480ace82fdab9031afa754be0eae3caa413ca31a5a4cdbd434",
+    "https://api-web.nhle.com/v1/score/2026-12-11": "a7520ebef997f9f62868a98b00534f659744a141df9c22786d6f7e0f899e0f52",
+    "https://www.nhl.com/scores/htmlreports/20262027/ES020499.HTM": "2df9839462be4cca9316e05fb2c113a352cadfc636bdca16517fb4055670e27a",
+    "https://www.nhl.com/scores/htmlreports/20262027/ES020500.HTM": "63ca60f291629606adfa84b5f2e29e3107dc2bb73652eab579541848a2b3717c",
+    "https://www.nhl.com/scores/htmlreports/20262027/ES020501.HTM": "c4a5ea3d96bdcc4490b2d144b99d5c77c9c1bbfa247e0a31eefb21f6d4faec25",
+    "https://www.nhl.com/scores/htmlreports/20262027/ES020502.HTM": "9bbd32418d30fd3459769195e7f250bfbbe071fb6055d2a4bec06397c44d995b",
+    "https://www.nhl.com/scores/htmlreports/20262027/ES020503.HTM": "095bd45eaff3add9427dfc1ab2bf90174afe0c18c53b357be058163ab41a3f2f",
+    "https://www.nhl.com/scores/htmlreports/20262027/ES020504.HTM": "656eb93ad39b1aeba0bfe8aa92fd46ffe1902bf52122434535022dad425d2b36",
+    "https://www.nhl.com/scores/htmlreports/20262027/ES020505.HTM": "3a86dfad9867341279bbc1497daaed5d3d5afe63ecf01487eeb2b774c4f40271",
+    "https://www.nhl.com/scores/htmlreports/20262027/ES020506.HTM": "31e05d5572d03b54b0df7860457596b2a5f9830d4f7e85572379506f40a39445",
+    "https://www.nhl.com/scores/htmlreports/20262027/ES020507.HTM": "db843ba3e3b62f640ef0d114f17672b8f58d80a8356b745ba8d601151087c1c7",
+    "https://www.nhl.com/scores/htmlreports/20262027/ES020508.HTM": "634e74a20279c830463aefe8af0c1f0c9db6235182bf33dbb155dbf4ee1e9038",
+    "https://www.nhl.com/scores/htmlreports/20262027/ES020509.HTM": "d37936dc2959463631f2325194e638db4af7a6c0b21a2c16cdf3e9c646685334",
+    "https://www.nhl.com/scores/htmlreports/20262027/FC020499.HTM": "7e6482202c9aa18b64f16300e087c9a39311bbcda4ccdb9cf4ce39e221e8ec9f",
+    "https://www.nhl.com/scores/htmlreports/20262027/FC020500.HTM": "deefac12b3182ae856117429648b58c84239667bdfb53e9641de68420197c0fc",
+    "https://www.nhl.com/scores/htmlreports/20262027/FC020501.HTM": "fdacb2c9c69f1a965a9df90f9ee1c8734712ad3d05f28109b15e01bca7250cc7",
+    "https://www.nhl.com/scores/htmlreports/20262027/FC020502.HTM": "9486868e8723b5b1a26295bc861b7d5f78b6ee62205dbd6f662e5a3b0ecbddad",
+    "https://www.nhl.com/scores/htmlreports/20262027/FC020503.HTM": "44ec8ebef1a3e12e6a278a3e65805e42bbaa7e8fa6444c090f1daf9daa0c9146",
+    "https://www.nhl.com/scores/htmlreports/20262027/FC020504.HTM": "0005ac7b8a9623541939378b2e5faa77fe205e57d3a09af3b04e96cabe8096a7",
+    "https://www.nhl.com/scores/htmlreports/20262027/FC020505.HTM": "ebc624d1ec6af62404144f24e7410a06bf1e0f9248f0327eba8780aa6104255f",
+    "https://www.nhl.com/scores/htmlreports/20262027/FC020506.HTM": "66d90da27bc8a37b8e71872eb07cf3e17fda175d207361a5e9b23bf3d25afb6b",
+    "https://www.nhl.com/scores/htmlreports/20262027/FC020507.HTM": "5876537c72c91891b2bf17bcaedea2f0c2458dece9811569bfbcbec30ea1d6b3",
+    "https://www.nhl.com/scores/htmlreports/20262027/FC020508.HTM": "e7e200d024c7205149137973688b5cdecea2fc0d2662de1d42f74313b50b4ede",
+    "https://www.nhl.com/scores/htmlreports/20262027/FC020509.HTM": "93b8177825f502df809703a4c923b558bcd20e155578e3ae3cf66e3dbae4d670",
+    "https://www.nhl.com/scores/htmlreports/20262027/FS020499.HTM": "ea10d73ba9a5414f3f3a6ad39385689002a2cb9820dbe71cd94e0b06b59aa380",
+    "https://www.nhl.com/scores/htmlreports/20262027/FS020500.HTM": "5a13ce435144e94ae2ea17d25c3cc8699a2c563875117afc6f9e67b82f4c72fe",
+    "https://www.nhl.com/scores/htmlreports/20262027/FS020501.HTM": "6e0a902cf15c5090bf72e7c46384251e3530c65de7032baffb3367247ba32e25",
+    "https://www.nhl.com/scores/htmlreports/20262027/FS020502.HTM": "c53fc393b866eda5fbec5fa1b740d179a21e8402849aed3e972bdc8a53da9163",
+    "https://www.nhl.com/scores/htmlreports/20262027/FS020503.HTM": "ec252ff62dbb0878f21a111d20ef954de9e56f9e325503e7372c3f869b8ec880",
+    "https://www.nhl.com/scores/htmlreports/20262027/FS020504.HTM": "20b1a7f0845efe08c976ab19a3b00b7cfe56837e3ce31543d1fa7cb41f351adc",
+    "https://www.nhl.com/scores/htmlreports/20262027/FS020505.HTM": "f5cc580f8124c69658c00b5112355141fd92ecbafd1fd810e1b5cc4e81ac7a16",
+    "https://www.nhl.com/scores/htmlreports/20262027/FS020506.HTM": "37165c3f91a528bcec76871ca51c557e005ac884fc0792a1253cf1faf59e665e",
+    "https://www.nhl.com/scores/htmlreports/20262027/FS020507.HTM": "c6e494fde660415379d48ecc152d32130abdf885a531abdcd9331d3a49bf2669",
+    "https://www.nhl.com/scores/htmlreports/20262027/FS020508.HTM": "58dbc98fd8362bb5fe3ce116aa5fa9fc279b0043562410014b1b17c6f5c347b1",
+    "https://www.nhl.com/scores/htmlreports/20262027/FS020509.HTM": "919022d5a8ef0145d330d0abba169ffc79c4cae436b4de35e94ca06569eda57c",
+    "https://www.nhl.com/scores/htmlreports/20262027/GS020499.HTM": "acfa937129c885e271c2b4479465422f6277269ca4363f19a13c672cbad398c8",
+    "https://www.nhl.com/scores/htmlreports/20262027/GS020500.HTM": "2f1ab2319670d92e8abb6d13da22e38bae97876b99cda2c19cd407b218856dc9",
+    "https://www.nhl.com/scores/htmlreports/20262027/GS020501.HTM": "21d89fc585557347f5dc612e721cc277cd9e6527625c858e1d8f5f1de7964814",
+    "https://www.nhl.com/scores/htmlreports/20262027/GS020502.HTM": "101ef65bc07958e00786d17b939cac63869926da3274c96146fe9e10f9cc9ee8",
+    "https://www.nhl.com/scores/htmlreports/20262027/GS020503.HTM": "168bb45ed2ca8eb3814486571efec971662af314176788303b146ff72492ee75",
+    "https://www.nhl.com/scores/htmlreports/20262027/GS020504.HTM": "06850a5c8752342e79efb64aea449fb4732b688dc793566225b6bd940f0d7c9f",
+    "https://www.nhl.com/scores/htmlreports/20262027/GS020505.HTM": "93e216f96cafa87ce13b6606065f3ecbd1dbec110dc1b46630cf4ecde04edeb4",
+    "https://www.nhl.com/scores/htmlreports/20262027/GS020506.HTM": "1bc90836ae1c44bb07e22aace964e2f8b0e0db8c47c991fdaa8c4b37b8de1888",
+    "https://www.nhl.com/scores/htmlreports/20262027/GS020507.HTM": "52e0b47d333f30c459fe85be62ec50ba3ba5e2aaa5d0ba05bd8e1e100ae9f2e2",
+    "https://www.nhl.com/scores/htmlreports/20262027/GS020508.HTM": "455ad06591c0901011b1a7ed684fb1530c8077ba53ad4c1393c63117599583b7",
+    "https://www.nhl.com/scores/htmlreports/20262027/GS020509.HTM": "4ead4fc24252aff9ca26c505c4133e55b0ec4a1758fb72a2d310f7b065cf7faf",
+    "https://www.nhl.com/scores/htmlreports/20262027/PL020499.HTM": "3f47af8cc0d54f7a8f1e4e15cd4a31aa5243d2c420fc8b4dc5d555eac731fccb",
+    "https://www.nhl.com/scores/htmlreports/20262027/PL020500.HTM": "2c96a892c64d7544ffaa432596194dc282de33da0fee817a810c563bcb9b00f2",
+    "https://www.nhl.com/scores/htmlreports/20262027/PL020501.HTM": "b09aedd20641c53d215d96fabdf98ee3cc7f5340fbe49cf10008e4082bdc587a",
+    "https://www.nhl.com/scores/htmlreports/20262027/PL020502.HTM": "414e7e2bc5012885714ffa4b17d7cadb6ed9bfc1a6e8af726f61e100dcb51ba1",
+    "https://www.nhl.com/scores/htmlreports/20262027/PL020503.HTM": "c019400488ee71133c231caeaef1f489205dadca05e47ad2580658a9ba153f80",
+    "https://www.nhl.com/scores/htmlreports/20262027/PL020504.HTM": "ab6e0ba1961140288e88f6ac9839b1b5c5f3a41632b747d92902f10538a1e53b",
+    "https://www.nhl.com/scores/htmlreports/20262027/PL020505.HTM": "facf4b767fbe983d09ffed7e34b9aa9fb67a13652fd23ff137299b082fe08904",
+    "https://www.nhl.com/scores/htmlreports/20262027/PL020506.HTM": "af932cd2c3b689b09ed733f11e8623fcad2874298ac72439642ffb42e1db3287",
+    "https://www.nhl.com/scores/htmlreports/20262027/PL020507.HTM": "de0d27eb8ccae4ae2852ed0b96228fbe31e50b054691a15547c9505a0d8ca791",
+    "https://www.nhl.com/scores/htmlreports/20262027/PL020508.HTM": "d80b54267debd0b95f6439c0807393be5a96f16fa6713d51aaba57beec1624e2",
+    "https://www.nhl.com/scores/htmlreports/20262027/PL020509.HTM": "7f8ad58abbe3a929139f059cf6bbeef88cb9a1fd350301e79af409bb1f1033d1",
+    "https://www.nhl.com/scores/htmlreports/20262027/RO020499.HTM": "bf07833a1add801556b7ba688e57ea374cd16e48d7ad697d6cf71f38c4b31853",
+    "https://www.nhl.com/scores/htmlreports/20262027/RO020500.HTM": "69a559c232a20b39b20d361082cad2401cf2a1cf07300bd52f90660a4334cd5c",
+    "https://www.nhl.com/scores/htmlreports/20262027/RO020501.HTM": "00216fc6daa008efb6efe7bede7ac87ce15b96897d0173582e0940f0af99a852",
+    "https://www.nhl.com/scores/htmlreports/20262027/RO020502.HTM": "4965a41e654e38fe1ebe05db2dc93398396ed604a4abada152c2326ba00f14ba",
+    "https://www.nhl.com/scores/htmlreports/20262027/RO020503.HTM": "e9af78abd6ae03e1477d9076860e610c385185feff403844c6346685a4514adf",
+    "https://www.nhl.com/scores/htmlreports/20262027/RO020504.HTM": "fedc83b08267864068f39ff39783139967e97047322fba2fa4b3bbbd5a051120",
+    "https://www.nhl.com/scores/htmlreports/20262027/RO020505.HTM": "bed941ce63c47cd1f83c16d899a75ac29725011e998c285aba5edc91b5bccd7b",
+    "https://www.nhl.com/scores/htmlreports/20262027/RO020506.HTM": "f3cda32ffb47a0d20ccd66368bf07d602c06436942e81fc5a914461ca5589b24",
+    "https://www.nhl.com/scores/htmlreports/20262027/RO020507.HTM": "770d140e379e1c7fe12c3dba6b5278e24e6533814a4f7d9ac5fae87fc8e246c4",
+    "https://www.nhl.com/scores/htmlreports/20262027/RO020508.HTM": "3e9e00e1254d06087736233fb15a12613a9dbb181b45f6f1796ec8319f397352",
+    "https://www.nhl.com/scores/htmlreports/20262027/RO020509.HTM": "54b96d802aac4726e7a1c19f4f760039b083f51abc20592afda459a60e27d59d",
+    "https://www.nhl.com/scores/htmlreports/20262027/SS020499.HTM": "1ca57ddc6c00ab9ac05167c36eb15c6cdb2df64e0e9fefa7822485fa7676d839",
+    "https://www.nhl.com/scores/htmlreports/20262027/SS020500.HTM": "dd574fa41246e619a24a5ee3f083f8d5653bab2b9d5ce0b1329162f73928c49e",
+    "https://www.nhl.com/scores/htmlreports/20262027/SS020501.HTM": "9a06514322dfce630e3dcb3725bd464892f2752a6813d3e68f311b628da43898",
+    "https://www.nhl.com/scores/htmlreports/20262027/SS020502.HTM": "09f6a279f018583e59fdabf790fb3dd550e9f01e8bfc3ec1a27e93de9f68f854",
+    "https://www.nhl.com/scores/htmlreports/20262027/SS020503.HTM": "3026c26edd2baf126baaee85b7d5bea87c6aabdfe1d1b7c8113065ec46eef3a4",
+    "https://www.nhl.com/scores/htmlreports/20262027/SS020504.HTM": "892bd90baece198e8483d95b5e2c6deab95fd6ea8360b51028509f6ef01a7df6",
+    "https://www.nhl.com/scores/htmlreports/20262027/SS020505.HTM": "c70efc3842c0d9aaac233d3207303eb6c432e244139c22784b94da653481eb5d",
+    "https://www.nhl.com/scores/htmlreports/20262027/SS020506.HTM": "27dce7e5851ed4e003c3411f0a6c08942de87e998c25fcebc5388f8e21beafde",
+    "https://www.nhl.com/scores/htmlreports/20262027/SS020507.HTM": "1d64055d8c8d34de592f625e31920506b0bc951cadd9d7bd63d2214999d161d0",
+    "https://www.nhl.com/scores/htmlreports/20262027/SS020508.HTM": "2a1c8bb281834e985041e5ccf5a32ec59767ddc64c78b1c9a9459c660fb8fec7",
+    "https://www.nhl.com/scores/htmlreports/20262027/SS020509.HTM": "606302f39f9cf1deea6cceb7ded4ad2db25c2a1dee4d550c9d18fd5773a5e4f4",
+    "https://www.nhl.com/scores/htmlreports/20262027/TH020499.HTM": "f81dccb2da22651f317c6f03bfb0078abc299d0b90219b79793b37def82a4c94",
+    "https://www.nhl.com/scores/htmlreports/20262027/TH020500.HTM": "7c6ebeb71c142d91dc016b41f97af060e7f815f504ca449f4a09492630b52148",
+    "https://www.nhl.com/scores/htmlreports/20262027/TH020501.HTM": "19584068ac79b4a385935fb861dbf6a86c8bc6bbd7a683cc77345e1ac0ae97b2",
+    "https://www.nhl.com/scores/htmlreports/20262027/TH020502.HTM": "353dfca4b51ce377484941c9788f5ab3f98686d863c6804e7f46da65afff02a1",
+    "https://www.nhl.com/scores/htmlreports/20262027/TH020503.HTM": "eaf7929df0992c99e95a6107ac0acad8266eb8e754cbbda5856ad8d3cc8965ac",
+    "https://www.nhl.com/scores/htmlreports/20262027/TH020504.HTM": "0836cfeb8af1cf6b15e037f130291492cc9df6e7e22f4c632076b77ba463b1bd",
+    "https://www.nhl.com/scores/htmlreports/20262027/TH020505.HTM": "6f2fc3918ae65ef834dd448d0647940b032c17591809a2e834bba077adbb1586",
+    "https://www.nhl.com/scores/htmlreports/20262027/TH020506.HTM": "cc3cfa48928085cf2ad7b2d25c840b00cf3ecebd5694d45e137815bf1bfb2bc0",
+    "https://www.nhl.com/scores/htmlreports/20262027/TH020507.HTM": "6da8a4bba7814f1d2b05864e6bdde55c8cd741ad5960b6dafbc5f6a0f53352da",
+    "https://www.nhl.com/scores/htmlreports/20262027/TH020508.HTM": "132881d04aee2369ea136fc5f5aa9c9781c3174f9c4cf55f7a7b90db7d09b947",
+    "https://www.nhl.com/scores/htmlreports/20262027/TH020509.HTM": "efd669790621a1f4bb52e187940456e855e9e0acee9dd525570cf1f2f4614283",
+    "https://www.nhl.com/scores/htmlreports/20262027/TV020499.HTM": "6b3a9222d7423efad2c6e989655db97edfd241fac8e7604e266134b76da9fa2e",
+    "https://www.nhl.com/scores/htmlreports/20262027/TV020500.HTM": "7db55155e02a5a1538cf8bcbb5557097b9c272089607e372656bbd77bc005ec2",
+    "https://www.nhl.com/scores/htmlreports/20262027/TV020501.HTM": "13d7f5580d322081079c693d22bb5bfa961ac4310a7cde3a63f8658dc044afa6",
+    "https://www.nhl.com/scores/htmlreports/20262027/TV020502.HTM": "8adb4bb520b395f73a00bcb9afbba38978bfb72515b98a5c1700a4ef1659e56e",
+    "https://www.nhl.com/scores/htmlreports/20262027/TV020503.HTM": "6e63f725b9bba9fea920ead4b8c56ba694fc218a6495333157ea91b3c94b6642",
+    "https://www.nhl.com/scores/htmlreports/20262027/TV020504.HTM": "32c8612fe67a9b967ee57bf1c4c798249aad9ade3dcebec769d01984711c53ef",
+    "https://www.nhl.com/scores/htmlreports/20262027/TV020505.HTM": "1aa1ab9913584849f551b1242eae7bc14aeb7e80f343bd97836342920908d8ec",
+    "https://www.nhl.com/scores/htmlreports/20262027/TV020506.HTM": "b575371001f8c419da55b7fcd6045e4fabfe1c5016a1b56b01be7cb2843e35cc",
+    "https://www.nhl.com/scores/htmlreports/20262027/TV020507.HTM": "325bd7643d2a4fdc8ec326cc5ae932403ee1f5ffa265fc434948e1a76f6762c3",
+    "https://www.nhl.com/scores/htmlreports/20262027/TV020508.HTM": "614845431770248b66796e559576562341cd3ef8dacb74dbe58b424b718e0f72",
+    "https://www.nhl.com/scores/htmlreports/20262027/TV020509.HTM": "3375d9112536c23387bc53bb4b447519fa7e62f88ede61b834012ef93236512b"
+  },
+  "official_report_capture": {
+    "data_class": "POSTGAME_EVIDENCE_NOT_PREGAME_FEATURES",
+    "games_attempted": 11,
+    "reports_expected_per_game": 9,
+    "reports_captured": 99,
+    "games_with_complete_reports": 11,
+    "state": "complete",
+    "shift_chart_note": "Player shift rows are retained in the away and home Time On Ice reports."
+  },
+  "automatic_promotion": false,
+  "parameters_changed": false,
+  "learning_state": "observations_only_pending_independent_validation",
+  "limitations": [
+    "Markets from the same game are correlated.",
+    "No parameter changes or promotion from daily results.",
+    "Archive hashes verify stored forecast content; they do not independently validate captured pregame input provenance.",
+    "Descriptive scores from unverified archived forecasts are excluded from certification and paired comparison."
+  ],
+  "revision_sha256": "f412bd3a184e0c53b0cd4d2bc71e83fb71743698f997ae0fbedace0ec7deab60",
+  "generated_at_utc": "2026-12-12T05:56:12.142489+00:00",
+  "archive_path": "reports/nhl/daily/2026-12-10/revisions/f412bd3a184e0c53b0cd4d2bc71e83fb71743698f997ae0fbedace0ec7deab60"
+}
