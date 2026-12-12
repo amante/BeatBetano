@@ -35,7 +35,7 @@ TEAM_NAMES = {
     "minnesota wild": "MIN", "montreal canadiens": "MTL", "new jersey devils": "NJD",
     "nashville predators": "NSH", "new york islanders": "NYI", "new york rangers": "NYR",
     "ottawa senators": "OTT", "philadelphia flyers": "PHI", "pittsburgh penguins": "PIT",
-    "seattle kraken": "SEA", "san jose sharks": "SJS", "st. louis blues": "STL",
+    "seattle kraken": "SEA", "san jose sharks": "SJS", "st louis blues": "STL",
     "tampa bay lightning": "TBL", "toronto maple leafs": "TOR", "utah mammoth": "UTA",
     "vancouver canucks": "VAN", "vegas golden knights": "VGK",
     "winnipeg jets": "WPG", "washington capitals": "WSH",
@@ -146,9 +146,9 @@ def parse(raw):
                 active_team = team_code
                 active_role = None
                 teams.setdefault(team_code, {"players": {}, "text_parts": []})
-            role = ROLE_GROUP.get(_key(text))
-            if role and active_team:
-                active_role = role
+        role = ROLE_GROUP.get(_key(text))
+        if role and active_team:
+            active_role = role
         if active_team:
             teams.setdefault(active_team, {"players": {}, "text_parts": []})["text_parts"].append(direct)
         href = str(node.attrs.get("href", "")).lower()
