@@ -1,5 +1,5 @@
 const test=require('node:test');const assert=require('node:assert/strict');
-const {select,reasons}=require('../nhl-goalie-comparison.js');
+const {select,reasons,mainLines,displayPairing}=require('../nhl-goalie-comparison.js');
 const game={game_id:'2026020232',home:'BOS',away:'VGK',start_utc:'2026-11-03T00:00:00Z',ml:{home:.55,away:.45}};
 const slate={run_id:'123',date:'2026-11-02'};
 const row={...game,baseline_p_home:.55,candidate_p_home:.6,candidate_p_away:.4,recalibration_p_home:.56,delta_vs_baseline_pp:5,delta_vs_recalibration_pp:4,status:'experimental_goalie_ml_executed',model_sha256:'model',evidence_sha256:'evidence',baseline_forecast_sha256:'forecast',feature_as_of_utc:'2026-11-02T20:00:00Z',baseline_as_of_utc:'2026-11-02T20:01:00Z',computed_at_utc:'2026-11-02T20:02:00Z'};
@@ -45,10 +45,18 @@ function withPairings(executed=false){
  for(const h of [1,2])for(const a of [3,4])rows.push({home_goalie:{player_id:h,name:'Home '+h},away_goalie:{player_id:a,name:'Away '+a},status:executed?'experimental_goalie_ml_executed':'goalie_model_not_executed',candidate_p_home:executed?.6:null,candidate_p_away:executed?.4:null,recalibration_p_home:executed?.56:null,delta_vs_baseline_pp:executed?5:null,delta_vs_recalibration_pp:executed?4:null,reasons:executed?[]:['missing_fitted_model']});
  return {...row,scenario_count:4,pairings:rows,scenario_history_sha256:'history',scenario_inputs_sha256:'sources'};
 }
-test('both potential goalies preserve all four conditional pairings',async()=>{
+test('unconfirmed goalies preserve all four pairings but a confirmed pair shows only one',async()=>{
  const data=withPairings();assert.equal(pairings(data).length,4);
- const text=await renderPacket({...packet,games:[data]});assert.match(text,/Ambos arqueros potenciales · 4 cruces/);assert.match(text,/Home 1/);assert.match(text,/Home 2/);assert.match(text,/Away 3/);assert.match(text,/Away 4/);assert.match(text,/Por calcular/);
- assert.equal(pairings(withPairings(true)).length,4);
+ const text=await renderPacket({...packet,games:[data]});assert.match(text,/Arqueros potenciales · 4 cruces/);assert.match(text,/Home 1/);assert.match(text,/Home 2/);assert.match(text,/Away 3/);assert.match(text,/Away 4/);assert.match(text,/Por calcular/);
+ const confirmed=withPairings(true);
+ confirmed.pairings[0].home_goalie.source='RotoWire';confirmed.pairings[0].home_goalie.provider_status='CONFIRMED';
+ confirmed.pairings[0].away_goalie.source='RotoWire';confirmed.pairings[0].away_goalie.provider_status='CONFIRMED';
+ confirmed.selected_confirmed_pairing=confirmed.pairings[0];
+ const selectedText=await renderPacket({...packet,games:[confirmed]});
+ assert.match(selectedText,/Pareja confirmada por RotoWire · 1 cruce/);
+ assert.match(selectedText,/Home 1/);assert.match(selectedText,/Away 3/);
+ assert.doesNotMatch(selectedText,/Home 2|Away 4|4 cruces/);
+ assert.equal(pairings(confirmed).length,4);
 });
 test('duplicate or incomplete pairing matrix is not silently displayed',()=>{
  const data=withPairings();data.pairings.pop();data.scenario_count=3;assert.equal(pairings(data).length,0);
@@ -56,4 +64,12 @@ test('duplicate or incomplete pairing matrix is not silently displayed',()=>{
 });
 test('failed numerical evaluation is explained rather than treated as a zero delta',()=>{
  assert.match(reasons({reasons:['model_failed_incremental_evaluation']})[0],/no mejoró al modelo base/);
+});
+
+test('main schedule shows one experimental probability line per goalie instead of every cross',()=>{
+ const data=withPairings(true),lines=mainLines(data);
+ assert.equal(lines.length,2);
+ assert.deepEqual(lines.map(line=>[line.side,line.goalie.name,line.probability]),[['away','Away 3',.4],['home','Home 1',.6]]);
+ const confirmed=withPairings(true);confirmed.pairings[0].home_goalie.source='RotoWire';confirmed.pairings[0].home_goalie.provider_status='CONFIRMED';confirmed.pairings[0].away_goalie.source='RotoWire';confirmed.pairings[0].away_goalie.provider_status='CONFIRMED';confirmed.selected_confirmed_pairing=confirmed.pairings[0];
+ assert.equal(displayPairing(confirmed),confirmed.pairings[0]);
 });
