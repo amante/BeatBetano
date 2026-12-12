@@ -71,8 +71,6 @@ def build(report, rotowire, feature_as_of_utc=None):
     captured_at = parse_utc(captured)
     if feature_as_of_utc is not None and parse_utc(feature_as_of_utc) < captured_at:
         raise ValueError("Feature cutoff precedes RotoWire capture")
-    if len(cards) != len(rotowire.get("games", [])):
-        raise ValueError("Duplicate RotoWire fixture")
     result = []
     for gid, fixture in fixtures.items():
         start = parse_utc(fixture["start_utc"])
