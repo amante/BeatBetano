@@ -22,6 +22,7 @@
     if(['candidate_p_home','candidate_p_away','recalibration_p_home'].some(k=>!finite(chosen[k])||chosen[k]<0||chosen[k]>1)||Math.abs(chosen.candidate_p_home+chosen.candidate_p_away-1)>1e-6)return null;
     if(!finite(chosen.delta_vs_baseline_pp)||Math.abs(chosen.delta_vs_baseline_pp-100*(chosen.candidate_p_home-row.baseline_p_home))>1e-6)return null;
     if(!finite(chosen.delta_vs_recalibration_pp)||Math.abs(chosen.delta_vs_recalibration_pp-100*(chosen.candidate_p_home-chosen.recalibration_p_home))>1e-6)return null;
+    if(!row.pairings.some(p=>p.status==='experimental_goalie_ml_executed'&&p.home_goalie?.player_id===chosen.home_goalie.player_id&&p.away_goalie?.player_id===chosen.away_goalie.player_id&&Math.abs(p.candidate_p_home-chosen.candidate_p_home)<1e-12))return null;
    }
    return row;
   }
@@ -128,8 +129,8 @@
    body.append(line);
   }
   table.append(body);const scroll=make('div',undefined,'nhl-table-scroll');scroll.append(table);root.append(scroll);
-  root.append(make('p','Arquero local: '+goalieLabel(chosen.home_goalie)+' · SV% temporada '+pct(chosen.goalie_quality.find(x=>x.player_id===chosen.home_goalie.player_id).season_save_pct),'daily-source'));
-  root.append(make('p','Arquero visita: '+goalieLabel(chosen.away_goalie)+' · SV% temporada '+pct(chosen.goalie_quality.find(x=>x.player_id===chosen.away_goalie.player_id).season_save_pct),'daily-source'));
+  root.append(make('p','Arquero local: '+goalieLabel(chosen.home_goalie)+' · '+goalieQuality(chosen,chosen.home_goalie),'daily-source'));
+  root.append(make('p','Arquero visita: '+goalieLabel(chosen.away_goalie)+' · '+goalieQuality(chosen,chosen.away_goalie),'daily-source'));
   root.append(make('p','El challenger usa el porcentaje condicional de esta pareja y lo compara con la base congelada. Es experimental y su evaluación histórica no superó el modelo base; no se usa como predicción oficial.','daily-source'));
   return true;
  }
