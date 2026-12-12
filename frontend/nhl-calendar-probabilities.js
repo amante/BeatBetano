@@ -176,19 +176,21 @@
   container.append(details);
  }
  function render(){
-  if(!records||!root)return;
+  if(!root)return;
   const selected=document.getElementById("daily-date")?.value;
   if(!selected)return;
   for(const card of root.querySelectorAll(".nhl-game-disclosure[data-nhl-id]")){
    const panel=card.querySelector(".nba-game-disclosure__run-panel");
    const lineupPanel=card.querySelector(".nba-game-disclosure__lineup-panel");
    if(!panel)continue;
+   const pair=teamsIn(card);
+   addModelComparison(card.querySelector(":scope > summary"),pair,card.dataset.nhlId,selected);
    const existing=panel.querySelector(".nhl-calendar-probability-panel");
-   const record=matchingRecord(card,selected);
+   const record=records?matchingRecord(card,selected):null;
    if(!record){existing?.remove();continue;}
    if(existing)continue;
    panel.querySelectorAll(".nba-game-disclosure__empty").forEach(node=>node.remove());
-   const pair=teamsIn(card),eventParticipants=record.participants;
+   const eventParticipants=record.participants;
    const section=make("div",undefined,"nhl-calendar-probability-panel");
    section.append(make("p","Probabilidad de ganador · "+dateLabel(record.latest.emitted_at_utc),"nhl-calendar-probability__meta"));
    const rows=make("div",undefined,"nhl-calendar-probability__rows");
@@ -209,7 +211,6 @@
    if(!rows.children.length)continue;
    section.append(rows);
    addRunHistory(card.querySelector(":scope > summary"),record,pair,eventParticipants);
-   addModelComparison(card.querySelector(":scope > summary"),pair,card.dataset.nhlId,selected);
    const model=record.latest.model_version||"Modelo experimental";
    const isExperimentalLinePair=model.includes("line-pair-experimental");
    section.append(make("p",(isExperimentalLinePair?"🧪 Experimental · líneas/parejas 5v5 influyen · ":"")+model+" · "+(Array.isArray(record.history)?record.history.length:1)+" corrida"+((Array.isArray(record.history)?record.history.length:1)===1?"":"s")+" · Sin calibración certificada.","nhl-calendar-probability__note"));
