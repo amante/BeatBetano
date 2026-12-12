@@ -285,16 +285,22 @@ async function load(){
  const requests=paths.map(async path=>{
   const response=await fetch(path,{cache:"no-store"});if(!response.ok)throw Error(path+" "+response.status);return response.json();
  });
+ const allEntries=Promise.allSettled(requests);
  if(sport==="nhl"){
   $("daily-label").textContent="NHL · Cargando calendario oficial…";
   $("daily-results").replaceChildren(make("p","Cargando calendario oficial NHL…","daily-empty"));
-  const [schedule,slate]=await Promise.allSettled([requests[5],requests[4]]);
+  const [schedule]=await Promise.allSettled([requests[5]]);
   nhlCalendar=schedule.status==="fulfilled"&&schedule.value?.kind==="nhl_calendar"&&Array.isArray(schedule.value.games)&&Array.isArray(schedule.value.included_dates)?schedule.value:null;
-  snapshot=nhlScheduleSnapshot(slate.status==="fulfilled"?slate.value:null);
-  feedFailure=[schedule,slate].map(result=>result.status==="rejected"?result.reason.message:"").filter(Boolean).join(" · ");
+  let slate=null;
+  if(!nhlCalendar){
+   const fallback=await Promise.allSettled([requests[4]]);
+   slate=fallback[0].status==="fulfilled"?fallback[0].value:null;
+  }
+  snapshot=nhlCalendar?null:nhlScheduleSnapshot(slate);
+  feedFailure=schedule.status==="rejected"?schedule.reason.message:"";
   renderGames();
  }
- const entries=await Promise.allSettled(requests);
+ const entries=await allEntries;
  const got=i=>entries[i].status==="fulfilled"?entries[i].value:null;
  const readiness=entries[6]?.status==="fulfilled"?entries[6].value:null;
  feedFailure=[0,...(sport==="nhl"?[4,5]:[])].map(i=>entries[i].status==="rejected"?entries[i].reason.message:"").filter(Boolean).join(" · ");
