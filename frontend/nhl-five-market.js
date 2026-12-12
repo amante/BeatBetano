@@ -139,7 +139,7 @@
   let published=null,loadError=null;
  function renderContent(){
  root.hidden=false;root.style.display="";
- renderCalendarProbabilities(published);
+ // Base/Experimental del calendario se leen de las capturas explícitas en nhl-calendar-probabilities.js.
  root.replaceChildren(make("h3","Pronósticos de la jornada"));
  const source=make("p","Cargando captura…","daily-source");
  const meta=make("div",undefined,"nhl-market-meta");
