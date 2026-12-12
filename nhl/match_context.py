@@ -85,6 +85,17 @@ def editorial(raw, now):
         names = [part.strip() for part in re.split(r'\s+(?:--|–|—|−)\s+', line) if part.strip()]
         if 1 <= len(names) <= 3 and all(re.fullmatch(r"[\w .’'\-]+", name) for name in names):
             block['units'].append(names)
+            # Preserve the historical shape consumed by context-only readers.
+            # The model resolver below classifies ambiguous two-player units
+            # against official roster positions instead of relying on this hint.
+            if len(names) == 3 and len(block['forwards']) < 4:
+                block['forwards'].append(names)
+            elif len(names) == 2 and len(block['forwards']) < 4:
+                block['forwards'].append(names)
+            elif len(names) == 2 and len(block['defense']) < 3:
+                block['defense'].append(names)
+            elif len(names) == 1 and len(block['forwards']) == 4 and len(block['defense']) == 3 and len(block['goalies']) < 2:
+                block['goalies'].append(names[0])
     return dates[0], blocks
 
 
@@ -268,14 +279,20 @@ def player_evidence(report, rosters, crosswalk, goalie_history, raw_article, as_
         editorial_blocks = {team: team_block(team) for team in codes}
         matchup = editorial_blocks[codes[0]].get('matchup') if editorial_blocks[codes[0]] else None
         eastern_start = start.astimezone(ZoneInfo('America/New_York'))
-        mapped = bool(published and article_matches_fixture(published, start)
-            and all(editorial_blocks.values()) and matchup
-            and editorial_blocks[codes[1]].get('matchup') == matchup
+        exact_matchup = bool(matchup
+            and editorial_blocks[codes[1]] and editorial_blocks[codes[1]].get('matchup') == matchup
             and matchup.get('slate_date') == eastern_start.date().isoformat()
             and re.sub(r'[^a-z0-9]', '', TEAM_NAMES[codes[1]].casefold()).endswith(
                 re.sub(r'[^a-z0-9]', '', matchup.get('away', '').casefold()))
             and re.sub(r'[^a-z0-9]', '', TEAM_NAMES[codes[0]].casefold()).endswith(
                 re.sub(r'[^a-z0-9]', '', matchup.get('home', '').casefold())))
+        # Legacy two-team fixtures used by context-only/backfill consumers have
+        # no matchup heading. Admit only a page containing exactly those two
+        # unique team blocks; real multi-game slates still require exact headers.
+        legacy_pair = bool(not any(b and b.get('matchup') for b in blocks.values())
+            and len(blocks) == 2 and all(editorial_blocks.values()))
+        mapped = bool(published and article_matches_fixture(published, start)
+            and all(editorial_blocks.values()) and (exact_matchup or legacy_pair))
         rw_game = rotowire_games.get(gid)
         rw_source = (rw_game or {}).get('source') or {}
         sides = {}
