@@ -52,3 +52,28 @@ Next PRs, in order:
    states. Collect prospective evidence before considering any model promotion.
 
 No automatic retraining/promotion is enabled by this PR. No secret is required.
+
+
+## La Liga: separate retrospective coverage experiment
+
+A separate La Liga result archive is available at
+`reports/soccer/laliga-history/`. The OpenFootball snapshots for 2021-22 through
+2024-25 passed the structural check: 20 teams and all 380 ordered fixtures per
+season, each with a valid full-time result, no duplicate home/away pair. Their
+source commit/blob hashes are recorded by the backtest manifest. The 2025-26
+snapshot currently has only 365 scored fixtures and is deliberately excluded
+until its remaining results are reconciled.
+
+Reproduce the four-season research screen:
+
+```sh
+python -m soccer.backtest --history reports/soccer/laliga-history --source-file es.1.json --seasons 2021-22 2022-23 2023-24 2024-25 --output /tmp/laliga-backtest.json
+```
+
+The split trains on 2021-22/2022-23, selects regularization only on 2023-24,
+and evaluates 2024-25 once as a single untouched season. This is a coverage and
+research screen, not enough evidence to claim a stable advantage or enable
+prospective PULSO forecasts. La Liga is not added to the daily predictor by this
+PR; team aliases and a second independent holdout still need validation.
+OpenFootball source files are public-domain/CC0 per its
+[license](https://github.com/openfootball/football.json/blob/master/LICENSE.md).
