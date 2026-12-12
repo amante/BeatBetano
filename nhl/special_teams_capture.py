@@ -5,6 +5,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from urllib.parse import urlencode
 from urllib.request import Request,urlopen
 from nhl.pulso_goalie_multisource_257 import TEAM_NAMES,norm
@@ -51,29 +52,16 @@ def parse_counts(pp,pk,season):
 def collect(report,get=fetch):
     if report.get('data_kind')!='source_readiness_only' or report.get('official_predictions')!=0:raise ValueError('NHL source report required')
     capture=parse_utc(report['generated_at_utc'])
-    # A run can occur before the previous UTC date's slate is final. Walk
-    # back to the latest non-empty, fully completed official game date; season
-    # stats are then cut off at that date and the lag remains visible.
-    selected=None
-    for lag in range(1,8):
-        day=(capture.date()-timedelta(days=lag)).isoformat()
-        score_url='https://api-web.nhle.com/v1/score/'+day
-        raw,at=get(score_url);score=json.loads(raw)
-        if score.get('currentDate')!=day or not isinstance(score.get('games'),list):
-            raise ValueError('Invalid official cutoff-day scoreboard')
-        games=score['games']
-        complete=bool(games) and all(
-            g.get('gameState') in ('OFF','FINAL') or
-            g.get('gameScheduleState') in ('PPD','CNCL')
-            for g in games
-        )
-        if complete:
-            selected=(day,score_url,raw,at,score)
-            break
-    if selected is None:
-        raise ValueError('No completed official NHL slate found in the prior seven days')
-    day,score_url,raw,at,score=selected
+    # NHL game dates follow the U.S. Eastern calendar. Using UTC midnight
+    # can accidentally query a slate that is still in progress after local
+    # midnight; freeze cumulative stats at the previous Eastern date.
+    eastern_today=capture.astimezone(ZoneInfo('America/New_York')).date()
+    day=(eastern_today-timedelta(days=1)).isoformat()
     season=season_for(day)
+    score_url='https://api-web.nhle.com/v1/score/'+day
+    raw,at=get(score_url);score=json.loads(raw)
+    if score.get('currentDate')!=day or not isinstance(score.get('games'),list):raise ValueError('Invalid official cutoff-day scoreboard')
+    if any(g.get('gameState') not in ('OFF','FINAL') and g.get('gameScheduleState') not in ('PPD','CNCL') for g in score['games']):raise ValueError('Cutoff day still has unfinished games')
     archive={'score':raw.decode()};sources=[dict(url=score_url,sha256=hashlib.sha256(raw).hexdigest(),retrieved_at=at)];payloads={}
     for key,url in urls(day,season).items():
         raw,at=get(url);payloads[key]=json.loads(raw);archive[key]=raw.decode();sources.append(dict(url=url,sha256=hashlib.sha256(raw).hexdigest(),retrieved_at=at))
