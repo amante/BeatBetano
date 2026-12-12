@@ -31,3 +31,18 @@
 .nhl-dashboard .daily-match-card .nhl-inline-model-probability__label{font-size:9px;font-weight:850;letter-spacing:.03em;text-transform:uppercase}
 .nhl-dashboard .daily-match-card .nhl-inline-model-probability strong{font-size:11px;font-weight:850;white-space:nowrap}
 @media(max-width:700px){.nhl-dashboard .daily-match-card .nhl-inline-model-probability{padding:3px 5px;font-size:10px}.nhl-dashboard .daily-match-card .nhl-inline-model-probability__label{font-size:8px}.nhl-dashboard .daily-match-card .nhl-inline-model-probability strong{font-size:10px}}
+
+/* NHL: keep the team name on one readable row and group Base/Experimental below it. */
+.nhl-dashboard .daily-match-card .daily-team{display:grid;grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:4px 7px;min-width:0}
+.nhl-dashboard .daily-match-card .daily-team-logo{grid-column:1;grid-row:1/span 2}
+.nhl-dashboard .daily-match-card .daily-team-name{grid-column:2;grid-row:1;min-width:0;overflow-wrap:normal;word-break:normal}
+.nhl-dashboard .daily-match-card .nhl-model-probabilities{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:3px;min-width:0}
+.nhl-dashboard .daily-match-card .nhl-model-probabilities .nhl-inline-model-probability{margin:0;padding:3px 5px;font-size:9px}
+.nhl-dashboard .daily-match-card .nhl-model-probabilities .nhl-inline-model-probability__label{font-size:7px}
+.nhl-dashboard .daily-match-card .nhl-model-probabilities .nhl-inline-model-probability strong{font-size:9px}
+@media(max-width:700px){
+ .nhl-dashboard .daily-match-card .daily-team{grid-template-columns:27px minmax(0,1fr);gap:3px 6px}
+ .nhl-dashboard .daily-match-card .nhl-model-probabilities .nhl-inline-model-probability{padding:2px 4px;font-size:8px}
+ .nhl-dashboard .daily-match-card .nhl-model-probabilities .nhl-inline-model-probability__label{font-size:6px}
+ .nhl-dashboard .daily-match-card .nhl-model-probabilities .nhl-inline-model-probability strong{font-size:8px}
+}

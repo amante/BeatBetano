@@ -97,7 +97,8 @@
     return [kind,Number.isFinite(value)?value:"—",data?.model_version||"",data?.prediction_as_of_utc||""].join(":");
    }).join("|");
    if(target.dataset.nhlModelComparison===signature)continue;
-   target.querySelectorAll(".nhl-inline-model-probability").forEach(node=>node.remove());
+   const group=target.querySelector(":scope > .nhl-model-probabilities")||make("span",undefined,"nhl-model-probabilities");
+   const badges=[];
    for(const [data,label,kind] of models){
     if(!data)continue;
     const value=modelValue(team,data);if(!Number.isFinite(value))continue;
@@ -106,10 +107,11 @@
     const version=data.model_version||"";
     badge.setAttribute("aria-label",team.label+": predicción "+label+" "+pct(value)+(version?" · "+version:""));
     badge.title=(label==="Base"?"Baseline comparativo NHL":"Challenger experimental en modo sombra")+(version?" · "+version:"")+(data.prediction_as_of_utc?" · captura "+dateLabel(data.prediction_as_of_utc):"");
-    target.append(badge);
+    badges.push(badge);
    }
-   // MutationObserver watches the calendar subtree; a stable signature prevents its
-   // own badges from triggering an endless remove/recreate/render cycle.
+   group.replaceChildren(...badges);
+   target.querySelectorAll(":scope > .nhl-inline-model-probability").forEach(node=>node.remove());
+   if(!group.isConnected)target.append(group);
    target.dataset.nhlModelComparison=signature;
   }
  }
