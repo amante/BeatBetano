@@ -140,6 +140,7 @@ def build(report, rotowire, feature_as_of_utc=None):
                  "status": p.get("reported_status") or "listed_without_status"}
                 for p in active
             ]
+            side["lineup_source"]["reported_statuses"] = side["reported_statuses"]
             if not complete:
                 side["reason"] = "rotowire_projection_not_complete_identity_resolved_18_skater_set"
             sides[team] = side
