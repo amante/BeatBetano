@@ -37,7 +37,15 @@
   const root=el('details',undefined,'nhl-pregame-input-inventory');
   if(!record){root.append(el('summary','Entradas pregame · auditoría no publicada'));root.append(el('p','Esta captura todavía no tiene el inventario de fuentes. Ejecuta una nueva corrida para generar la ficha.','nhl-input-note'));return root;}
   const summary=el('summary',`Entradas de la predicción · ${record.captured_count} capturadas · ${record.missing_count} por buscar`);
-  root.append(summary,el('p','Cada fila indica qué se capturó, qué falta y si esta ejecución aplicó un efecto al porcentaje. Las fuentes sugeridas sirven para buscar la información y solicitar una nueva corrida.','nhl-input-note'));
+  root.append(summary,el('p','Cada fila separa evidencia capturada, certeza declarada por la fuente y su efecto en Base o Experimental. Las fuentes sugeridas sirven para buscar datos faltantes y solicitar una nueva corrida.','nhl-input-note'));
+  const effectRows=record.groups.flatMap(group=>group.rows);
+  const baseRows=effectRows.filter(row=>row.used_in_base_probability);
+  const experimentalRows=effectRows.filter(row=>row.used_in_experimental_probability);
+  const effectText=(row)=>{
+   const delta=row.module_effect?.delta_percentage_points;
+   return row.label+(Number.isFinite(delta)?' ('+(delta>0?'+':'')+delta.toLocaleString('es-CL',{minimumFractionDigits:2,maximumFractionDigits:2})+' p.p. local)':' (sin delta cuantificado)');
+  };
+  root.append(el('p','Efectos registrados · Base: '+(baseRows.map(row=>row.label).join(', ')||'sin ajuste adicional')+' · Experimental: '+(experimentalRows.map(effectText).join(', ')||'sin módulos aplicados'),'nhl-input-note'));
   const retry=el('a','Buscar datos y volver a ejecutar en GitHub Actions','nhl-input-retry');
   retry.href='https://github.com/amante/BeatBetano/actions/workflows/pulso-nhl-prospective.yml';retry.target='_blank';retry.rel='noopener noreferrer';root.append(retry);
   for(const group of record.groups){
@@ -48,7 +56,15 @@
     const item=el('article',undefined,'nhl-input-row nhl-input-'+row.status);
     const top=el('div',undefined,'nhl-input-row-top');top.append(el('strong',row.label),el('span',({captured:'Capturado',partial:'Incompleto',missing:'Falta capturar',blocked:'Bloqueado'})[row.status]||'Revisar','nhl-input-state'));item.append(top);
     item.append(el('p',valueText(row),'nhl-input-value'));
-    const use=el('p',undefined,'nhl-input-use');use.append(el('span',row.used_in_base_probability?'Incluido en el cálculo':'No afecta el porcentaje base',row.used_in_base_probability?'nhl-input-used':'nhl-input-context'),document.createTextNode(' '+row.use_note));item.append(use);
+    const isBase=Boolean(row.used_in_base_probability),isExperimental=Boolean(row.used_in_experimental_probability);
+    const scopeLabel=isBase?'Afecta Base':isExperimental?'Afecta Experimental':'Solo evidencia · sin efecto aplicado';
+    const scopeClass=isBase||isExperimental?'nhl-input-used':'nhl-input-context';
+    const use=el('p',undefined,'nhl-input-use');use.append(el('span',scopeLabel,scopeClass),document.createTextNode(' '+row.use_note));item.append(use);
+    const certainty=row.evidence_certainty?.level;
+    const certaintyLabels={independently_confirmed:'confirmación independiente',provider_reported_confirmed:'confirmado por proveedor; sin corroboración independiente',provider_reported_probable:'probable según proveedor',provider_reported_unavailable:'baja reportada por proveedor',observed_not_independently_confirmed:'observado; no confirmado de forma independiente',captured:'capturado',partial:'parcial',missing:'sin dato',blocked:'bloqueado'};
+    if(certainty)item.append(el('small','Certeza · '+(certaintyLabels[certainty]||certainty.replaceAll('_',' ')),'nhl-input-quality'));
+    const effectDelta=row.module_effect?.delta_percentage_points;
+    if(isBase||isExperimental)item.append(el('small',Number.isFinite(effectDelta)?'Cambio registrado en probabilidad local: '+(effectDelta>0?'+':'')+effectDelta.toLocaleString('es-CL',{minimumFractionDigits:2,maximumFractionDigits:2})+' p.p.':'El módulo entró al cálculo, pero el cambio de probabilidad no quedó cuantificado en esta captura.','nhl-input-quality'));
     if(row.gap)item.append(el('p','Pendiente: '+row.gap,'nhl-input-gap'));
     const url=row.source?.url;
     if(url&&/^https:\/\//.test(url)){const link=el('a','Fuente capturada');link.href=url;link.target='_blank';link.rel='noopener noreferrer';item.append(link);}
