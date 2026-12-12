@@ -1290,6 +1290,8 @@ def run(inputs):
         "minute_distribution": {home_code: home["minute_distribution"],
                                 away_code: away["minute_distribution"]},
         "lineup_coverage": {home_code: home["lineup_coverage"], away_code: away["lineup_coverage"]},
+        "lineup_sources": {home_code: inputs["teams"][home_code].get("lineup_source"),
+                           away_code: inputs["teams"][away_code].get("lineup_source")},
         "lineup_impact": {
             home_code: home["lineup_impact"],
             away_code: away["lineup_impact"],
