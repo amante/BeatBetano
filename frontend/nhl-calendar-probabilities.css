@@ -67,3 +67,22 @@
  .nhl-dashboard .daily-match-card .nhl-goalie-main-pair__divider{display:none}
  .nhl-dashboard .daily-match-card .nhl-goalie-main-line,.nhl-dashboard .daily-match-card .nhl-goalie-main-line strong{font-size:9px}
 }
+
+/* A lineup-scoped comparison always shows its frozen Base and both goalie scenarios. */
+.nhl-dashboard .daily-match-card.has-nhl-goalie-main-probabilities .nhl-model-probabilities,
+.nhl-dashboard .daily-match-card.has-nhl-goalie-main-probabilities .nhl-calendar-probability{display:none!important}
+.nhl-dashboard .daily-match-card .nhl-goalie-main-pair{grid-column:2/5;display:grid;gap:4px;min-width:0;width:100%;margin-top:3px;padding:6px 8px;border:1px solid #315c72;border-radius:9px;background:#102f45}
+.nhl-dashboard .daily-match-card .nhl-goalie-probability-row{display:grid;grid-template-columns:76px minmax(0,1fr) 12px minmax(0,1fr);align-items:center;gap:7px;min-width:0;color:#d8e8ef;font-size:10px;line-height:1.3}
+.nhl-dashboard .daily-match-card .nhl-goalie-probability-row__label{color:#8ae9fa;font-size:9px;letter-spacing:.04em}
+.nhl-dashboard .daily-match-card .nhl-goalie-probability-item{display:flex;align-items:baseline;gap:6px;min-width:0}
+.nhl-dashboard .daily-match-card .nhl-goalie-probability-item>strong{flex:none;color:#a8efff;font-size:11px;font-variant-numeric:tabular-nums}
+.nhl-dashboard .daily-match-card .nhl-goalie-probability-item>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nhl-dashboard .daily-match-card .nhl-goalie-main-pair__divider{color:#7195a8;text-align:center}
+@media(max-width:700px){
+ .nhl-dashboard .daily-match-card .nhl-goalie-main-pair{grid-column:2/4}
+ .nhl-dashboard .daily-match-card .nhl-goalie-probability-row{grid-template-columns:1fr;gap:3px;padding-top:3px}
+ .nhl-dashboard .daily-match-card .nhl-goalie-probability-row__label{font-size:8px}
+ .nhl-dashboard .daily-match-card .nhl-goalie-main-pair__divider{display:none}
+ .nhl-dashboard .daily-match-card .nhl-goalie-probability-item{font-size:9px}
+ .nhl-dashboard .daily-match-card .nhl-goalie-probability-item>strong{font-size:10px}
+}
