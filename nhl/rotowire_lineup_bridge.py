@@ -48,21 +48,29 @@ def build(report, rotowire, feature_as_of_utc=None):
         raise ValueError("Expected reconciled RotoWire observations")
     if rotowire.get("probabilities_modified") is not False:
         raise ValueError("RotoWire evidence must not contain a probability update")
-    source = rotowire.get("source") or {}
-    url = source.get("url") or source.get("source_url")
-    digest = source.get("page_sha256") or source.get("sha256")
-    captured = rotowire.get("captured_at_utc")
-    if not isinstance(url, str) or not url.startswith("https://www.rotowire.com/"):
-        raise ValueError("Unexpected RotoWire provenance")
-    if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
-        raise ValueError("RotoWire page digest missing")
-    captured_at = parse_utc(captured)
-    if feature_as_of_utc is not None and parse_utc(feature_as_of_utc) < captured_at:
-        raise ValueError("Feature cutoff precedes RotoWire capture")
     fixtures = {str(g["game_id"]): g for g in report.get("games", [])}
     cards = {str(g["game_id"]): g for g in rotowire.get("games", [])}
     if len(cards) != len(rotowire.get("games", [])):
         raise ValueError("Duplicate RotoWire fixture")
+    # The reconciler attaches provenance to each fixture card, not the root
+    # object. Accept that actual contract while validating it consistently.
+    card_sources = [g.get("source") for g in rotowire.get("games", []) if isinstance(g.get("source"), dict)]
+    source = rotowire.get("source") or (card_sources[0] if card_sources else {})
+    url = source.get("url") or source.get("source_url")
+    digest = source.get("page_sha256") or source.get("sha256")
+    captured = source.get("captured_at_utc") or rotowire.get("captured_at_utc")
+    if not isinstance(url, str) or not url.startswith("https://www.rotowire.com/"):
+        raise ValueError("Unexpected RotoWire provenance")
+    if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+        raise ValueError("RotoWire page digest missing")
+    for card_source in card_sources:
+        card_url = card_source.get("url") or card_source.get("source_url")
+        card_digest = card_source.get("page_sha256") or card_source.get("sha256")
+        if card_url != url or card_digest != digest:
+            raise ValueError("Inconsistent RotoWire fixture provenance")
+    captured_at = parse_utc(captured)
+    if feature_as_of_utc is not None and parse_utc(feature_as_of_utc) < captured_at:
+        raise ValueError("Feature cutoff precedes RotoWire capture")
     result = []
     for gid, fixture in fixtures.items():
         start = parse_utc(fixture["start_utc"])
