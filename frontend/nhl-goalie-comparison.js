@@ -117,7 +117,7 @@
   root.append(make('p','Comparación experimental · pareja de arqueros reportada CONFIRMED por RotoWire','nhl-goalie-state'));
   const table=make('table',undefined,'nhl-market-table');
   const head=make('thead'),tr=make('tr');
-  for(const label of ['Equipo','Predicción Base','Predicción Experimental','Diferencia'])tr.append(make('th',label));
+  for(const label of ['Equipo','Predicción Base','Predicción Experimental (Con arquero)','Diferencia'])tr.append(make('th',label));
   head.append(tr);table.append(head);
   const body=make('tbody');
   for(const [team,base,candidate,delta] of [
@@ -154,7 +154,7 @@
   }
   root.append(make('p','Candidato experimental · no reemplaza la probabilidad base','nhl-goalie-state'));
   const table=make('table',undefined,'nhl-market-table');
-  const head=make('thead'),tr=make('tr');for(const label of ['Equipo','Predicción Base','Predicción Experimental','Diferencia'])tr.append(make('th',label));head.append(tr);table.append(head);
+  const head=make('thead'),tr=make('tr');for(const label of ['Equipo','Predicción Base','Predicción Experimental (Con arquero)','Diferencia'])tr.append(make('th',label));head.append(tr);table.append(head);
   const body=make('tbody');
   for(const [team,base,candidate,delta] of [[game.away,1-row.baseline_p_home,row.candidate_p_away,-row.delta_vs_baseline_pp],[game.home,row.baseline_p_home,row.candidate_p_home,row.delta_vs_baseline_pp]]){
    const line=make('tr');for(const [i,value] of [team,pct(base),pct(candidate),pp(delta)].entries())line.append(make(i===0?'th':'td',value));body.append(line);
