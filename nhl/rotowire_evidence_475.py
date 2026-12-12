@@ -133,6 +133,7 @@ def _side(raw_side, roster):
                     "identity_status": identity.get("identity_status"),
                     "source_text": goalie_raw.get("text"),
                 }
+    projected_observations = _players({"players": raw_side.get("players", [])}, roster)
     players = _ordered_lineup_players(raw_side.get("players", []), roster)
     power_play_1 = _players(raw_side.get("power_play_1"), roster)
     power_play_2 = _players(raw_side.get("power_play_2"), roster)
@@ -164,7 +165,7 @@ def _side(raw_side, roster):
         "capture_status": raw_side.get("status", "not_identified"),
         "players": players,
         "identity_coverage_by_section": {
-            "projected_players": coverage(players),
+            "projected_players": coverage(projected_observations),
             "power_play_1": coverage(power_play_1),
             "power_play_2": coverage(power_play_2),
             "injuries": coverage(injuries),
