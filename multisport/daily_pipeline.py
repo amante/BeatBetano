@@ -98,12 +98,16 @@ def soccer_source(games,as_of,cache,results_history=None):
         model=fit(rows,penalty)
         path.parent.mkdir(parents=True,exist_ok=True)
         with path.open('x') as f:json.dump(model,f)
+    training_latest_event_date=max((row['date'] for row in rows),default=None)
+    training_data_sha256=digest(rows)
     lookup={}
     for name in model['teams']:lookup.setdefault(_soccer_canonical(name),[]).append(name)
     events=[]
     for game in games:
         e={'event_id':game['id'],'home':game['home'],'away':game['away'],'start_utc':game['start_utc'],
            'model_version':'soccer-epl-poisson-expanding-v1',
+           'training_data_sha256':training_data_sha256,
+           'training_latest_event_date':training_latest_event_date,
            'assumptions':['Premier League Poisson model with fixed validation-selected regularization and finalized results strictly before the target UK matchday.','No lineup, availability or odds adjustment.'],
            'unresolved_inputs':['Confirmed lineup and current availability']}
         names=[lookup.get(_soccer_canonical(game[side]),[]) for side in ('home','away')]
@@ -112,7 +116,6 @@ def soccer_source(games,as_of,cache,results_history=None):
             e['probabilities']=predict(model,names[0][0],names[1][0],target_date)['probabilities']
         else:e['missing_baseline_reason']='No supported league model or unique historical team mapping'
         events.append(e)
-    training_latest_event_date=max((row['date'] for row in rows),default=None)
     return {'as_of_utc':as_of,'events':events,'odds_used_in_sport_model':False,
             'model_provenance':{
                 'model_code_sha256':digest(model_code),
