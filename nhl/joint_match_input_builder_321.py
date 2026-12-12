@@ -499,7 +499,10 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                 gp=number(teamrow,"gamesPlayed",True)
                 modeled_count=sum(len(line["players"]) for line in lines)
                 projected_slots=sum(item["expected"] for item in coverage_counts.values())
-                aggregate_only=bool(fallback_reasons) or lineup_missing or modeled_count==0
+                # Only missing/contradictory projected skaters require team-aggregate mode.
+                # PP/PK, goalie history, availability, and prior-lineup gaps are
+                # feature-specific omissions; they must not erase valid 5v5 lines.
+                aggregate_only=lineup_missing or modeled_count==0
                 sides[code]={"projected_lines":lines,"lineup_source":side.get("lineup_source"),
                     "lineup_coverage":{"partial":aggregate_only or modeled_count<projected_slots,"mode":"team_aggregate_fallback" if aggregate_only else ("identified_partial_lineup" if modeled_count<projected_slots else "projected_lineup"),
                         "fallback_reasons":list(dict.fromkeys(fallback_reasons)),
