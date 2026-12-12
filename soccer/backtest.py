@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from .data import load_history
 from .poisson import fit, predict, frequency, metrics
+from .diagnostics import calibration_by_class, paired_matchday_bootstrap
 
 
 def evaluate(directory):
@@ -25,7 +26,14 @@ def evaluate(directory):
         model, baseline = fit(prior, chosen), frequency(prior)
         forecasts = [dict(id=r['id'], date=r['date'], **predict(model, r['home'], r['away'], r['date'])) for r in test]
         frozen.extend(forecasts)
-        evaluations.append(dict(season=season, trained_through=model['trained_through'], poisson=metrics([p['probabilities'] for p in forecasts], test), frequency=metrics([baseline]*len(test), test), unknown_team_games=sum(bool(p['unknown_teams']) for p in forecasts)))
+        probabilities=[p['probabilities'] for p in forecasts]
+        evaluations.append(dict(
+            season=season, trained_through=model['trained_through'],
+            poisson=metrics(probabilities, test),
+            frequency=metrics([baseline]*len(test), test),
+            calibration_by_class=calibration_by_class(probabilities, test),
+            paired_matchday_bootstrap=paired_matchday_bootstrap(probabilities, baseline, test),
+            unknown_team_games=sum(bool(p['unknown_teams']) for p in forecasts)))
     return dict(status='research_only', live_parameters_changed=False, source_manifest=manifest, protocol='Season-frozen expanding training; validation 2023-24 selects log-loss penalty; holdouts 2024-25 and 2025-26 never select parameters. Retrospective reconstruction, not genuinely pregame-captured evidence.', markets=['home_90', 'draw_90', 'away_90'], brier_definition='Mean across fixtures of SUM over three classes of squared probability errors', validation_grid=grid, selected_penalty=chosen, holdouts=evaluations, forecasts=frozen)
 
 
