@@ -51,6 +51,7 @@ on:
       - 'nhl/pulso_prospective_capture.py'
       - 'nhl/rotowire_pregame_capture_454.py'
       - 'nhl/rotowire_evidence_475.py'
+      - 'nhl/rotowire_depth_chart_576.py'
       - 'nhl/tests/test_rotowire_pregame_capture_454.py'
       - 'nhl/tests/test_player_evidence.py'
       - '.github/workflows/pulso-nhl-prospective.yml'
@@ -172,6 +173,15 @@ jobs:
             --rosters "results/pulso/nhl/$DAY/official_roster_candidates.json" \
             --out "results/pulso/nhl/$DAY/rotowire_evidence_475.json" \
             --public-out frontend/data/nhl-rotowire-pregame-latest.json
+      - name: Capture RotoWire positional depth chart evidence
+        env:
+          REQUESTED_DAY: ${{ inputs.day || needs.schedule-window.outputs.day }}
+        run: |
+          DAY="${REQUESTED_DAY:-$(date -u +%F)}"
+          python -m nhl.rotowire_depth_chart_576 \
+            --report "results/pulso/nhl/$DAY/report.json" \
+            --rosters "results/pulso/nhl/$DAY/official_roster_candidates.json" \
+            --out "results/pulso/nhl/$DAY/rotowire_depth_chart_576.json"
       - name: Audit fixture-attested player and goalie identities
         run: |
           DAY="${{ inputs.day || needs.schedule-window.outputs.day }}"
@@ -713,10 +723,17 @@ jobs:
           unit_path = directory / "projected_unit_history_556.json"
           unit_data = json.loads(unit_path.read_text()) if unit_path.is_file() else {}
           unit_by_game = {str(row.get("game_id")): row for row in unit_data.get("games", [])}
+          depth_path = directory / "rotowire_depth_chart_576.json"
+          depth_data = json.loads(depth_path.read_text()) if depth_path.is_file() else {}
+          depth_by_game = {str(row.get("game_id")): row for row in depth_data.get("games", [])}
           executed, blocked = [], list(batch["blocked_games"])
           for inputs in batch["games"]:
               try:
                   game_result = run(inputs)
+                  game_result["rotowire_depth_chart"] = depth_by_game.get(
+                    str(inputs["game_id"]),
+                    {"status": "source_unavailable", "teams": {},
+                     "probabilities_modified": False, "official": False})
                   game_result["projected_unit_history"] = unit_by_game.get(
                     str(inputs["game_id"]),
                     {"status": unit_data.get("status", "historical_unit_evidence_unavailable"),
