@@ -7,6 +7,14 @@ MARKETS=("ml_home","ml_away","rt_home","rt_draw","rt_away",
  "three_goal_lead_home","three_goal_lead_away","first_plus3_home",
  "first_plus3_away","rescue_home","rescue_away")
 
+def goalie_certainty(goalie):
+ """Normalize provider certainty without treating projections as independent confirmation."""
+ status=str(goalie.get("provider_status") or goalie.get("status") or "").strip().upper()
+ level={"CONFIRMED":"confirmed","LIKELY":"probable","EXPECTED":"probable"}.get(status,"unresolved")
+ return {"level":level,"provider_status":status or None,"source":goalie.get("source"),
+  "source_url":goalie.get("source_url"),"captured_at_utc":goalie.get("captured_at_utc"),
+  "independent_confirmation":goalie.get("independent_confirmation") is True}
+
 def editorial_candidates(report,rosters,raw):
  """Both published goalies, resolved to roster IDs; never infer a starter."""
  from nhl.match_context import editorial
@@ -109,18 +117,31 @@ def build(report,identity,external,forecasts=None,editorial_observations=None,ed
   scenarios=[]
   for h,a in itertools.product(candidates[f["home"]],candidates[f["away"]]):
    scenarios.append({"home_goalie":h,"away_goalie":a,
+    "goalie_certainty":{"home":goalie_certainty(h),"away":goalie_certainty(a)},
+    "experimental_input":True,
     "probabilities":{m:None for m in MARKETS},"prediction_status":"awaiting_fitted_sporting_model",
+    "probability_effect_status":"blocked_no_validated_conditional_model",
     "auto_pass":False})
   missing=[team for team in (f["home"],f["away"]) if not candidates[team]]
+  goalie_input={team:{
+    "candidates":len(candidates[team]),
+    "rotowire": [goalie_certainty(x) for x in candidates[team] if x.get("source")=="RotoWire"],
+   } for team in (f["home"],f["away"])}
   games.append({"game_id":gid,"home":f["home"],"away":f["away"],"goalie_candidates":candidates,
+   "experimental_goalie_input":goalie_input,
    "scenarios":scenarios,"scenario_count":len(scenarios),
    "scenario_status":"blocked_missing_goalie_identity" if missing else "pairings_ready",
+   "probabilities_changed":False,
+   "probability_effect_status":"blocked_no_validated_conditional_model",
    "missing_goalie_teams":missing,"unresolved_editorial_candidates":{team:(editorial_issues or {}).get(gid+":"+team,[]) for team in (f["home"],f["away"])}})
  return {"kind":"nhl_goalie_conditional_scenarios_258","as_of_utc":report["generated_at_utc"],
    "games":games,"official_predictions":0,"odds_used":False,
    "fixtures_total":len(games),"fixtures_without_scenarios":sum(g["scenario_count"]==0 for g in games),
    "fixture_coverage_complete":all(g["scenario_count"]>0 for g in games),
-   "note":"Precomputes exact goalie pairings; percentages remain unavailable until validated calibrated sporting model."}
+   "rotowire_goalie_candidates":sum(len(x["rotowire"]) for g in games for x in g["experimental_goalie_input"].values()),
+   "experimental_goalie_input_connected":True,
+   "probability_effects_applied":0,
+   "note":"RotoWire certainty is carried into experimental goalie pairings with provenance. No probability delta is claimed without a validated conditional model."}
 def main():
  p=argparse.ArgumentParser()
  for x in ("report","identity","external","out"):p.add_argument("--"+x,required=True)
