@@ -68,14 +68,64 @@
   }
   return messages;
  }
- const api={select,reasons,pairings};
+ function goalieStatusLabel(goalie){
+  const status=String(goalie?.provider_status||goalie?.status||'').toUpperCase();
+  return ({CONFIRMED:'confirmado',LIKELY:'probable',EXPECTED:'esperado',PROBABLE:'probable',PROJECTED:'proyectado'}[status]||'sin confirmar');
+ }
+ function displayPairing(row){
+  const pairs=pairings(row).filter(pair=>pair.status==='experimental_goalie_ml_executed');
+  if(!pairs.length)return null;
+  const selected=row?.selected_confirmed_pairing;
+  if(selected)return pairs.find(pair=>pair.home_goalie.player_id===selected.home_goalie.player_id&&pair.away_goalie.player_id===selected.away_goalie.player_id)||null;
+  const sourceScore=goalie=>goalie.source==='RotoWire'?0:100;
+  const statusScore=goalie=>({CONFIRMED:0,LIKELY:1,EXPECTED:2,PROBABLE:3,PROJECTED:4}[String(goalie.provider_status||goalie.status||'').toUpperCase()]??10);
+  return pairs.slice().sort((a,b)=>(sourceScore(a.home_goalie)+sourceScore(a.away_goalie)+statusScore(a.home_goalie)+statusScore(a.away_goalie))-(sourceScore(b.home_goalie)+sourceScore(b.away_goalie)+statusScore(b.home_goalie)+statusScore(b.away_goalie)))[0];
+ }
+ function mainLines(row){
+  const pair=displayPairing(row);if(!pair)return [];
+  return [
+   {team:row.away,side:'away',goalie:pair.away_goalie,probability:pair.candidate_p_away},
+   {team:row.home,side:'home',goalie:pair.home_goalie,probability:pair.candidate_p_home}
+  ].filter(line=>finite(line.probability)&&line.probability>=0&&line.probability<=1&&line.goalie?.name);
+ }
+ const api={select,reasons,pairings,displayPairing,mainLines};
  if(typeof module!=='undefined')module.exports=api;
  if(typeof document==='undefined')return;
  let data=null;
- api.ready=fetch('./data/nhl-goalie-comparison-latest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(value=>{data=value;}).catch(()=>{});
+ api.ready=fetch('./data/nhl-goalie-comparison-latest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(value=>{data=value;renderMainGoalieLines();}).catch(()=>{});
  const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
  const pct=x=>(100*x).toFixed(1).replace('.',',')+'%';
  const pp=x=>(x>0?'+':'')+x.toFixed(2).replace('.',',')+' pp';
+ function renderMainGoalieLines(){
+  if(typeof document.getElementById!=='function'||!data)return;
+  const selected=document.getElementById('daily-date')?.value,root=document.getElementById('daily-results');
+  if(!selected||!root?.querySelectorAll)return;
+  for(const rowElement of root.querySelectorAll('.daily-match[data-nhl-id]')){
+   const id=String(rowElement.dataset.nhlId||'').replace(/^nhl[-_:]/,'');
+   const game=data.date===selected?data.games?.find(item=>String(item.game_id||'').replace(/^nhl[-_:]/,'')===id):null;
+   const lines=game?mainLines(game):[];
+   for(const side of ['away','home']){
+    const target=rowElement.querySelector('.daily-team-'+side);if(!target)continue;
+    const line=lines.find(item=>item.side===side);
+    const signature=line?[line.goalie.player_id,line.goalie.name,goalieStatusLabel(line.goalie),line.probability].join(':'):'';
+    if(target.dataset.nhlGoalieLine===signature)continue;
+    target.querySelector(':scope > .nhl-goalie-main-lines')?.remove();
+    target.dataset.nhlGoalieLine=signature;
+    if(!line)continue;
+    const group=make('span',undefined,'nhl-goalie-main-lines');
+    const item=make('span',undefined,'nhl-goalie-main-line');
+    item.append(make('span','EXP · '+line.goalie.name+' · '+goalieStatusLabel(line.goalie)),make('strong',pct(line.probability)));
+    item.setAttribute('aria-label','Experimental con arquero '+line.goalie.name+' ('+goalieStatusLabel(line.goalie)+'): '+pct(line.probability));
+    group.append(item);target.append(group);
+   }
+  }
+ }
+ document.addEventListener?.('pulso:date-change',renderMainGoalieLines);
+ document.getElementById?.('daily-date')?.addEventListener?.('change',renderMainGoalieLines);
+ const calendarRoot=document.getElementById?.('daily-results');
+ if(calendarRoot&&typeof MutationObserver!=='undefined'&&calendarRoot.querySelectorAll){
+  new MutationObserver(renderMainGoalieLines).observe(calendarRoot,{childList:true,subtree:true});
+ }
  const goalieQuality=(pair,goalie)=>{
   const row=(pair.goalie_quality||[]).find(x=>x.player_id===goalie.player_id);
   return row&&finite(row.season_save_pct)?'SV% temporada '+pct(row.season_save_pct)+' · '+row.games+' PJ · '+row.shots_against+' tiros':'Historial de rendimiento no disponible';
