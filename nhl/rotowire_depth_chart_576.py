@@ -51,9 +51,12 @@ class Node:
         self.parent = parent
         self.children = []
         self.parts = []
+        self._text_cache = None
 
     def text(self):
-        return " ".join(" ".join(self.parts + [child.text() for child in self.children]).split())
+        if self._text_cache is None:
+            self._text_cache = " ".join(" ".join(self.parts + [child.text() for child in self.children]).split())
+        return self._text_cache
 
     def descendants(self):
         for child in self.children:
@@ -203,11 +206,14 @@ def build(report, roster_data, raw=None, source=None, captured_at=None):
     games = []
     for fixture in report.get("games", []):
         start = _utc(fixture["start_utc"])
-        on_time = bool(captured_at and _utc(captured_at) < start)
+        on_time = bool(raw is not None and captured_at and _utc(captured_at) < start)
         teams = {}
         for code in (fixture["home"], fixture["away"]):
             roster = roster_by_team.get(code)
             section = parsed.get(code)
+            if raw is None:
+                teams[code] = {"status": "source_unavailable", "positions": {}}
+                continue
             if not on_time:
                 teams[code] = {"status": "source_not_available_before_puck_drop", "positions": {}}
                 continue
@@ -240,7 +246,8 @@ def build(report, roster_data, raw=None, source=None, captured_at=None):
             }
         games.append({
             "game_id": str(fixture["game_id"]), "home": fixture["home"], "away": fixture["away"],
-            "start_utc": fixture["start_utc"], "status": "observed" if on_time else "late_source",
+            "start_utc": fixture["start_utc"],
+            "status": "observed" if on_time else "source_unavailable" if raw is None else "late_source",
             "teams": teams,
             "source": {"provider": "RotoWire", "url": URL, "captured_at_utc": captured_at,
                        "sha256": (source or {}).get("sha256"), "official": False},
