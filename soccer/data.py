@@ -24,7 +24,7 @@ def normalize(payload, season):
     return sorted(rows, key=lambda r: (r['date'], r['id']))
 
 
-def load_history(directory):
+def load_history(directory, source_file='en.1.json'):
     rows, manifest = [], []
     for path in sorted(Path(directory).glob('*.json')):
         raw = path.read_bytes()
