@@ -54,27 +54,33 @@ def _resolve(name, roster, role=None):
 
 def _players(section, roster):
     if not isinstance(section, dict):
-        return {"status": "not_identified", "players": [], "text": None}
+        return {"status": "not_identified", "players": [], "unresolved_observations": [], "text": None}
     observed = section.get("players")
     if not isinstance(observed, list):
         observed = []
-    result = []
+    result, unresolved = [], []
     for item in observed:
         if not isinstance(item, dict):
             continue
         status = item.get("status_observation")
         status = status.upper() if isinstance(status, str) and status.upper() in STATUS_MAP else None
-        result.append({
-            **_resolve(item.get("name"), roster),
+        identity = _resolve(item.get("name"), roster)
+        row = {
+            **identity,
             "position_observation": item.get("position_observation"),
             "reported_status": status,
             "row_text": item.get("row_text"),
             "source_href": item.get("href"),
-        })
-    return {"status": section.get("status", "not_identified"),
-            "players": result, "text": section.get("text")}
-
-
+        }
+        # Do not show a provider name as belonging to this team until the
+        # fixture-side NHL roster resolves that identity unambiguously.
+        (result if identity.get("player_id") is not None else unresolved).append(row)
+    return {
+        "status": section.get("status", "not_identified"),
+        "players": result,
+        "unresolved_observations": unresolved,
+        "text": section.get("text"),
+    }
 def _ordered_lineup_players(items, roster):
     """Preserve RotoWire order and infer unit numbers from the NHL roster roles.
 
@@ -109,40 +115,60 @@ def _side(raw_side, roster):
         raw_side = {}
     goalie_raw = raw_side.get("goalie")
     goalie = None
+    goalie_identity_issue = None
     if isinstance(goalie_raw, dict):
         candidate = goalie_raw.get("player")
         if isinstance(candidate, dict):
-            goalie = {
-                **_resolve(candidate.get("name"), roster, role="goalie"),
-                "reported_status": goalie_raw.get("certainty") or candidate.get("status_observation"),
-                "source_text": goalie_raw.get("text"),
-                "officially_confirmed": False,
-            }
+            identity = _resolve(candidate.get("name"), roster, role="goalie")
+            if identity.get("player_id") is not None:
+                goalie = {
+                    **identity,
+                    "reported_status": goalie_raw.get("certainty") or candidate.get("status_observation"),
+                    "source_text": goalie_raw.get("text"),
+                    "officially_confirmed": False,
+                }
+            else:
+                goalie_identity_issue = {
+                    "name": candidate.get("name"),
+                    "identity_status": identity.get("identity_status"),
+                    "source_text": goalie_raw.get("text"),
+                }
+    projected_observations = _players({"players": raw_side.get("players", [])}, roster)
     players = _ordered_lineup_players(raw_side.get("players", []), roster)
     power_play_1 = _players(raw_side.get("power_play_1"), roster)
     power_play_2 = _players(raw_side.get("power_play_2"), roster)
     injuries = _players(raw_side.get("injuries"), roster)
 
-    def coverage(items):
-        rows = items if isinstance(items, list) else []
-        statuses = [row.get("identity_status", "missing_name") for row in rows]
+    def coverage(section):
+        if isinstance(section, dict):
+            rows = section.get("players", [])
+            unresolved_rows = section.get("unresolved_observations", [])
+        else:
+            rows = section if isinstance(section, list) else []
+            unresolved_rows = []
+        all_rows = rows + unresolved_rows
+        statuses = [row.get("identity_status", "missing_name") for row in all_rows]
+        resolved_statuses = ("exact", "unique_initial_and_surname")
         return {
-            "observations": len(rows),
-            "resolved": sum(status in ("exact", "unique_initial_and_surname") for status in statuses),
+            "observations": len(all_rows),
+            "resolved": sum(status in resolved_statuses for status in statuses),
             "ambiguous": statuses.count("ambiguous"),
-            "unresolved": sum(status not in ("exact", "unique_initial_and_surname", "ambiguous") for status in statuses),
-            "unresolved_names": [row.get("name") for row in rows if row.get("identity_status") not in ("exact", "unique_initial_and_surname")],
+            "unresolved": sum(status not in resolved_statuses for status in statuses),
+            "unresolved_names": [row.get("name") for row in all_rows if row.get("identity_status") not in resolved_statuses],
         }
 
-    goalie_coverage = coverage([goalie] if goalie else [])
+    goalie_coverage = coverage({
+        "players": [goalie] if goalie else [],
+        "unresolved_observations": [goalie_identity_issue] if goalie_identity_issue else [],
+    })
     return {
         "capture_status": raw_side.get("status", "not_identified"),
         "players": players,
         "identity_coverage_by_section": {
-            "projected_players": coverage(players),
-            "power_play_1": coverage(power_play_1.get("players", [])),
-            "power_play_2": coverage(power_play_2.get("players", [])),
-            "injuries": coverage(injuries.get("players", [])),
+            "projected_players": coverage(projected_observations),
+            "power_play_1": coverage(power_play_1),
+            "power_play_2": coverage(power_play_2),
+            "injuries": coverage(injuries),
             "goalie": goalie_coverage,
         },
         "line_order": {
@@ -151,6 +177,7 @@ def _side(raw_side, roster):
             "interpretation": "Forward listing grouped in threes and defense listing in pairs; inferred from order, not a numbered label printed by RotoWire.",
         },
         "goalie": goalie,
+        "goalie_identity_issue": goalie_identity_issue,
         "power_play_1": power_play_1,
         "power_play_2": power_play_2,
         "injuries": injuries,
