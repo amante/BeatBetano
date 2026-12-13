@@ -143,3 +143,13 @@ El catálogo en `frontend/data/model-modules.json` describe el estado de impleme
 3. **Puede cambiar probabilidad:** existe una ruta condicional que puede alterar un candidato si se cumplen sus controles. No afirma que esa ruta haya cambiado la probabilidad en una corrida concreta.
 
 El efecto real debe leerse desde el registro por partido y corrida (`multisport_module_effect_v1`): estado, evidencia, mercado y delta disponible. Si no hay par antes/después, no se atribuye un delta. “Capacidad” o “aplicado” no significan “validado” ni “certificado”; la validación requiere resultados prospectivos y comparación con el baseline.
+
+
+## Estado de servicio y certificación (PR de puerta de producción)
+
+El registro mantiene dos ejes independientes:
+
+- `serving_state`: `not_served`, `serving` o `paused`. Una versión solo puede constar como `serving` si incorpora una aprobación humana (`approved_by`, `approved_at_utc`, `decision_ref`) y un `rollback_version`.
+- `validation_state`: `research`, `candidate`, `independently_validated` o `retired`. La validación independiente sigue exigiendo informe de evidencia, revisión explícita y dos temporadas de holdout.
+
+Servir un baseline antes de que madure la muestra prospectiva no lo convierte en certificado: el reporte lo marca `serving_uncertified`. A su vez, la validación no activa una versión. La promoción automática sigue prohibida. El gate se debe conectar a cada publicador diario en una etapa posterior; este contrato no declara retrospectivamente que un modelo existente tenga aprobación de producción.
