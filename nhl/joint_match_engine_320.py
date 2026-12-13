@@ -1121,6 +1121,8 @@ def run(inputs):
     # The source and assembly timestamps below independently enforce pregame timing.
     if not cutoff or cutoff > start.date().isoformat():
         raise ValueError("Input date cutoff is after the game UTC date")
+    if cutoff == start.date().isoformat() and captured >= start:
+        raise ValueError("Same-day exclusive cutoff requires capture before puck drop")
     original_team_inputs = inputs["teams"]
     aggregate_fallback = any(
         original_team_inputs[code].get("lineup_coverage", {}).get("mode") == "team_aggregate_fallback"
