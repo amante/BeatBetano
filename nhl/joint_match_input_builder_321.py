@@ -539,7 +539,9 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                     return_team={"status":"source_unavailable","players":{},"source_manifest":[]}
                 sides[code]["return_to_play"]=return_team
             cutoff_for_engine=cutoff
-            if date.fromisoformat(cutoff_for_engine)>=start.date(): raise ValueError("source cutoff is not strictly before fixture UTC date")
+            # cutoff is an exclusive UTC calendar date. Equality is safe: it excludes
+            # all games on the fixture date; captured_at below still enforces pregame timing.
+            if date.fromisoformat(cutoff_for_engine)>start.date(): raise ValueError("source cutoff date is after fixture UTC date")
             captured=datetime.now(timezone.utc)
             if captured>=start: raise ValueError("Assembly completed after puck drop")
             manifest=s1+s2+s3+s4+s5+s6
