@@ -4,7 +4,10 @@ on:
   schedule:
     - cron: '15 12 * * *'
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: nhl-main-data-writes
+  cancel-in-progress: false
 jobs:
   incremental:
     runs-on: ubuntu-24.04
@@ -45,6 +48,25 @@ jobs:
       - name: Clarify the comparison baseline
         run: |
           echo "This delta compares against the immediately previous restored cache snapshot; it is not the game-level October 28 archive." >> "$GITHUB_STEP_SUMMARY"
+      - name: Version the snapshot and delta in the authorized stats path
+        run: |
+          DAY="$(python -c 'import json; from pathlib import Path; print(json.loads(Path("results/nhl/new_snapshot.json").read_text())["as_of_utc"][:10])')"
+          DEST="results/nhl/current-season-stats/${{ steps.season.outputs.id }}/$DAY/run-${{ github.run_id }}"
+          mkdir -p "$DEST"
+          cp results/nhl/new_snapshot.json "$DEST/snapshot.json"
+          cp results/nhl/current_delta.json "$DEST/delta-from-previous.json"
+          cp results/nhl/current_delta.md "$DEST/delta-from-previous.md"
+          cp results/nhl/four_pillars_evidence.json "$DEST/evidence-pillars.json"
+          cp results/nhl/four_pillars_evidence.md "$DEST/evidence-pillars.md"
+          cp results/nhl/new_snapshot.json "results/nhl/current-season-stats/${{ steps.season.outputs.id }}/latest_snapshot.json"
+      - name: Persist NHL stats deltas in the authorized stats path
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "results/nhl/current-season-stats/${{ steps.season.outputs.id }}"
+          git commit -m "data(nhl): persist current-season stats snapshot ${{ github.run_id }}"
+          git pull --rebase origin main
+          git push origin HEAD:main
       - uses: actions/upload-artifact@v6
         with:
           name: nhl-current-delta-${{ github.run_id }}
