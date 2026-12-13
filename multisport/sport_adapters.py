@@ -187,6 +187,9 @@ def adapt(sport,source,revision="unrecorded",stage="initial"):
                 elif source_key=='elo_p_home':
                     model_version='nba-existing-baselines'
                     forecast_role='base'
+            if sport=='nhl' and source_key=='baseline_statistical_p_home':
+                model_version='nhl-prior-day-standings'
+                forecast_role='base'
             if sport=='nfl' and source_key=='historical_elo_candidate':
                 forecast_role='experimental'
             if sport=='nhl' and 'line-pair-experimental' in model_version:
