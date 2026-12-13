@@ -33,7 +33,7 @@ function teamInfo(raw,league=sport){
  }
  return {code:"",name:value,logo:""};
 }
-function appendTeam(row,raw,side,league,providedLogo,probability){
+function appendTeam(row,raw,side,league,providedLogo,probability,probabilityRole){
  const info=teamInfo(raw,league),team=make("span",undefined,"daily-team daily-team-"+side);
  team.setAttribute?.("aria-label",info.name);
  const mark=make("span",undefined,"daily-team-logo");
@@ -45,7 +45,12 @@ function appendTeam(row,raw,side,league,providedLogo,probability){
   img.addEventListener?.("error",()=>img.remove(),{once:true});mark.append(img);
  }
  team.append(mark,make("span",info.name,"daily-team-name"));
- if(league==="nfl"&&probability!=null&&Number.isFinite(Number(probability)))team.append(make("span",(Number(probability)*100).toFixed(1).replace(".",",")+"%","daily-probability"));
+ if(league==="nfl"&&probability!=null&&Number.isFinite(Number(probability))){
+  const role=probabilityRole==="experimental"?"EXP. Elo":"BASE";
+  const badge=make("span",role+" "+(Number(probability)*100).toFixed(1).replace(".",",")+"%","daily-probability is-"+(probabilityRole||"base"));
+  badge.setAttribute("aria-label",(probabilityRole==="experimental"?"Probabilidad experimental de Elo histórico: ":"Probabilidad base: ")+(Number(probability)*100).toFixed(1)+" por ciento");
+  team.append(badge);
+ }
  row.append(team);return info;
 }
 function matchState(g,options={}){
@@ -64,9 +69,9 @@ function makeMatchRow(g,options={}){
  if(row.dataset)row.dataset.sport=league;
  const time=Number.isFinite(Date.parse(g.start_utc))?new Intl.DateTimeFormat("es-CL",{timeZone:"America/Santiago",hour:"2-digit",minute:"2-digit"}).format(new Date(g.start_utc)):"Hora no disponible";
  row.append(make("time",time,"daily-time"));
- const away=appendTeam(row,g.away,"away",league,g.away_logo||g.awayLogo||g.away_badge,g.away_probability);
+ const away=appendTeam(row,g.away,"away",league,g.away_logo||g.awayLogo||g.away_badge,g.away_probability,g.away_probability_role);
  row.append(make("span","—","daily-match-versus"));
- const home=appendTeam(row,g.home,"home",league,g.home_logo||g.homeLogo||g.home_badge,g.home_probability);
+ const home=appendTeam(row,g.home,"home",league,g.home_logo||g.homeLogo||g.home_badge,g.home_probability,g.home_probability_role);
  const state=make("span",matchState(g,options),"daily-state");
  const text=state.textContent.toLowerCase();if(text.includes("en juego")||text.includes("entretiempo"))state.classList?.add("is-live");if(text.includes("final")||g.completed)state.classList?.add("is-final");
  row.append(state);
@@ -130,7 +135,7 @@ function selectedSnapshot(){
    const elo=(p.groups||[]).flatMap(group=>group.rows||[]).find(row=>row.label==="Elo histórico")?.value||{};
    const homeName=p.home_name||teamInfo(p.home,"nfl").name||p.home;
    const awayName=p.away_name||teamInfo(p.away,"nfl").name||p.away;
-   games.set(id,{...(current||{}),id,sport:"nfl",home:homeName,away:awayName,home_code:p.home,away_code:p.away,start_utc:p.start_utc,status:current?.completed?current.status:current?.status||"STATUS_SCHEDULED",completed:Boolean(current?.completed),home_probability:elo.home_probability,away_probability:elo.away_probability,source:"Corrida NFL · "+nflPublication.run_id,source_event_id:id});
+   games.set(id,{...(current||{}),id,sport:"nfl",home:homeName,away:awayName,home_code:p.home,away_code:p.away,start_utc:p.start_utc,status:current?.completed?current.status:current?.status||"STATUS_SCHEDULED",completed:Boolean(current?.completed),home_probability:elo.home_probability,away_probability:elo.away_probability,home_probability_role:"experimental",away_probability_role:"experimental",source:"Corrida NFL · "+nflPublication.run_id,source_event_id:id});
   }
   const included_dates=[...new Set([...(snapshot?.included_dates||[]),...nflPublication.games.map(game=>dayOf(game.start_utc))])];
   return {...(snapshot||{}),games:[...games.values()],included_dates};
