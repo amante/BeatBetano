@@ -1,4 +1,4 @@
-"""Cross-sport model registry and manual production-release gate."""
+"""Cross-sport model registry with separate validation and serving decisions."""
 import hashlib
 import json
 from datetime import datetime, timezone
@@ -9,8 +9,8 @@ REQUIRED = (
     "training_cutoff_utc", "dataset_sha256", "code_revision",
     "calibration_report", "validation_state",
 )
-STATES = ("research", "candidate", "independently_validated", "production", "retired")
-VALIDATION_STATES = ("independently_validated", "production")
+VALIDATION_STATES = ("research", "candidate", "independently_validated", "retired")
+SERVING_STATES = ("not_served", "serving", "paused")
 APPROVAL_FIELDS = ("approved_by", "approved_at_utc", "decision_ref", "rollback_version")
 
 
@@ -34,17 +34,18 @@ def _validate_independent_evidence(record):
         raise ValueError("Independent validation evidence required")
     if report["independent_review_passed"] is not True:
         raise ValueError("Independent review must explicitly pass")
-    if not isinstance(report["holdout_seasons"], list) or len(set(report["holdout_seasons"])) < 2:
+    seasons = report["holdout_seasons"]
+    if not isinstance(seasons, list) or len(set(seasons)) < 2:
         raise ValueError("Two distinct holdout seasons required")
 
 
-def _validate_production_approval(record):
+def _validate_serving_approval(record):
     approval = record.get("release_approval")
     if not isinstance(approval, dict) or not all(
         isinstance(approval.get(key), str) and approval[key].strip()
         for key in APPROVAL_FIELDS
     ):
-        raise ValueError("Manual production approval and rollback plan required")
+        raise ValueError("Manual serving approval and rollback plan required")
     moment(approval["approved_at_utc"])
 
 
@@ -54,8 +55,8 @@ def validate_record(record):
         raise ValueError("Missing model metadata: " + ",".join(missing))
     if record["sport"] not in SPORTS:
         raise ValueError("Unknown sport")
-    state = record["validation_state"]
-    if state not in STATES:
+    validation_state = record["validation_state"]
+    if validation_state not in VALIDATION_STATES:
         raise ValueError("Invalid validation state")
     if not all(
         isinstance(record[key], str) and record[key].strip()
@@ -69,10 +70,17 @@ def validate_record(record):
         raise ValueError("Dataset SHA256 required")
     if moment(record["training_cutoff_utc"]) > moment(record["feature_cutoff_utc"]):
         raise ValueError("Training after features: leakage")
-    if state in VALIDATION_STATES:
+    if validation_state == "independently_validated":
         _validate_independent_evidence(record)
-    if state == "production":
-        _validate_production_approval(record)
+
+    # Statistical certification and serving approval are independent axes.
+    # A baseline may be explicitly served while prospective evidence matures,
+    # but its report must keep that uncertified state visible.
+    serving_state = record.get("serving_state", "not_served")
+    if serving_state not in SERVING_STATES:
+        raise ValueError("Invalid serving state")
+    if serving_state == "serving":
+        _validate_serving_approval(record)
     return True
 
 
@@ -87,18 +95,33 @@ def registry_report(records):
         if key in seen:
             raise ValueError("Duplicate version")
         seen.add(key)
-        state = record["validation_state"]
+        validation_state = record["validation_state"]
+        serving_state = record.get("serving_state", "not_served")
+        certified = validation_state == "independently_validated"
+        served = serving_state == "serving"
+        if served and certified:
+            release_status = "serving_certified"
+        elif served:
+            release_status = "serving_uncertified"
+        elif serving_state == "paused":
+            release_status = "paused"
+        elif certified:
+            release_status = "validated_not_served"
+        else:
+            release_status = "not_served"
         report.append(
             {
                 "sport": record["sport"],
                 "name": record["model_name"],
                 "version": record["version"],
-                "state": state,
+                "validation_state": validation_state,
+                "serving_state": serving_state,
+                "release_status": release_status,
+                "statistically_certified": certified,
+                "serving_approved": served,
                 "fingerprint": fingerprint(record),
-                "independently_validated": state in VALIDATION_STATES,
-                "release_eligible": state == "production",
                 "release_approval_ref": (
-                    record["release_approval"]["decision_ref"] if state == "production" else None
+                    record["release_approval"]["decision_ref"] if served else None
                 ),
             }
         )
@@ -106,7 +129,7 @@ def registry_report(records):
         "entries": report,
         "automatic_promotion": False,
         "note": (
-            "Validation and production release are separate. Registry metadata is an "
-            "attestation; independently audit the source data, evaluation and approval."
+            "Serving approval does not imply statistical certification. "
+            "Validation and serving are separate; independently audit evidence and approval."
         ),
     }
