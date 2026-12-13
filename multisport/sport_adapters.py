@@ -158,6 +158,23 @@ def adapt(sport,source,revision="unrecorded",stage="initial"):
                     unresolved_inputs=['Out-of-sample calibration and production approval are pending.'],
                     forecast_role='experimental'))
                 challenger_probability=hybrid_home
+        # The NHL trio/pair adjustment is a challenger; preserve the standings
+        # probability as the published baseline and archive the candidate beside it.
+        if sport=='nhl' and (x.get('line_pair_probability_effect') or {}).get('applied') is True:
+            base_home=x.get('baseline_statistical_p_home')
+            candidate_home=values.get('home') if isinstance(values,dict) else None
+            if (type(base_home) in (int,float) and math.isfinite(base_home) and 0<base_home<1
+                    and type(candidate_home) in (int,float) and math.isfinite(candidate_home) and 0<candidate_home<1):
+                experimental_forecasts.append(make_forecast(
+                    sport,{'home':candidate_home,'away':1-candidate_home},
+                    'nhl-prior-day-standings+line-pair-experimental-v1',stage,
+                    assumptions=['Experimental 5v5 line/pair adjustment; kept separate from the standings baseline.'],
+                    unresolved_inputs=['Independent out-of-sample validation and production approval are pending.'],
+                    forecast_role='experimental'))
+                baseline_probability=base_home
+                challenger_probability=candidate_home
+                values={'home':base_home,'away':1-base_home}
+                source_key='baseline_statistical_p_home'
         forecast_role='base'
         if values is not None:
             model_version=str(x.get('model_version') or source.get('model_version') or revision)
@@ -180,7 +197,7 @@ def adapt(sport,source,revision="unrecorded",stage="initial"):
                 forecast_role=forecast_role)
             if sport=='nba' and forecast_role=='base' and baseline_probability is None:
                 baseline_probability=values.get('home')
-            if sport=='nfl' and forecast_role=='experimental':
+            if sport in ('nba','nfl') and forecast_role=='experimental' and challenger_probability is None:
                 challenger_probability=values.get('home')
             point_in_time_verified=verified_nhl_input_snapshot(source,x,stamp) if sport=='nhl' else False
             forecast['point_in_time_sources_verified']=point_in_time_verified
