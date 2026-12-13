@@ -80,6 +80,8 @@ def validate_record(record):
     if serving_state not in SERVING_STATES:
         raise ValueError("Invalid serving state")
     if serving_state == "serving":
+        if validation_state == "retired":
+            raise ValueError("A retired model cannot serve forecasts")
         _validate_serving_approval(record)
     return True
 
