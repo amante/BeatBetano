@@ -19,12 +19,12 @@ En forecast_status.json la cobertura es por corrida y no puede extrapolarse a to
 
 ## Alcance del PR actual
 
-Este PR prepara la puerta de liberación: el registro diferencia el permiso humano de servir una versión de su certificación estadística. Exige referencia de aprobación, responsable, fecha y versión de reversión para marcar una versión como serving. Un modelo servido sin validación independiente queda explícitamente como serving_uncertified. No se habilita automáticamente ninguna versión existente y el gate todavía debe conectarse a cada publicador diario.
+Este PR prepara la puerta de liberación: el registro diferencia el permiso humano de servir una versión de su certificación estadística. Exige referencia de aprobación, responsable, fecha y versión de reversión para marcar una versión como serving. Un modelo servido sin validación independiente queda explícitamente como serving_uncertified. No se habilita automáticamente ninguna versión existente. El PR siguiente conecta el estado al ciclo diario; mientras una versión no esté registrada, la emisión histórica queda etiquetada como legacy_unregistered en sus nuevos snapshots.
 
 ## Siguientes entregas
 
-1. Conectar el registro al pipeline multideporte y guardar la versión servida y su estado de certificación en cada snapshot.
-2. Asignar explícitamente la versión base operativa de NBA, NHL y NFL; publicar challenger aparte y registrar la autorización humana. Resolver denominaciones de modelos que cambian de versión por hash.
+1. Conectar el registro al pipeline multideporte para guardar en cada snapshot la versión, aprobación y certificación; las versiones explícitamente paused/not_served deben bloquear nuevas emisiones.
+2. Revisar el inventario de versiones actuales y registrar la versión base que continuará servida por deporte, con aprobación humana y rollback. Mantener los challengers separados; no inferir aprobación ni normalizar IDs ambiguos.
 3. Endurecer la verificación de cobertura de fixtures por competición y separar fuente fallida, partido sin predictor, partido iniciado y día sin partidos.
 4. Completar los conectores con evidencia prepartido por deporte: disponibilidad, alineación, portero, rol y tiempo de captura. Cada señal debe incluir fuente, certeza y delta antes/después cuando afecte al challenger.
 5. Cerrar linaje y evaluación por versión: identidad de código y datos, misma muestra para baseline/challenger, walk-forward, métricas propias del mercado, calibración e incertidumbre.
