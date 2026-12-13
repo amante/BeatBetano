@@ -123,10 +123,23 @@ def _lineup_effect(fixture,row,asof,issued,baseline_home):
   "evidence_teams":{team:teams[team]["source_evidence"] for team in (fixture["home"],fixture["away"])},
   "lineup_delta_players":{team:{"out_of_projection":teams[team]["out_of_projection_players"],"replacements":teams[team]["replacement_players"]} for team in (fixture["home"],fixture["away"])},
   "validated":False,"assumptions":["Historical goals/minute held constant under redistributed minutes.","Independent Poisson goals; home rate anchored to preceding model probability.","Out of projection is not treated as confirmed injury."]}
-def generate(fixtures,history,issued,source_sha256,schedule_context=None,lineup_exposure=None):
+def _canonical_sha256(value):
+ return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(",",":"),allow_nan=False).encode()).hexdigest()
+
+def _model_code_sha256():
+ root=Path(__file__).resolve().parents[1]
+ h=hashlib.sha256()
+ for name in ("nhl/pulso_outcome_forecast_218.py","nhl/historical_target_walkforward.py","nhl/minute_adjusted_ml.py"):
+  h.update(name.encode());h.update(b"\0");h.update((root/name).read_bytes());h.update(b"\0")
+ return h.hexdigest()
+
+def generate(fixtures,history,issued,source_sha256,schedule_context=None,lineup_exposure=None,
+             code_revision=None,model_code_sha256=None,source_report_sha256=None,
+             schedule_context_sha256=None,lineup_exposure_sha256=None):
  now=parse_utc(issued)
  schedule_index,context_asof=_schedule_index(schedule_context,issued)
  lineup_index,lineup_asof=_lineup_index(lineup_exposure,issued)
+ code_digest=model_code_sha256 or _model_code_sha256()
  if len(source_sha256)!=64 or any(c not in "0123456789abcdef" for c in source_sha256):raise ValueError("Invalid verified digest")
  output=[];seen=set()
  for fixture in fixtures:
@@ -139,6 +152,8 @@ def generate(fixtures,history,issued,source_sha256,schedule_context=None,lineup_
   date.fromisoformat(day)
   eligible=[r for r in history if r["date"]<day]
   if len(eligible)<200:continue
+  training_data_sha256=_canonical_sha256(eligible)
+  latest_training_event_date=max(r["date"] for r in eligible)
   globals_={k:defaultdict(int) for k in CATEGORIES}
   teams=defaultdict(lambda:{k:defaultdict(int) for k in CATEGORIES})
   for row in eligible:
@@ -175,7 +190,23 @@ def generate(fixtures,history,issued,source_sha256,schedule_context=None,lineup_
     "source_url":SOURCE,"model_version":model_version if market=="ml" else VERSION,"market":market,
     "probabilities":dict(zip(cats,probs)),"module_effects":effect,"odds_used_in_model":False,
     "point_in_time_sources_verified":True,"historical_labels_sha256":source_sha256,
-    "historical_prior_date_games":len(eligible),"official":False}
+    "historical_prior_date_games":len(eligible),"official":False,
+    "model_provenance":{
+     "model_code_revision":code_revision,
+     "model_code_sha256":code_digest,
+     "training_data_sha256":training_data_sha256,
+     "historical_labels_sha256":source_sha256,
+     "latest_training_event_date":latest_training_event_date,
+     "training_cutoff_game_date_exclusive":day,
+     "predictor_input_sha256":_canonical_sha256({
+      "fixture":fixture,"schedule_context":context_row,
+      "lineup_exposure":lineup_index.get(gid)
+     }),
+     "source_report_sha256":source_report_sha256,
+     "schedule_context_sha256":schedule_context_sha256,
+     "lineup_exposure_sha256":lineup_exposure_sha256,
+     "odds_used_in_model":False
+    }}
    output.append(freeze_prediction(record))
  return output
 def main():
@@ -183,7 +214,11 @@ def main():
  for key in ("report","labels","manifest","out-dir"):p.add_argument("--"+key,required=True)
  p.add_argument("--schedule-context")
  p.add_argument("--lineup-exposure")
- a=p.parse_args();report=json.loads(Path(a.report).read_text())
+ p.add_argument("--code-revision")
+ a=p.parse_args()
+ report_path=Path(a.report);report=json.loads(report_path.read_text())
+ schedule_path=Path(a.schedule_context) if a.schedule_context else None
+ lineup_path=Path(a.lineup_exposure) if a.lineup_exposure else None
  if report.get("data_kind")!="source_readiness_only" or report.get("official_predictions")!=0:raise ValueError("Unverified fixture report")
  path=Path(a.labels);sha=hashlib.sha256(path.read_bytes()).hexdigest()
  manifest=json.loads(Path(a.manifest).read_text())
@@ -191,9 +226,15 @@ def main():
  with path.open(newline="") as file:rows=list(csv.DictReader(file))
  if len(rows)!=2811:raise ValueError("Incorrect label collection")
  issued=datetime.now(timezone.utc).isoformat()
- schedule_context=json.loads(Path(a.schedule_context).read_text()) if a.schedule_context else None
- lineup_exposure=json.loads(Path(a.lineup_exposure).read_text()) if a.lineup_exposure else None
- frozen=generate(report["games"],rows,issued,sha,schedule_context,lineup_exposure)
+ schedule_context=json.loads(schedule_path.read_text()) if schedule_path else None
+ lineup_exposure=json.loads(lineup_path.read_text()) if lineup_path else None
+ frozen=generate(
+  report["games"],rows,issued,sha,schedule_context,lineup_exposure,
+  code_revision=a.code_revision,
+  source_report_sha256=hashlib.sha256(report_path.read_bytes()).hexdigest(),
+  schedule_context_sha256=hashlib.sha256(schedule_path.read_bytes()).hexdigest() if schedule_path else None,
+  lineup_exposure_sha256=hashlib.sha256(lineup_path.read_bytes()).hexdigest() if lineup_path else None
+ )
  dest=Path(a.out_dir);dest.mkdir(parents=True,exist_ok=True)
  for f in frozen:
   record=f["record"];name=f'{record["game_id"]}-{record["market"]}.json'
