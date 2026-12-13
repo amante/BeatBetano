@@ -9,9 +9,9 @@ on:
   schedule:
     - cron: '15 13 * * *'
 permissions:
-  contents: write
+  contents: read
 concurrency:
-  group: nhl-main-data-writes
+  group: nhl-current-season-history
   cancel-in-progress: false
 jobs:
   append:
@@ -80,15 +80,3 @@ jobs:
             results/nhl/current-season/20262027/games/
             results/nhl/current-season/20262027/latest-run.json
           retention-days: 90
-      - name: Persist immutable game deltas in the repository
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f results/nhl/current-season/20262027
-          if git diff --cached --quiet; then
-            echo 'No new delta records to persist.'
-            exit 0
-          fi
-          git commit -m "data(nhl): append current-season history through $(cat .nhl_history_through)"
-          git pull --rebase origin main
-          git push origin HEAD:main
