@@ -301,8 +301,8 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                     coverage_counts[unit]=dict(expected=expected,captured=sum(len(line) for line in raw),resolved=resolved_count,
                                                        ev_toi_derived=sum(1 for line in raw for person in line if person.get("identity_resolved") and person.get("player_id") is not None and player.get(str(person.get("player_id"))) and toi_by_id.get(str(person.get("player_id"))) and (toi_by_id[str(person.get("player_id"))].get("evenStrengthTimeOnIcePerGame") is None or not str(toi_by_id[str(person.get("player_id"))].get("evenStrengthTimeOnIcePerGame")).strip())))
                     if coverage_counts[unit]["captured"] < expected:
-                        fallback_reasons.append("Faltan plazas de "+unit+" en la alineación capturada.")
-                        unknown.append(code+" "+unit+" projected slots not captured: "+str(expected-coverage_counts[unit]["captured"]))
+                        fallback_reasons.append("La captura de "+unit+" es parcial; solo se usan unidades completas.")
+                        unknown.append(code+" "+unit+" projected slots omitted because their source unit was incomplete: "+str(expected-coverage_counts[unit]["captured"]))
                     def safe_player_record(person,reason):
                         try:
                             return player_record(person,code)
