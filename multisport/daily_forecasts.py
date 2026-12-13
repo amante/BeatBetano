@@ -80,7 +80,10 @@ def publish(sport,source,archive,revision='unrecorded',final_window_minutes=30,l
             if prior['events'][0]['forecast'].get('release')!=release:
                 raise ValueError('Changed release status with identical source cutoff')
             outputs.append({'event_id':event['event_id'],'status':'reused',
-                            'snapshot_sha256':prior['content_sha256'],'stage':prior['events'][0]['forecast']['stage']})
+                            'snapshot_sha256':prior['content_sha256'],'stage':prior['events'][0]['forecast']['stage'],
+                            'release_status':release['release_status'],
+                            'serving_approved':release['serving_approved'],
+                            'statistically_certified':release['statistically_certified']})
             continue
         frozen=snapshot(single,prior)
         if live_only and frozen['emission_kind']!='pregame':
@@ -89,6 +92,9 @@ def publish(sport,source,archive,revision='unrecorded',final_window_minutes=30,l
         path=folder/(str(frozen['revision']).zfill(6)+'.json')
         save_snapshot(path,frozen)
         outputs.append({'event_id':event['event_id'],'status':'published','stage':stage,
+                        'release_status':release['release_status'],
+                        'serving_approved':release['serving_approved'],
+                        'statistically_certified':release['statistically_certified'],
                         'revision':frozen['revision'],'snapshot_sha256':frozen['content_sha256'],
                         'snapshot_path':str(path),'emission_kind':frozen['emission_kind']})
     release_counts={}
