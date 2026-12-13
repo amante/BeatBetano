@@ -15,31 +15,45 @@ EVIDENCE_KIND = "nhl_pregame_player_evidence_v1"
 EXCLUDED = {"OUT", "IR", "IR-LT", "IR-NR"}
 
 
-def _line_groups(players, role, unit_field, slot_field, expected_unit_size):
+def _line_groups(players, role, unit_field, slot_field, expected_unit_size, expected_unit_count):
+    """Keep complete source-attested units; mark missing/incomplete units as gaps."""
     selected = [p for p in players if p.get("position_group") == role]
     groups = {}
     for player in selected:
         unit = player.get(unit_field)
         slot = player.get(slot_field)
-        if type(unit) is not int or unit < 1 or type(slot) is not int or slot < 1:
-            raise ValueError("RotoWire unit assignment missing")
-        groups.setdefault(unit, {})[slot] = player
-    ordered = []
-    for number in sorted(groups):
-        slots = groups[number]
-        if sorted(slots) != list(range(1, expected_unit_size + 1)):
-            raise ValueError("Incomplete RotoWire line or pair")
-        ordered.append([
-            {
-                "player_id": p["player_id"],
-                "name": p["resolved_name"],
-                "status_observation": p.get("reported_status"),
-                "identity_status": p.get("identity_status"),
-            }
-            for _, p in sorted(slots.items())
-        ])
-    return ordered
+        if (type(unit) is not int or not 1 <= unit <= expected_unit_count
+                or type(slot) is not int or not 1 <= slot <= expected_unit_size):
+            raise ValueError("RotoWire unit assignment missing or out of range")
+        slots = groups.setdefault(unit, {})
+        if slot in slots:
+            raise ValueError("Duplicate RotoWire unit slot")
+        slots[slot] = player
 
+    ordered = []
+    gaps = []
+    expected_slots = list(range(1, expected_unit_size + 1))
+    for number in range(1, expected_unit_count + 1):
+        slots = groups.get(number, {})
+        if sorted(slots) == expected_slots:
+            ordered.append([
+                {
+                    "player_id": player["player_id"],
+                    "name": player["resolved_name"],
+                    "status_observation": player.get("reported_status"),
+                    "identity_status": player.get("identity_status"),
+                }
+                for _, player in sorted(slots.items())
+            ])
+        else:
+            ordered.append([])
+            gaps.append({
+                "unit": number,
+                "captured_players": len(slots),
+                "expected_players": expected_unit_size,
+                "status": "incomplete_unit_omitted",
+            })
+    return ordered, gaps
 
 def build(report, rotowire, feature_as_of_utc=None):
     if report.get("data_kind") != "source_readiness_only" or report.get("official_predictions") != 0:
@@ -120,11 +134,15 @@ def build(report, rotowire, feature_as_of_utc=None):
                 and len([p for p in active if p.get("position_group") == "defense"]) == 6
             )
             try:
-                forwards = _line_groups(active, "forward", "projected_line_number", "line_slot_order", 3)
-                defense = _line_groups(active, "defense", "projected_pair_number", "pair_slot_order", 2)
-                complete = complete and len(forwards) == 4 and len(defense) == 3
+                forwards, missing_forward_units = _line_groups(
+                    active, "forward", "projected_line_number", "line_slot_order", 3, 4)
+                defense, missing_defense_units = _line_groups(
+                    active, "defense", "projected_pair_number", "pair_slot_order", 2, 3)
+                complete = complete and not missing_forward_units and not missing_defense_units
             except ValueError:
-                forwards, defense, complete = [], [], False
+                forwards, defense, complete = [[], [], [], []], [[], [], []], False
+                missing_forward_units = [{"unit": None, "status": "invalid_unit_assignment"}]
+                missing_defense_units = [{"unit": None, "status": "invalid_unit_assignment"}]
             injuries = observed.get("injuries") or {}
             injury_rows = injuries.get("players", []) if isinstance(injuries, dict) else []
             side["status"] = "observed" if complete else "partial"
@@ -132,6 +150,11 @@ def build(report, rotowire, feature_as_of_utc=None):
             side["projected"] = {
                 "forwards": forwards,
                 "defense": defense,
+                "incomplete_units": [
+                    {**row, "unit_type": "forward"} for row in missing_forward_units
+                ] + [
+                    {**row, "unit_type": "defense_pair"} for row in missing_defense_units
+                ],
                 "injuries": [
                     {"player_id": p.get("player_id"), "name": p.get("resolved_name") or p.get("name"),
                      "status_observation": p.get("reported_status")}
@@ -167,7 +190,7 @@ def build(report, rotowire, feature_as_of_utc=None):
         "limitations": [
             "RotoWire projected status is preserved as provider evidence, not independent confirmation.",
             "Explicit OUT/IR observations are excluded; DTD/LIKELY/EXPECTED remain visible and are not labeled confirmed.",
-            "Incomplete or unresolved 18-skater projections remain blocked from the conditional replacement scenario.",
+            "Only complete identity-resolved forward lines and defense pairs are included; incomplete units are recorded and omitted without implying a complete or confirmed lineup.",
             "This source bridge feeds the Experimental lineup scenario only; Base is not modified.",
         ],
     }
