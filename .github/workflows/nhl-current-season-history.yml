@@ -1,0 +1,82 @@
+name: NHL — Append current-season history to verified base
+on:
+  workflow_dispatch:
+    inputs:
+      through_date:
+        description: 'Last NHL game date to include (YYYY-MM-DD); blank uses yesterday in New York time'
+        required: false
+        type: string
+  schedule:
+    - cron: '15 13 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: nhl-current-season-history
+  cancel-in-progress: false
+jobs:
+  append:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install requests
+      - name: Select cutoff date
+        env:
+          REQUESTED_THROUGH: ${{ inputs.through_date }}
+        run: |
+          if [ -n "$REQUESTED_THROUGH" ]; then
+            python - "$REQUESTED_THROUGH" <<'PY'
+          import sys
+          from datetime import date
+          date.fromisoformat(sys.argv[1])
+          print(sys.argv[1])
+          PY
+            echo "$REQUESTED_THROUGH" > .nhl_history_through
+          else
+            TZ=America/New_York date -d yesterday +%F > .nhl_history_through
+          fi
+          echo "Historical cutoff: $(cat .nhl_history_through)"
+      - name: Download immutable 2,811-game base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .nhl_history_release .nhl_history_base
+          gh release download nhl-historical-2811-2026 --repo "$GITHUB_REPOSITORY" \
+            --pattern nhl-complete-2811-source.tar.gz \
+            --pattern archive_sha256.json \
+            --dir .nhl_history_release
+          tar -xzf .nhl_history_release/nhl-complete-2811-source.tar.gz -C .nhl_history_base
+      - name: Capture only games missing after the immutable base
+        run: |
+          python nhl/reconcile_current_season_history.py \
+            --archive .nhl_history_release/nhl-complete-2811-source.tar.gz \
+            --archive-hashes .nhl_history_release/archive_sha256.json \
+            --base-output-dir .nhl_history_base \
+            --delta-dir "results/nhl/current-season/20262027/games" \
+            --through "$(cat .nhl_history_through)" \
+            --delay 1.5 | tee results/nhl/current-season/20262027/latest-run.json
+      - name: Publish recovery summary
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          manifest=json.loads(Path("results/nhl/current-season/20262027/games/manifest.json").read_text())
+          delta=manifest["delta"]
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+            f.write("## NHL current-season history reconciliation\n\n")
+            f.write(f"Immutable base: **{manifest['immutable_base']['games']} games**, through **{manifest['immutable_base']['latest_game_date']}**.\n\n")
+            f.write(f"Cutoff: **{delta['through_date']}** · schedule games after base: **{delta['scheduled_final_games']}** · stored delta games: **{delta['cumulative_games']}** · newly captured: **{delta['newly_captured']}**.\n\n")
+            f.write("Postgame records are kept separate from pregame features and cumulative NHL Stats snapshots.\n")
+          PY
+      - uses: actions/upload-artifact@v6
+        with:
+          name: nhl-current-season-history-${{ github.run_id }}
+          path: |
+            results/nhl/current-season/20262027/games/
+            results/nhl/current-season/20262027/latest-run.json
+          retention-days: 90

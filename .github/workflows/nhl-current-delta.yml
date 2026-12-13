@@ -42,6 +42,9 @@ jobs:
         with:
           path: results/nhl/cache/current_snapshot.json
           key: nhl-current-${{ steps.season.outputs.id }}-${{ github.run_id }}
+      - name: Clarify the comparison baseline
+        run: |
+          echo "This delta compares against the immediately previous restored cache snapshot; it is not the game-level October 28 archive." >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v6
         with:
           name: nhl-current-delta-${{ github.run_id }}
@@ -51,4 +54,4 @@ jobs:
             results/nhl/current_delta.md
             results/nhl/four_pillars_evidence.json
             results/nhl/four_pillars_evidence.md
-          retention-days: 30
+          retention-days: 90
