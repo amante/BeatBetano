@@ -372,7 +372,7 @@
     const probabilityLabel=baselineAvailable?(hasUnvalidatedScenario?"Modelo Base · Experimental aparte":probabilityCalibrated?"Modelo Base calibrado":"Modelo Base sin calibración certificada"):"Base no disponible · candidato experimental aparte";
     if(typeof modelHome==="number"&&Number.isFinite(modelHome)&&modelHome>0&&modelHome<1){
      if(card.dataset){card.dataset.awayProbability=String(1-modelHome);card.dataset.homeProbability=String(modelHome);card.dataset.probabilityLabel=probabilityLabel;}
-     card.append(el("p",(baselineAvailable?"BASE · ":"BASE calibrada · ")+teamName(prediction.away_team)+" "+((1-modelHome)*100).toFixed(1)+"% · "+teamName(prediction.home_team)+" "+(modelHome*100).toFixed(1)+"%","nba-model-probability"));
+     card.append(el("p",(baselineAvailable?"BASE · ":"EXPERIMENTAL calibrado · ")+teamName(prediction.away_team)+" "+((1-modelHome)*100).toFixed(1)+"% · "+teamName(prediction.home_team)+" "+(modelHome*100).toFixed(1)+"%","nba-model-probability"));
     }else if(!baselineAvailable){
      card.append(el("p","Base no disponible en esta corrida; el Experimental se muestra separado y no se usa como Base.","nba-model-probability nba-model-probability--missing"));
     }
