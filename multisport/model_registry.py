@@ -119,6 +119,7 @@ def registry_report(records):
                 "release_status": release_status,
                 "statistically_certified": certified,
                 "serving_approved": served,
+                "release_eligible": served,
                 "fingerprint": fingerprint(record),
                 "release_approval_ref": (
                     record["release_approval"]["decision_ref"] if served else None
