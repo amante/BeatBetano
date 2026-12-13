@@ -1117,8 +1117,10 @@ def run(inputs):
     start = _time(inputs["start_utc"])
     captured = _time(inputs["captured_at_utc"])
     cutoff = inputs.get("cutoff_exclusive")
-    if not cutoff or cutoff >= start.date().isoformat():
-        raise ValueError("Input date cutoff is not strictly before the game")
+    # cutoff is exclusive: matching the fixture UTC date excludes that date events.
+    # The source and assembly timestamps below independently enforce pregame timing.
+    if not cutoff or cutoff > start.date().isoformat():
+        raise ValueError("Input date cutoff is after the game UTC date")
     original_team_inputs = inputs["teams"]
     aggregate_fallback = any(
         original_team_inputs[code].get("lineup_coverage", {}).get("mode") == "team_aggregate_fallback"
