@@ -15,6 +15,13 @@ class Forecast218(unittest.TestCase):
   self.assertEqual(len(frozen),5)
   self.assertTrue(all(x["record"]["model_version"]==VERSION for x in frozen))
   self.assertTrue(all(x["record"]["official"] is False for x in frozen))
+  for item in frozen:
+   provenance=item["record"]["model_provenance"]
+   self.assertEqual(provenance["latest_training_event_date"],self.setup_history()[-1]["date"])
+   self.assertEqual(provenance["training_cutoff_game_date_exclusive"],"2026-11-30")
+   for field in ("model_code_sha256","training_data_sha256","historical_labels_sha256","predictor_input_sha256"):
+    self.assertRegex(provenance[field],r"^[a-f0-9]{64}$")
+   self.assertFalse(provenance["odds_used_in_model"])
  def test_future_and_same_date_history_does_not_change_forecast(self):
   game={"game_id":"future2","home":"EDM","away":"COL","start_utc":"2026-11-30T23:00:00Z"}
   history=self.setup_history()
