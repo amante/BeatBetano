@@ -41,12 +41,12 @@ class VisibleText(HTMLParser):
         if tag in ("script", "style", "noscript"):
             self.skip += 1
         if tag in ("p", "h1", "h2", "h3", "h4", "li", "div", "br"):
-            self.parts.append("\\n")
+            self.parts.append("\n")
     def handle_endtag(self, tag):
         if tag in ("script", "style", "noscript") and self.skip:
             self.skip -= 1
         if tag in ("p", "h1", "h2", "h3", "h4", "li", "div"):
-            self.parts.append("\\n")
+            self.parts.append("\n")
     def handle_data(self, data):
         if not self.skip:
             self.parts.append(data)
@@ -59,11 +59,11 @@ def norm(value):
 def article_date(raw_html):
     parser = VisibleText()
     parser.feed(raw_html.decode("utf-8", "replace"))
-    text = re.sub(r"\\s+", " ", "".join(parser.parts))
+    text = re.sub(r"\s+", " ", "".join(parser.parts))
     byline = text.find("By NHL.com")
     if byline < 0:
         return None
-    match = re.search(r"\\b([A-Z][a-z]+\\s+\\d{1,2},\\s+\\d{4})\\b", text[byline:])
+    match = re.search(r"\b([A-Z][a-z]+\s+\d{1,2},\s+\d{4})\b", text[byline:])
     if not match:
         return None
     try:
@@ -96,7 +96,7 @@ def resolve_name(name, roster_players, role):
 def parse_units(block):
     forwards, defense = [], []
     for raw_line in block.get("lines", []):
-        names = [part.strip() for part in re.split(r"\\s+--\\s+|\\s+[–—]\\s+", raw_line) if part.strip()]
+        names = [part.strip() for part in re.split(r"\s+--\s+|\s+[–—]\s+", raw_line) if part.strip()]
         if len(names) == 3 and len(forwards) < 4:
             forwards.append(names)
         elif len(names) == 2 and len(defense) < 3:
@@ -290,7 +290,7 @@ def main():
                    Path(args.editorial_raw).read_bytes(), read(args.rotowire))
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n")
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"games": len(result["games"]), "teams_with_lineup": sum(
         bool(team.get("projected_skaters_identity_complete"))
         for game in result["games"] for team in game["teams"].values()),
