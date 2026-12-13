@@ -11,8 +11,8 @@ Una versión servida puede seguir sin certificar; PULSO debe mostrarlo clarament
 
 ## Secuencia de PRs
 
-1. **Contrato de servicio y certificación (PR actual):** registrar estado de servicio aparte de estado de validación; exigir aprobación humana con referencia de decisión y plan de reversión para servir una versión. No promover automáticamente.
-2. **Aplicar el registro al ciclo diario:** cada deporte identifica versión base/challenger, consulta su autorización, publica solo la salida configurada y guarda en cada emisión el estado de certificación. Sin registro o error de versión, informar el bloqueo.
+1. **Contrato de servicio y certificación (PR #607, mergeado):** separa autorización humana de servicio y validación estadística.
+2. **Integración al ciclo diario (PR actual):** cada snapshot conserva versión, aprobación y certificación; una versión no registrada queda como legacy_unregistered; las versiones pausadas o no autorizadas no emiten nuevos pronósticos. El inventario de versiones aprobadas sigue pendiente.
 3. **Cobertura de calendario y publicación:** verificar por liga que todos los partidos elegibles del calendario estén representados; separar sin partido, fuente caída, fixture no enlazado y predictor faltante. PULSO nunca debe decir jornada completa si faltan fixtures o pronósticos.
 4. **Cerrar los conectores prioritarios:** NBA y NHL primero, con fuentes, captura prepartido, frescura, resolución de identidad, estados y efecto registrado por módulo. Después NFL. En todas, la falta de una variable no inventa ajustes.
 5. **Completar cobertura de modelos:** definir y evaluar por separado las competiciones de fútbol que hoy carecen de predictor; construir predictor y validación de tenis antes de presentarlo como deporte con pronósticos.

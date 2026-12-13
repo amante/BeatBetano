@@ -11,6 +11,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from multisport.contract import SPORTS, utc
 from multisport.daily_forecasts import publish
+from multisport.model_registry import registry_report
 from multisport.data_lineage import digest
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -221,13 +222,16 @@ def coverage_bindings(sport, games, sources, publications):
     return bindings,sorted({str(g['id']) for g in games}-matched)
 
 
-def run(feed,archive,workdir,provider=generate_source,results_history=None):
+def run(feed,archive,workdir,provider=generate_source,results_history=None,release_records=None):
     Path(archive).mkdir(parents=True,exist_ok=True)
     now=datetime.now(timezone.utc).isoformat()
     # Latest runtime, not the collector's earlier clock, decides remaining fixtures.
     active=[g for g in feed['games'] if not g.get('completed') and utc(g['start_utc'])>utc(now)
             and g.get('status') in ('STATUS_SCHEDULED','scheduled')]
-    report={'as_of_utc':now,'sports':{},'errors':[],'selection_approval_changed':False}
+    release_records=release_records or []
+    registry_report(release_records)
+    report={'as_of_utc':now,'sports':{},'errors':[],'selection_approval_changed':False,
+            'release_registry_sha256':digest(release_records)}
     for sport in SPORTS:
         sport_now=datetime.now(timezone.utc).isoformat()
         games=[g for g in active if g['sport']==sport and utc(g['start_utc'])>utc(sport_now)]
@@ -240,7 +244,8 @@ def run(feed,archive,workdir,provider=generate_source,results_history=None):
             else:
                 sources=provider(sport,games,sport_now,workdir,archive)
             if isinstance(sources,dict):sources=[sources]
-            publications=[publish(sport,s,archive,revision='daily-'+sport,live_only=True) for s in sources]
+            publications=[publish(sport,s,archive,revision='daily-'+sport,live_only=True,
+                                 release_records=release_records) for s in sources]
             integration = []
             if sport == 'nba':
                 seals = {s.get('content_sha256') for s in sources if s.get('content_sha256')}
@@ -249,8 +254,13 @@ def run(feed,archive,workdir,provider=generate_source,results_history=None):
                     if diagnostic.get('baseline_snapshot_sha256') in seals:
                         integration.append(diagnostic)
             bindings,missing=coverage_bindings(sport,games,sources,publications)
+            release_counts={}
+            for publication in publications:
+                for status,count in publication.get('release_status_counts',{}).items():
+                    release_counts[status]=release_counts.get(status,0)+count
             report['sports'][sport]={'status':'processed' if not missing else 'partial_forecast_coverage',
-                                    'publications':publications,'fixtures_requested':len(games),
+                                    'publications':publications,'release_status_counts':release_counts,
+                                    'fixtures_requested':len(games),
                                     'fixtures_with_forecast':len(games)-len(missing),'fixture_bindings':bindings,
                                     'missing_baseline_fixture_ids':missing}
             if sport == 'nba':report['sports'][sport]['sporting_integration']=integration
@@ -267,10 +277,16 @@ def main():
     p=argparse.ArgumentParser()
     for key in ('fixtures','archive','workdir','summary'):p.add_argument('--'+key,required=True)
     p.add_argument('--results-history',default='frontend/data/history.json')
+    p.add_argument('--release-registry',default='multisport/forecast_release_registry.json')
     a=p.parse_args()
     history_path=Path(a.results_history)
     results_history=json.loads(history_path.read_text()) if history_path.exists() else []
-    report=run(json.loads(Path(a.fixtures).read_text()),a.archive,a.workdir,results_history=results_history)
+    release_path=Path(a.release_registry)
+    release_document=json.loads(release_path.read_text()) if release_path.exists() else {'schema_version':1,'models':[]}
+    if release_document.get('schema_version')!=1 or not isinstance(release_document.get('models'),list):
+        raise ValueError('Invalid forecast release registry schema')
+    report=run(json.loads(Path(a.fixtures).read_text()),a.archive,a.workdir,
+               results_history=results_history,release_records=release_document['models'])
     output=Path(a.summary);output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(report,indent=2))
     print(json.dumps({'status':report['status'],'sports':{k:v['status'] for k,v in report['sports'].items()}}))
