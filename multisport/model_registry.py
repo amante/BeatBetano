@@ -134,3 +134,51 @@ def registry_report(records):
             "Validation and serving are separate; independently audit evidence and approval."
         ),
     }
+
+
+def resolve_forecast_release(records, sport, forecast_model_version):
+    """Resolve one exact forecast version to its service and validation state.
+
+    Unregistered versions are returned as legacy_unregistered so migration
+    does not silently relabel them as approved or statistically certified.
+    """
+    if not isinstance(records, list):
+        raise ValueError("Model registry must be a list")
+    matches = [
+        record for record in records
+        if record.get("sport") == sport
+        and record.get("forecast_model_version") == forecast_model_version
+    ]
+    if len(matches) > 1:
+        raise ValueError("Duplicate forecast model version in release registry")
+    if not matches:
+        return {
+            "forecast_model_version": forecast_model_version,
+            "serving_state": "legacy_unregistered",
+            "release_status": "legacy_unregistered",
+            "serving_approved": False,
+            "statistically_certified": False,
+            "release_approval_ref": None,
+            "registry_fingerprint": None,
+        }
+    record = matches[0]
+    validate_record(record)
+    state = record.get("serving_state", "not_served")
+    certified = record["validation_state"] == "independently_validated"
+    if state == "serving":
+        status = "serving_certified" if certified else "serving_uncertified"
+    elif state == "paused":
+        status = "paused"
+    else:
+        status = "not_served"
+    return {
+        "forecast_model_version": forecast_model_version,
+        "serving_state": state,
+        "release_status": status,
+        "serving_approved": state == "serving",
+        "statistically_certified": certified,
+        "release_approval_ref": (
+            record["release_approval"]["decision_ref"] if state == "serving" else None
+        ),
+        "registry_fingerprint": fingerprint(record),
+    }
