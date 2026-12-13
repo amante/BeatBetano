@@ -1,0 +1,5434 @@
+{
+  "kind": "nhl_player_props_postmortem_v1",
+  "status": "partial",
+  "forecast_games": 8,
+  "graded_games": 1,
+  "forecast_players": 36,
+  "graded_players": 36,
+  "selection_policy": "latest valid pregame player forecast captured before puck drop; postgame revisions are rejected",
+  "scenario_policy": "grade scenario probabilities only when both official starters match a recorded goalie scenario; otherwise retain alternatives without blending them",
+  "metrics": [
+    {
+      "type": "count",
+      "stat": "assists",
+      "projection_basis": "matched_goalie_scenario",
+      "n": 36,
+      "mae": 0.616842,
+      "bias_predicted_minus_actual": -0.424953,
+      "predicted_total": 6.701693,
+      "actual_total": 22
+    },
+    {
+      "type": "count",
+      "stat": "goals",
+      "projection_basis": "matched_goalie_scenario",
+      "n": 36,
+      "mae": 0.34078,
+      "bias_predicted_minus_actual": -0.221552,
+      "predicted_total": 4.024141,
+      "actual_total": 12
+    },
+    {
+      "type": "count",
+      "stat": "points",
+      "projection_basis": "matched_goalie_scenario",
+      "n": 36,
+      "mae": 0.876041,
+      "bias_predicted_minus_actual": -0.646505,
+      "predicted_total": 10.725833,
+      "actual_total": 34
+    },
+    {
+      "type": "probability_ge1",
+      "event": "assist_at_least_one",
+      "n": 36,
+      "brier": 0.322867
+    },
+    {
+      "type": "probability_ge1",
+      "event": "goal_at_least_one",
+      "n": 36,
+      "brier": 0.230908
+    },
+    {
+      "type": "probability_ge1",
+      "event": "point_at_least_one",
+      "n": 36,
+      "brier": 0.339458
+    }
+  ],
+  "players": [
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "DAL",
+      "player_id": 8480027,
+      "player": "Jason Robertson",
+      "position": null,
+      "line": 1,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.4137597763452463,
+        "assists_by_strength": {
+          "EV": 0.4137597763452463,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.31338344110351873,
+        "points": 0.7271432174487651
+      },
+      "actual": {
+        "goals": 1,
+        "assists": 1,
+        "points": 2
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.3388402415959269,
+        "goal_at_least_one": 0.2690304249546419,
+        "point_at_least_one": 0.5167123323622831,
+        "point_two_or_more": 0.16529298276288418
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.4137597763452463,
+            "assists_by_strength": {
+              "EV": 0.4137597763452463,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.31338344110351873,
+            "points": 0.7271432174487651
+          },
+          "probability": {
+            "assist_at_least_one": 0.3388402415959269,
+            "goal_at_least_one": 0.2690304249546419,
+            "point_at_least_one": 0.5167123323622831,
+            "point_two_or_more": 0.16529298276288418
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.7774795864037952,
+            "assists_by_strength": {
+              "EV": 0.7774795864037952,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.5888663956828368,
+            "points": 1.366345982086632
+          },
+          "probability": {
+            "assist_at_least_one": 0.540437158718696,
+            "goal_at_least_one": 0.44504397115620936,
+            "point_at_least_one": 0.7449628305983582,
+            "point_two_or_more": 0.3964938189036773
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.4137597763452463,
+            "assists_by_strength": {
+              "EV": 0.4137597763452463,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.31338344110351873,
+            "points": 0.7271432174487651
+          },
+          "probability": {
+            "assist_at_least_one": 0.3388402415959269,
+            "goal_at_least_one": 0.2690304249546419,
+            "point_at_least_one": 0.5167123323622831,
+            "point_two_or_more": 0.16529298276288418
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.7774795864037952,
+            "assists_by_strength": {
+              "EV": 0.7774795864037952,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.5888663956828368,
+            "points": 1.366345982086632
+          },
+          "probability": {
+            "assist_at_least_one": 0.540437158718696,
+            "goal_at_least_one": 0.44504397115620936,
+            "point_at_least_one": 0.7449628305983582,
+            "point_two_or_more": 0.3964938189036773
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "DAL",
+      "player_id": 8478449,
+      "player": "Roope Hintz",
+      "position": null,
+      "line": 1,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.3585918061658801,
+        "assists_by_strength": {
+          "EV": 0.3585918061658801,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.1828070073103859,
+        "points": 0.541398813476266
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 2,
+        "points": 2
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.3013405183540423,
+        "goal_at_least_one": 0.16707111058699506,
+        "point_at_least_one": 0.41806633387476666,
+        "point_two_or_more": 0.1030081375126718
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.3585918061658801,
+            "assists_by_strength": {
+              "EV": 0.3585918061658801,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.1828070073103859,
+            "points": 0.541398813476266
+          },
+          "probability": {
+            "assist_at_least_one": 0.3013405183540423,
+            "goal_at_least_one": 0.16707111058699506,
+            "point_at_least_one": 0.41806633387476666,
+            "point_two_or_more": 0.1030081375126718
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.6738156415499559,
+            "assists_by_strength": {
+              "EV": 0.6738156415499559,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.34350539748165476,
+            "points": 1.0173210390316108
+          },
+          "probability": {
+            "assist_at_least_one": 0.4902401984441782,
+            "goal_at_least_one": 0.2907203471898231,
+            "point_at_least_one": 0.6384377449359021,
+            "point_two_or_more": 0.2706128559394817
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.3585918061658801,
+            "assists_by_strength": {
+              "EV": 0.3585918061658801,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.1828070073103859,
+            "points": 0.541398813476266
+          },
+          "probability": {
+            "assist_at_least_one": 0.3013405183540423,
+            "goal_at_least_one": 0.16707111058699506,
+            "point_at_least_one": 0.41806633387476666,
+            "point_two_or_more": 0.1030081375126718
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.6738156415499559,
+            "assists_by_strength": {
+              "EV": 0.6738156415499559,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.34350539748165476,
+            "points": 1.0173210390316108
+          },
+          "probability": {
+            "assist_at_least_one": 0.4902401984441782,
+            "goal_at_least_one": 0.2907203471898231,
+            "point_at_least_one": 0.6384377449359021,
+            "point_two_or_more": 0.2706128559394817
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "DAL",
+      "player_id": 8484938,
+      "player": "Arttu Hyry",
+      "position": null,
+      "line": 1,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.13791992544841541,
+        "assists_by_strength": {
+          "EV": 0.13791992544841541,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.1305764337931328,
+        "points": 0.26849635924154824
+      },
+      "actual": {
+        "goals": 1,
+        "assists": 1,
+        "points": 2
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.12883155262428608,
+        "goal_at_least_one": 0.12241058710246112,
+        "point_at_least_one": 0.23547179373268673,
+        "point_two_or_more": 0.030198753812441637
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.13791992544841541,
+            "assists_by_strength": {
+              "EV": 0.13791992544841541,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.1305764337931328,
+            "points": 0.26849635924154824
+          },
+          "probability": {
+            "assist_at_least_one": 0.12883155262428608,
+            "goal_at_least_one": 0.12241058710246112,
+            "point_at_least_one": 0.23547179373268673,
+            "point_two_or_more": 0.030198753812441637
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.2591598621345984,
+            "assists_by_strength": {
+              "EV": 0.2591598621345984,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.24536099820118198,
+            "points": 0.5045208603357804
+          },
+          "probability": {
+            "assist_at_least_one": 0.2283003523705012,
+            "goal_at_least_one": 0.21757796569371984,
+            "point_at_least_one": 0.39620519182828795,
+            "point_two_or_more": 0.09157811574321839
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.13791992544841541,
+            "assists_by_strength": {
+              "EV": 0.13791992544841541,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.1305764337931328,
+            "points": 0.26849635924154824
+          },
+          "probability": {
+            "assist_at_least_one": 0.12883155262428608,
+            "goal_at_least_one": 0.12241058710246112,
+            "point_at_least_one": 0.23547179373268673,
+            "point_two_or_more": 0.030198753812441637
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.2591598621345984,
+            "assists_by_strength": {
+              "EV": 0.2591598621345984,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.24536099820118198,
+            "points": 0.5045208603357804
+          },
+          "probability": {
+            "assist_at_least_one": 0.2283003523705012,
+            "goal_at_least_one": 0.21757796569371984,
+            "point_at_least_one": 0.39620519182828795,
+            "point_two_or_more": 0.09157811574321839
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "DAL",
+      "player_id": 8484829,
+      "player": "Justin Hryckowian",
+      "position": null,
+      "line": 2,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.13791992544841541,
+        "assists_by_strength": {
+          "EV": 0.13791992544841541,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.026115286758626562,
+        "points": 0.16403521220704198
+      },
+      "actual": {
+        "goals": 1,
+        "assists": 2,
+        "points": 3
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.12883155262428608,
+        "goal_at_least_one": 0.02577723185083488,
+        "point_at_least_one": 0.1512878636734217,
+        "point_two_or_more": 0.012069188288399646
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.13791992544841541,
+            "assists_by_strength": {
+              "EV": 0.13791992544841541,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.026115286758626562,
+            "points": 0.16403521220704198
+          },
+          "probability": {
+            "assist_at_least_one": 0.12883155262428608,
+            "goal_at_least_one": 0.02577723185083488,
+            "point_at_least_one": 0.1512878636734217,
+            "point_two_or_more": 0.012069188288399646
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.2591598621345984,
+            "assists_by_strength": {
+              "EV": 0.2591598621345984,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0490721996402364,
+            "points": 0.3082320617748348
+          },
+          "probability": {
+            "assist_at_least_one": 0.2283003523705012,
+            "goal_at_least_one": 0.04788761495479979,
+            "point_at_least_one": 0.2652552079569373,
+            "point_two_or_more": 0.038783305827181924
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.13791992544841541,
+            "assists_by_strength": {
+              "EV": 0.13791992544841541,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.026115286758626562,
+            "points": 0.16403521220704198
+          },
+          "probability": {
+            "assist_at_least_one": 0.12883155262428608,
+            "goal_at_least_one": 0.02577723185083488,
+            "point_at_least_one": 0.1512878636734217,
+            "point_two_or_more": 0.012069188288399646
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.2591598621345984,
+            "assists_by_strength": {
+              "EV": 0.2591598621345984,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0490721996402364,
+            "points": 0.3082320617748348
+          },
+          "probability": {
+            "assist_at_least_one": 0.2283003523705012,
+            "goal_at_least_one": 0.04788761495479979,
+            "point_at_least_one": 0.2652552079569373,
+            "point_two_or_more": 0.038783305827181924
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "DAL",
+      "player_id": 8482740,
+      "player": "Wyatt Johnston",
+      "position": null,
+      "line": 2,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.3842055066063001,
+        "assists_by_strength": {
+          "EV": 0.3842055066063001,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.25182597945818463,
+        "points": 0.6360314860644847
+      },
+      "actual": {
+        "goals": 2,
+        "assists": 1,
+        "points": 3
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.3190085354463822,
+        "goal_at_least_one": 0.22261999361122015,
+        "point_at_least_one": 0.470610850934604,
+        "point_two_or_more": 0.1339026837481272
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.3842055066063001,
+            "assists_by_strength": {
+              "EV": 0.3842055066063001,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.25182597945818463,
+            "points": 0.6360314860644847
+          },
+          "probability": {
+            "assist_at_least_one": 0.3190085354463822,
+            "goal_at_least_one": 0.22261999361122015,
+            "point_at_least_one": 0.470610850934604,
+            "point_two_or_more": 0.1339026837481272
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.7219453302320956,
+            "assists_by_strength": {
+              "EV": 0.7219453302320956,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.47319621081656515,
+            "points": 1.1951415410486608
+          },
+          "probability": {
+            "assist_at_least_one": 0.5141937175053762,
+            "goal_at_least_one": 0.3769921816883747,
+            "point_at_least_one": 0.6973388878209432,
+            "point_two_or_more": 0.33561601979576394
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.3842055066063001,
+            "assists_by_strength": {
+              "EV": 0.3842055066063001,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.25182597945818463,
+            "points": 0.6360314860644847
+          },
+          "probability": {
+            "assist_at_least_one": 0.3190085354463822,
+            "goal_at_least_one": 0.22261999361122015,
+            "point_at_least_one": 0.470610850934604,
+            "point_two_or_more": 0.1339026837481272
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.7219453302320956,
+            "assists_by_strength": {
+              "EV": 0.7219453302320956,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.47319621081656515,
+            "points": 1.1951415410486608
+          },
+          "probability": {
+            "assist_at_least_one": 0.5141937175053762,
+            "goal_at_least_one": 0.3769921816883747,
+            "point_at_least_one": 0.6973388878209432,
+            "point_two_or_more": 0.33561601979576394
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "DAL",
+      "player_id": 8478420,
+      "player": "Mikko Rantanen",
+      "position": null,
+      "line": 2,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.4137597763452463,
+        "assists_by_strength": {
+          "EV": 0.4137597763452463,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.2872681543448922,
+        "points": 0.7010279306901386
+      },
+      "actual": {
+        "goals": 1,
+        "assists": 2,
+        "points": 3
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.3388402415959269,
+        "goal_at_least_one": 0.24968949716289338,
+        "point_at_least_one": 0.5039248892161801,
+        "point_two_or_more": 0.15616238083651746
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.4137597763452463,
+            "assists_by_strength": {
+              "EV": 0.4137597763452463,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.2872681543448922,
+            "points": 0.7010279306901386
+          },
+          "probability": {
+            "assist_at_least_one": 0.3388402415959269,
+            "goal_at_least_one": 0.24968949716289338,
+            "point_at_least_one": 0.5039248892161801,
+            "point_two_or_more": 0.15616238083651746
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.7774795864037952,
+            "assists_by_strength": {
+              "EV": 0.7774795864037952,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.5397941960426005,
+            "points": 1.3172737824463958
+          },
+          "probability": {
+            "assist_at_least_one": 0.540437158718696,
+            "goal_at_least_one": 0.417131803387428,
+            "point_at_least_one": 0.7321354354722167,
+            "point_two_or_more": 0.379284467373347
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.4137597763452463,
+            "assists_by_strength": {
+              "EV": 0.4137597763452463,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.2872681543448922,
+            "points": 0.7010279306901386
+          },
+          "probability": {
+            "assist_at_least_one": 0.3388402415959269,
+            "goal_at_least_one": 0.24968949716289338,
+            "point_at_least_one": 0.5039248892161801,
+            "point_two_or_more": 0.15616238083651746
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.7774795864037952,
+            "assists_by_strength": {
+              "EV": 0.7774795864037952,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.5397941960426005,
+            "points": 1.3172737824463958
+          },
+          "probability": {
+            "assist_at_least_one": 0.540437158718696,
+            "goal_at_least_one": 0.417131803387428,
+            "point_at_least_one": 0.7321354354722167,
+            "point_two_or_more": 0.379284467373347
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "DAL",
+      "player_id": 8475794,
+      "player": "Tyler Seguin",
+      "position": null,
+      "line": 3,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.19308789562778159,
+        "assists_by_strength": {
+          "EV": 0.19308789562778159,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.07834586027587968,
+        "points": 0.27143375590366126
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 1,
+        "points": 1
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.17559049103687066,
+        "goal_at_least_one": 0.0753554265927686,
+        "point_at_least_one": 0.23771422127192213,
+        "point_two_or_more": 0.030804129279812686
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.19308789562778159,
+            "assists_by_strength": {
+              "EV": 0.19308789562778159,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.07834586027587968,
+            "points": 0.27143375590366126
+          },
+          "probability": {
+            "assist_at_least_one": 0.17559049103687066,
+            "goal_at_least_one": 0.0753554265927686,
+            "point_at_least_one": 0.23771422127192213,
+            "point_two_or_more": 0.030804129279812686
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.3628238069884378,
+            "assists_by_strength": {
+              "EV": 0.3628238069884378,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.1472165989207092,
+            "points": 0.510040405909147
+          },
+          "probability": {
+            "assist_at_least_one": 0.30429099823486605,
+            "goal_at_least_one": 0.13689299087814735,
+            "point_at_least_one": 0.39952868426734556,
+            "point_two_or_more": 0.09326405065426291
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.19308789562778159,
+            "assists_by_strength": {
+              "EV": 0.19308789562778159,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.07834586027587968,
+            "points": 0.27143375590366126
+          },
+          "probability": {
+            "assist_at_least_one": 0.17559049103687066,
+            "goal_at_least_one": 0.0753554265927686,
+            "point_at_least_one": 0.23771422127192213,
+            "point_two_or_more": 0.030804129279812686
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.3628238069884378,
+            "assists_by_strength": {
+              "EV": 0.3628238069884378,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.1472165989207092,
+            "points": 0.510040405909147
+          },
+          "probability": {
+            "assist_at_least_one": 0.30429099823486605,
+            "goal_at_least_one": 0.13689299087814735,
+            "point_at_least_one": 0.39952868426734556,
+            "point_two_or_more": 0.09326405065426291
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "DAL",
+      "player_id": 8479351,
+      "player": "Sam Steel",
+      "position": null,
+      "line": 3,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.061297744643740194,
+        "assists_by_strength": {
+          "EV": 0.061297744643740194,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.029016985287362847,
+        "points": 0.09031472993110304
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 0,
+        "points": 0
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.05945684360560738,
+        "goal_at_least_one": 0.028600035181067116,
+        "point_at_least_one": 0.08635641096779892,
+        "point_two_or_more": 0.0038409369710719066
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.061297744643740194,
+            "assists_by_strength": {
+              "EV": 0.061297744643740194,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.029016985287362847,
+            "points": 0.09031472993110304
+          },
+          "probability": {
+            "assist_at_least_one": 0.05945684360560738,
+            "goal_at_least_one": 0.028600035181067116,
+            "point_at_least_one": 0.08635641096779892,
+            "point_two_or_more": 0.0038409369710719066
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.11518216094871041,
+            "assists_by_strength": {
+              "EV": 0.11518216094871041,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.05452466626692933,
+            "points": 0.16970682721563973
+          },
+          "probability": {
+            "assist_at_least_one": 0.10879621340756088,
+            "goal_at_least_one": 0.05306484878545136,
+            "point_at_least_one": 0.15608780758011032,
+            "point_two_or_more": 0.012870146955936468
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.061297744643740194,
+            "assists_by_strength": {
+              "EV": 0.061297744643740194,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.029016985287362847,
+            "points": 0.09031472993110304
+          },
+          "probability": {
+            "assist_at_least_one": 0.05945684360560738,
+            "goal_at_least_one": 0.028600035181067116,
+            "point_at_least_one": 0.08635641096779892,
+            "point_two_or_more": 0.0038409369710719066
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.11518216094871041,
+            "assists_by_strength": {
+              "EV": 0.11518216094871041,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.05452466626692933,
+            "points": 0.16970682721563973
+          },
+          "probability": {
+            "assist_at_least_one": 0.10879621340756088,
+            "goal_at_least_one": 0.05306484878545136,
+            "point_at_least_one": 0.15608780758011032,
+            "point_two_or_more": 0.012870146955936468
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "DAL",
+      "player_id": 8473994,
+      "player": "Jamie Benn",
+      "position": null,
+      "line": 3,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.13791992544841541,
+        "assists_by_strength": {
+          "EV": 0.13791992544841541,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.15669172055175937,
+        "points": 0.29461164600017475
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 0,
+        "points": 0
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.12883155262428608,
+        "goal_at_least_one": 0.14503241286855906,
+        "point_at_least_one": 0.25517921456214215,
+        "point_two_or_more": 0.03574633698915175
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.13791992544841541,
+            "assists_by_strength": {
+              "EV": 0.13791992544841541,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.15669172055175937,
+            "points": 0.29461164600017475
+          },
+          "probability": {
+            "assist_at_least_one": 0.12883155262428608,
+            "goal_at_least_one": 0.14503241286855906,
+            "point_at_least_one": 0.25517921456214215,
+            "point_two_or_more": 0.03574633698915175
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.2591598621345984,
+            "assists_by_strength": {
+              "EV": 0.2591598621345984,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.2944331978414184,
+            "points": 0.5535930599760168
+          },
+          "probability": {
+            "assist_at_least_one": 0.2283003523705012,
+            "goal_at_least_one": 0.2550462908047302,
+            "point_at_least_one": 0.42511948511372216,
+            "point_two_or_more": 0.10686962175723946
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.13791992544841541,
+            "assists_by_strength": {
+              "EV": 0.13791992544841541,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.15669172055175937,
+            "points": 0.29461164600017475
+          },
+          "probability": {
+            "assist_at_least_one": 0.12883155262428608,
+            "goal_at_least_one": 0.14503241286855906,
+            "point_at_least_one": 0.25517921456214215,
+            "point_two_or_more": 0.03574633698915175
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.2591598621345984,
+            "assists_by_strength": {
+              "EV": 0.2591598621345984,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.2944331978414184,
+            "points": 0.5535930599760168
+          },
+          "probability": {
+            "assist_at_least_one": 0.2283003523705012,
+            "goal_at_least_one": 0.2550462908047302,
+            "point_at_least_one": 0.42511948511372216,
+            "point_two_or_more": 0.10686962175723946
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "DAL",
+      "player_id": 8481641,
+      "player": "Joel Kiviranta",
+      "position": null,
+      "line": 4,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.03761452512229512,
+        "assists_by_strength": {
+          "EV": 0.03761452512229512,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.10683526401256319,
+        "points": 0.14444978913485831
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 0,
+        "points": 0
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.036915885921272075,
+        "goal_at_least_one": 0.10132629530297717,
+        "point_at_least_one": 0.1345016312660194,
+        "point_two_or_more": 0.009480574405832054
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.03761452512229512,
+            "assists_by_strength": {
+              "EV": 0.03761452512229512,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.10683526401256319,
+            "points": 0.14444978913485831
+          },
+          "probability": {
+            "assist_at_least_one": 0.036915885921272075,
+            "goal_at_least_one": 0.10132629530297717,
+            "point_at_least_one": 0.1345016312660194,
+            "point_two_or_more": 0.009480574405832054
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.07067996240034503,
+            "assists_by_strength": {
+              "EV": 0.07067996240034503,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.2007499076191489,
+            "points": 0.2714298700194939
+          },
+          "probability": {
+            "assist_at_least_one": 0.0682399573371353,
+            "goal_at_least_one": 0.18188298919801626,
+            "point_at_least_one": 0.2377112591119283,
+            "point_two_or_more": 0.03080332525535523
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.03761452512229512,
+            "assists_by_strength": {
+              "EV": 0.03761452512229512,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.10683526401256319,
+            "points": 0.14444978913485831
+          },
+          "probability": {
+            "assist_at_least_one": 0.036915885921272075,
+            "goal_at_least_one": 0.10132629530297717,
+            "point_at_least_one": 0.1345016312660194,
+            "point_two_or_more": 0.009480574405832054
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.07067996240034503,
+            "assists_by_strength": {
+              "EV": 0.07067996240034503,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.2007499076191489,
+            "points": 0.2714298700194939
+          },
+          "probability": {
+            "assist_at_least_one": 0.0682399573371353,
+            "goal_at_least_one": 0.18188298919801626,
+            "point_at_least_one": 0.2377112591119283,
+            "point_two_or_more": 0.03080332525535523
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "DAL",
+      "player_id": 8480840,
+      "player": "Oskar Back",
+      "position": null,
+      "line": 4,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.06895996272420772,
+        "assists_by_strength": {
+          "EV": 0.06895996272420772,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.0,
+        "points": 0.06895996272420772
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 1,
+        "points": 1
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.06663595131603986,
+        "goal_at_least_one": 0.0,
+        "point_at_least_one": 0.06663595131603986,
+        "point_two_or_more": 0.0022712013106783724
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.06895996272420772,
+            "assists_by_strength": {
+              "EV": 0.06895996272420772,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.06895996272420772
+          },
+          "probability": {
+            "assist_at_least_one": 0.06663595131603986,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.06663595131603986,
+            "point_two_or_more": 0.0022712013106783724
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.12957993106729923,
+            "assists_by_strength": {
+              "EV": 0.12957993106729923,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.12957993106729923
+          },
+          "probability": {
+            "assist_at_least_one": 0.12153563098467177,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.12153563098467177,
+            "point_two_or_more": 0.007704278602587156
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.06895996272420772,
+            "assists_by_strength": {
+              "EV": 0.06895996272420772,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.06895996272420772
+          },
+          "probability": {
+            "assist_at_least_one": 0.06663595131603986,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.06663595131603986,
+            "point_two_or_more": 0.0022712013106783724
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.12957993106729923,
+            "assists_by_strength": {
+              "EV": 0.12957993106729923,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.12957993106729923
+          },
+          "probability": {
+            "assist_at_least_one": 0.12153563098467177,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.12153563098467177,
+            "point_two_or_more": 0.007704278602587156
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "DAL",
+      "player_id": 8474102,
+      "player": "David Perron",
+      "position": null,
+      "line": 4,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.0,
+        "assists_by_strength": {
+          "EV": 0.0,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.052230573517253125,
+        "points": 0.052230573517253125
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 1,
+        "points": 1
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.0,
+        "goal_at_least_one": 0.05088999801977807,
+        "point_at_least_one": 0.05088999801977807,
+        "point_two_or_more": 0.0013174382853899935
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.0,
+            "assists_by_strength": {
+              "EV": 0.0,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.052230573517253125,
+            "points": 0.052230573517253125
+          },
+          "probability": {
+            "assist_at_least_one": 0.0,
+            "goal_at_least_one": 0.05088999801977807,
+            "point_at_least_one": 0.05088999801977807,
+            "point_two_or_more": 0.0013174382853899935
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.0,
+            "assists_by_strength": {
+              "EV": 0.0,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0981443992804728,
+            "points": 0.0981443992804728
+          },
+          "probability": {
+            "assist_at_least_one": 0.0,
+            "goal_at_least_one": 0.09348200624354042,
+            "point_at_least_one": 0.09348200624354042,
+            "point_two_or_more": 0.004512342309373363
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.0,
+            "assists_by_strength": {
+              "EV": 0.0,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.052230573517253125,
+            "points": 0.052230573517253125
+          },
+          "probability": {
+            "assist_at_least_one": 0.0,
+            "goal_at_least_one": 0.05088999801977807,
+            "point_at_least_one": 0.05088999801977807,
+            "point_two_or_more": 0.0013174382853899935
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.0,
+            "assists_by_strength": {
+              "EV": 0.0,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0981443992804728,
+            "points": 0.0981443992804728
+          },
+          "probability": {
+            "assist_at_least_one": 0.0,
+            "goal_at_least_one": 0.09348200624354042,
+            "point_at_least_one": 0.09348200624354042,
+            "point_two_or_more": 0.004512342309373363
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "DAL",
+      "player_id": 8476902,
+      "player": "Esa Lindell",
+      "position": null,
+      "line": 1,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.10118850677890619,
+        "assists_by_strength": {
+          "EV": 0.10118850677890619,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.0,
+        "points": 0.10118850677890619
+      },
+      "actual": {
+        "goals": 1,
+        "assists": 1,
+        "points": 2
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.0962373485589789,
+        "goal_at_least_one": 0.0,
+        "point_at_least_one": 0.0962373485589789,
+        "point_two_or_more": 0.00478695537711693
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.10118850677890619,
+            "assists_by_strength": {
+              "EV": 0.10118850677890619,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.10118850677890619
+          },
+          "probability": {
+            "assist_at_least_one": 0.0962373485589789,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.0962373485589789,
+            "point_two_or_more": 0.00478695537711693
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.19013931004650564,
+            "assists_by_strength": {
+              "EV": 0.19013931004650564,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.19013931004650564
+          },
+          "probability": {
+            "assist_at_least_one": 0.17315606174790074,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.17315606174790074,
+            "point_two_or_more": 0.015940525812511153
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.10118850677890619,
+            "assists_by_strength": {
+              "EV": 0.10118850677890619,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.10118850677890619
+          },
+          "probability": {
+            "assist_at_least_one": 0.0962373485589789,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.0962373485589789,
+            "point_two_or_more": 0.00478695537711693
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.19013931004650564,
+            "assists_by_strength": {
+              "EV": 0.19013931004650564,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.19013931004650564
+          },
+          "probability": {
+            "assist_at_least_one": 0.17315606174790074,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.17315606174790074,
+            "point_two_or_more": 0.015940525812511153
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "DAL",
+      "player_id": 8480036,
+      "player": "Miro Heiskanen",
+      "position": null,
+      "line": 1,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.23610651581744785,
+        "assists_by_strength": {
+          "EV": 0.23610651581744785,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.22353511815299817,
+        "points": 0.459641633970446
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 0,
+        "points": 0
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.21030344572116932,
+        "goal_at_least_one": 0.20031319214919915,
+        "point_at_least_one": 0.3684900833379852,
+        "point_two_or_more": 0.0782218333749165
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.23610651581744785,
+            "assists_by_strength": {
+              "EV": 0.23610651581744785,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.22353511815299817,
+            "points": 0.459641633970446
+          },
+          "probability": {
+            "assist_at_least_one": 0.21030344572116932,
+            "goal_at_least_one": 0.20031319214919915,
+            "point_at_least_one": 0.3684900833379852,
+            "point_two_or_more": 0.0782218333749165
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.44365839010851327,
+            "assists_by_strength": {
+              "EV": 0.44365839010851327,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.42003597532714404,
+            "points": 0.8636943654356573
+          },
+          "probability": {
+            "assist_at_least_one": 0.3583154108069694,
+            "goal_at_least_one": 0.34297681723405715,
+            "point_at_least_one": 0.5783983488765385,
+            "point_two_or_more": 0.21426337834283504
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.23610651581744785,
+            "assists_by_strength": {
+              "EV": 0.23610651581744785,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.22353511815299817,
+            "points": 0.459641633970446
+          },
+          "probability": {
+            "assist_at_least_one": 0.21030344572116932,
+            "goal_at_least_one": 0.20031319214919915,
+            "point_at_least_one": 0.3684900833379852,
+            "point_two_or_more": 0.0782218333749165
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.44365839010851327,
+            "assists_by_strength": {
+              "EV": 0.44365839010851327,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.42003597532714404,
+            "points": 0.8636943654356573
+          },
+          "probability": {
+            "assist_at_least_one": 0.3583154108069694,
+            "goal_at_least_one": 0.34297681723405715,
+            "point_at_least_one": 0.5783983488765385,
+            "point_two_or_more": 0.21426337834283504
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "DAL",
+      "player_id": 8481581,
+      "player": "Thomas Harley",
+      "position": null,
+      "line": 2,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.2810791854969617,
+        "assists_by_strength": {
+          "EV": 0.2810791854969617,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.05322264717928527,
+        "points": 0.33430183267624697
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 1,
+        "points": 1
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.24503144944667635,
+        "goal_at_least_one": 0.05183111814767974,
+        "point_at_least_one": 0.2841623135881882,
+        "point_two_or_more": 0.04485646312199498
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.2810791854969617,
+            "assists_by_strength": {
+              "EV": 0.2810791854969617,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.05322264717928527,
+            "points": 0.33430183267624697
+          },
+          "probability": {
+            "assist_at_least_one": 0.24503144944667635,
+            "goal_at_least_one": 0.05183111814767974,
+            "point_at_least_one": 0.2841623135881882,
+            "point_two_or_more": 0.04485646312199498
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.5281647501291824,
+            "assists_by_strength": {
+              "EV": 0.5281647501291824,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.1000085655540819,
+            "points": 0.6281733156832643
+          },
+          "probability": {
+            "assist_at_least_one": 0.4103138012678171,
+            "goal_at_least_one": 0.09517033236468665,
+            "point_at_least_one": 0.46643443279202756,
+            "point_two_or_more": 0.13126278130457392
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.2810791854969617,
+            "assists_by_strength": {
+              "EV": 0.2810791854969617,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.05322264717928527,
+            "points": 0.33430183267624697
+          },
+          "probability": {
+            "assist_at_least_one": 0.24503144944667635,
+            "goal_at_least_one": 0.05183111814767974,
+            "point_at_least_one": 0.2841623135881882,
+            "point_two_or_more": 0.04485646312199498
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.5281647501291824,
+            "assists_by_strength": {
+              "EV": 0.5281647501291824,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.1000085655540819,
+            "points": 0.6281733156832643
+          },
+          "probability": {
+            "assist_at_least_one": 0.4103138012678171,
+            "goal_at_least_one": 0.09517033236468665,
+            "point_at_least_one": 0.46643443279202756,
+            "point_two_or_more": 0.13126278130457392
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "DAL",
+      "player_id": 8480878,
+      "player": "Nils Lundkvist",
+      "position": null,
+      "line": 2,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.25297126694726546,
+        "assists_by_strength": {
+          "EV": 0.25297126694726546,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.05322264717928527,
+        "points": 0.3061939141265507
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 1,
+        "points": 1
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.2235098075631426,
+        "goal_at_least_one": 0.05183111814767974,
+        "point_at_least_one": 0.2637561624678519,
+        "point_two_or_more": 0.038322780102331144
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.25297126694726546,
+            "assists_by_strength": {
+              "EV": 0.25297126694726546,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.05322264717928527,
+            "points": 0.3061939141265507
+          },
+          "probability": {
+            "assist_at_least_one": 0.2235098075631426,
+            "goal_at_least_one": 0.05183111814767974,
+            "point_at_least_one": 0.2637561624678519,
+            "point_two_or_more": 0.038322780102331144
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.4753482751162641,
+            "assists_by_strength": {
+              "EV": 0.4753482751162641,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.1000085655540819,
+            "points": 0.575356840670346
+          },
+          "probability": {
+            "assist_at_least_one": 0.3783314929137543,
+            "goal_at_least_one": 0.09517033236468665,
+            "point_at_least_one": 0.43749589135381084,
+            "point_two_or_more": 0.11385530453905035
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.25297126694726546,
+            "assists_by_strength": {
+              "EV": 0.25297126694726546,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.05322264717928527,
+            "points": 0.3061939141265507
+          },
+          "probability": {
+            "assist_at_least_one": 0.2235098075631426,
+            "goal_at_least_one": 0.05183111814767974,
+            "point_at_least_one": 0.2637561624678519,
+            "point_two_or_more": 0.038322780102331144
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.4753482751162641,
+            "assists_by_strength": {
+              "EV": 0.4753482751162641,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.1000085655540819,
+            "points": 0.575356840670346
+          },
+          "probability": {
+            "assist_at_least_one": 0.3783314929137543,
+            "goal_at_least_one": 0.09517033236468665,
+            "point_at_least_one": 0.43749589135381084,
+            "point_two_or_more": 0.11385530453905035
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "DAL",
+      "player_id": 8477335,
+      "player": "Kyle Burroughs",
+      "position": null,
+      "line": 3,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.0,
+        "assists_by_strength": {
+          "EV": 0.0,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.0,
+        "points": 0.0
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 0,
+        "points": 0
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.0,
+        "goal_at_least_one": 0.0,
+        "point_at_least_one": 0.0,
+        "point_two_or_more": 0.0
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.0,
+            "assists_by_strength": {
+              "EV": 0.0,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.0
+          },
+          "probability": {
+            "assist_at_least_one": 0.0,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.0,
+            "point_two_or_more": 0.0
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.0,
+            "assists_by_strength": {
+              "EV": 0.0,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.0
+          },
+          "probability": {
+            "assist_at_least_one": 0.0,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.0,
+            "point_two_or_more": 0.0
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.0,
+            "assists_by_strength": {
+              "EV": 0.0,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.0
+          },
+          "probability": {
+            "assist_at_least_one": 0.0,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.0,
+            "point_two_or_more": 0.0
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.0,
+            "assists_by_strength": {
+              "EV": 0.0,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.0
+          },
+          "probability": {
+            "assist_at_least_one": 0.0,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.0,
+            "point_two_or_more": 0.0
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "DAL",
+      "player_id": 8474574,
+      "player": "Tyler Myers",
+      "position": null,
+      "line": 3,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.06246204122154703,
+        "assists_by_strength": {
+          "EV": 0.06246204122154703,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.0,
+        "points": 0.06246204122154703
+      },
+      "actual": {
+        "goals": 1,
+        "assists": 0,
+        "points": 1
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.06055127753740297,
+        "goal_at_least_one": 0.0,
+        "point_at_least_one": 0.06055127753740297,
+        "point_two_or_more": 0.0018713927094144989
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.06246204122154703,
+            "assists_by_strength": {
+              "EV": 0.06246204122154703,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.06246204122154703
+          },
+          "probability": {
+            "assist_at_least_one": 0.06055127753740297,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.06055127753740297,
+            "point_two_or_more": 0.0018713927094144989
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.11736994447315162,
+            "assists_by_strength": {
+              "EV": 0.11736994447315162,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.11736994447315162
+          },
+          "probability": {
+            "assist_at_least_one": 0.11074384309587157,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.11074384309587157,
+            "point_two_or_more": 0.006371897337625887
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.06246204122154703,
+            "assists_by_strength": {
+              "EV": 0.06246204122154703,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.06246204122154703
+          },
+          "probability": {
+            "assist_at_least_one": 0.06055127753740297,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.06055127753740297,
+            "point_two_or_more": 0.0018713927094144989
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.11736994447315162,
+            "assists_by_strength": {
+              "EV": 0.11736994447315162,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.11736994447315162
+          },
+          "probability": {
+            "assist_at_least_one": 0.11074384309587157,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.11074384309587157,
+            "point_two_or_more": 0.006371897337625887
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "STL",
+      "player_id": 8482089,
+      "player": "Jake Neighbours",
+      "position": null,
+      "line": 1,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.25933871653078994,
+        "assists_by_strength": {
+          "EV": 0.25933871653078994,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.12988176798485293,
+        "points": 0.38922048451564284
+      },
+      "actual": {
+        "goals": 1,
+        "assists": 0,
+        "points": 1
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.2284383619028455,
+        "goal_at_least_one": 0.12180074394954328,
+        "point_at_least_one": 0.3224151434260072,
+        "point_two_or_more": 0.058685237249815336
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.25933871653078994,
+            "assists_by_strength": {
+              "EV": 0.25933871653078994,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.12988176798485293,
+            "points": 0.38922048451564284
+          },
+          "probability": {
+            "assist_at_least_one": 0.2284383619028455,
+            "goal_at_least_one": 0.12180074394954328,
+            "point_at_least_one": 0.3224151434260072,
+            "point_two_or_more": 0.058685237249815336
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.25933871653078994,
+            "assists_by_strength": {
+              "EV": 0.25933871653078994,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.12988176798485293,
+            "points": 0.38922048451564284
+          },
+          "probability": {
+            "assist_at_least_one": 0.2284383619028455,
+            "goal_at_least_one": 0.12180074394954328,
+            "point_at_least_one": 0.3224151434260072,
+            "point_two_or_more": 0.058685237249815336
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.37227657774977085,
+            "assists_by_strength": {
+              "EV": 0.37227657774977085,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.18644319962827546,
+            "points": 0.5587197773780463
+          },
+          "probability": {
+            "assist_at_least_one": 0.3108363911572374,
+            "goal_at_least_one": 0.17009430043515217,
+            "point_at_least_one": 0.42805919308871193,
+            "point_two_or_more": 0.10850455277781701
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.37227657774977085,
+            "assists_by_strength": {
+              "EV": 0.37227657774977085,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.18644319962827546,
+            "points": 0.5587197773780463
+          },
+          "probability": {
+            "assist_at_least_one": 0.3108363911572374,
+            "goal_at_least_one": 0.17009430043515217,
+            "point_at_least_one": 0.42805919308871193,
+            "point_two_or_more": 0.10850455277781701
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "STL",
+      "player_id": 8482745,
+      "player": "Mason McTavish",
+      "position": null,
+      "line": 1,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.15560322991847392,
+        "assists_by_strength": {
+          "EV": 0.15560322991847392,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.18183447517879409,
+        "points": 0.337437705097268
+      },
+      "actual": {
+        "goals": 1,
+        "assists": 0,
+        "points": 1
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.14410128198651667,
+        "goal_at_least_one": 0.1662606664511061,
+        "point_at_least_one": 0.28640357325808574,
+        "point_two_or_more": 0.04560923265268335
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.15560322991847392,
+            "assists_by_strength": {
+              "EV": 0.15560322991847392,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.18183447517879409,
+            "points": 0.337437705097268
+          },
+          "probability": {
+            "assist_at_least_one": 0.14410128198651667,
+            "goal_at_least_one": 0.1662606664511061,
+            "point_at_least_one": 0.28640357325808574,
+            "point_two_or_more": 0.04560923265268335
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.15560322991847392,
+            "assists_by_strength": {
+              "EV": 0.15560322991847392,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.18183447517879409,
+            "points": 0.337437705097268
+          },
+          "probability": {
+            "assist_at_least_one": 0.14410128198651667,
+            "goal_at_least_one": 0.1662606664511061,
+            "point_at_least_one": 0.28640357325808574,
+            "point_two_or_more": 0.04560923265268335
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.22336594664986248,
+            "assists_by_strength": {
+              "EV": 0.22336594664986248,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.2610204794795856,
+            "points": 0.4843864261294481
+          },
+          "probability": {
+            "assist_at_least_one": 0.2001778964861146,
+            "goal_at_least_one": 0.229734855175759,
+            "point_at_least_one": 0.383924911603248,
+            "point_two_or_more": 0.08550650130736137
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.22336594664986248,
+            "assists_by_strength": {
+              "EV": 0.22336594664986248,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.2610204794795856,
+            "points": 0.4843864261294481
+          },
+          "probability": {
+            "assist_at_least_one": 0.2001778964861146,
+            "goal_at_least_one": 0.229734855175759,
+            "point_at_least_one": 0.383924911603248,
+            "point_two_or_more": 0.08550650130736137
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "STL",
+      "player_id": 8483516,
+      "player": "Jimmy Snuggerud",
+      "position": null,
+      "line": 1,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.14308342981009098,
+        "assists_by_strength": {
+          "EV": 0.14308342981009098,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.4012898762566491,
+        "points": 0.5443733060667401
+      },
+      "actual": {
+        "goals": 1,
+        "assists": 2,
+        "points": 3
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.1333182412154232,
+        "goal_at_least_one": 0.3305440264829828,
+        "point_at_least_one": 0.4197947194434305,
+        "point_two_or_more": 0.10394645266947022
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.14308342981009098,
+            "assists_by_strength": {
+              "EV": 0.14308342981009098,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.4012898762566491,
+            "points": 0.5443733060667401
+          },
+          "probability": {
+            "assist_at_least_one": 0.1333182412154232,
+            "goal_at_least_one": 0.3305440264829828,
+            "point_at_least_one": 0.4197947194434305,
+            "point_two_or_more": 0.10394645266947022
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.14308342981009098,
+            "assists_by_strength": {
+              "EV": 0.14308342981009098,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.4012898762566491,
+            "points": 0.5443733060667401
+          },
+          "probability": {
+            "assist_at_least_one": 0.1333182412154232,
+            "goal_at_least_one": 0.3305440264829828,
+            "point_at_least_one": 0.4197947194434305,
+            "point_two_or_more": 0.10394645266947022
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.20539397393090808,
+            "assists_by_strength": {
+              "EV": 0.20539397393090808,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.5760451960928786,
+            "points": 0.7814391700237867
+          },
+          "probability": {
+            "assist_at_least_one": 0.18567357017950942,
+            "goal_at_least_one": 0.43788296087120987,
+            "point_at_least_one": 0.5422532383849873,
+            "point_two_or_more": 0.1845519889074757
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.20539397393090808,
+            "assists_by_strength": {
+              "EV": 0.20539397393090808,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.5760451960928786,
+            "points": 0.7814391700237867
+          },
+          "probability": {
+            "assist_at_least_one": 0.18567357017950942,
+            "goal_at_least_one": 0.43788296087120987,
+            "point_at_least_one": 0.5422532383849873,
+            "point_two_or_more": 0.1845519889074757
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "STL",
+      "player_id": 8482077,
+      "player": "Dylan Holloway",
+      "position": null,
+      "line": 2,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.33714033149002687,
+        "assists_by_strength": {
+          "EV": 0.33714033149002687,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.15585812158182352,
+        "points": 0.4929984530718504
+      },
+      "actual": {
+        "goals": 1,
+        "assists": 0,
+        "points": 1
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.28619133695937826,
+        "goal_at_least_one": 0.1443194156330049,
+        "point_at_least_one": 0.3892077860831773,
+        "point_two_or_more": 0.088088169473853
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.33714033149002687,
+            "assists_by_strength": {
+              "EV": 0.33714033149002687,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.15585812158182352,
+            "points": 0.4929984530718504
+          },
+          "probability": {
+            "assist_at_least_one": 0.28619133695937826,
+            "goal_at_least_one": 0.1443194156330049,
+            "point_at_least_one": 0.3892077860831773,
+            "point_two_or_more": 0.088088169473853
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.33714033149002687,
+            "assists_by_strength": {
+              "EV": 0.33714033149002687,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.15585812158182352,
+            "points": 0.4929984530718504
+          },
+          "probability": {
+            "assist_at_least_one": 0.28619133695937826,
+            "goal_at_least_one": 0.1443194156330049,
+            "point_at_least_one": 0.3892077860831773,
+            "point_two_or_more": 0.088088169473853
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.48395955107470207,
+            "assists_by_strength": {
+              "EV": 0.48395955107470207,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.22373183955393053,
+            "points": 0.7076913906286326
+          },
+          "probability": {
+            "assist_at_least_one": 0.38366186837685945,
+            "goal_at_least_one": 0.20047049218569765,
+            "point_at_least_one": 0.5072194769761638,
+            "point_two_or_more": 0.15848294336272017
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.48395955107470207,
+            "assists_by_strength": {
+              "EV": 0.48395955107470207,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.22373183955393053,
+            "points": 0.7076913906286326
+          },
+          "probability": {
+            "assist_at_least_one": 0.38366186837685945,
+            "goal_at_least_one": 0.20047049218569765,
+            "point_at_least_one": 0.5072194769761638,
+            "point_two_or_more": 0.15848294336272017
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "STL",
+      "player_id": 8481580,
+      "player": "Connor McMichael",
+      "position": null,
+      "line": 2,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.18441864286633952,
+        "assists_by_strength": {
+          "EV": 0.18441864286633952,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.06157357889652288,
+        "points": 0.2459922217628624
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 0,
+        "points": 0
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.16841240726972131,
+        "goal_at_least_one": 0.05971624184725653,
+        "point_at_least_one": 0.2180716930743805,
+        "point_two_or_more": 0.02572341159447389
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.18441864286633952,
+            "assists_by_strength": {
+              "EV": 0.18441864286633952,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.06157357889652288,
+            "points": 0.2459922217628624
+          },
+          "probability": {
+            "assist_at_least_one": 0.16841240726972131,
+            "goal_at_least_one": 0.05971624184725653,
+            "point_at_least_one": 0.2180716930743805,
+            "point_two_or_more": 0.02572341159447389
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.18441864286633952,
+            "assists_by_strength": {
+              "EV": 0.18441864286633952,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.06157357889652288,
+            "points": 0.2459922217628624
+          },
+          "probability": {
+            "assist_at_least_one": 0.16841240726972131,
+            "goal_at_least_one": 0.05971624184725653,
+            "point_at_least_one": 0.2180716930743805,
+            "point_two_or_more": 0.02572341159447389
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.2647300108442815,
+            "assists_by_strength": {
+              "EV": 0.2647300108442815,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.08838788723118245,
+            "points": 0.35311789807546395
+          },
+          "probability": {
+            "assist_at_least_one": 0.23258688477252085,
+            "goal_at_least_one": 0.08459426634538819,
+            "point_at_least_one": 0.2975056342390183,
+            "point_two_or_more": 0.04944230039164432
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.2647300108442815,
+            "assists_by_strength": {
+              "EV": 0.2647300108442815,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.08838788723118245,
+            "points": 0.35311789807546395
+          },
+          "probability": {
+            "assist_at_least_one": 0.23258688477252085,
+            "goal_at_least_one": 0.08459426634538819,
+            "point_at_least_one": 0.2975056342390183,
+            "point_two_or_more": 0.04944230039164432
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "STL",
+      "player_id": 8484230,
+      "player": "Otto Stenberg",
+      "position": null,
+      "line": 2,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.24896516786955833,
+        "assists_by_strength": {
+          "EV": 0.24896516786955833,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.08312433151030588,
+        "points": 0.3320894993798642
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 0,
+        "points": 0
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.22039287171104813,
+        "goal_at_least_one": 0.0797632743147724,
+        "point_at_least_one": 0.28257688894251176,
+        "point_two_or_more": 0.04432820714788577
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.24896516786955833,
+            "assists_by_strength": {
+              "EV": 0.24896516786955833,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.08312433151030588,
+            "points": 0.3320894993798642
+          },
+          "probability": {
+            "assist_at_least_one": 0.22039287171104813,
+            "goal_at_least_one": 0.0797632743147724,
+            "point_at_least_one": 0.28257688894251176,
+            "point_two_or_more": 0.04432820714788577
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.24896516786955833,
+            "assists_by_strength": {
+              "EV": 0.24896516786955833,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.08312433151030588,
+            "points": 0.3320894993798642
+          },
+          "probability": {
+            "assist_at_least_one": 0.22039287171104813,
+            "goal_at_least_one": 0.0797632743147724,
+            "point_at_least_one": 0.28257688894251176,
+            "point_two_or_more": 0.04432820714788577
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.3573855146397801,
+            "assists_by_strength": {
+              "EV": 0.3573855146397801,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.1193236477620963,
+            "points": 0.4767091624018764
+          },
+          "probability": {
+            "assist_at_least_one": 0.3004972228138306,
+            "goal_at_least_one": 0.1124794897529643,
+            "point_at_least_one": 0.3791769382725124,
+            "point_two_or_more": 0.08322489651663334
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.3573855146397801,
+            "assists_by_strength": {
+              "EV": 0.3573855146397801,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.1193236477620963,
+            "points": 0.4767091624018764
+          },
+          "probability": {
+            "assist_at_least_one": 0.3004972228138306,
+            "goal_at_least_one": 0.1124794897529643,
+            "point_at_least_one": 0.3791769382725124,
+            "point_two_or_more": 0.08322489651663334
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "STL",
+      "player_id": 8483463,
+      "player": "Aleksanteri Kaskimaki",
+      "position": null,
+      "line": 3,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.197591403071078,
+        "assists_by_strength": {
+          "EV": 0.197591403071078,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.0791660300098151,
+        "points": 0.2767574330808931
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 0,
+        "points": 0
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.17929487776930028,
+        "goal_at_least_one": 0.07611348117731746,
+        "point_at_least_one": 0.24176160164233468,
+        "point_two_or_more": 0.03191348884949963
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.197591403071078,
+            "assists_by_strength": {
+              "EV": 0.197591403071078,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0791660300098151,
+            "points": 0.2767574330808931
+          },
+          "probability": {
+            "assist_at_least_one": 0.17929487776930028,
+            "goal_at_least_one": 0.07611348117731746,
+            "point_at_least_one": 0.24176160164233468,
+            "point_two_or_more": 0.03191348884949963
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.197591403071078,
+            "assists_by_strength": {
+              "EV": 0.197591403071078,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0791660300098151,
+            "points": 0.2767574330808931
+          },
+          "probability": {
+            "assist_at_least_one": 0.17929487776930028,
+            "goal_at_least_one": 0.07611348117731746,
+            "point_at_least_one": 0.24176160164233468,
+            "point_two_or_more": 0.03191348884949963
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.28363929733315874,
+            "assists_by_strength": {
+              "EV": 0.28363929733315874,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.11364156929723454,
+            "points": 0.3972808666303933
+          },
+          "probability": {
+            "assist_at_least_one": 0.2469617813817764,
+            "goal_at_least_one": 0.10742217414923244,
+            "point_at_least_one": 0.327854784043211,
+            "point_two_or_more": 0.060824350146424955
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.28363929733315874,
+            "assists_by_strength": {
+              "EV": 0.28363929733315874,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.11364156929723454,
+            "points": 0.3972808666303933
+          },
+          "probability": {
+            "assist_at_least_one": 0.2469617813817764,
+            "goal_at_least_one": 0.10742217414923244,
+            "point_at_least_one": 0.327854784043211,
+            "point_two_or_more": 0.060824350146424955
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "STL",
+      "player_id": 8477402,
+      "player": "Pavel Buchnevich",
+      "position": null,
+      "line": 3,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.14819355230330852,
+        "assists_by_strength": {
+          "EV": 0.14819355230330852,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.17812356752208403,
+        "points": 0.3263171198253926
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 1,
+        "points": 1
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.13773579443332842,
+        "goal_at_least_one": 0.1631609890232839,
+        "point_at_least_one": 0.2784236750129628,
+        "point_two_or_more": 0.04296096690900131
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.14819355230330852,
+            "assists_by_strength": {
+              "EV": 0.14819355230330852,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.17812356752208403,
+            "points": 0.3263171198253926
+          },
+          "probability": {
+            "assist_at_least_one": 0.13773579443332842,
+            "goal_at_least_one": 0.1631609890232839,
+            "point_at_least_one": 0.2784236750129628,
+            "point_two_or_more": 0.04296096690900131
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.14819355230330852,
+            "assists_by_strength": {
+              "EV": 0.14819355230330852,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.17812356752208403,
+            "points": 0.3263171198253926
+          },
+          "probability": {
+            "assist_at_least_one": 0.13773579443332842,
+            "goal_at_least_one": 0.1631609890232839,
+            "point_at_least_one": 0.2784236750129628,
+            "point_two_or_more": 0.04296096690900131
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.21272947299986905,
+            "assists_by_strength": {
+              "EV": 0.21272947299986905,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.2556935309187778,
+            "points": 0.46842300391864683
+          },
+          "probability": {
+            "assist_at_least_one": 0.19162520515301015,
+            "goal_at_least_one": 0.22562074427114281,
+            "point_at_least_one": 0.3740113280164204,
+            "point_two_or_more": 0.08078383386682753
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.21272947299986905,
+            "assists_by_strength": {
+              "EV": 0.21272947299986905,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.2556935309187778,
+            "points": 0.46842300391864683
+          },
+          "probability": {
+            "assist_at_least_one": 0.19162520515301015,
+            "goal_at_least_one": 0.22562074427114281,
+            "point_at_least_one": 0.3740113280164204,
+            "point_two_or_more": 0.08078383386682753
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "STL",
+      "player_id": 8481013,
+      "player": "Jonatan Berggren",
+      "position": null,
+      "line": 3,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.17170011577210917,
+        "assists_by_strength": {
+          "EV": 0.17170011577210917,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.1146542503590426,
+        "points": 0.2863543661311518
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 0,
+        "points": 0
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.15776829269364437,
+        "goal_at_least_one": 0.10832561328460175,
+        "point_at_least_one": 0.24900355891534254,
+        "point_two_or_more": 0.03395244906179451
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.17170011577210917,
+            "assists_by_strength": {
+              "EV": 0.17170011577210917,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.1146542503590426,
+            "points": 0.2863543661311518
+          },
+          "probability": {
+            "assist_at_least_one": 0.15776829269364437,
+            "goal_at_least_one": 0.10832561328460175,
+            "point_at_least_one": 0.24900355891534254,
+            "point_two_or_more": 0.03395244906179451
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.17170011577210917,
+            "assists_by_strength": {
+              "EV": 0.17170011577210917,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.1146542503590426,
+            "points": 0.2863543661311518
+          },
+          "probability": {
+            "assist_at_least_one": 0.15776829269364437,
+            "goal_at_least_one": 0.10832561328460175,
+            "point_at_least_one": 0.24900355891534254,
+            "point_two_or_more": 0.03395244906179451
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.24647276871708962,
+            "assists_by_strength": {
+              "EV": 0.24647276871708962,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.16458434174082245,
+            "points": 0.41105711045791204
+          },
+          "probability": {
+            "assist_at_least_one": 0.21844735607161392,
+            "goal_at_least_one": 0.15175378863487007,
+            "point_at_least_one": 0.3370509308053461,
+            "point_two_or_more": 0.06454100204142921
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.24647276871708962,
+            "assists_by_strength": {
+              "EV": 0.24647276871708962,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.16458434174082245,
+            "points": 0.41105711045791204
+          },
+          "probability": {
+            "assist_at_least_one": 0.21844735607161392,
+            "goal_at_least_one": 0.15175378863487007,
+            "point_at_least_one": 0.3370509308053461,
+            "point_two_or_more": 0.06454100204142921
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "STL",
+      "player_id": 8480281,
+      "player": "Alexey Toropchenko",
+      "position": null,
+      "line": 4,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.1131659853952538,
+        "assists_by_strength": {
+          "EV": 0.1131659853952538,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.0,
+        "points": 0.1131659853952538
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 0,
+        "points": 0
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.1069975775463412,
+        "goal_at_least_one": 0.0,
+        "point_at_least_one": 0.1069975775463412,
+        "point_two_or_more": 0.005940078449024222
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.1131659853952538,
+            "assists_by_strength": {
+              "EV": 0.1131659853952538,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.1131659853952538
+          },
+          "probability": {
+            "assist_at_least_one": 0.1069975775463412,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.1069975775463412,
+            "point_two_or_more": 0.005940078449024222
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.1131659853952538,
+            "assists_by_strength": {
+              "EV": 0.1131659853952538,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.1131659853952538
+          },
+          "probability": {
+            "assist_at_least_one": 0.1069975775463412,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.1069975775463412,
+            "point_two_or_more": 0.005940078449024222
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.16244796119990002,
+            "assists_by_strength": {
+              "EV": 0.16244796119990002,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.16244796119990002
+          },
+          "probability": {
+            "assist_at_least_one": 0.14993967480624348,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.14993967480624348,
+            "point_two_or_more": 0.011849108081593784
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.16244796119990002,
+            "assists_by_strength": {
+              "EV": 0.16244796119990002,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.16244796119990002
+          },
+          "probability": {
+            "assist_at_least_one": 0.14993967480624348,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.14993967480624348,
+            "point_two_or_more": 0.011849108081593784
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "STL",
+      "player_id": 8480459,
+      "player": "Pius Suter",
+      "position": null,
+      "line": 4,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.15560322991847397,
+        "assists_by_strength": {
+          "EV": 0.15560322991847397,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.10390541438788235,
+        "points": 0.25950864430635634
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 0,
+        "points": 0
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.1441012819865167,
+        "goal_at_least_one": 0.09868945560087748,
+        "point_at_least_one": 0.22856946051675633,
+        "point_two_or_more": 0.02837656703893865
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.15560322991847397,
+            "assists_by_strength": {
+              "EV": 0.15560322991847397,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.10390541438788235,
+            "points": 0.25950864430635634
+          },
+          "probability": {
+            "assist_at_least_one": 0.1441012819865167,
+            "goal_at_least_one": 0.09868945560087748,
+            "point_at_least_one": 0.22856946051675633,
+            "point_two_or_more": 0.02837656703893865
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.15560322991847397,
+            "assists_by_strength": {
+              "EV": 0.15560322991847397,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.10390541438788235,
+            "points": 0.25950864430635634
+          },
+          "probability": {
+            "assist_at_least_one": 0.1441012819865167,
+            "goal_at_least_one": 0.09868945560087748,
+            "point_at_least_one": 0.22856946051675633,
+            "point_two_or_more": 0.02837656703893865
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.2233659466498625,
+            "assists_by_strength": {
+              "EV": 0.2233659466498625,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.14915455970262034,
+            "points": 0.37252050635248285
+          },
+          "probability": {
+            "assist_at_least_one": 0.20017789648611461,
+            "goal_at_least_one": 0.13856403867687375,
+            "point_at_least_one": 0.3110044773720312,
+            "point_two_or_more": 0.05433951640806678
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.2233659466498625,
+            "assists_by_strength": {
+              "EV": 0.2233659466498625,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.14915455970262034,
+            "points": 0.37252050635248285
+          },
+          "probability": {
+            "assist_at_least_one": 0.20017789648611461,
+            "goal_at_least_one": 0.13856403867687375,
+            "point_at_least_one": 0.3110044773720312,
+            "point_two_or_more": 0.05433951640806678
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "STL",
+      "player_id": 8477527,
+      "player": "Ross Johnston",
+      "position": null,
+      "line": 4,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.043678099626238295,
+        "assists_by_strength": {
+          "EV": 0.043678099626238295,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.0,
+        "points": 0.043678099626238295
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 0,
+        "points": 0
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.042737949105336605,
+        "goal_at_least_one": 0.0,
+        "point_at_least_one": 0.042737949105336605,
+        "point_two_or_more": 0.0009265618779422669
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.043678099626238295,
+            "assists_by_strength": {
+              "EV": 0.043678099626238295,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.043678099626238295
+          },
+          "probability": {
+            "assist_at_least_one": 0.042737949105336605,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.042737949105336605,
+            "point_two_or_more": 0.0009265618779422669
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.043678099626238295,
+            "assists_by_strength": {
+              "EV": 0.043678099626238295,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.043678099626238295
+          },
+          "probability": {
+            "assist_at_least_one": 0.042737949105336605,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.042737949105336605,
+            "point_two_or_more": 0.0009265618779422669
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.06269921309469824,
+            "assists_by_strength": {
+              "EV": 0.06269921309469824,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.06269921309469824
+          },
+          "probability": {
+            "assist_at_least_one": 0.06077406193049872,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.06077406193049872,
+            "point_two_or_more": 0.0018853346954113004
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.06269921309469824,
+            "assists_by_strength": {
+              "EV": 0.06269921309469824,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.06269921309469824
+          },
+          "probability": {
+            "assist_at_least_one": 0.06077406193049872,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.06077406193049872,
+            "point_two_or_more": 0.0018853346954113004
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "STL",
+      "player_id": 8481598,
+      "player": "Philip Broberg",
+      "position": null,
+      "line": 1,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.17718238182399162,
+        "assists_by_strength": {
+          "EV": 0.17718238182399162,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.1774726220204388,
+        "points": 0.35465500384443044
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 0,
+        "points": 0
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.16237299734946897,
+        "goal_at_least_one": 0.16261607509809456,
+        "point_at_least_one": 0.2985846129166796,
+        "point_two_or_more": 0.04982413611410186
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.17718238182399162,
+            "assists_by_strength": {
+              "EV": 0.17718238182399162,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.1774726220204388,
+            "points": 0.35465500384443044
+          },
+          "probability": {
+            "assist_at_least_one": 0.16237299734946897,
+            "goal_at_least_one": 0.16261607509809456,
+            "point_at_least_one": 0.2985846129166796,
+            "point_two_or_more": 0.04982413611410186
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.17718238182399162,
+            "assists_by_strength": {
+              "EV": 0.17718238182399162,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.1774726220204388,
+            "points": 0.35465500384443044
+          },
+          "probability": {
+            "assist_at_least_one": 0.16237299734946897,
+            "goal_at_least_one": 0.16261607509809456,
+            "point_at_least_one": 0.2985846129166796,
+            "point_two_or_more": 0.04982413611410186
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.25434247390962783,
+            "assists_by_strength": {
+              "EV": 0.25434247390962783,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.25475910906732496,
+            "points": 0.5091015829769527
+          },
+          "probability": {
+            "assist_at_least_one": 0.22457380667301272,
+            "goal_at_least_one": 0.22489680919557617,
+            "point_at_least_one": 0.3989646833189241,
+            "point_two_or_more": 0.09297665217153428
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.25434247390962783,
+            "assists_by_strength": {
+              "EV": 0.25434247390962783,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.25475910906732496,
+            "points": 0.5091015829769527
+          },
+          "probability": {
+            "assist_at_least_one": 0.22457380667301272,
+            "goal_at_least_one": 0.22489680919557617,
+            "point_at_least_one": 0.3989646833189241,
+            "point_two_or_more": 0.09297665217153428
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "STL",
+      "player_id": 8482733,
+      "player": "Logan Mailloux",
+      "position": null,
+      "line": 1,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.4319875213994463,
+        "assists_by_strength": {
+          "EV": 0.4319875213994463,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.10817378866007701,
+        "points": 0.5401613100595233
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 0,
+        "points": 0
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.3507825220398191,
+        "goal_at_least_one": 0.10252838751228413,
+        "point_at_least_one": 0.4173457431998682,
+        "point_two_or_more": 0.10261845653495127
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.4319875213994463,
+            "assists_by_strength": {
+              "EV": 0.4319875213994463,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.10817378866007701,
+            "points": 0.5401613100595233
+          },
+          "probability": {
+            "assist_at_least_one": 0.3507825220398191,
+            "goal_at_least_one": 0.10252838751228413,
+            "point_at_least_one": 0.4173457431998682,
+            "point_two_or_more": 0.10261845653495127
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.4319875213994463,
+            "assists_by_strength": {
+              "EV": 0.4319875213994463,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.10817378866007701,
+            "points": 0.5401613100595233
+          },
+          "probability": {
+            "assist_at_least_one": 0.3507825220398191,
+            "goal_at_least_one": 0.10252838751228413,
+            "point_at_least_one": 0.4173457431998682,
+            "point_two_or_more": 0.10261845653495127
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.620111174484426,
+            "assists_by_strength": {
+              "EV": 0.620111174484426,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.15528174266960762,
+            "points": 0.7753929171540336
+          },
+          "probability": {
+            "assist_at_least_one": 0.46211536477651444,
+            "goal_at_least_one": 0.14382607722731416,
+            "point_at_least_one": 0.5394772018615531,
+            "point_two_or_more": 0.18239108599704468
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.620111174484426,
+            "assists_by_strength": {
+              "EV": 0.620111174484426,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.15528174266960762,
+            "points": 0.7753929171540336
+          },
+          "probability": {
+            "assist_at_least_one": 0.46211536477651444,
+            "goal_at_least_one": 0.14382607722731416,
+            "point_at_least_one": 0.5394772018615531,
+            "point_two_or_more": 0.18239108599704468
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "STL",
+      "player_id": 8482111,
+      "player": "Justin Barron",
+      "position": null,
+      "line": 2,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.3072325044435717,
+        "assists_by_strength": {
+          "EV": 0.3072325044435717,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.13987989912940993,
+        "points": 0.44711240357298165
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 0,
+        "points": 0
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.26452042124389835,
+        "goal_at_least_one": 0.13053734765011027,
+        "point_at_least_one": 0.36052797470554027,
+        "point_two_or_more": 0.07461210045845179
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.3072325044435717,
+            "assists_by_strength": {
+              "EV": 0.3072325044435717,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.13987989912940993,
+            "points": 0.44711240357298165
+          },
+          "probability": {
+            "assist_at_least_one": 0.26452042124389835,
+            "goal_at_least_one": 0.13053734765011027,
+            "point_at_least_one": 0.36052797470554027,
+            "point_two_or_more": 0.07461210045845179
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.3072325044435717,
+            "assists_by_strength": {
+              "EV": 0.3072325044435717,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.13987989912940993,
+            "points": 0.44711240357298165
+          },
+          "probability": {
+            "assist_at_least_one": 0.26452042124389835,
+            "goal_at_least_one": 0.13053734765011027,
+            "point_at_least_one": 0.36052797470554027,
+            "point_two_or_more": 0.07461210045845179
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.44102734392211335,
+            "assists_by_strength": {
+              "EV": 0.44102734392211335,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.2007953569003547,
+            "points": 0.6418227008224681
+          },
+          "probability": {
+            "assist_at_least_one": 0.35662488606657367,
+            "goal_at_least_one": 0.1819201711831458,
+            "point_at_least_one": 0.4736677969283185,
+            "point_two_or_more": 0.13585584082301227
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.44102734392211335,
+            "assists_by_strength": {
+              "EV": 0.44102734392211335,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.2007953569003547,
+            "points": 0.6418227008224681
+          },
+          "probability": {
+            "assist_at_least_one": 0.35662488606657367,
+            "goal_at_least_one": 0.1819201711831458,
+            "point_at_least_one": 0.4736677969283185,
+            "point_two_or_more": 0.13585584082301227
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "STL",
+      "player_id": 8476892,
+      "player": "Colton Parayko",
+      "position": null,
+      "line": 2,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.13499610043732693,
+        "assists_by_strength": {
+          "EV": 0.13499610043732693,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.10817378866007699,
+        "points": 0.24316988909740392
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 0,
+        "points": 0
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.12628068119536637,
+        "goal_at_least_one": 0.1025283875122841,
+        "point_at_least_one": 0.21586171409073673,
+        "point_two_or_more": 0.02518289406915275
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.13499610043732693,
+            "assists_by_strength": {
+              "EV": 0.13499610043732693,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.10817378866007699,
+            "points": 0.24316988909740392
+          },
+          "probability": {
+            "assist_at_least_one": 0.12628068119536637,
+            "goal_at_least_one": 0.1025283875122841,
+            "point_at_least_one": 0.21586171409073673,
+            "point_two_or_more": 0.02518289406915275
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.13499610043732693,
+            "assists_by_strength": {
+              "EV": 0.13499610043732693,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.10817378866007699,
+            "points": 0.24316988909740392
+          },
+          "probability": {
+            "assist_at_least_one": 0.12628068119536637,
+            "goal_at_least_one": 0.1025283875122841,
+            "point_at_least_one": 0.21586171409073673,
+            "point_two_or_more": 0.02518289406915275
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.19378474202638307,
+            "assists_by_strength": {
+              "EV": 0.19378474202638307,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.1552817426696076,
+            "points": 0.34906648469599066
+          },
+          "probability": {
+            "assist_at_least_one": 0.1761647777161231,
+            "goal_at_least_one": 0.14382607722731414,
+            "point_at_least_one": 0.29465376601890547,
+            "point_two_or_more": 0.04844103562956914
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.19378474202638307,
+            "assists_by_strength": {
+              "EV": 0.19378474202638307,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.1552817426696076,
+            "points": 0.34906648469599066
+          },
+          "probability": {
+            "assist_at_least_one": 0.1761647777161231,
+            "goal_at_least_one": 0.14382607722731414,
+            "point_at_least_one": 0.29465376601890547,
+            "point_two_or_more": 0.04844103562956914
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "STL",
+      "player_id": 8475764,
+      "player": "Cam Fowler",
+      "position": null,
+      "line": 3,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.1012470753279952,
+        "assists_by_strength": {
+          "EV": 0.1012470753279952,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.0,
+        "points": 0.1012470753279952
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 3,
+        "points": 3
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.09629027907614773,
+        "goal_at_least_one": 0.0,
+        "point_at_least_one": 0.09629027907614773,
+        "point_two_or_more": 0.004792312887128891
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.1012470753279952,
+            "assists_by_strength": {
+              "EV": 0.1012470753279952,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.1012470753279952
+          },
+          "probability": {
+            "assist_at_least_one": 0.09629027907614773,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.09629027907614773,
+            "point_two_or_more": 0.004792312887128891
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.1012470753279952,
+            "assists_by_strength": {
+              "EV": 0.1012470753279952,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.1012470753279952
+          },
+          "probability": {
+            "assist_at_least_one": 0.09629027907614773,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.09629027907614773,
+            "point_two_or_more": 0.004792312887128891
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.14533855651978733,
+            "assists_by_strength": {
+              "EV": 0.14533855651978733,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.14533855651978733
+          },
+          "probability": {
+            "assist_at_least_one": 0.1352705162572956,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.1352705162572956,
+            "point_two_or_more": 0.009591981310030029
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.14533855651978733,
+            "assists_by_strength": {
+              "EV": 0.14533855651978733,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.0,
+            "points": 0.14533855651978733
+          },
+          "probability": {
+            "assist_at_least_one": 0.1352705162572956,
+            "goal_at_least_one": 0.0,
+            "point_at_least_one": 0.1352705162572956,
+            "point_two_or_more": 0.009591981310030029
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    },
+    {
+      "game_id": "2026020523",
+      "home": "DAL",
+      "away": "STL",
+      "start_utc": "2026-12-13T01:00:00Z",
+      "forecast_run_id": "49025552723",
+      "forecast_as_of_utc": "2026-12-12T21:00:48.856025+00:00",
+      "model_version": "nhl-joint-match-320-v10",
+      "team": "STL",
+      "player_id": 8478443,
+      "player": "Brandon Carlo",
+      "position": null,
+      "line": 3,
+      "participation": "played",
+      "projection_basis": "matched_goalie_scenario",
+      "projected": {
+        "assists": 0.11172091070675333,
+        "assists_by_strength": {
+          "EV": 0.11172091070675333,
+          "PP": 0.0,
+          "SH": 0.0
+        },
+        "goals": 0.05595195965176395,
+        "points": 0.16767287035851727
+      },
+      "actual": {
+        "goals": 0,
+        "assists": 1,
+        "points": 1
+      },
+      "probabilities": {
+        "assist_at_least_one": 0.10570618949752006,
+        "goal_at_least_one": 0.05441543898913418,
+        "point_at_least_one": 0.15436957978127808,
+        "point_two_or_more": 0.01258029996072585
+      },
+      "scenario_probabilities": [
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 1.0,
+          "expected": {
+            "assists": 0.11172091070675333,
+            "assists_by_strength": {
+              "EV": 0.11172091070675333,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.05595195965176395,
+            "points": 0.16767287035851727
+          },
+          "probability": {
+            "assist_at_least_one": 0.10570618949752006,
+            "goal_at_least_one": 0.05441543898913418,
+            "point_at_least_one": 0.15436957978127808,
+            "point_two_or_more": 0.01258029996072585
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479979,
+            "name": "Jake Oettinger"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.11172091070675333,
+            "assists_by_strength": {
+              "EV": 0.11172091070675333,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.05595195965176395,
+            "points": 0.16767287035851727
+          },
+          "probability": {
+            "assist_at_least_one": 0.10570618949752006,
+            "goal_at_least_one": 0.05441543898913418,
+            "point_at_least_one": 0.15436957978127808,
+            "point_two_or_more": 0.01258029996072585
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8480981,
+            "name": "Joel Hofer"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.1603735796080412,
+            "assists_by_strength": {
+              "EV": 0.1603735796080412,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.08031814276014186,
+            "points": 0.24069172236818304
+          },
+          "probability": {
+            "assist_at_least_one": 0.1481744951205415,
+            "goal_at_least_one": 0.07717728968416401,
+            "point_at_least_one": 0.21391607887098274,
+            "point_two_or_more": 0.024712185968504663
+          }
+        },
+        {
+          "home_goalie": {
+            "id": 8479193,
+            "name": "Casey DeSmith"
+          },
+          "away_goalie": {
+            "id": 8476412,
+            "name": "Jordan Binnington"
+          },
+          "weight": 0.0,
+          "expected": {
+            "assists": 0.1603735796080412,
+            "assists_by_strength": {
+              "EV": 0.1603735796080412,
+              "PP": 0.0,
+              "SH": 0.0
+            },
+            "goals": 0.08031814276014186,
+            "points": 0.24069172236818304
+          },
+          "probability": {
+            "assist_at_least_one": 0.1481744951205415,
+            "goal_at_least_one": 0.07717728968416401,
+            "point_at_least_one": 0.21391607887098274,
+            "point_two_or_more": 0.024712185968504663
+          }
+        }
+      ],
+      "scenario_status": "matched_to_official_starters",
+      "forecast_sha256": "46180c18bc395b3c6dd4f9858925b33616cb774652b7906d4d662514b1c06f75"
+    }
+  ],
+  "source_errors": {},
+  "automatic_parameter_updates": false,
+  "calibration_status": "observations_only_pending_independent_validation",
+  "limitations": [
+    "Players absent from the official boxscore are not assigned zero statistics.",
+    "DNP rows are excluded from accuracy metrics.",
+    "Unmatched goalie scenarios are retained but not averaged."
+  ]
+}
