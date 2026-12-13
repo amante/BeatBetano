@@ -1,20 +1,38 @@
 {
   "schema_version": 1,
   "kind": "prospective_certification_holdout_cohorts",
-  "generated_at_utc": "2026-12-13T01:09:42.548069+00:00",
+  "generated_at_utc": "2026-12-13T09:06:38.832675+00:00",
   "protocol_id": "prospective-certification-holdout-2026-27-v1",
   "protocol_frozen_at_utc": "2026-11-11T04:31:29Z",
   "protocol_sha256": "ab1d7cbf8e2afb4cbf999594756db0959dd091cee8a23f48701d200c8ff7f3e7",
   "inputs": {
-    "verified_chains": 592,
-    "valid_pregame_model_emissions": 612,
+    "verified_chains": 619,
+    "valid_pregame_model_emissions": 639,
     "legacy_source_output_digest_scope_unverified": 423,
-    "history_sha256": "aa0f6635d1806b393be9bbfee5a0238ea7b9bae8c5ceac547f7065fe177d4560"
+    "history_sha256": "e3ece5959095fc9c4c157c360c9ec418c27e303baa21ddb4362f891d60270fca"
   },
   "lineage_warnings": [
     "Legacy source-output sub-digests cannot be independently verified because older snapshots stored a slate digest beside one event payload; enclosing snapshot seals were verified."
   ],
   "models": [
+    {
+      "sport": "nba",
+      "model_version": "nba-existing-baselines",
+      "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
+      "frozen_forecasts": 6,
+      "lineage_complete_forecasts": 6,
+      "by_season": {
+        "2026-27": {
+          "frozen_forecasts": 6,
+          "lineage_complete_forecasts": 6,
+          "settled_forecasts_scored": 0
+        }
+      },
+      "minimum_holdout_seasons": 2,
+      "minimum_settled_forecasts_per_season": 100,
+      "holdout_sample_mature": false,
+      "certified": false
+    },
     {
       "sport": "nba",
       "model_version": "nba-existing-baselines-hybrid-challenger",
@@ -25,7 +43,7 @@
         "2026-27": {
           "frozen_forecasts": 173,
           "lineage_complete_forecasts": 173,
-          "settled_forecasts_scored": 87
+          "settled_forecasts_scored": 90
         }
       },
       "minimum_holdout_seasons": 2,
@@ -55,12 +73,12 @@
       "sport": "nfl",
       "model_version": "nfl-historical-elo",
       "model_code_sha256": "812913d702db5ccfec8bee55baa6aa21b5d52f3d4a13ff7d28337af0adab1657",
-      "frozen_forecasts": 43,
-      "lineage_complete_forecasts": 43,
+      "frozen_forecasts": 56,
+      "lineage_complete_forecasts": 56,
       "by_season": {
         "2026-27": {
-          "frozen_forecasts": 43,
-          "lineage_complete_forecasts": 43,
+          "frozen_forecasts": 56,
+          "lineage_complete_forecasts": 56,
           "settled_forecasts_scored": 17
         }
       },
@@ -91,13 +109,13 @@
       "sport": "nhl",
       "model_version": "nhl-prior-day-standings",
       "model_code_sha256": "1c8badc850554d72d7739eaa0f2fd9c8bd6cd8fa1ab22ae7c31976cf73d84f5c",
-      "frozen_forecasts": 78,
-      "lineage_complete_forecasts": 78,
+      "frozen_forecasts": 82,
+      "lineage_complete_forecasts": 82,
       "by_season": {
         "2026-27": {
-          "frozen_forecasts": 78,
-          "lineage_complete_forecasts": 78,
-          "settled_forecasts_scored": 41
+          "frozen_forecasts": 82,
+          "lineage_complete_forecasts": 82,
+          "settled_forecasts_scored": 50
         }
       },
       "minimum_holdout_seasons": 2,
@@ -180,7 +198,7 @@
   ],
   "rejected_counts": {
     "emitted_before_protocol_freeze": 100,
-    "model_version_outside_protocol": 4
+    "model_version_outside_protocol": 8
   },
   "certified": false,
   "automatic_promotion_allowed": false,
