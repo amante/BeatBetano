@@ -1,5 +1,7 @@
-import unittest
+import unittest,tempfile,json
+from pathlib import Path
 from nhl.pulso_outcome_forecast_218 import generate,VERSION
+from nhl.pulso_web_baseline_243 import build
 class Forecast218(unittest.TestCase):
  def setup_history(self):
   rows=[]
@@ -22,6 +24,14 @@ class Forecast218(unittest.TestCase):
    for field in ("model_code_sha256","training_data_sha256","historical_labels_sha256","predictor_input_sha256"):
     self.assertRegex(provenance[field],r"^[a-f0-9]{64}$")
    self.assertFalse(provenance["odds_used_in_model"])
+ def test_web_publication_preserves_model_provenance(self):
+  game={"game_id":"web1","home":"EDM","away":"COL","start_utc":"2026-11-30T23:00:00Z"}
+  frozen=generate([game],self.setup_history(),"2026-11-29T13:00:00Z","a"*64)
+  item=next(x for x in frozen if x["record"]["market"]=="ml")
+  with tempfile.TemporaryDirectory() as directory:
+   Path(directory,"web1-ml.json").write_text(json.dumps(item))
+   published=build(directory)
+  self.assertEqual(published["games"][0]["model_provenance"],item["record"]["model_provenance"])
  def test_future_and_same_date_history_does_not_change_forecast(self):
   game={"game_id":"future2","home":"EDM","away":"COL","start_utc":"2026-11-30T23:00:00Z"}
   history=self.setup_history()
