@@ -18,7 +18,8 @@ def build(folder):
   games.append({"game_id":gid,"home":raw["home"],"away":raw["away"],"start_utc":raw["start_utc"],
     "prediction_as_of_utc":raw["prediction_as_of_utc"],"p_home_ml":raw["probabilities"]["home"],
     "p_away_ml":raw["probabilities"]["away"],"model_version":raw["model_version"],
-    "module_effects":raw.get("module_effects",{})})
+    "module_effects":raw.get("module_effects",{}),
+    "model_provenance":raw.get("model_provenance",{})})
  return {"kind":"published_experimental_outcome_baseline","games":games,"official":False,
    "odds_used":False,"limitations":"Fixed outcome-only baseline; not verified full sporting CRS and lineup model"}
 def main():
