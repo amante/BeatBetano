@@ -359,17 +359,28 @@
     const card=el("article","");card.className="nba-current-run__game";if(card.dataset)card.dataset.gameId=String(prediction.game_id);
     card.append(el("h4",teamName(prediction.away_team)+" — "+teamName(prediction.home_team)));
     const injury=prediction.injury_probability_scenario;
-    const baseline=prediction.statistical_baseline_p_home??prediction.hybrid_p_home;
+    const baseline=prediction.statistical_baseline_p_home??prediction.elo_p_home;
+    const baselineAvailable=typeof baseline==="number"&&Number.isFinite(baseline)&&baseline>0&&baseline<1;
+    const hybridHome=prediction.hybrid_p_home;
     const researchHome=prediction.model_p_home??baseline;
     const adjustedStatus=["injury_adjusted_research_candidate","matchup_adjusted_research_candidate","travel_adjusted_research_candidate","combined_research_candidate"].includes(prediction.model_probability_status);
     const probabilityCalibrated=currentRun.calibrated===true&&prediction.model_probability_calibrated===true;
-    const hasUnvalidatedScenario=adjustedStatus&&!probabilityCalibrated;
-    // Keep the baseline in the headline until an adjusted candidate is calibrated.
-    const modelHome=hasUnvalidatedScenario?baseline:researchHome;
-    const probabilityLabel=hasUnvalidatedScenario?"Modelo base; escenario experimental aparte":probabilityCalibrated?"Modelo base calibrado":"Modelo base sin calibración certificada";
-    if(typeof modelHome==="number"){
-     if(card.dataset&&Number.isFinite(modelHome)&&modelHome>0&&modelHome<1){card.dataset.awayProbability=String(1-modelHome);card.dataset.homeProbability=String(modelHome);card.dataset.probabilityLabel=probabilityLabel;}
-     card.append(el("p",(hasUnvalidatedScenario?"Probabilidad base · Elo/Challenger: ":probabilityCalibrated?"Modelo base calibrado: ":"Modelo base (sin calibración certificada): ")+teamName(prediction.away_team)+" "+((1-modelHome)*100).toFixed(1)+"% · "+teamName(prediction.home_team)+" "+(modelHome*100).toFixed(1)+"%","nba-model-probability"));
+    const candidateDiffers=baselineAvailable&&typeof researchHome==="number"&&Number.isFinite(researchHome)&&Math.abs(researchHome-baseline)>1e-12;
+    const hasUnvalidatedScenario=!probabilityCalibrated&&(adjustedStatus||candidateDiffers);
+    // Keep Elo/statistical probability as Base until a candidate has calibration evidence.
+    const modelHome=baselineAvailable?(hasUnvalidatedScenario?baseline:researchHome):(probabilityCalibrated?researchHome:null);
+    const probabilityLabel=baselineAvailable?(hasUnvalidatedScenario?"Modelo Base · Experimental aparte":probabilityCalibrated?"Modelo Base calibrado":"Modelo Base sin calibración certificada"):"Base no disponible · candidato experimental aparte";
+    if(typeof modelHome==="number"&&Number.isFinite(modelHome)&&modelHome>0&&modelHome<1){
+     if(card.dataset){card.dataset.awayProbability=String(1-modelHome);card.dataset.homeProbability=String(modelHome);card.dataset.probabilityLabel=probabilityLabel;}
+     card.append(el("p",(baselineAvailable?"BASE · ":"BASE calibrada · ")+teamName(prediction.away_team)+" "+((1-modelHome)*100).toFixed(1)+"% · "+teamName(prediction.home_team)+" "+(modelHome*100).toFixed(1)+"%","nba-model-probability"));
+    }else if(!baselineAvailable){
+     card.append(el("p","Base no disponible en esta corrida; el Experimental se muestra separado y no se usa como Base.","nba-model-probability nba-model-probability--missing"));
+    }
+    if(typeof hybridHome==="number"&&Number.isFinite(hybridHome)&&hybridHome>0&&hybridHome<1){
+     const hybridDelta=baselineAvailable?(hybridHome-baseline)*100:null;
+     const hybridRoute=prediction.hybrid_route||"guardrail";
+     const deltaLabel=hybridDelta===null?" · Base no disponible":" · "+(hybridDelta>0?"+":"")+hybridDelta.toFixed(1)+" p.p. respecto a Base";
+     card.append(el("p","EXPERIMENTAL · Híbrido ("+hybridRoute+"): "+teamName(prediction.away_team)+" "+((1-hybridHome)*100).toFixed(1)+"% · "+teamName(prediction.home_team)+" "+(hybridHome*100).toFixed(1)+"%"+deltaLabel+". No reemplaza la Base.","nba-hybrid-scenario"));
     }
     const market=marketPanel(prediction,modelHome,prediction.point_projection);if(market)card.append(market);
     const trace=currentRun.probability_traces?.[String(prediction.game_id)];
