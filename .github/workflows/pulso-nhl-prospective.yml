@@ -52,6 +52,7 @@ on:
       - 'nhl/rotowire_pregame_capture_454.py'
       - 'nhl/rotowire_evidence_475.py'
       - 'nhl/rotowire_depth_chart_576.py'
+      - 'nhl/nhlcom_primary_lineup_bridge.py'
       - 'nhl/tests/test_rotowire_pregame_capture_454.py'
       - 'nhl/tests/test_player_evidence.py'
       - 'nhl/pulso_outcome_forecast_218.py'
@@ -402,12 +403,15 @@ jobs:
             --run-id "${{ github.run_id }}" \
             --output "nhl/learning/pregame/run-${{ github.run_id }}.json"
           cp "nhl/learning/pregame/run-${{ github.run_id }}.json" frontend/data/nhl-projected-lineups-latest.json
-      - name: Bridge reconciled RotoWire lines into the Experimental lineup scenario
+      - name: Bridge NHL.com projected lines; supplement availability with RotoWire
         run: |
           DAY="${{ inputs.day || needs.schedule-window.outputs.day }}"
           DAY="${DAY:-$(date -u +%F)}"
-          python -m nhl.rotowire_lineup_bridge \
+          python -m nhl.nhlcom_primary_lineup_bridge \
             --report "results/pulso/nhl/$DAY/report.json" \
+            --editorial "results/pulso/nhl/$DAY/editorial_lineup_observations.json" \
+            --editorial-raw "results/pulso/nhl/$DAY/editorial_lineup_raw.html" \
+            --rosters "results/pulso/nhl/$DAY/official_roster_candidates.json" \
             --rotowire "results/pulso/nhl/$DAY/rotowire_evidence_475.json" \
             --output "results/pulso/nhl/$DAY/rotowire_lineup_evidence.json"
       - name: Compare RotoWire projected skaters against previous-game participation
