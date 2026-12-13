@@ -42,18 +42,19 @@ def publish(sport,source,archive,revision='unrecorded',final_window_minutes=30,l
         if live_only and datetime.now(timezone.utc)>=utc(event['start_utc']):
             outputs.append({'event_id':event['event_id'],'status':'event_started'})
             continue
+        folder=_directory(archive,sport,event['event_id'])
+        prior=latest(folder)
+        # An absent source forecast never destroys a previously recorded forecast.
+        # Resolve release metadata only when there is a model output to identify.
+        if event['forecast'] is None:
+            outputs.append({'event_id':event['event_id'],'status':'no_source_probability',
+                            'latest_snapshot_sha256':prior['content_sha256'] if prior else None})
+            continue
         release=resolve_forecast_release(release_records,sport,event['forecast']['model_version'])
         if release['release_status'] in ('not_served','paused'):
             outputs.append({'event_id':event['event_id'],'status':'release_not_authorized',
                             'release_status':release['release_status'],
                             'model_version':release['forecast_model_version']})
-            continue
-        folder=_directory(archive,sport,event['event_id'])
-        prior=latest(folder)
-        # An absent source forecast never destroys a previously recorded forecast.
-        if event['forecast'] is None:
-            outputs.append({'event_id':event['event_id'],'status':'no_source_probability',
-                            'latest_snapshot_sha256':prior['content_sha256'] if prior else None})
             continue
         minutes=(utc(event['start_utc'])-utc(report['as_of_utc'])).total_seconds()/60
         stage='final_pregame' if minutes<=final_window_minutes else 'update' if prior else 'initial'
