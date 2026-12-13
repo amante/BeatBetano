@@ -249,13 +249,17 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                 if not isinstance(groups,dict):
                     groups={}
                 lineup_conflict=bool(side.get("availability_conflict"))
-                lineup_missing=lineup_conflict or not (groups.get("forwards") or groups.get("defense"))
+                forward_units=groups.get("forwards") if isinstance(groups.get("forwards"),list) else []
+                defense_units=groups.get("defense") if isinstance(groups.get("defense"),list) else []
+                complete_forward_units=any(isinstance(unit,list) and bool(unit) for unit in forward_units)
+                complete_defense_pairs=any(isinstance(pair,list) and bool(pair) for pair in defense_units)
+                lineup_missing=lineup_conflict or not (complete_forward_units and complete_defense_pairs)
                 fallback_reasons=list(game_fallback_reasons)
                 if lineup_conflict: fallback_reasons.append("La proyección de líneas contradice el reporte de disponibilidad.")
                 if lineup_missing: fallback_reasons.append("No hay alineación proyectada identificable.")
                 coverage=side.get("projected_skaters_identity_coverage",{})
                 projected_partial=(lineup_missing or not bool(side.get("projected_skaters_identity_complete"))
-                                   or not groups.get("forwards") or not groups.get("defense"))
+                                   or not complete_forward_units or not complete_defense_pairs)
                 unresolved_names=list(coverage.get("unresolved_names",[]))
                 if lineup_missing:
                     unknown.append(code+" projected lineup missing or contradictory; team aggregate fallback; player props and lineup effects omitted")
