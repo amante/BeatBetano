@@ -110,7 +110,7 @@
   const header=el("div",undefined,"forecast-heading"),heading=el("div");heading.append(el("div","PRONÓSTICOS · EVOLUCIÓN PREGAME","eyebrow"),el("h2","Predicciones y actualizaciones"));header.append(heading);
   const legacy=document.getElementById("daily-date"),picker=el("input"),label=el("label","Fecha de pronósticos","forecast-date");picker.type="date";picker.value=legacy?.value||day(new Date().toISOString());picker.setAttribute("aria-label","Fecha de pronósticos");
   picker.addEventListener("change",()=>{if(!/^20\d{2}-\d{2}-\d{2}$/.test(picker.value))return;if(legacy){legacy.value=picker.value;legacy.dispatchEvent(new Event("change",{bubbles:true}));}});label.append(picker);header.append(label);root.append(header);
-  if(sport==="nhl")root.append(el("p","Historial de emisiones pregame del modelo base · no es un pronóstico validado. El modelo NHL aún no tiene certificación.","forecast-intro"));else if(sport!=="nba")root.append(el("p","La primera base y sus revisiones, sin esperar alineaciones confirmadas.","forecast-intro"));
+  if(sport==="nhl")root.append(el("p","Historial pregame de la Base · no es un pronóstico validado. El modelo NHL aún no tiene certificación.","forecast-intro"));else if(sport==="nfl")root.append(el("p","Elo histórico aparece como Experimental. NFL aún no declara una Base oficial; el porcentaje no está certificado.","forecast-intro"));else if(sport!=="nba")root.append(el("p","La primera base y sus revisiones, sin esperar alineaciones confirmadas.","forecast-intro"));
   if(error){root.append(el("p","No se pudieron cargar las predicciones. Intenta actualizar la página.","forecast-empty"));return;}
   if(!data){root.append(el("p","Cargando predicciones…","forecast-empty"));return;}
   const selected=document.getElementById("daily-date")?.value||day(new Date().toISOString());
@@ -126,7 +126,9 @@
    const lineupScenario=sport==="nhl"?(lineupScenarioData?.games||[]).find(g=>String(g.game_id)===String(e.event_id)&&Date.parse(g.start_utc)===Date.parse(e.start_utc)):null;
    const keys=Object.keys(last.probabilities),previous=e.history.length>1?e.history[e.history.length-2]:null;
    const noProbabilityChange=previous&&keys.every(key=>pct(previous.probabilities[key])===pct(last.probabilities[key]));
-   const top=el("div",undefined,"forecast-card-top");top.append(el("span",noProbabilityChange?"Actualización · sin cambio":stages[last.stage],"forecast-badge"),el("span",Date.now()>=Date.parse(e.start_utc)?"Historial pregame · modelo base no certificado · partido iniciado":last.source_classification==="illustrative"?"Ejemplo ilustrativo":last.calibration_certified?"Calibración certificada":"Historial del modelo base · sin certificar","forecast-state"));card.append(top);
+   const role=last.forecast_role==="experimental"?"Experimental":"Base";
+    const state=Date.now()>=Date.parse(e.start_utc)?"Historial pregame · "+role+" · partido iniciado":last.source_classification==="illustrative"?"Ejemplo ilustrativo":last.calibration_certified?"Calibración certificada":role+" · sin certificar";
+    const top=el("div",undefined,"forecast-card-top");top.append(el("span",noProbabilityChange?"Actualización · sin cambio":stages[last.stage],"forecast-badge"),el("span",state,"forecast-state"));card.append(top);
    card.append(el("h3",e.participants[1]+" — "+e.participants[0]),el("p",local(e.start_utc)+" · "+(sport==="soccer"?"Resultado en 90 minutos":"Ganador"),"forecast-meta"));
    card.append(el("p","Inicial: "+local(first.emitted_at_utc)+" · Última: "+local(last.emitted_at_utc),"forecast-meta"));
    if(Date.now()<Date.parse(e.start_utc)&&Date.now()-Date.parse(last.emitted_at_utc)>8*3600000)card.append(el("p","Sin actualización en las últimas 8 horas.","forecast-notice"));
@@ -134,6 +136,22 @@
    for(const key of (sport==="soccer"?["home","draw","away"]:["home","away"])){
     const tr=el("tr");tr.append(el("th",key==="draw"?"Empate":e.participants[key==="home"?0:1]),el("td",pct(first.probabilities[key])),el("td",pct(last.probabilities[key])),el("td",change(e.delta[key])));body.append(tr);
    }table.append(body);card.append(table);
+   const experimental=Array.isArray(last.experimental_forecasts)?last.experimental_forecasts:[];
+   for(const candidate of experimental){
+    if(candidate?.forecast_role!=="experimental"||!candidate.probabilities)continue;
+    const panel=el("section",undefined,"forecast-experimental-scenario");
+    panel.append(el("h4","Experimental · "+candidate.model_version));
+    const candidateTable=el("table",undefined,"forecast-table"),candidateHead=el("thead"),candidateRow=el("tr");
+    for(const title of ["Resultado","Probabilidad"])candidateRow.append(el("th",title));
+    candidateHead.append(candidateRow);candidateTable.append(candidateHead);
+    const candidateBody=el("tbody");
+    for(const key of (sport==="soccer"?["home","draw","away"]:["home","away"])){
+     const row=el("tr");row.append(el("th",key==="draw"?"Empate":e.participants[key==="home"?0:1]),el("td",pct(candidate.probabilities[key])));candidateBody.append(row);
+    }
+    candidateTable.append(candidateBody);panel.append(candidateTable);
+    panel.append(el("p","Escenario experimental separado de la Base · no certificado ni aprobado para reemplazarla.","forecast-meta"));
+    card.append(panel);
+   }
    const scenarioAwayBaseline=Number.isFinite(lineupScenario?.baseline_ml_away)
     ?lineupScenario.baseline_ml_away
     :Number.isFinite(lineupScenario?.baseline_ml_home)?1-lineupScenario.baseline_ml_home:NaN;
@@ -173,7 +191,7 @@
     row.append(el("p","#"+r.revision+" · "+stages[r.stage]+" · "+local(r.emitted_at_utc)+" · "+state+" · Modelo: "+r.model_version+" · "+Object.entries(r.probabilities).map(([k,v])=>(k==="draw"?"Empate":e.participants[k==="home"?0:1])+" "+pct(v)).join(" / ")));
     history.append(row);
    }card.append(history);
-   card.append(el("p",last.calibration_certified?"Calibración certificada.":"Historial del modelo base · calibración no certificada; la evidencia prospectiva aún no completa los requisitos de validación.","forecast-footnote"));grid.append(card);
+   card.append(el("p",last.calibration_certified?"Calibración certificada.":role==="experimental"?"Pronóstico Experimental · calibración no certificada; no se presenta como Base.":"Historial de Base · calibración no certificada; la evidencia prospectiva aún no completa los requisitos de validación.","forecast-footnote"));grid.append(card);
   }root.append(grid);
  }
  const ready=(async()=>{render();try{

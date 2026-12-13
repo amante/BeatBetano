@@ -20,6 +20,9 @@ def validate_forecast(forecast, sport):
         raise ValueError('Unknown forecast stage')
     if not isinstance(forecast.get('model_version'),str) or not forecast['model_version'].strip():
         raise ValueError('Forecast model version required')
+    role=forecast.get('forecast_role')
+    if role is not None and role not in ('base','experimental'):
+        raise ValueError('Forecast role must be base or experimental')
     values=forecast.get('probabilities')
     keys={'home','draw','away'} if sport=='soccer' else {'home','away'}
     if not isinstance(values,dict) or set(values)!=keys:
@@ -37,11 +40,13 @@ def validate_forecast(forecast, sport):
     return True
 
 
-def make_forecast(sport, probabilities, model_version, stage='initial', assumptions=(), unresolved_inputs=()):
+def make_forecast(sport, probabilities, model_version, stage='initial', assumptions=(), unresolved_inputs=(), forecast_role=None):
     result={'stage':stage,'probabilities':copy.deepcopy(probabilities),
             'model_version':model_version,'assumptions':list(assumptions),
             'unresolved_inputs':list(unresolved_inputs),'selection_status':'NOT_EVALUATED',
             'calibration_certified':False}
+    if forecast_role is not None:
+        result['forecast_role']=forecast_role
     validate_forecast(result,sport)
     return result
 

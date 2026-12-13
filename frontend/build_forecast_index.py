@@ -35,7 +35,8 @@ def build(archive):
                 if game.get('forecast') is None:raise ValueError('Missing forecast')
                 history.append({'revision':n,'snapshot_sha256':snap['content_sha256'],
                                 'cutoff_utc':snap['as_of_utc'],'emitted_at_utc':snap['emitted_at_utc'],
-                                'start_utc':game['start_utc'],**game['forecast']})
+                                'start_utc':game['start_utc'],'experimental_forecasts':game.get('experimental_forecasts',[]),
+                                **game['forecast']})
                 previous=snap
             if not history:continue
             first,last=history[0],history[-1]
