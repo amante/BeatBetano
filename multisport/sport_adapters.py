@@ -138,24 +138,62 @@ def adapt(sport,source,revision="unrecorded",stage="initial"):
                 raise ValueError('Source observation follows forecast cutoff')
         values,source_key=source_probabilities(sport,x)
         forecast=None
+        experimental_forecasts=[]
+        baseline_probability=None
+        challenger_probability=None
+        # NBA's official baseline is Elo. The guarded challenger remains a
+        # separately labeled candidate and never silently replaces that baseline.
+        elo_home=x.get('elo_p_home')
+        if sport=='nba' and x.get('forecast_probabilities') is None and type(elo_home) in (int,float) and math.isfinite(elo_home) and 0<elo_home<1:
+            baseline_probability=elo_home
+            values={'home':elo_home,'away':1-elo_home}
+            source_key='elo_p_home'
+            hybrid_home=x.get('hybrid_p_home')
+            if type(hybrid_home) in (int,float) and math.isfinite(hybrid_home) and 0<hybrid_home<1:
+                route=str(x.get('hybrid_route') or 'selected')
+                experimental_forecasts.append(make_forecast(
+                    sport,{'home':hybrid_home,'away':1-hybrid_home},
+                    'nba-existing-baselines-hybrid-'+route,stage,
+                    assumptions=['Experimental guarded NBA challenger; shown separately from Elo baseline.'],
+                    unresolved_inputs=['Out-of-sample calibration and production approval are pending.'],
+                    forecast_role='experimental'))
+                challenger_probability=hybrid_home
+        forecast_role='base'
         if values is not None:
             model_version=str(x.get('model_version') or source.get('model_version') or revision)
-            if sport=='nba' and source_key=='hybrid_p_home':
-                model_version+='-hybrid-'+str(x.get('hybrid_route') or 'selected')
+            if sport=='nba':
+                if source_key=='hybrid_p_home':
+                    model_version+='-hybrid-'+str(x.get('hybrid_route') or 'selected')
+                    forecast_role='experimental'
+                elif source_key in ('challenger_p_home','p_challenger'):
+                    forecast_role='experimental'
+                elif source_key=='elo_p_home':
+                    model_version='nba-existing-baselines'
+                    forecast_role='base'
+            if sport=='nfl' and source_key=='historical_elo_candidate':
+                forecast_role='experimental'
+            if sport=='nhl' and 'line-pair-experimental' in model_version:
+                forecast_role='experimental'
             forecast=make_forecast(sport,values,model_version,stage,
                 assumptions=x.get('assumptions',['Existing source-model forecast; availability has not been independently audited by this adapter.']),
-                unresolved_inputs=x.get('unresolved_inputs',['Current lineup and availability not verified by this adapter']))
+                unresolved_inputs=x.get('unresolved_inputs',['Current lineup and availability not verified by this adapter']),
+                forecast_role=forecast_role)
+            if sport=='nba' and forecast_role=='base' and baseline_probability is None:
+                baseline_probability=values.get('home')
+            if sport=='nfl' and forecast_role=='experimental':
+                challenger_probability=values.get('home')
             point_in_time_verified=verified_nhl_input_snapshot(source,x,stamp) if sport=='nhl' else False
             forecast['point_in_time_sources_verified']=point_in_time_verified
             forecast['source_probability_field']=source_key
             forecast['source_classification']='illustrative' if source_key=='illustrative_ml' else 'unvalidated_model_output'
             if sport=='nhl' and isinstance(x.get('rotowire_pregame_evidence'),dict):
                 forecast['rotowire_pregame_evidence']=copy.deepcopy(x['rotowire_pregame_evidence'])
-        # Publish source probabilities separately from certified production output.
+        # Keep unvalidated candidates distinct from the baseline distribution.
         event_record={"event_id":str(gid),"start_utc":utc(start),
                        "participants":[str(home),str(away)],
-                       "official_baseline":None,"challenger":None,
+                       "official_baseline":baseline_probability,"challenger":challenger_probability,
                        "final_probability":None,"forecast":forecast,
+                       "experimental_forecasts":experimental_forecasts,
                        "forecast_unavailable_reason":x.get("missing_baseline_reason") if forecast is None else None,
                        "source_candidate_available":forecast is not None,
                        "point_in_time_sources_verified":forecast.get("point_in_time_sources_verified",False) if forecast else False}
