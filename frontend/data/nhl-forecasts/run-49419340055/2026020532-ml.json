@@ -1,0 +1,148 @@
+{
+  "record": {
+    "game_id": "2026020532",
+    "home": "PHI",
+    "away": "FLA",
+    "start_utc": "2026-12-15T00:00:00Z",
+    "game_date": "2026-12-14",
+    "prediction_as_of_utc": "2026-12-14T23:27:12.879804+00:00",
+    "source_asof_utc": "2026-12-14T23:27:12.879804+00:00",
+    "source_url": "https://github.com/amante/BeatBetano/releases/tag/nhl-historical-2811-2026",
+    "model_version": "outcome-only-206-rest-lineup-scenario-v1",
+    "market": "ml",
+    "probabilities": {
+      "home": 0.55591158,
+      "away": 0.44408842000000004
+    },
+    "module_effects": {
+      "rest": {
+        "module": "schedule_rest",
+        "status": "applied",
+        "feature": "home_rest_days_minus_away_rest_days",
+        "home_rest_days": 2,
+        "away_rest_days": 1,
+        "rest_differential_days": 1,
+        "coefficient_logit_per_day": 0.06,
+        "logit_adjustment": 0.06,
+        "source_as_of_utc": "2026-12-14T23:26:58.974549+00:00",
+        "probability_before": 0.5270446,
+        "probability_after": 0.54197202,
+        "probability_delta_percentage_points": 1.4927
+      },
+      "lineup_availability": {
+        "module": "crs_lineup_availability",
+        "status": "applied_experimental",
+        "source_as_of_utc": "2026-12-14T23:27:12.618869+00:00",
+        "baseline_probability_home": 0.54197202,
+        "scenario_probability_home": 0.55591158,
+        "scenario_probability_away": 0.44408842,
+        "probability_delta_home_percentage_points": 1.394,
+        "adjusted_goal_expectations": {
+          "home": 3.7921678122546565,
+          "away": 3.408127634539903
+        },
+        "evidence_teams": {
+          "PHI": {
+            "team_code": "PHI",
+            "game_id": "2026020532",
+            "current_lineup": {
+              "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+              "sha256": "4c3c41050bb75777c4be05fb0c66cd458cd90f77890e03f897d75d8376751204",
+              "page_sha256": null,
+              "provider": "NHL.com",
+              "certainty": "projected",
+              "reported_statuses": null,
+              "official": false,
+              "captured_at_utc": "2026-12-14T23:26:55.106856+00:00"
+            },
+            "previous_game_participation": {
+              "url": "https://api-web.nhle.com/v1/gamecenter/2026020511/boxscore",
+              "sha256": "eb43080487c7b0e9b067bb7f4311155af599fef8dcad105700420aaed5907bfa",
+              "captured_at_utc": "2026-12-14T23:27:00.167339+00:00"
+            }
+          },
+          "FLA": {
+            "team_code": "FLA",
+            "game_id": "2026020532",
+            "current_lineup": {
+              "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+              "sha256": "4c3c41050bb75777c4be05fb0c66cd458cd90f77890e03f897d75d8376751204",
+              "page_sha256": null,
+              "provider": "NHL.com",
+              "certainty": "projected",
+              "reported_statuses": null,
+              "official": false,
+              "captured_at_utc": "2026-12-14T23:26:55.106856+00:00"
+            },
+            "previous_game_participation": {
+              "url": "https://api-web.nhle.com/v1/gamecenter/2026020521/boxscore",
+              "sha256": "68a9d4e1bb3098707b2386884c66f53230d3c8ccb09cb2331117f0881f9cf5ce",
+              "captured_at_utc": "2026-12-14T23:27:00.404417+00:00"
+            }
+          }
+        },
+        "lineup_delta_players": {
+          "PHI": {
+            "out_of_projection": [
+              {
+                "player_id": 8483460,
+                "name": "D.Jiricek",
+                "position_group": "defense"
+              }
+            ],
+            "replacements": [
+              {
+                "player_id": 8484148,
+                "name": "Oliver Bonk",
+                "position_group": "defense"
+              }
+            ]
+          },
+          "FLA": {
+            "out_of_projection": [
+              {
+                "player_id": 8479314,
+                "name": "M. Tkachuk",
+                "position_group": "forward"
+              }
+            ],
+            "replacements": [
+              {
+                "player_id": 8474189,
+                "name": "Lars Eller",
+                "position_group": "forwards"
+              }
+            ]
+          }
+        },
+        "validated": false,
+        "assumptions": [
+          "Historical goals/minute held constant under redistributed minutes.",
+          "Independent Poisson goals; home rate anchored to preceding model probability.",
+          "Out of projection is not treated as confirmed injury."
+        ]
+      }
+    },
+    "odds_used_in_model": false,
+    "point_in_time_sources_verified": true,
+    "historical_labels_sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
+    "historical_prior_date_games": 2811,
+    "official": false,
+    "model_provenance": {
+      "model_code_revision": "a82a515bec388c966b55f0c622721d9b1e181853",
+      "model_code_sha256": "e94bf850e5bbed151517f5d8d642ede587f8c2a066b4a69332cdb82ab18c74aa",
+      "training_data_sha256": "876bb3170d79a34d5c3df0032110d7d114c641f491a6cb57119c0d359dc3c41b",
+      "historical_labels_sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
+      "latest_training_event_date": "2026-10-26",
+      "training_cutoff_game_date_exclusive": "2026-12-14",
+      "predictor_input_sha256": "ae8fad81d91041140bd34de24157bfdda7e1b1c2b974c98ccf63c8c240f04fcb",
+      "source_report_sha256": "e3ced893483c07e64e4149f6e6a1c3c5bdf9c2cc7e77f19d7f9c6d065524073d",
+      "schedule_context_sha256": "720b34d1d79bb433c06ff2ac5b372e6ebeb5c5d71da6756c95d074e866f6d246",
+      "lineup_exposure_sha256": "55fa38690d198a0ce866dca112d6f2a71b41a1b3375208978faf53b10b38101b",
+      "odds_used_in_model": false
+    }
+  },
+  "sha256": "75dceb34374273cf47452eab1c379f4e08a2c9b0ed776ee920b386de65f90810",
+  "frozen": true,
+  "note": "Evidence signature only; immutable storage must be provided externally."
+}
