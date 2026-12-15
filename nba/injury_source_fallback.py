@@ -276,7 +276,7 @@ def collect(snapshot, official, session=None):
             "observed_at_utc": now, "attempts": attempts, "sources": results,
             "officially_verified": False,
             "probability_adjustment_authorized": False,
-            "note": "The NBA PDF has official provenance. CBS and ESPN are separate provider observations; NBC is editorial context. Identity, team, time and conflicts must be reconciled before modeling."}
+            "note": "The NBA PDF has official provenance. CBS, ESPN and RotoWire are separate structured provider observations; NBC is editorial context. Secondary reports are not official NBA statuses. Identity, team, time and conflicts must be reconciled before any experimental modeling."}
 
 
 def main():
