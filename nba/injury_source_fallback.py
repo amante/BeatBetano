@@ -18,6 +18,8 @@ CBS_URL = "https://www.cbssports.com/nba/injuries/"
 ESPN_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
 ESPN_PAGE = "https://www.espn.com/nba/injuries"
 NBC_URL = "https://www.nbcsports.com/fantasy/basketball/player-news"
+ROTOWIRE_URL = "https://www.rotowire.com/basketball/injury-report.php"
+ROTOWIRE_TABLE_URL = "https://www.rotowire.com/basketball/tables/injury-report.php?team=ALL&pos=ALL"
 from injury_status_text import extract_status_candidate
 
 
@@ -117,6 +119,55 @@ def parse_cbs(html, snapshot, observed):
                          "officially_verified": False})
     return rows
 
+def parse_rotowire(payload, observed):
+    """Parse RotoWire's public injury-table JSON as non-official evidence."""
+    if isinstance(payload, dict):
+        rows = payload.get("Players") or payload.get("players") or payload.get("data") or []
+    elif isinstance(payload, list):
+        rows = payload
+    else:
+        raise ValueError("Unexpected RotoWire injury payload")
+    if not isinstance(rows, list):
+        raise ValueError("RotoWire injury rows are not a list")
+    result = []
+    status_aliases = {
+        "gtd": "Game Time Decision", "game time decision": "Game Time Decision",
+        "dtd": "Day To Day", "day-to-day": "Day To Day",
+        "active": "Available", "available": "Available",
+    }
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        player = row.get("player")
+        if not player:
+            first = row.get("firstname") or row.get("FirstName") or ""
+            last = row.get("lastname") or row.get("LastName") or ""
+            player = " ".join(str(part).strip() for part in (first, last) if str(part).strip())
+        if isinstance(player, str):
+            player = BeautifulSoup(player, "html.parser").get_text(" ", strip=True)
+        team = row.get("team") or row.get("Team")
+        if isinstance(team, dict):
+            team = team.get("Code") or team.get("code") or team.get("Name") or team.get("name")
+        if isinstance(team, str):
+            team = BeautifulSoup(team, "html.parser").get_text(" ", strip=True)
+        raw_status = (row.get("status") or row.get("InjuryStatus")
+                      or row.get("NBAInjuryStatus") or "")
+        status_text = BeautifulSoup(str(raw_status), "html.parser").get_text(" ", strip=True).strip()
+        normalized = re.sub(r"\\s+", " ", status_text).casefold()
+        status_candidate = status_aliases.get(normalized) or extract_status_candidate(status_text)
+        if not player or not team or not status_candidate:
+            continue
+        result.append({
+            "player_candidate": player, "team_candidate": team, "team_label": team,
+            "position": row.get("position") or row.get("Position"),
+            "injury": row.get("injury") or row.get("Injury"),
+            "raw_status": status_text, "status_candidate": status_candidate,
+            "source_url": ROTOWIRE_URL, "source_data_url": ROTOWIRE_TABLE_URL,
+            "observed_at_utc": observed, "officially_verified": False,
+        })
+    return result
+
+
 def parse_nbc(html, observed):
     soup = BeautifulSoup(html, "html.parser")
     items = []
@@ -179,6 +230,31 @@ def collect(snapshot, official, session=None):
             attempts.append({"source": source, "url": url, "status": "unavailable",
                              "error_type": type(exc).__name__, "detail": str(exc)[:500],
                              "observed_at_utc": observed})
+    observed = utcnow()
+    try:
+        response = s.get(ROTOWIRE_TABLE_URL, timeout=(10, 25), headers={
+            "User-Agent": "Mozilla/5.0 (compatible; BeatBetano/1.0)",
+            "Accept": "application/json, text/plain, */*",
+            "Referer": ROTOWIRE_URL,
+        })
+        response.raise_for_status()
+        candidates = parse_rotowire(response.json(), observed)
+        attempts.append({"source": "RotoWire", "url": ROTOWIRE_URL,
+                         "data_url": ROTOWIRE_TABLE_URL,
+                         "status": "ok" if candidates else "no_rows",
+                         "candidate_count": len(candidates), "observed_at_utc": observed,
+                         **({"detail": "The endpoint responded, but no player/team/status rows were parsed."}
+                            if not candidates else {})})
+        results.append({"source": "RotoWire", "url": ROTOWIRE_URL,
+                        "data_url": ROTOWIRE_TABLE_URL,
+                        "source_type": "provider_injury_report",
+                        "observed_at_utc": observed, "officially_verified": False,
+                        "candidates": candidates})
+    except Exception as exc:
+        attempts.append({"source": "RotoWire", "url": ROTOWIRE_URL,
+                         "data_url": ROTOWIRE_TABLE_URL, "status": "unavailable",
+                         "error_type": type(exc).__name__, "detail": str(exc)[:500],
+                         "observed_at_utc": observed})
     observed = utcnow()
     try:
         response = fetch(s, NBC_URL)
