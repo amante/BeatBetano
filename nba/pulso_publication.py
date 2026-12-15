@@ -152,6 +152,10 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
  for row in snapshot['predictions']:
   gid=str(row['game_id']);copy=dict(row)
   baseline=row['hybrid_p_home']
+  # The canonical Base is the frozen guardrail-selected hybrid, consistently
+  # available even when no sporting research candidate exists.
+  copy['statistical_baseline_p_home']=baseline
+  copy['statistical_baseline_p_away']=1.0-baseline
   modules=json.loads(json.dumps(module_games.get(gid,{}))) if module_context else {}
   candidate=adjustment_games.get(gid)
   official_candidate=candidate
@@ -339,6 +343,9 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
   probability_traces[gid]={
    "schema":"nba_game_probability_trace_v1",
    "baseline":{"home_probability":baseline,"away_probability":1.0-baseline,"source":"frozen_hybrid_baseline"},
+   "statistical_models":{"elo_home_probability":row.get("elo_p_home"),
+    "challenger_home_probability":row.get("challenger_p_home"),
+    "selected_base_route":row.get("hybrid_route")},
    "research_candidate":{"home_probability":trace_candidate,"away_probability":1.0-trace_candidate,
     "delta_from_baseline_percentage_points":round((trace_candidate-baseline)*100.0,6),
     "calibrated":trace_calibrated,"validation_state":"experimental" if probability_stages else "not_evaluated"},
