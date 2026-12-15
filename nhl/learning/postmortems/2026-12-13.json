@@ -1,8 +1,8 @@
 {
   "kind": "nhl_postgame_learning",
   "date": "2026-12-13",
-  "available_at_utc": "2026-12-14T03:51:35.918766+00:00",
-  "report_revision": "a4f1f5f893d66aeba19a54a364dc73ad6e35075128dcf104f3dd9b781fc3199c",
+  "available_at_utc": "2026-12-15T10:09:46.267204+00:00",
+  "report_revision": "9c28d3dbba524787a88742fcc6c9c2a677f6cef96b754baa998753e7c9f2016d",
   "data_class": "POSTGAME_LABELS_NOT_PREGAME_FEATURES",
   "observations": [
     {
@@ -137,22 +137,50 @@
     {
       "type": "count",
       "stat": "assists",
-      "projection_basis": "player_deployment_baseline",
+      "projection_basis": "matched_goalie_scenario",
       "n": 34,
-      "mae": 0.473625,
-      "bias_predicted_minus_actual": -0.239465,
-      "predicted_total": 6.858179,
+      "mae": 0.469882,
+      "bias_predicted_minus_actual": -0.202468,
+      "predicted_total": 8.116074,
       "actual_total": 15
     },
     {
       "type": "count",
       "stat": "goals",
-      "projection_basis": "player_deployment_baseline",
+      "projection_basis": "matched_goalie_scenario",
       "n": 34,
-      "mae": 0.298817,
-      "bias_predicted_minus_actual": -0.139546,
-      "predicted_total": 4.255428,
+      "mae": 0.303763,
+      "bias_predicted_minus_actual": -0.107094,
+      "predicted_total": 5.358816,
       "actual_total": 9
+    },
+    {
+      "type": "count",
+      "stat": "points",
+      "projection_basis": "matched_goalie_scenario",
+      "n": 34,
+      "mae": 0.663179,
+      "bias_predicted_minus_actual": -0.309562,
+      "predicted_total": 13.47489,
+      "actual_total": 24
+    },
+    {
+      "type": "probability_ge1",
+      "event": "assist_at_least_one",
+      "n": 34,
+      "brier": 0.179143
+    },
+    {
+      "type": "probability_ge1",
+      "event": "goal_at_least_one",
+      "n": 34,
+      "brier": 0.169205
+    },
+    {
+      "type": "probability_ge1",
+      "event": "point_at_least_one",
+      "n": 34,
+      "brier": 0.208929
     }
   ],
   "signals": [],

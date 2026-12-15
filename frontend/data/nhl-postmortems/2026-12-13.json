@@ -22,22 +22,50 @@
       {
         "type": "count",
         "stat": "assists",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "n": 34,
-        "mae": 0.473625,
-        "bias_predicted_minus_actual": -0.239465,
-        "predicted_total": 6.858179,
+        "mae": 0.469882,
+        "bias_predicted_minus_actual": -0.202468,
+        "predicted_total": 8.116074,
         "actual_total": 15
       },
       {
         "type": "count",
         "stat": "goals",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "n": 34,
-        "mae": 0.298817,
-        "bias_predicted_minus_actual": -0.139546,
-        "predicted_total": 4.255428,
+        "mae": 0.303763,
+        "bias_predicted_minus_actual": -0.107094,
+        "predicted_total": 5.358816,
         "actual_total": 9
+      },
+      {
+        "type": "count",
+        "stat": "points",
+        "projection_basis": "matched_goalie_scenario",
+        "n": 34,
+        "mae": 0.663179,
+        "bias_predicted_minus_actual": -0.309562,
+        "predicted_total": 13.47489,
+        "actual_total": 24
+      },
+      {
+        "type": "probability_ge1",
+        "event": "assist_at_least_one",
+        "n": 34,
+        "brier": 0.179143
+      },
+      {
+        "type": "probability_ge1",
+        "event": "goal_at_least_one",
+        "n": 34,
+        "brier": 0.169205
+      },
+      {
+        "type": "probability_ge1",
+        "event": "point_at_least_one",
+        "n": 34,
+        "brier": 0.208929
       }
     ],
     "players": [
@@ -55,18 +83,28 @@
         "position": null,
         "line": 1,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.15593097509246787,
-          "assists": 0.31186195018493573,
-          "points": null
+          "assists": 0.34354407610511223,
+          "assists_by_strength": {
+            "EV": 0.34354407610511223,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.17115433520386064,
+          "points": 0.5146984113089729
         },
         "actual": {
           "goals": 0,
           "assists": 0,
           "points": 0
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.2907477806198931,
+          "goal_at_least_one": 0.15730849353052312,
+          "point_at_least_one": 0.40231917878375784,
+          "point_two_or_more": 0.09469380963391572
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -123,7 +161,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -140,18 +178,28 @@
         "position": null,
         "line": 1,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.24948956014794854,
-          "assists": 0.18711717011096143,
-          "points": null
+          "assists": 0.20612644566306734,
+          "assists_by_strength": {
+            "EV": 0.20612644566306734,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.27384693632617696,
+          "points": 0.47997338198924433
         },
         "actual": {
           "goals": 0,
           "assists": 0,
           "points": 0
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.18626982287432284,
+          "goal_at_least_one": 0.239551536611183,
+          "point_at_least_one": 0.38120013719166895,
+          "point_two_or_more": 0.08419267426507371
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -208,7 +256,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -225,18 +273,28 @@
         "position": null,
         "line": 1,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.514572217805144,
-          "assists": 0.20582888712205757,
-          "points": null
+          "assists": 0.22673909022937408,
+          "assists_by_strength": {
+            "EV": 0.22673909022937408,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.56480930617274,
+          "points": 0.7915483964021142
         },
         "actual": {
           "goals": 1,
           "assists": 0,
           "points": 1
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.20287126616423065,
+          "goal_at_least_one": 0.43153146013619265,
+          "point_at_least_one": 0.5468573925928947,
+          "point_two_or_more": 0.1881730883583277
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -293,7 +351,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -310,18 +368,28 @@
         "position": null,
         "line": 2,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.07351031682930628,
-          "assists": 0.22053095048791882,
-          "points": null
+          "assists": 0.24293473953147224,
+          "assists_by_strength": {
+            "EV": 0.24293473953147224,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.08068704373896288,
+          "points": 0.3236217832704351
         },
         "actual": {
           "goals": 0,
           "assists": 1,
           "points": 1
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.21567730263188725,
+          "goal_at_least_one": 0.07751765710048128,
+          "point_at_least_one": 0.27647616054259316,
+          "point_two_or_more": 0.04232808537871513
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -378,7 +446,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -395,18 +463,28 @@
         "position": null,
         "line": 2,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.21830336512945497,
-          "assists": 0.4054205352404164,
-          "points": null
+          "assists": 0.44660729893664586,
+          "assists_by_strength": {
+            "EV": 0.44660729893664586,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.23961606928540485,
+          "points": 0.6862233682220507
         },
         "actual": {
           "goals": 1,
           "assists": 0,
           "points": 1
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.36020489283255,
+          "goal_at_least_one": 0.21307007035363448,
+          "point_at_least_one": 0.4965260813286297,
+          "point_two_or_more": 0.151030513046007
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -463,7 +541,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -480,14 +558,24 @@
         "position": null,
         "line": 2,
         "participation": "not_in_boxscore",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.09355858505548069,
-          "assists": 0.28067575516644205,
-          "points": null
+          "assists": 0.30918966849460094,
+          "assists_by_strength": {
+            "EV": 0.30918966849460094,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.10269260112231636,
+          "points": 0.4118822696169173
         },
         "actual": null,
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.2659584677302272,
+          "goal_at_least_one": 0.09759567107211474,
+          "point_at_least_one": 0.3375977436668991,
+          "point_two_or_more": 0.06476599892905444
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -544,7 +632,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -561,18 +649,28 @@
         "position": null,
         "line": 3,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.0935585850554807,
-          "assists": 0.23389646263870176,
-          "points": null
+          "assists": 0.25765805707883416,
+          "assists_by_strength": {
+            "EV": 0.25765805707883416,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.10269260112231636,
+          "points": 0.36035065820115053
         },
         "actual": {
           "goals": 0,
           "assists": 0,
           "points": 0
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.22714053924954397,
+          "goal_at_least_one": 0.09759567107211474,
+          "point_at_least_one": 0.3025682769659175,
+          "point_two_or_more": 0.051248296520223446
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -629,7 +727,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -646,18 +744,28 @@
         "position": null,
         "line": 3,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.21292643495385266,
-          "assists": 0.17743869579487723,
-          "points": null
+          "assists": 0.19546473295635697,
+          "assists_by_strength": {
+            "EV": 0.19546473295635697,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.23371419565768556,
+          "points": 0.4291789286140425
         },
         "actual": {
           "goals": 0,
           "assists": 0,
           "points": 0
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.17754765148441065,
+          "goal_at_least_one": 0.2084119771371644,
+          "point_at_least_one": 0.34895657153964876,
+          "point_two_or_more": 0.06954245043182228
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -714,7 +822,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -731,18 +839,28 @@
         "position": null,
         "line": 3,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.1372192580813717,
-          "assists": 0.20582888712205755,
-          "points": null
+          "assists": 0.22673909022937405,
+          "assists_by_strength": {
+            "EV": 0.22673909022937405,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.15061581497939733,
+          "points": 0.37735490520877135
         },
         "actual": {
           "goals": 0,
           "assists": 0,
           "points": 0
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.20287126616423062,
+          "goal_at_least_one": 0.13982189727088667,
+          "point_at_least_one": 0.3143273180982875,
+          "point_two_or_more": 0.05558536821502269
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -799,7 +917,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -816,18 +934,28 @@
         "position": null,
         "line": 4,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
+          "assists": 0.14787331971480913,
+          "assists_by_strength": {
+            "EV": 0.14787331971480913,
+            "PP": 0.0,
+            "SH": 0.0
+          },
           "goals": 0.0,
-          "assists": 0.13423623073177665,
-          "points": null
+          "points": 0.14787331971480913
         },
         "actual": {
           "goals": 0,
           "assists": 0,
           "points": 0
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.13745962511796217,
+          "goal_at_least_one": 0.0,
+          "point_at_least_one": 0.13745962511796217,
+          "point_two_or_more": 0.009912916496099156
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -884,7 +1012,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -901,18 +1029,28 @@
         "position": null,
         "line": 4,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.12474478007397427,
-          "assists": 0.1871171701109614,
-          "points": null
+          "assists": 0.20612644566306731,
+          "assists_by_strength": {
+            "EV": 0.20612644566306731,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.13692346816308848,
+          "points": 0.3430499138261558
         },
         "actual": {
           "goals": 0,
           "assists": 0,
           "points": 0
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.1862698228743228,
+          "goal_at_least_one": 0.12796303783106935,
+          "point_at_least_one": 0.2903972083141386,
+          "point_two_or_more": 0.04696803177550435
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -969,7 +1107,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -986,18 +1124,28 @@
         "position": null,
         "line": 4,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
+          "assists": 0.0566847725573435,
+          "assists_by_strength": {
+            "EV": 0.0566847725573435,
+            "PP": 0.0,
+            "SH": 0.0
+          },
           "goals": 0.0,
-          "assists": 0.05145722178051438,
-          "points": null
+          "points": 0.0566847725573435
         },
         "actual": {
           "goals": 0,
           "assists": 0,
           "points": 0
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.05510812172433739,
+          "goal_at_least_one": 0.0,
+          "point_at_least_one": 0.05510812172433739,
+          "point_two_or_more": 0.0015471405130003113
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -1054,7 +1202,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -1071,18 +1219,28 @@
         "position": null,
         "line": 1,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.2134096953872895,
-          "assists": 0.2134096953872895,
-          "points": null
+          "assists": 0.23509003451759106,
+          "assists_by_strength": {
+            "EV": 0.23509003451759106,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.23424463624632524,
+          "points": 0.46933467076391633
         },
         "actual": {
           "goals": 0,
           "assists": 1,
           "points": 1
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.2095003258321601,
+          "goal_at_least_one": 0.2088317562101999,
+          "point_at_least_one": 0.3745817610722209,
+          "point_two_or_more": 0.0810512978153034
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -1139,7 +1297,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -1156,18 +1314,28 @@
         "position": null,
         "line": 1,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.129816035903789,
-          "assists": 0.16227004487973626,
-          "points": null
+          "assists": 0.17875509537051856,
+          "assists_by_strength": {
+            "EV": 0.17875509537051856,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.1424898248134329,
+          "points": 0.32124492018395145
         },
         "actual": {
           "goals": 0,
           "assists": 0,
           "points": 0
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.16368930932132253,
+          "goal_at_least_one": 0.13280362186769942,
+          "point_at_least_one": 0.27475439805012813,
+          "point_two_or_more": 0.04177293253797976
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -1224,7 +1392,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -1241,18 +1409,28 @@
         "position": null,
         "line": 2,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.16767904637572748,
-          "assists": 0.36889390202660044,
-          "points": null
+          "assists": 0.4063699168089789,
+          "assists_by_strength": {
+            "EV": 0.4063699168089789,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.18404935705068415,
+          "points": 0.590419273859663
         },
         "actual": {
           "goals": 0,
           "assists": 1,
           "points": 1
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.3339362663232347,
+          "goal_at_least_one": 0.1681052570576333,
+          "point_at_least_one": 0.4459050814897343,
+          "point_two_or_more": 0.1187567620535741
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -1309,7 +1487,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -1326,18 +1504,28 @@
         "position": null,
         "line": 2,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.1257592847817956,
-          "assists": 0.5030371391271824,
-          "points": null
+          "assists": 0.5541407956486075,
+          "assists_by_strength": {
+            "EV": 0.5541407956486075,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.13803701778801308,
+          "points": 0.6921778134366205
         },
         "actual": {
           "goals": 0,
           "assists": 0,
           "points": 0
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.4254342814587385,
+          "goal_at_least_one": 0.12893355380407803,
+          "point_at_least_one": 0.49951508144425694,
+          "point_two_or_more": 0.15309052486033758
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -1394,7 +1582,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -1411,18 +1599,28 @@
         "position": null,
         "line": 3,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
+          "assists": 0.23509003451759103,
+          "assists_by_strength": {
+            "EV": 0.23509003451759103,
+            "PP": 0.0,
+            "SH": 0.0
+          },
           "goals": 0.0,
-          "assists": 0.21340969538728946,
-          "points": null
+          "points": 0.23509003451759103
         },
         "actual": {
           "goals": 0,
           "assists": 0,
           "points": 0
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.20950032583216008,
+          "goal_at_least_one": 0.0,
+          "point_at_least_one": 0.20950032583216008,
+          "point_two_or_more": 0.02366173014589812
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -1479,7 +1677,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -1496,18 +1694,28 @@
         "position": null,
         "line": 3,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.06707161855029098,
-          "assists": 0.16767904637572745,
-          "points": null
+          "assists": 0.1847135985495358,
+          "assists_by_strength": {
+            "EV": 0.1847135985495358,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.07361974282027364,
+          "points": 0.25833334136980945
         },
         "actual": {
           "goals": 0,
           "assists": 0,
           "points": 0
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.1686576525862447,
+          "goal_at_least_one": 0.07097510493012543,
+          "point_at_least_one": 0.22766226292679279,
+          "point_two_or_more": 0.02814167464267381
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -1564,7 +1772,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -1581,18 +1789,28 @@
         "position": null,
         "line": 1,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.41114135072934305,
-          "assists": 0.37687957150189777,
-          "points": null
+          "assists": 0.48787656306385585,
+          "assists_by_strength": {
+            "EV": 0.48787656306385585,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.6109468245297008,
+          "points": 1.0988233875935567
         },
         "actual": {
           "goals": 1,
           "assists": 1,
           "points": 2
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.3860713501625598,
+          "goal_at_least_one": 0.4571633453827283,
+          "point_at_least_one": 0.6667370255485455,
+          "point_two_or_more": 0.3005398750022934
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -1649,7 +1867,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -1666,18 +1884,28 @@
         "position": null,
         "line": 1,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.11379805243401461,
-          "assists": 0.45519220973605845,
-          "points": null
+          "assists": 0.5892535112329689,
+          "assists_by_strength": {
+            "EV": 0.5892535112329689,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.16910135321804223,
+          "points": 0.7583548644510111
         },
         "actual": {
           "goals": 2,
           "assists": 2,
           "points": 4
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.4452587616875546,
+          "goal_at_least_one": 0.15557668597153748,
+          "point_at_least_one": 0.5315635651159517,
+          "point_two_or_more": 0.1763225160355445
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -1734,7 +1962,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -1751,18 +1979,28 @@
         "position": null,
         "line": 1,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.07586536828934305,
-          "assists": 0.07586536828934305,
-          "points": null
+          "assists": 0.09820891853882813,
+          "assists_by_strength": {
+            "EV": 0.09820891853882813,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.11273423547869478,
+          "points": 0.2109431540175229
         },
         "actual": {
           "goals": 1,
           "assists": 2,
           "points": 3
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.09354049222542696,
+          "goal_at_least_one": 0.10661194058158663,
+          "point_at_least_one": 0.190179899407904,
+          "point_two_or_more": 0.019353893202219696
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -1819,7 +2057,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -1836,18 +2074,28 @@
         "position": null,
         "line": 2,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.04085058292503087,
-          "assists": 0.16340233170012347,
-          "points": null
+          "assists": 0.21152690146824518,
+          "assists_by_strength": {
+            "EV": 0.21152690146824518,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.06070304987314334,
+          "points": 0.2722299513413885
         },
         "actual": {
           "goals": 0,
           "assists": 0,
           "points": 0
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.19065249187642386,
+          "goal_at_least_one": 0.05889734115887892,
+          "point_at_least_one": 0.23832090817846663,
+          "point_two_or_more": 0.03096904607413753
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -1904,7 +2152,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -1921,18 +2169,28 @@
         "position": null,
         "line": 2,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.23983245459211674,
-          "assists": 0.13704711690978102,
-          "points": null
+          "assists": 0.1774096592959476,
+          "assists_by_strength": {
+            "EV": 0.1774096592959476,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.35638564764232544,
+          "points": 0.533795306938273
         },
         "actual": {
           "goals": 0,
           "assists": 2,
           "points": 2
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.16256334946488027,
+          "goal_at_least_one": 0.2997974632973687,
+          "point_at_least_one": 0.4136247329675542,
+          "point_two_or_more": 0.10062036732095803
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -1989,7 +2247,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -2006,18 +2264,28 @@
         "position": null,
         "line": 3,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.037932684144671526,
-          "assists": 0.11379805243401458,
-          "points": null
+          "assists": 0.1473133778082422,
+          "assists_by_strength": {
+            "EV": 0.1473133778082422,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.05636711773934739,
+          "points": 0.20368049554758957
         },
         "actual": {
           "goals": 0,
           "assists": 0,
           "points": 0
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.1369765173724463,
+          "goal_at_least_one": 0.05480792458970893,
+          "point_at_least_one": 0.1842770433274452,
+          "point_two_or_more": 0.01813018728283433
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -2074,7 +2342,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -2091,18 +2359,28 @@
         "position": null,
         "line": 3,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.1517307365786861,
-          "assists": 0.1517307365786861,
-          "points": null
+          "assists": 0.19641783707765625,
+          "assists_by_strength": {
+            "EV": 0.19641783707765625,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.22546847095738956,
+          "points": 0.4218863080350458
         },
         "actual": {
           "goals": 0,
           "assists": 0,
           "points": 0
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.17833116076507877,
+          "goal_at_least_one": 0.20185777528860152,
+          "point_at_least_one": 0.3441914046770075,
+          "point_two_or_more": 0.06751473761854088
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -2159,7 +2437,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -2176,18 +2454,28 @@
         "position": null,
         "line": 3,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.0,
           "assists": 0.0,
-          "points": null
+          "assists_by_strength": {
+            "EV": 0.0,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.0,
+          "points": 0.0
         },
         "actual": {
           "goals": 1,
           "assists": 0,
           "points": 1
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.0,
+          "goal_at_least_one": 0.0,
+          "point_at_least_one": 0.0,
+          "point_two_or_more": 0.0
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -2244,7 +2532,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -2261,18 +2549,28 @@
         "position": null,
         "line": 4,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.0,
           "assists": 0.0,
-          "points": null
+          "assists_by_strength": {
+            "EV": 0.0,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.0,
+          "points": 0.0
         },
         "actual": {
           "goals": 0,
           "assists": 0,
           "points": 0
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.0,
+          "goal_at_least_one": 0.0,
+          "point_at_least_one": 0.0,
+          "point_two_or_more": 0.0
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -2329,7 +2627,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -2346,18 +2644,28 @@
         "position": null,
         "line": 4,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.17701919267513377,
           "assists": 0.0,
-          "points": null
+          "assists_by_strength": {
+            "EV": 0.0,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.2630465494502878,
+          "points": 0.2630465494502878
         },
         "actual": {
           "goals": 0,
           "assists": 0,
           "points": 0
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.0,
+          "goal_at_least_one": 0.23129388636871098,
+          "point_at_least_one": 0.23129388636871098,
+          "point_two_or_more": 0.029088395636659548
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -2414,7 +2722,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -2431,18 +2739,28 @@
         "position": null,
         "line": 4,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.07080767707005352,
-          "assists": 0.14161535414010704,
-          "points": null
+          "assists": 0.1833233146058125,
+          "assists_by_strength": {
+            "EV": 0.1833233146058125,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.10521861978011514,
+          "points": 0.2885419343859276
         },
         "actual": {
           "goals": 0,
           "assists": 0,
           "points": 0
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.1675010468500052,
+          "goal_at_least_one": 0.09987228464913334,
+          "point_at_least_one": 0.25064461926910697,
+          "point_two_or_more": 0.03442416817051175
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -2499,7 +2817,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -2516,18 +2834,28 @@
         "position": null,
         "line": 1,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.11064373575038344,
-          "assists": 0.18440622625063904,
-          "points": null
+          "assists": 0.23871677499581467,
+          "assists_by_strength": {
+            "EV": 0.23871677499581467,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.16441410938327125,
+          "points": 0.40313088437908595
         },
         "actual": {
           "goals": 0,
           "assists": 1,
           "points": 1
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.21236207045917993,
+          "goal_at_least_one": 0.151609377391141,
+          "point_at_least_one": 0.3317753665665111,
+          "point_two_or_more": 0.06239337912657816
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -2584,7 +2912,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -2601,18 +2929,28 @@
         "position": null,
         "line": 1,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.14276611064565603,
-          "assists": 0.3926068042755541,
-          "points": null
+          "assists": 0.5082357145072184,
+          "assists_by_strength": {
+            "EV": 0.5082357145072184,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.21214723791389836,
+          "points": 0.7203829524211167
         },
         "actual": {
           "goals": 1,
           "assists": 2,
           "points": 3
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.39844404041740533,
+          "goal_at_least_one": 0.19115440393964345,
+          "point_at_least_one": 0.5134341113077564,
+          "point_two_or_more": 0.1629203398642336
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -2669,7 +3007,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -2686,18 +3024,28 @@
         "position": null,
         "line": 2,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.07138305532282803,
-          "assists": 0.14276611064565606,
-          "points": null
+          "assists": 0.18481298709353394,
+          "assists_by_strength": {
+            "EV": 0.18481298709353394,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.1060736189569492,
+          "points": 0.2908866060504831
         },
         "actual": {
           "goals": 1,
           "assists": 0,
           "points": 1
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.16874027438581995,
+          "goal_at_least_one": 0.10064156419125275,
+          "point_at_least_one": 0.2523995534208226,
+          "point_two_or_more": 0.034932596833580076
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -2754,7 +3102,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -2771,18 +3119,28 @@
         "position": null,
         "line": 2,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
+          "assists": 0.585941174989727,
+          "assists_by_strength": {
+            "EV": 0.585941174989727,
+            "PP": 0.0,
+            "SH": 0.0
+          },
           "goals": 0.0,
-          "assists": 0.4526334644333868,
-          "points": null
+          "points": 0.585941174989727
         },
         "actual": {
           "goals": 0,
           "assists": 2,
           "points": 2
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.44341822562391353,
+          "goal_at_least_one": 0.0,
+          "point_at_least_one": 0.44341822562391353,
+          "point_two_or_more": 0.11729404676812227
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -2839,7 +3197,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -2856,18 +3214,28 @@
         "position": null,
         "line": 3,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
-          "goals": 0.1276658489427501,
-          "assists": 0.08511056596183342,
-          "points": null
+          "assists": 0.1101769730749914,
+          "assists_by_strength": {
+            "EV": 0.1101769730749914,
+            "PP": 0.0,
+            "SH": 0.0
+          },
+          "goals": 0.18970858774992835,
+          "points": 0.29988556082491974
         },
         "actual": {
           "goals": 0,
           "assists": 0,
           "points": 0
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.10432438919738012,
+          "goal_at_least_one": 0.17279984491814745,
+          "point_at_least_one": 0.25909699584103985,
+          "point_two_or_more": 0.03691088292196221
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -2924,7 +3292,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       },
       {
@@ -2941,18 +3309,28 @@
         "position": null,
         "line": 3,
         "participation": "played",
-        "projection_basis": "player_deployment_baseline",
+        "projection_basis": "matched_goalie_scenario",
         "projected": {
+          "assists": 0.04620324677338348,
+          "assists_by_strength": {
+            "EV": 0.04620324677338348,
+            "PP": 0.0,
+            "SH": 0.0
+          },
           "goals": 0.0,
-          "assists": 0.03569152766141401,
-          "points": null
+          "points": 0.04620324677338348
         },
         "actual": {
           "goals": 0,
           "assists": 0,
           "points": 0
         },
-        "probabilities": null,
+        "probabilities": {
+          "assist_at_least_one": 0.04515212728184879,
+          "goal_at_least_one": 0.0,
+          "point_at_least_one": 0.04515212728184879,
+          "point_two_or_more": 0.0010350553876118385
+        },
         "scenario_probabilities": [
           {
             "home_goalie": {
@@ -3009,7 +3387,7 @@
             }
           }
         ],
-        "scenario_status": "official_starter_scenario_unresolved",
+        "scenario_status": "matched_to_official_starters",
         "forecast_sha256": "b280bfc568dd6662f12b99de7b1d1be0e17ce853115190267897bed2aaac5017"
       }
     ],
@@ -3066,55 +3444,55 @@
         "game_summary": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020525.HTM",
-          "sha256": "5083c01f05ffb8003855a1b96fd65c8fe6485d0ed08a47afa904a7339a7141a4",
+          "sha256": "77445d36eaf71544cea11d456c59e1cd27af2bb9fc8282c5e75c8b2bbc1421f6",
           "bytes": 34216
         },
         "event_summary": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020525.HTM",
-          "sha256": "1cfbb05916992fda38c072b65107152c3f3da5822aa3229504e65cb2c36cf0f0",
+          "sha256": "cb94c43434f004d539dfd994ddcf6e8303057b96b34fc826b2cc74fa3b22ea89",
           "bytes": 76817
         },
         "full_play_by_play": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/PL020525.HTM",
-          "sha256": "1d9b058ccf89408410d1d108bdec402e071a560e45e16ddcb30b41467bcdcf01",
-          "bytes": 1116291
+          "sha256": "104fcc31d0353d81039f37e11e32b3b05bc86717a552415f15baee73a6bc2ffd",
+          "bytes": 1116289
         },
         "faceoff_comparison": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/FC020525.HTM",
-          "sha256": "cc1060c5342388f8d5b8416c384551bdd8088470bb64a4ad8cb9282222207767",
+          "sha256": "31870ff287e6f7e0f83cece7cae9dbe2514a2d7956ef0e5b38e63efb41d81eb2",
           "bytes": 37992
         },
         "faceoff_summary": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/FS020525.HTM",
-          "sha256": "8d140cc03393a68c2f3daa838a1f6d0527325bd52ab9fe9e928c0618ea7f4c1a",
+          "sha256": "a5fee7e88293899abf5a6e52589bf87cc2e5c56211cbbf4f95bceffcb7752933",
           "bytes": 39125
         },
         "time_on_ice_away": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/TV020525.HTM",
-          "sha256": "bc8f30fa02c4110a1d83cd38d1e7055029b9231eaee9de672d237b96d5d38096",
+          "sha256": "540c76dbc2e5a39da26cc526fc1f50c31069dff39ebb1741ba5f1c9ef6215463",
           "bytes": 225979
         },
         "time_on_ice_home": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/TH020525.HTM",
-          "sha256": "27bf6663a3a521fff79555a564828419dc71ee3dbe3b6ab86c7276463e6991ff",
+          "sha256": "4de3f95b8d5b5a6041f8150057c1820900c209dd5a6076b1980946a3df6799c8",
           "bytes": 221260
         },
         "shot_report": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/SS020525.HTM",
-          "sha256": "7099c6aa6c307c359f869e07ca9a5d238e41c785bb3232b82e2f7325be1cb7be",
+          "sha256": "96d67b57694397072c93e131f3acf7d9579849f6616c22bef118f7c64b951834",
           "bytes": 73873
         },
         "roster_report": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/RO020525.HTM",
-          "sha256": "33ff6ba8707f2d95ebabda3a250e55f1cd551f2b427c2a6fbd5f36ad955c263c",
+          "sha256": "b1b9590143616523d43dc03108b1e37827273cd7c443ac231e3df1d228d3d306",
           "bytes": 17194
         },
         "shift_chart": {
@@ -3124,7 +3502,7 @@
       "official_stats": {
         "shots_on_goal": {
           "away": 32,
-          "home": 25
+          "home": 26
         },
         "hits": {
           "away": 15,
@@ -3190,55 +3568,55 @@
         "game_summary": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020526.HTM",
-          "sha256": "832b3c2949b390aff10afe39f97e14ab0b1afc76ef0cc18060a69803b07d86c1",
+          "sha256": "65c3dcbc88464ed297f25aab998c0672fc8fb7642e6d359b9d1bf5d7d0f78b0c",
           "bytes": 33357
         },
         "event_summary": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020526.HTM",
-          "sha256": "eeaa583cbbc9fb0f78f3276d6751320a9b7609ecbc7b7f91e16b0039b4190e70",
+          "sha256": "657c57c227dbdc5b146db8d0faaf1d5b9bd94a606022fec954f12ccc1f3025d2",
           "bytes": 76875
         },
         "full_play_by_play": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/PL020526.HTM",
-          "sha256": "af72620c26ce8126c023a6cb9a12c783ebc6e63f303351915e24ea0aaf45b618",
-          "bytes": 1131511
+          "sha256": "e10f3535b8b04fbdc507b279dfef93e3d702b80e2c0e07d7c2275c068bd1861f",
+          "bytes": 1131515
         },
         "faceoff_comparison": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/FC020526.HTM",
-          "sha256": "4a82556279797abf2717dcbd10793f58f0e155ae63d088c5d42ea70dad2d9dcd",
+          "sha256": "d2a1ef823ee235a923f2bb6362f657242923369a1e68a70cd960c449d91a5f57",
           "bytes": 36378
         },
         "faceoff_summary": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/FS020526.HTM",
-          "sha256": "9434496f1553caad50c47655c84b798e3766878434ad463d527fe52ab1986ebd",
+          "sha256": "35a15a822f5a248b28ea5b5a85919e38d3c44b465776ec1b9883e4a90b1c97d2",
           "bytes": 43144
         },
         "time_on_ice_away": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/TV020526.HTM",
-          "sha256": "c189163a033caa0b3323a9fe0677d38659e1067ed5c4d1da1e6be03536661aa3",
+          "sha256": "e5bb329b27bda14ea88ce88b1325cb0f95fa6ab075b128b553c1c260b247aeed",
           "bytes": 214265
         },
         "time_on_ice_home": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/TH020526.HTM",
-          "sha256": "8b21c244618d1b22066d12d129f5e56d994c05794b65ba2a3cc55cb9ffc9e9dd",
+          "sha256": "7fd1b1481b4adf832c40b5591d803b84ab395a104add9fafc77d123c8ce605e5",
           "bytes": 227951
         },
         "shot_report": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/SS020526.HTM",
-          "sha256": "a1e2eb04bb5d329497c7a451d2794849da48621ac08132e1c5d511eebceaddf0",
+          "sha256": "b113e390b7ba74a951b9f76d49eafc0f896c7649601fee7ce25ece7685bc8260",
           "bytes": 84328
         },
         "roster_report": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/RO020526.HTM",
-          "sha256": "60f9737328e35cfe4d0cfa41dbce8db968837c3bb6cc13a8d97367916d2e39ee",
+          "sha256": "9bed22cbe4ff28fc0d434ad79586e67cac69f524662f9df3a9298cd4ea655d9b",
           "bytes": 17027
         },
         "shift_chart": {
@@ -3314,55 +3692,55 @@
         "game_summary": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020527.HTM",
-          "sha256": "04f045731b0d73411b4ae2c151c5a5d99fcd360fcd1fcdcd95fc21172de262e2",
+          "sha256": "0f69f2fe817f8ecdc8bd31a910579e786c770f96d0dac88b7c05c9e4ae5ba53d",
           "bytes": 33602
         },
         "event_summary": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020527.HTM",
-          "sha256": "2ec3cc9677fcbfc1fb80b31f344bbc5db5833da95f85ddfba32ccb2758d461f0",
+          "sha256": "f497ce5b075b6f34731b4198780ecc1fd66f3f7adb7fcc545fdf898b6d7c4a26",
           "bytes": 78043
         },
         "full_play_by_play": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/PL020527.HTM",
-          "sha256": "e4fc70b7fb281eed0123de9de9ed31cc1de2dc00e2d6823f0308250bab90d0f1",
-          "bytes": 1160273
+          "sha256": "8d1acabbd499ede59e5ae84408c203f9042189183b89cb7ef57993662c494a19",
+          "bytes": 1156443
         },
         "faceoff_comparison": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/FC020527.HTM",
-          "sha256": "3b1a20711a673362d1f5822f79654b555684bc32506f7854283d2bd13a6123fd",
+          "sha256": "18c28b2471211a833ae873c174e37dbe586aa93ebd3e50bdd5c2379c9c3b1a9d",
           "bytes": 41042
         },
         "faceoff_summary": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/FS020527.HTM",
-          "sha256": "b8c8dd0c5d365600d3524f01c17dd7ac068a6982281b36ad95b77cc3a0fbab92",
+          "sha256": "d7626438800cf568329de43f0bc9f5bf2672fe2aa72e09922c732f88ed6a69c3",
           "bytes": 45229
         },
         "time_on_ice_away": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/TV020527.HTM",
-          "sha256": "7c85f0d7fb667508dfeb47f83080cedad4663e7fcce0846f913329464df28a81",
+          "sha256": "881b725f86aa8b341d8e5773cc188de28304a1c104400bbd3698f84999aeac7e",
           "bytes": 214198
         },
         "time_on_ice_home": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/TH020527.HTM",
-          "sha256": "eb3edcc5c6017a0797f2171c1e3b3e8a5ad0fe622d831546cdd9ffbe288cf642",
+          "sha256": "8ee92c783d3d2e213c780d8ded44c3820ec7a14832c70e5c625a9a91aca2bd44",
           "bytes": 211484
         },
         "shot_report": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/SS020527.HTM",
-          "sha256": "a2f577849779b8474ae78bfa01ea1fc597e318a9d848c9bbea464cd74f974a23",
+          "sha256": "ed24e5fb7d09153563e7f42854aed42e49c61d7de7de70d3a96e75e53d85e4a3",
           "bytes": 69752
         },
         "roster_report": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/RO020527.HTM",
-          "sha256": "f203da872ff3cf2247e5d749acf0a1a2a2aa2ad68df0f20d8f72883da57f9924",
+          "sha256": "c7289ab0350d6ab2b27fdbd75453aa3ac580c8eb91d1574586e91d0d05d195ae",
           "bytes": 17217
         },
         "shift_chart": {
@@ -3371,7 +3749,7 @@
       },
       "official_stats": {
         "shots_on_goal": {
-          "away": 17,
+          "away": 16,
           "home": 36
         },
         "hits": {
@@ -3438,55 +3816,55 @@
         "game_summary": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020528.HTM",
-          "sha256": "bc61ee6d59bc8fbbdf73e82d4078b7dc8c96680bfe16e274bc87f354c97fb7c6",
+          "sha256": "9f18c182693d5890449b730d72b0b0866e9308e303911a6a76f0dde4537b694b",
           "bytes": 31979
         },
         "event_summary": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020528.HTM",
-          "sha256": "780bec3ce3719fb926c2dd6341995a493dec684365dff55e5c2b8b15e6e89def",
-          "bytes": 76946
+          "sha256": "7d043bbc9242f81da57e731b33441990fd89d28c30bfbb1cc931d8d210d0e6c1",
+          "bytes": 76951
         },
         "full_play_by_play": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/PL020528.HTM",
-          "sha256": "33242a77900ce6f70d4b17b819075172115cc05fc7984c9c4d40fe81ec55382c",
-          "bytes": 1223408
+          "sha256": "2a1c8ecb68b91b54b3f715b54989db17982b4df6dbe4d851c820cc427cfea2e5",
+          "bytes": 1223410
         },
         "faceoff_comparison": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/FC020528.HTM",
-          "sha256": "b862ef374d0bf9cc8f5702fd95a098464f9648270fa7016616802f172225712f",
+          "sha256": "9f787722d39381a07161a90cb6da022de1cb54f3b164f5db80d9588e2d2bc152",
           "bytes": 40774
         },
         "faceoff_summary": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/FS020528.HTM",
-          "sha256": "9d1677ec932e07cd14f514d59676c89ff77b452981ff05705d5b5d0eaf1195f9",
+          "sha256": "4847ce1d93fd9c0d2ae6532f5d2fbf38a672d74169e17e117117755694f01298",
           "bytes": 38999
         },
         "time_on_ice_away": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/TV020528.HTM",
-          "sha256": "3d9f89219eff965952153fff5a69afa3b9db96f00407bd9f03b138c42fef073c",
+          "sha256": "9996e57455a0ddd12b66d07f243a6fbcc459de9a70672ae08bd97062cad6b4fb",
           "bytes": 213087
         },
         "time_on_ice_home": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/TH020528.HTM",
-          "sha256": "4e1cf1088900bb98fe9f73f530462a528e0d2859193f9f0594f28a4e7fea2860",
+          "sha256": "9263a42a9212353cd8de3cd68a26c6ae6d7e7bfdae89428e46dee0bd1007e5dd",
           "bytes": 220899
         },
         "shot_report": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/SS020528.HTM",
-          "sha256": "5bfb10ed40e859bb4893479e93e6cbbfde2a990193833004f7235a6108cf2ac3",
+          "sha256": "533c675dc46b460230630f2d18acd3ce2de203137ad85c14aa9774dd67a6a590",
           "bytes": 73889
         },
         "roster_report": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/RO020528.HTM",
-          "sha256": "095b4ce6fccffa8e5ab0e71a090e02c64f26d743d3891c1a171fd8513b26daf7",
+          "sha256": "1dc18b335ddf0ab15725b0183739c49f0771ae48382c4283ed8a5582bd904a84",
           "bytes": 17211
         },
         "shift_chart": {
@@ -3495,7 +3873,7 @@
       },
       "official_stats": {
         "shots_on_goal": {
-          "away": 22,
+          "away": 23,
           "home": 32
         },
         "hits": {
@@ -3562,55 +3940,55 @@
         "game_summary": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020529.HTM",
-          "sha256": "b62cc7b1eabfad59b8dc6be41d9067db729ea5f8db9eb1a56b197c15cb726955",
+          "sha256": "df2ae7566c226cdd2a1889c85ed1861483d68bb314ed0e40ded8c0eeb27c3e45",
           "bytes": 36530
         },
         "event_summary": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020529.HTM",
-          "sha256": "353bbcdeb16d022b2ff01b7ac4b98d6ea7a93c5474fb2d0d45fb880fc8b04db0",
-          "bytes": 76827
+          "sha256": "9bd0a8953996bc435c573dfba554e3cd7f5674490d2536568892371a13e7551c",
+          "bytes": 76832
         },
         "full_play_by_play": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/PL020529.HTM",
-          "sha256": "a8b59d108f6082e918dd63b2e28e2ad095cceee3a576c2ed7eb73065a3b20d4c",
-          "bytes": 1231299
+          "sha256": "8647909a14cea5491c5bee6ad070e312297794659a32e4f76cbbbaff6cd14db1",
+          "bytes": 1227478
         },
         "faceoff_comparison": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/FC020529.HTM",
-          "sha256": "44a9050755fefd7309c0f617b85479066d23e8cd7656d8f6f8e548d85a2766f0",
+          "sha256": "74aa3c93aca0e1f3bd1d8a3371388f67b83dfa7d1fd2141db47b5e877a1b20ae",
           "bytes": 37481
         },
         "faceoff_summary": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/FS020529.HTM",
-          "sha256": "050ac9e3606cb33671e63c754ef89a115c8c8314324f63bf4eaec329c9912ca4",
+          "sha256": "c3d7b9e2becd62fbfc0f071dfb1bd78fb2c26233172925602313dddea64f906e",
           "bytes": 39698
         },
         "time_on_ice_away": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/TV020529.HTM",
-          "sha256": "2785ba2341f3f05eebe18ac12ac89daa1e0159f2408ef21f4ed54e246b9c64ff",
+          "sha256": "5529a2e7e834b39386bb1cfadd52d858d79543ac8efaa2521420d19b728ead12",
           "bytes": 221559
         },
         "time_on_ice_home": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/TH020529.HTM",
-          "sha256": "c34a06ad507094633b356ec9e0a4c519ae49ca0b873c99df021e07b6b025625b",
+          "sha256": "a15d193f4eb9d6480a54ba20311e1b1a4c747e54d33f074bd3be40f7b47c25b1",
           "bytes": 211376
         },
         "shot_report": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/SS020529.HTM",
-          "sha256": "625388e031441e627c8d6af9f705f79decdade421de633b2220e8e784eca8984",
-          "bytes": 73893
+          "sha256": "aaae24b72e7a4b5f5b1365f0b67ba25059c9764b722a3413682016364d833ae8",
+          "bytes": 75956
         },
         "roster_report": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/RO020529.HTM",
-          "sha256": "8a6413093ec27b4e8acdbf182d1873b0539a88193beb1ad22fb50b56ce6d1134",
+          "sha256": "8a3ae0edc51ad91ecc3bf4ec2b4a91901c24f6e3a9bd150994f54acd9379014f",
           "bytes": 17166
         },
         "shift_chart": {
@@ -3620,7 +3998,7 @@
       "official_stats": {
         "shots_on_goal": {
           "away": 33,
-          "home": 23
+          "home": 25
         },
         "hits": {
           "away": 31,
@@ -3657,7 +4035,7 @@
       "home": "STL",
       "away": "TBL",
       "start_utc": "2026-12-14T01:00:00Z",
-      "state": "FINAL",
+      "state": "OFF",
       "home_score": 2,
       "away_score": 7,
       "prediction_available": true,
@@ -3686,56 +4064,56 @@
         "game_summary": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020530.HTM",
-          "sha256": "7760f76a6a398b26046cb8cdae65730a7f3439646d616c0530798d15f95d26fd",
-          "bytes": 40352
+          "sha256": "9a3cb88ea1b2ae0cc72c8afabb6966d5b92adc1a68cf1576ee8f1c1ddf7fab1d",
+          "bytes": 40898
         },
         "event_summary": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020530.HTM",
-          "sha256": "e3e8102c4ee5a19beb0f92912250d80a594ef552c8dc9bdc66f2bff8ab7dc6a6",
-          "bytes": 76691
+          "sha256": "2cbe7f09a377ff20e2d71992d74c539ada657417d9cbb7aee1b93001e63473c7",
+          "bytes": 76713
         },
         "full_play_by_play": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/PL020530.HTM",
-          "sha256": "5903673f97b622c3612ef220aeb06b6eff0e105988cb6d25efedc58e28d01cba",
-          "bytes": 1333181
+          "sha256": "b794efb74ea4b1e0503b1e1475f18218aca14ee47db9cf7b6733f202667f1299",
+          "bytes": 1340057
         },
         "faceoff_comparison": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/FC020530.HTM",
-          "sha256": "5e951d5e954294dbe47408d86b71a846c771afdbf0d6d4bc449e275afb130d61",
-          "bytes": 42543
+          "sha256": "8606bd4d7777fae997200c5a2bb38b65d85bf3aebeb51c2445b26f6cefef9792",
+          "bytes": 42570
         },
         "faceoff_summary": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/FS020530.HTM",
-          "sha256": "b4a15d5db1c5b03a1ef889b777e7f01c468a1b3506ecb0874dd5ce3ceb877b21",
-          "bytes": 43662
+          "sha256": "ca6d01b3de51062956091f80f2847737b0715d0ef062a3eae725536339d2f117",
+          "bytes": 43689
         },
         "time_on_ice_away": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/TV020530.HTM",
-          "sha256": "327c2b1e6cedc8cd7e2806576d22a508427f8406b9d56e8eeeea61c38f09af3e",
-          "bytes": 226162
+          "sha256": "c87a094c9871fca58abb9ff92ed62bb1442a92e3beba4b67d2a9cd6cf6bd243d",
+          "bytes": 226189
         },
         "time_on_ice_home": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/TH020530.HTM",
-          "sha256": "5ae8b8401fcd60bd7891aa669579ba30a6f882f0918cc90e74634d87862c7e64",
-          "bytes": 219134
+          "sha256": "4f6cbdef5f4e3d662c8a4dc3f85d94fdd7c65e9518f661febb60c40ea84ecb28",
+          "bytes": 219161
         },
         "shot_report": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/SS020530.HTM",
-          "sha256": "111637f1a829dfe30941fdfb4175c38a6ac04403145048e3a382bbd93fbb5849",
-          "bytes": 78038
+          "sha256": "02dd43c29757bd48c8f623eb98d649add3641b88f881f0c9fb3ba06611008f62",
+          "bytes": 78065
         },
         "roster_report": {
           "status": "captured",
           "url": "https://www.nhl.com/scores/htmlreports/20262027/RO020530.HTM",
-          "sha256": "7c751753ba84913d11a66ba0f69edc9818ee0255b2d58610cb1049696af835cb",
-          "bytes": 17019
+          "sha256": "0fa31c59a99fd310dc856ae57b4798962ebfff5a0a04563cdfe4271d1a5dc639",
+          "bytes": 17046
         },
         "shift_chart": {
           "status": "covered_by_time_on_ice_reports"
@@ -5430,75 +5808,75 @@
     "limitation": "Las métricas usan solo partidos con cuotas bilaterales, multicasa y capturadas antes de emitir el pronóstico y del inicio. No se usa este mercado para cambiar el modelo."
   },
   "source_hashes": {
-    "https://api-web.nhle.com/v1/gamecenter/2026020525/boxscore": "2277ab0afc7e08af5f5b6bfcf894f7a34450a46a831ba71af9c72b59e72a807b",
-    "https://api-web.nhle.com/v1/gamecenter/2026020525/play-by-play": "74ab3bf3d0468d99aae191c95d9b52544f5bfe7211fcc186924563550f16dd37",
-    "https://api-web.nhle.com/v1/gamecenter/2026020526/boxscore": "e76aa6f78c63feaf2b820802b68bdff8681f6909ae76d2463deb449ffd1e6dee",
-    "https://api-web.nhle.com/v1/gamecenter/2026020526/play-by-play": "bc0acbddba9d2d52c000bd0f46b579d39403c0b8ca32a9b136d32671e8c7d799",
-    "https://api-web.nhle.com/v1/gamecenter/2026020527/boxscore": "ddb569f9ec1b066568de2b887b06d5ee728b154213540648c98f857e0edf99a9",
-    "https://api-web.nhle.com/v1/gamecenter/2026020527/play-by-play": "7689356aa6256530f9b3098d71ced47028bb88b9cc058ddaf2f32d15db16885e",
-    "https://api-web.nhle.com/v1/gamecenter/2026020528/boxscore": "62946cbb245a20fc83d95420e5302c4d551d19c341396e977d1effb94ead589e",
-    "https://api-web.nhle.com/v1/gamecenter/2026020528/play-by-play": "601218976b7eedce2c3d5bcb71a5d23efdeb3953eb5225d775c1d523a492f5c8",
-    "https://api-web.nhle.com/v1/gamecenter/2026020529/boxscore": "37fab43d5787e0af830159645b13f9f764b6c314f554ed17b8c43cbdf0e5baee",
-    "https://api-web.nhle.com/v1/gamecenter/2026020529/play-by-play": "7b7a3587917b24c2f7748cb264962ec29dc04466c1a13c53932228dd8b7cc376",
-    "https://api-web.nhle.com/v1/gamecenter/2026020530/boxscore": "62c12190f00d46d9f27caa301abb2ed102d7a56735d96d4167e0256c0a51aa43",
-    "https://api-web.nhle.com/v1/gamecenter/2026020530/play-by-play": "852916d54856545b970e40ebd5aa81eff6b60574eb6f7dd9defc4189da8048a3",
-    "https://api-web.nhle.com/v1/score/2026-12-12": "3443eec9bbffbabc680354d06929ada75feddb9b9fe2666bcc93fa75b6a58241",
-    "https://api-web.nhle.com/v1/score/2026-12-13": "39a6ce50dab739f35c4fd7b9668b184e48d019ff961218854ac0bb932bbb08b3",
-    "https://api-web.nhle.com/v1/score/2026-12-14": "092fe8432dd59e81d09f41dad18578f8f709fd8b988119ab62a5d673ac1dd838",
-    "https://www.nhl.com/scores/htmlreports/20262027/ES020525.HTM": "7fd48deb641c878bb9bf8ccac688aa318a221820452da2fe8144afab57fe28a3",
-    "https://www.nhl.com/scores/htmlreports/20262027/ES020526.HTM": "b60d02bdf8872b757a032be1ed699e0d302c6afc7c7058e3a2436e58683786e8",
-    "https://www.nhl.com/scores/htmlreports/20262027/ES020527.HTM": "6782ba91fa2360f34b469047e0c699d657b6e063722732fd8367e214c4d493f2",
-    "https://www.nhl.com/scores/htmlreports/20262027/ES020528.HTM": "63c7c774e42e0050473b93a182ebf0e49fc66072565e915bb7509c5f70bec146",
-    "https://www.nhl.com/scores/htmlreports/20262027/ES020529.HTM": "7b7d58c3710df05aa74a6ba4ad9096031e50b8878953d31c7ad07722101ae7e3",
-    "https://www.nhl.com/scores/htmlreports/20262027/ES020530.HTM": "2a3a31409f1cc59d4cbfc06d42bfb834e3bba5eaa2df9b624f669c2f79b7ef6a",
-    "https://www.nhl.com/scores/htmlreports/20262027/FC020525.HTM": "3d2dbbe359fd77bf5d51d51773fa632a0893ad49f599882a4a0b99777a25abfa",
-    "https://www.nhl.com/scores/htmlreports/20262027/FC020526.HTM": "3b049291ffb349d0bd318f1ca15188baf151095122b3cc82313257400bede539",
-    "https://www.nhl.com/scores/htmlreports/20262027/FC020527.HTM": "6fab5c55a79e750b734074b38c92fcf5751c7066e155eae627d3166bab8606e3",
-    "https://www.nhl.com/scores/htmlreports/20262027/FC020528.HTM": "2210c8911d06b199ee5aecd8a6eb9af4b6543a37bc9749fb1dba25edac6e9183",
-    "https://www.nhl.com/scores/htmlreports/20262027/FC020529.HTM": "8e095eaeac6624cb03e3a14af0bf0050cb70ccff6eaeb0454e3a759d9a31bdb6",
-    "https://www.nhl.com/scores/htmlreports/20262027/FC020530.HTM": "de04cf840b1cc50cf8851d72c64c452c93bec5c77aa9bbf043bc5b5806350f76",
-    "https://www.nhl.com/scores/htmlreports/20262027/FS020525.HTM": "4850322c72ffced58405617bbae279b79167167f0eb2ec95a65fee27f78358b3",
-    "https://www.nhl.com/scores/htmlreports/20262027/FS020526.HTM": "ea44c8c10d1c32e00068e4be9cd228941396f589b5244a752975d4d3d043a3db",
-    "https://www.nhl.com/scores/htmlreports/20262027/FS020527.HTM": "9ba9f940944312c7fed5ae6291f01a7e7a1cc2312c6bbb5425cefcbf733cf84c",
-    "https://www.nhl.com/scores/htmlreports/20262027/FS020528.HTM": "71bfb6686c62e7faeb4c434356fd8453871c64416e14004b9f1bb808ac755e3b",
-    "https://www.nhl.com/scores/htmlreports/20262027/FS020529.HTM": "d0993846ab07c220eaeed383c8ec5210520f8820698610d6472f93dc13585c9e",
-    "https://www.nhl.com/scores/htmlreports/20262027/FS020530.HTM": "40e6d8cd5c555bf4eed2188350640166c33721677d6b072341e6d5cadca6b44c",
-    "https://www.nhl.com/scores/htmlreports/20262027/GS020525.HTM": "4a1dd8af5efdae98e987be9159dd10c805ec6160c654af6b4239f4464ca80345",
-    "https://www.nhl.com/scores/htmlreports/20262027/GS020526.HTM": "b531d5e93c7640ba211a11cfa96f31a1f9e342c0a097921177cff5c1ffc8b9b6",
-    "https://www.nhl.com/scores/htmlreports/20262027/GS020527.HTM": "1cde8c43b77cef80a347aa48a153ef5ffe16148690343ecdeb1ff05b694f0820",
-    "https://www.nhl.com/scores/htmlreports/20262027/GS020528.HTM": "86ed85fe9126518824af08849d0d1bbeeb82d3ee06f5fec0e6d71477ab43fe86",
-    "https://www.nhl.com/scores/htmlreports/20262027/GS020529.HTM": "3c1c874f03a5f751b5ccb9f8c64ea1661892a77e4c4f48a538e5ff0863ad217d",
-    "https://www.nhl.com/scores/htmlreports/20262027/GS020530.HTM": "f87d60e8dd177db97eb87398f8060a140de0f5220929ee554110d04d4421c908",
-    "https://www.nhl.com/scores/htmlreports/20262027/PL020525.HTM": "fb937763dd26d7fe05f904aed160b902f2c47e8a2bb4ae77c25aa20d2d169e82",
-    "https://www.nhl.com/scores/htmlreports/20262027/PL020526.HTM": "f08dfae6af3c421ff29d1aaef3ae4385ebf9252730f6352ff4a329ec031e110e",
-    "https://www.nhl.com/scores/htmlreports/20262027/PL020527.HTM": "3059b392461ff8a4fba3fed643caa299fe9354ae64cf3f1274c47f2ee4537e51",
-    "https://www.nhl.com/scores/htmlreports/20262027/PL020528.HTM": "df94787e1fb761270ce88a387a5a31a101e91dd21a4d277cd3b393b202c17b64",
-    "https://www.nhl.com/scores/htmlreports/20262027/PL020529.HTM": "fdd7e19f48bde6d0d5a64dae1e2eb8ee41acb8cc3e0eb6e28c57323fd5cade9f",
-    "https://www.nhl.com/scores/htmlreports/20262027/PL020530.HTM": "b08d6c6d4b54962ea1e27a49a8b5c601cdbbc021006824289a2b1e2f5799a800",
-    "https://www.nhl.com/scores/htmlreports/20262027/RO020525.HTM": "9a7e2e28c3d4e686167f2df3f67633d3958e4f54ee0a24070a3806a07c08a58f",
-    "https://www.nhl.com/scores/htmlreports/20262027/RO020526.HTM": "b3a99d88f5f59710ab8b78a9efddb2cc564c77ca0e2dd17b88d53962f6d5158a",
-    "https://www.nhl.com/scores/htmlreports/20262027/RO020527.HTM": "6055939f007342d16a537a8631e026aeb986409529c49c2b905214af2c48f876",
-    "https://www.nhl.com/scores/htmlreports/20262027/RO020528.HTM": "072c0a50013e3ed2360668006738ac94a987f1d34b4592ff0102e5082ff90f2b",
-    "https://www.nhl.com/scores/htmlreports/20262027/RO020529.HTM": "6871a8b45a772ba1449c08c7531da53b1f4930466f4ac401bbbf1c14e4881417",
-    "https://www.nhl.com/scores/htmlreports/20262027/RO020530.HTM": "07cceb16ad7e8dcd1718e8c313e1679a8e268915022213f679b5c9a3e00b70e9",
-    "https://www.nhl.com/scores/htmlreports/20262027/SS020525.HTM": "b765a130b14ddd0da25e1bc660848722b65b2d097f8088c93ed5b2b0811295c1",
-    "https://www.nhl.com/scores/htmlreports/20262027/SS020526.HTM": "53b89ccf61de9beca7aa1526483804a4971390395b7f0a39a9531c1a91511e63",
-    "https://www.nhl.com/scores/htmlreports/20262027/SS020527.HTM": "e5c98c19604ed63a6bd49775394b024cb645d908fe8ec9f4d522b63aba67b42c",
-    "https://www.nhl.com/scores/htmlreports/20262027/SS020528.HTM": "e653b931696c547beeafc22ca63c9df9a5e5f3d737e11ebbd1adc6a93cb57993",
-    "https://www.nhl.com/scores/htmlreports/20262027/SS020529.HTM": "69b1bdafeac65ac26be82b228b586baf32a5be9a2e1b281fe0b401356db6c08f",
-    "https://www.nhl.com/scores/htmlreports/20262027/SS020530.HTM": "9b51315249f4f332e373b052f790be76bc8d71e9f6103efa3032205a73f253d4",
-    "https://www.nhl.com/scores/htmlreports/20262027/TH020525.HTM": "9911c93d42dc3c6ebe08b61c291e690a992f9d10d8f59404fa0a0d76e71eaf98",
-    "https://www.nhl.com/scores/htmlreports/20262027/TH020526.HTM": "1694480357546fdb7684869123d8fccf3cdf360ef002b50b148bc8ec703893f0",
-    "https://www.nhl.com/scores/htmlreports/20262027/TH020527.HTM": "763ba74ee6c20f2d7d249e819494d2ac26f6235fdbad2c9683c53d1a47965e58",
-    "https://www.nhl.com/scores/htmlreports/20262027/TH020528.HTM": "9df7f19f8b8dcfa835eef5562861f8877c29a331328fe7710604c8454a11f6c3",
-    "https://www.nhl.com/scores/htmlreports/20262027/TH020529.HTM": "575c61f44bd2cab67882b03698428b77f62e4f1a20ff4114b7cb66489b41abd5",
-    "https://www.nhl.com/scores/htmlreports/20262027/TH020530.HTM": "d0174702824af1ef84df5747175549a47dc94a0cc00d92839d8ebc4f38e1933c",
-    "https://www.nhl.com/scores/htmlreports/20262027/TV020525.HTM": "ee274e40599bdd7fea3adb0cc74f5c1cf0466c7dbe46f8a4be945c6bd4fb1098",
-    "https://www.nhl.com/scores/htmlreports/20262027/TV020526.HTM": "6757d9d548bb883e64eb7e7269d55de53e2b477e6f33a5f40215092694408ddf",
-    "https://www.nhl.com/scores/htmlreports/20262027/TV020527.HTM": "61da5109bc199f538a9c9a3475735260a95dd45f38b49eb40c78b9642aa56294",
-    "https://www.nhl.com/scores/htmlreports/20262027/TV020528.HTM": "736e7634656c9454b6f2a2b6d68f5b97f90a1238070436c3bf559316dd43967b",
-    "https://www.nhl.com/scores/htmlreports/20262027/TV020529.HTM": "35b831aec3a83b0c1c02c4a5fd711f9ba10ce07e2fed421db0d25807963b597b",
-    "https://www.nhl.com/scores/htmlreports/20262027/TV020530.HTM": "00256aa8e20d5b16772d39e64e5c6c89dcd97420b5064a31d5076c96346b392a"
+    "https://api-web.nhle.com/v1/gamecenter/2026020525/boxscore": "a6e15ddff712957f9f027c1ac3074f5b58fe97e6c8749d53af7fd7b0ead8ed15",
+    "https://api-web.nhle.com/v1/gamecenter/2026020525/play-by-play": "8313408c7bf725afda11e133f2a2a7be9fe34bec7a874cf61f4357e119fd6344",
+    "https://api-web.nhle.com/v1/gamecenter/2026020526/boxscore": "69d589f11d85063005b6911da303d1b61f144b92850ae085b71657130e9964eb",
+    "https://api-web.nhle.com/v1/gamecenter/2026020526/play-by-play": "f36966482e457b68d31edb44cac3bb4c690d49fd3e49f2a70d77145e90e3762e",
+    "https://api-web.nhle.com/v1/gamecenter/2026020527/boxscore": "ff8dbe0799b6476c3b903c4bfe3fd96812aeb582f395a4888d831f422f7388c0",
+    "https://api-web.nhle.com/v1/gamecenter/2026020527/play-by-play": "af11c38863ba5d4ae5d29e14644f88e37b8340efcd97772f2c7a724fbc952287",
+    "https://api-web.nhle.com/v1/gamecenter/2026020528/boxscore": "c494057c7ea4849cc79d1c935e84996026e80ae4a5dba1feefe05edbe3774428",
+    "https://api-web.nhle.com/v1/gamecenter/2026020528/play-by-play": "220fa1dcf45c7ba28f714b62a754a0bec70f1e7f2555b8695bd61f826d2d7133",
+    "https://api-web.nhle.com/v1/gamecenter/2026020529/boxscore": "53bb1381470590cf642e7358b184443601fad236698472d44e872cfc094cac8d",
+    "https://api-web.nhle.com/v1/gamecenter/2026020529/play-by-play": "051d7898ffcd1a04b2640b435f54638147b5d6bb812c66c284ed4ebf93132b52",
+    "https://api-web.nhle.com/v1/gamecenter/2026020530/boxscore": "8096ea0066f5ba3c6c6da22cd284963ebc853fea7e9ab11b60e240cec376dbeb",
+    "https://api-web.nhle.com/v1/gamecenter/2026020530/play-by-play": "4f717c93d7fe457338439947ab9abc8a1d6b3182c841242651b23ba75dc6a2d4",
+    "https://api-web.nhle.com/v1/score/2026-12-12": "60eb176bbc6c09e29be1c3ba72a875fb369e7adc0c28a5f5e1d88d19aeca29b1",
+    "https://api-web.nhle.com/v1/score/2026-12-13": "1ecab8de84cb2d68d8de8808da3148d0e5e5808d500effb0f334f406715e4df6",
+    "https://api-web.nhle.com/v1/score/2026-12-14": "4778061239fc34af86a7b14dcf9e8fcb67e8ed40cf8d21579f5653f2e6a86b23",
+    "https://www.nhl.com/scores/htmlreports/20262027/ES020525.HTM": "67f38f4adb0875ad1185ede24cd44432b1e23b3eac04862ac6e91c5997476c62",
+    "https://www.nhl.com/scores/htmlreports/20262027/ES020526.HTM": "77783faac0891ac516e73026d3c64c47abecdca378217d8f9e39db52c8d10ecf",
+    "https://www.nhl.com/scores/htmlreports/20262027/ES020527.HTM": "ab0d84924afdf6abb6c989015981156f1ccfa2a3b387510e1a49bfccaf42e89e",
+    "https://www.nhl.com/scores/htmlreports/20262027/ES020528.HTM": "64fbfaa69540752dbfa95374ccf09aed75c8ab945c449363d37ea357a7d2553f",
+    "https://www.nhl.com/scores/htmlreports/20262027/ES020529.HTM": "75895c2a8405bfe305d3bfaaa66ace127e05896de020fab301b605f7e4782c01",
+    "https://www.nhl.com/scores/htmlreports/20262027/ES020530.HTM": "a530801ab36b0ff63ace88201ec7862705f4ee7d0f2e2b0932a4557504c87ff4",
+    "https://www.nhl.com/scores/htmlreports/20262027/FC020525.HTM": "38694fc116ce1986cb5d0c49766499041334b9f17f0a24e68c1ae8c97bb97ee1",
+    "https://www.nhl.com/scores/htmlreports/20262027/FC020526.HTM": "627e48e64ba5bf9716cfe819bc3817759a07e7f56b6eb5326bbbea74fbb1b05f",
+    "https://www.nhl.com/scores/htmlreports/20262027/FC020527.HTM": "fcc48432e229ab51363ea972dd6a934a73de56b7ab4cdc50de9918f23dab93cf",
+    "https://www.nhl.com/scores/htmlreports/20262027/FC020528.HTM": "9f6b2021be64d2e788eaf5cd0468fa917af33423a663b2295ad6b756a956919a",
+    "https://www.nhl.com/scores/htmlreports/20262027/FC020529.HTM": "84bc591c9296c057aae7a4f525d098f4ec8033046cb2c65be943b00217c89ca9",
+    "https://www.nhl.com/scores/htmlreports/20262027/FC020530.HTM": "68fcd2cb970cf5c697acaf11e9fef598856fd0be981d5379682177e079eef648",
+    "https://www.nhl.com/scores/htmlreports/20262027/FS020525.HTM": "f9162075bac005dd7507cd86056e564ef88ad6a227e607dc2bcf3e15c84e3eb7",
+    "https://www.nhl.com/scores/htmlreports/20262027/FS020526.HTM": "42e0d53d9690c706c3215ee90d7f703b65fe89c8278803e7f68bb24c941a2c57",
+    "https://www.nhl.com/scores/htmlreports/20262027/FS020527.HTM": "de9d28bdeaae1ea72a798e51de43b1dda347137b29a5717f167117fbfa3acea7",
+    "https://www.nhl.com/scores/htmlreports/20262027/FS020528.HTM": "eebcf77b365df0afd8946bff4a93df5bd4c2802a72860f12ffb619847b7c6adc",
+    "https://www.nhl.com/scores/htmlreports/20262027/FS020529.HTM": "1c4d2da604b6108919596faac6959a6db40b1aef20859d8dc9672a07070c9b6d",
+    "https://www.nhl.com/scores/htmlreports/20262027/FS020530.HTM": "599239d9a8197d20f77c664b59d08ca5044b58ef0a5677c40ac330e61d3f7fe5",
+    "https://www.nhl.com/scores/htmlreports/20262027/GS020525.HTM": "14f7d3e3d3fd2152a7a1bb8510c4d43e7d789f39248d132a38c734653cb01991",
+    "https://www.nhl.com/scores/htmlreports/20262027/GS020526.HTM": "02920478916f30ff70da9232600c912aa797cf58f70c2040664377115206e9d5",
+    "https://www.nhl.com/scores/htmlreports/20262027/GS020527.HTM": "427582dffa059be272b249f7ebd1c48a9ba23ea9a3455fb2facb2027222e85fc",
+    "https://www.nhl.com/scores/htmlreports/20262027/GS020528.HTM": "f351047c68c415edf365f767cd7faf28726c2ce8d70b6d4e03e9feefa97a061e",
+    "https://www.nhl.com/scores/htmlreports/20262027/GS020529.HTM": "a28ba17e34f6032e27260ca74fd20154c50e1133a910ef2ce8927603e3097835",
+    "https://www.nhl.com/scores/htmlreports/20262027/GS020530.HTM": "1e41354ee175e8cd80e1ecb9c1f2fd81caf1f71e7cd3a9e81387f7a21b9d7848",
+    "https://www.nhl.com/scores/htmlreports/20262027/PL020525.HTM": "f2aa5c1f14fdd03767839988d44fa5aaae375d660912c00abf701f1ed3f3953c",
+    "https://www.nhl.com/scores/htmlreports/20262027/PL020526.HTM": "9bfea01955a7b388b05bbfc26a3a482e86687fd12fab0beae072b217caf900e8",
+    "https://www.nhl.com/scores/htmlreports/20262027/PL020527.HTM": "0dc7ca5701d23583ec3251a0ff6ad465f5cc619539e7c28b88c913f036086eb3",
+    "https://www.nhl.com/scores/htmlreports/20262027/PL020528.HTM": "3b85902c1538f14460032e7c7eb2396a85dbcee092484c175bfd8b67b968e763",
+    "https://www.nhl.com/scores/htmlreports/20262027/PL020529.HTM": "5c101be336e363621ecbe8db7a8a02d4fd396a8e22cc71f6411d52674ab53d07",
+    "https://www.nhl.com/scores/htmlreports/20262027/PL020530.HTM": "51b648412f89370c4679721c04f9d5752d9d3617e4910cea6c7f5812c930d360",
+    "https://www.nhl.com/scores/htmlreports/20262027/RO020525.HTM": "e1333896756567a0389747dbae660e500620d27f1d87daa2bc5ab882a1a7db90",
+    "https://www.nhl.com/scores/htmlreports/20262027/RO020526.HTM": "75dc65845a5d91551599803295fd577653d57ce3283ea96a3a0f86d310abc081",
+    "https://www.nhl.com/scores/htmlreports/20262027/RO020527.HTM": "1d65cdf9b8bcbd7d1c1d47fb16c6246e01cd230a2e21ba479a75f9dc9f3595ef",
+    "https://www.nhl.com/scores/htmlreports/20262027/RO020528.HTM": "ea40752e053e07e981e2721e1e70e9bd8a24487438e56c8b78b2d5464fdf0cf1",
+    "https://www.nhl.com/scores/htmlreports/20262027/RO020529.HTM": "f12812f03d49f1d5935e2009d8528b63df00ce7da56947119998d693240b263d",
+    "https://www.nhl.com/scores/htmlreports/20262027/RO020530.HTM": "8e7c6844a1887384e544763ab47ed6b19a5794eb3dccb67c9effb1ce33d51930",
+    "https://www.nhl.com/scores/htmlreports/20262027/SS020525.HTM": "731a7c0129cf2dc763053db46cdadf895dc6ee1be6f3259096a1061c30f95f17",
+    "https://www.nhl.com/scores/htmlreports/20262027/SS020526.HTM": "5e7c6a70aae04b4bd667e013988b395fe09409174a736a5cc4a8ab6ff6450825",
+    "https://www.nhl.com/scores/htmlreports/20262027/SS020527.HTM": "c76d8e1a432afe71d9db1f737c0fa5f3cd2b183fbf8a9731c4ec0d1b9e6761ca",
+    "https://www.nhl.com/scores/htmlreports/20262027/SS020528.HTM": "7f63baa3a3b106f7f622b42dc6e0926ce2d27d480cce89852c5e4f7f09868727",
+    "https://www.nhl.com/scores/htmlreports/20262027/SS020529.HTM": "56db8fc9c8af12650b521e823afdfce82c4a9ced4bfb26182b0db1beba2d1cc4",
+    "https://www.nhl.com/scores/htmlreports/20262027/SS020530.HTM": "ec2ccf5a3c3b758606f21d585007e4e6e6beaf48a78a971e27b09fc989576b8a",
+    "https://www.nhl.com/scores/htmlreports/20262027/TH020525.HTM": "a4745cacb191e1af6ed5f883758d175048bef8b37f8f1b4ebd31adf8a3df9d7e",
+    "https://www.nhl.com/scores/htmlreports/20262027/TH020526.HTM": "33e5ee08dd919443b2689b404993d2483fe6208e59d53d57bb7fc6be21bfa7da",
+    "https://www.nhl.com/scores/htmlreports/20262027/TH020527.HTM": "f0db07935d8185abe00e92e45529b4eba64d42fbe7e90a2fd444279d11d02684",
+    "https://www.nhl.com/scores/htmlreports/20262027/TH020528.HTM": "eeeb34760aa310e17ef1fc3e6cc9a417c831435a11017cdff0e4540fc8bf2a33",
+    "https://www.nhl.com/scores/htmlreports/20262027/TH020529.HTM": "10c37c349f59f9ba0e97e396d2ddd0f58d91495201665c5cdd1c618734560e12",
+    "https://www.nhl.com/scores/htmlreports/20262027/TH020530.HTM": "a621c5bcdb48fb5a81f477fbcce2fcc835b17dd46b7f4b69c778cf8da442eded",
+    "https://www.nhl.com/scores/htmlreports/20262027/TV020525.HTM": "902fc8a50463aac65b6d712bf440704fe4cc06b2844698dd9ae1a4f34e85fad5",
+    "https://www.nhl.com/scores/htmlreports/20262027/TV020526.HTM": "ec0d2e97b2aa0c7c6af9dbba8cf89ca4229b4766de640bd6db4f11a76468c773",
+    "https://www.nhl.com/scores/htmlreports/20262027/TV020527.HTM": "14d2aef439c2f164a9d14a007227f9c6faa3740b88504feb80e152847ac9d527",
+    "https://www.nhl.com/scores/htmlreports/20262027/TV020528.HTM": "7463f729b6c1c9d75f772f7465001c1a2c9f56131dddf57c99a3980021fe94f1",
+    "https://www.nhl.com/scores/htmlreports/20262027/TV020529.HTM": "065a7b3981d1eddf4931f0fcb5d6688afc50c10aba3487403a9943e702939fdc",
+    "https://www.nhl.com/scores/htmlreports/20262027/TV020530.HTM": "c0e6888cac89035d3316cf4ffb925db0f022537f2b5a04b9a924bc41b1838792"
   },
   "official_report_capture": {
     "data_class": "POSTGAME_EVIDENCE_NOT_PREGAME_FEATURES",
@@ -5518,7 +5896,7 @@
     "Archive hashes verify stored forecast content; they do not independently validate captured pregame input provenance.",
     "Descriptive scores from unverified archived forecasts are excluded from certification and paired comparison."
   ],
-  "revision_sha256": "a4f1f5f893d66aeba19a54a364dc73ad6e35075128dcf104f3dd9b781fc3199c",
-  "generated_at_utc": "2026-12-14T03:51:35.918766+00:00",
-  "archive_path": "reports/nhl/daily/2026-12-13/revisions/a4f1f5f893d66aeba19a54a364dc73ad6e35075128dcf104f3dd9b781fc3199c"
+  "revision_sha256": "9c28d3dbba524787a88742fcc6c9c2a677f6cef96b754baa998753e7c9f2016d",
+  "generated_at_utc": "2026-12-15T10:09:46.267204+00:00",
+  "archive_path": "reports/nhl/daily/2026-12-13/revisions/9c28d3dbba524787a88742fcc6c9c2a677f6cef96b754baa998753e7c9f2016d"
 }
