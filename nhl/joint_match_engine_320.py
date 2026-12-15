@@ -586,7 +586,7 @@ def team_profile(team, team_code):
                  "assists": 0.0, "shots": 0.0, "ev_shots": 0.0,
                  "pim": 0.0, "ev_minutes": 0.0, "pp_minutes": 0.0,
                  "pk_minutes": 0.0}
-            special_games = _num(st.get("games_played"), "special teams games", positive=True)
+        special_games = _num(st.get("games_played"), "special teams games", positive=True)
         pp_opportunities = _num(st.get("powerplay_opportunities"), "PP opportunities")
         pp_goals = _num(st.get("powerplay_goals"), "PP goals")
         pk_opportunities = _num(st.get("times_shorthanded"), "times shorthanded")
