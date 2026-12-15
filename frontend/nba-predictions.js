@@ -399,18 +399,37 @@
      }
      const inputs=trace.inputs||[];
      if(inputs.length){
-      audit.append(el("h5","Entradas por módulo"));
+      audit.append(el("h5","Módulos del escenario"));
+      const stageNames={injury:"lesiones y minutos",matchup:"cruces",travel:"viajes y descanso"};
       for(const input of inputs){
-       let line=(moduleNames[input.module_id]||input.module_id)+": "+(input.capture_status||"estado no informado");
-       line+=" · "+(input.evidence_present?"evidencia adjunta":"sin evidencia identificable");
-       line+=" · "+(input.entered_research_candidate?"participó en candidato":"no participó en candidato");
-       line+=" · "+(input.validation_state==="experimental"?"sin validar":"sin evaluación predictiva");
-       if(input.source)line+=" · fuente "+input.source;
-       if(input.observed_at_utc)line+=" · captura "+local(input.observed_at_utc);
-       audit.append(el("p",line,"nba-module-run-status__item"));
+       const name=moduleNames[input.module_id]||input.module_id;
+       const evidenceLabel=input.evidence_present?"evidencia capturada":"sin evidencia identificable";
+       let participation;
+       if(input.effect_state==="entered_stage")participation="cambió el Experimental";
+       else if(input.effect_state==="entered_shared_stage")participation="incluido en "+(stageNames[input.candidate_stage]||"una etapa compartida");
+       else if(input.effect_state==="entered_zero_delta")participation="incluido; porcentaje sin cambio";
+       else if(input.effect_state==="entered_no_probability_stage")participation="incluido; efecto no trazado";
+       else participation=input.evidence_present?"solo contexto":"pendiente";
+       let line=name+" · "+evidenceLabel+" · "+participation;
+       if(input.validation_state==="experimental")line+=" · no validado";
+       const item=el("div","");
+       item.className="nba-module-run-status__item";
+       item.append(el("p",line));
+       const evidenceRows=Array.isArray(input.evidence)?input.evidence:[];
+       if(evidenceRows.length){
+        const sourceDetails=el("details","");
+        sourceDetails.append(el("summary","Ver fuente y captura"));
+        for(const evidence of evidenceRows){
+         const source=evidence.source||"Fuente sin URL";
+         const observed=evidence.observed_at_utc?" · "+local(evidence.observed_at_utc):"";
+         item.append(sourceDetails);
+         sourceDetails.append(el("p",source+observed));
+        }
+       }
+       audit.append(item);
       }
      }else audit.append(el("p","La corrida no entregó contexto de módulos para este partido.","nba-module-run-status__item nba-module-run-status__item--pending"));
-     audit.append(el("p","La participación de varios módulos se informa en conjunto cuando no es posible atribuir un efecto independiente. El post mortem debe puntuar el porcentaje oficial seleccionado; el archivo de traza conserva también el candidato experimental.","nba-module-run-status__item"));
+     audit.append(el("p","El cambio se atribuye a la etapa experimental completa. Si varios módulos participaron, no se adjudica el delta a uno solo. La Base congelada sigue siendo la probabilidad oficial mientras el candidato no esté validado.","nba-module-run-status__item"));
      card.append(audit);
     }
 
