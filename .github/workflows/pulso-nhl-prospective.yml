@@ -560,7 +560,9 @@ jobs:
 
   integrated-model:
     if: github.event_name != 'pull_request'
-    needs: capture
+    needs: [schedule-window, capture]
+    outputs:
+      day: ${{ needs.schedule-window.outputs.day }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -802,7 +804,7 @@ jobs:
           path: .
       - name: Validate and publish the latest conditional scenario feed
         env:
-          REQUESTED_DAY: ${{ inputs.day || needs.schedule-window.outputs.day }}
+          REQUESTED_DAY: ${{ inputs.day || needs.integrated-model.outputs.day }}
           RUN_ID: ${{ github.run_id }}
         run: |
           DAY="${REQUESTED_DAY:-$(date -u +%F)}"
