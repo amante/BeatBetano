@@ -10,6 +10,11 @@ from nhl.division_rivalry import estimate as estimate_division_rivalry, load_his
 
 API = "https://api.nhle.com/stats/rest/en"
 
+def aggregate_fallback_required(lineup_missing, modeled_count, multi_team_player_count):
+    """Use team totals when player-season rows cannot be attributed to one team."""
+    return bool(lineup_missing or modeled_count == 0 or multi_team_player_count > 0)
+
+
 def blocker_category(reason):
     """Report captured projections separately from unavailable lineup sources."""
     text = str(reason).lower()
@@ -482,7 +487,8 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                 multi=[r for r in skaters if code in str(r.get("teamAbbrevs","")).split(",") and r.get("teamAbbrevs")!=code]
                 if multi:
                     fallback_reasons.append("Hay estadísticas de jugadores transferidos que no se pueden atribuir al equipo actual.")
-                    unknown.append(code+" multi-team player statistics excluded from individual attribution")
+                    fallback_reasons.append("Se usa el agregado oficial del equipo para evitar una atribución individual incorrecta.")
+                    unknown.append(code+" multi-team player statistics excluded from individual attribution; team aggregate fallback selected")
                 totals={k:sum(number(r,k) for r in exact) for k in ("goals","assists","shots","penaltyMinutes","evGoals","evPoints","ppGoals","ppPoints","shGoals","shPoints")}
                 # Keep a full, identity-safe team skater pool for the aggregate
                 # fallback. RotoWire's PP units can then affect the experimental
@@ -499,10 +505,10 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                 gp=number(teamrow,"gamesPlayed",True)
                 modeled_count=sum(len(line["players"]) for line in lines)
                 projected_slots=sum(item["expected"] for item in coverage_counts.values())
-                # Only missing/contradictory projected skaters require team-aggregate mode.
-                # PP/PK, goalie history, availability, and prior-lineup gaps are
-                # feature-specific omissions; they must not erase valid 5v5 lines.
-                aggregate_only=lineup_missing or modeled_count==0
+                # Multi-team season rows cannot be assigned to one team safely.
+                # Use the official team aggregate in that case; never attribute
+                # those player totals to the current team or block the whole game.
+                aggregate_only=aggregate_fallback_required(lineup_missing, modeled_count, len(multi))
                 sides[code]={"projected_lines":lines,"lineup_source":side.get("lineup_source"),
                     "lineup_coverage":{"partial":aggregate_only or modeled_count<projected_slots,"mode":"team_aggregate_fallback" if aggregate_only else ("identified_partial_lineup" if modeled_count<projected_slots else "projected_lineup"),
                         "fallback_reasons":list(dict.fromkeys(fallback_reasons)),
