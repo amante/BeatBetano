@@ -414,6 +414,7 @@ jobs:
             --rosters "results/pulso/nhl/$DAY/official_roster_candidates.json" \
             --rotowire "results/pulso/nhl/$DAY/rotowire_evidence_475.json" \
             --output "results/pulso/nhl/$DAY/rotowire_lineup_evidence.json"
+          cp "results/pulso/nhl/$DAY/rotowire_lineup_evidence.json" frontend/data/nhl-projected-lineups-latest.json
       - name: Compare RotoWire projected skaters against previous-game participation
         run: |
           DAY="${{ inputs.day || needs.schedule-window.outputs.day }}"
@@ -721,7 +722,7 @@ jobs:
           DAY="${REQUESTED_DAY:-$(date -u +%F)}"
           python -m nhl.joint_match_input_builder_321 \
             --report "results/pulso/nhl/$DAY/report.json" \
-            --context "nhl/learning/pregame/run-${{ github.run_id }}.json" \
+            --context "results/pulso/nhl/$DAY/rotowire_lineup_evidence.json" \
             --changes "results/pulso/nhl/$DAY/lineup_changes.json" \
             --goalies "results/pulso/nhl/$DAY/all_goalie_candidates_260.json" \
             --special-teams "results/pulso/nhl/$DAY/special_teams_counts.json" \
