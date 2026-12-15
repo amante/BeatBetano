@@ -16,7 +16,7 @@ from multisport.source_quality import assess_source_quality
 SUGGESTED = {
     "venue": "https://api-web.nhle.com/v1/schedule/",
     "goalie": "https://www.rotowire.com/hockey/nhl-lineups.php",
-    "lines": "https://www.rotowire.com/hockey/nhl-lineups.php",
+    "lines": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
     "injuries": "https://www.rotowire.com/hockey/nhl-lineups.php",
     "player_form": "https://api-web.nhle.com/v1/player/",
     "travel_leg": "https://api-web.nhle.com/v1/club-schedule-season/",
@@ -160,7 +160,7 @@ def _identity_matches(row, fixture):
 
 def build(report, schedule, pregame, lineups, schedule_context, team_form,
           special_teams, exposure, minute_ml, publication, run_id, as_of,
-          training_records=None, rotowire=None):
+          training_records=None, rotowire=None, projected_lineups=None):
     if report.get("data_kind") != "source_readiness_only" or report.get("official_predictions") != 0:
         raise ValueError("Expected a source-readiness NHL report")
     now = parse_utc(as_of)
@@ -176,6 +176,7 @@ def build(report, schedule, pregame, lineups, schedule_context, team_form,
     scenarios = index(minute_ml.get("games", [])) if minute_ml else {}
     published = index(publication.get("games", [])) if publication else {}
     rotowire_games = index(rotowire.get("games", [])) if rotowire else {}
+    projected_lineup_games = index(projected_lineups.get("games", [])) if projected_lineups else {}
     training_records = training_records or {}
     if publication and str(publication.get("run_id")) != str(run_id):
         published = {}
@@ -220,13 +221,19 @@ def build(report, schedule, pregame, lineups, schedule_context, team_form,
         line_game = line.get(gid)
         if line_game and (not _identity_matches(line_game, fixture) or parse_utc(line_game.get("frozen_at_utc", "1970-01-01T00:00:00Z")) >= start):
             line_game = None
+        projected_game = projected_lineup_games.get(gid)
+        projected_as_of = (projected_game or {}).get("feature_as_of_utc") or (projected_lineups or {}).get("as_of_utc")
+        if projected_game and (not _identity_matches(projected_game, fixture) or not projected_as_of or parse_utc(projected_as_of) >= start):
+            projected_game = None
 
-        # For every side, preserve the distinction between projected and confirmed.
+        # NHL.com is the primary source for projected lines and defensive pairs.
+        # RotoWire supplements goalie, availability and special-team observations.
         sides = {}
-        if pregame_game or rotowire_game:
+        if pregame_game or rotowire_game or projected_game:
             for team in (fixture["away"], fixture["home"]):
                 side = (pregame_game or {}).get("teams", {}).get(team, {})
-                proj = side.get("projected") or {}
+                lineup_side = (projected_game or {}).get("teams", {}).get(team) or side
+                proj = lineup_side.get("projected") or {}
                 rw_side = (rotowire_game or {}).get("teams", {}).get(team, {})
                 rw_source = (rotowire or {}).get("source", {})
                 rw_players = rw_side.get("players", []) if rw_side.get("capture_status") == "captured" else []
@@ -235,7 +242,9 @@ def build(report, schedule, pregame, lineups, schedule_context, team_form,
                 use_rw_roster = bool(rw_players)
                 use_rw_forwards, use_rw_defense = bool(rw_forwards), bool(rw_defense)
                 forwards, defense = proj.get("forwards"), proj.get("defense")
-                editorial = (pregame_game or {}).get("editorial_source") or {}
+                editorial = ((projected_game or {}).get("editorial_source")
+                             or lineup_side.get("lineup_source")
+                             or (pregame_game or {}).get("editorial_source") or {})
                 source_url = rw_source.get("url") if use_rw_roster else editorial.get("url")
                 source_at = rw_source.get("captured_at_utc") if use_rw_roster else (pregame_game or {}).get("feature_as_of_utc")
                 goalie = rw_side.get("goalie") if rw_side.get("capture_status") == "captured" else None
@@ -253,22 +262,52 @@ def build(report, schedule, pregame, lineups, schedule_context, team_form,
                 sides[team] = side
                 if use_rw_roster:
                     captured_at, source_url = rw_source.get("captured_at_utc"), rw_source.get("url")
-                attack = {"team": team, "projected_lines": forwards if not use_rw_forwards else None,
-                          "players": rw_forwards if use_rw_forwards else None,
-                          "source_grouping": "RotoWire lista jugadores/posiciones, no asigna trios de línea" if use_rw_forwards else "Líneas proyectadas NHL.com",
-                          "complete": bool(forwards and len(forwards) == 4) if not use_rw_forwards else False}
-                rows.append(_row("Delanteros / líneas de ataque", "lines",
-                                 "partial" if use_rw_forwards else "captured" if forwards and len(forwards) == 4 else "partial" if forwards else "missing",
-                                 attack, _source(rw_source.get("url"), rw_source.get("captured_at_utc")) if use_rw_forwards else _source(editorial.get("url"), (pregame_game or {}).get("feature_as_of_utc")),
-                                 gap="RotoWire es la fuente pregame prioritaria; no publicó los trios de línea. Se muestra la lista por posición." if use_rw_forwards else None if forwards and len(forwards) == 4 else "Proyección ausente o incompleta; no equivale a alineación confirmada."))
-                rows.append(_row("Pares defensivos", "lines",
-                                 "partial" if use_rw_defense else "captured" if defense and len(defense) == 3 else "partial" if defense else "missing",
-                                 {"team": team, "projected_pairs": defense if not use_rw_defense else None,
-                                  "players": rw_defense if use_rw_defense else None,
-                                  "source_grouping": "RotoWire lista defensores, no asigna pares" if use_rw_defense else "Pares defensivos NHL.com",
-                                  "complete": bool(defense and len(defense) == 3) if not use_rw_defense else False},
-                                 _source(rw_source.get("url"), rw_source.get("captured_at_utc")) if use_rw_defense else _source(editorial.get("url"), (pregame_game or {}).get("feature_as_of_utc")),
-                                 gap="RotoWire lista defensores, pero no publica los pares." if use_rw_defense else None if defense and len(defense) == 3 else "Proyección ausente o incompleta; no equivale a alineación confirmada."))
+                def unit_measure(units, expected_units, expected_players):
+                    if not isinstance(units, list):
+                        units = []
+                    captured = sum(len(unit) for unit in units if isinstance(unit, list))
+                    resolved = sum(1 for unit in units if isinstance(unit, list) for person in unit
+                                   if isinstance(person, dict) and person.get("identity_resolved") is True
+                                   and person.get("player_id") is not None)
+                    complete = len(units) == expected_units and captured == expected_players and resolved == expected_players
+                    return {"captured": captured, "resolved": resolved, "expected": expected_players,
+                            "unit_count": len(units), "expected_units": expected_units, "complete": complete}
+                editorial_url = editorial.get("url")
+                editorial_at = (projected_as_of or (pregame_game or {}).get("feature_as_of_utc"))
+                attack_measure = unit_measure(forwards, 4, 12)
+                attack_uses_nhl = bool(forwards)
+                attack_source = _source(editorial_url, editorial_at) if attack_uses_nhl else _source(rw_source.get("url"), rw_source.get("captured_at_utc"))
+                attack = {"team": team, "projected_lines": forwards if attack_uses_nhl else None,
+                          "players": None if attack_uses_nhl else (rw_forwards or None),
+                          "source_grouping": "NHL.com · delanteros organizados por línea" if attack_uses_nhl else "RotoWire · jugadores por posición, sin trios de línea",
+                          "coverage": attack_measure if attack_uses_nhl else None,
+                          "complete": attack_measure["complete"] if attack_uses_nhl else False}
+                attack_status = ("captured" if attack_measure["complete"] else "partial") if attack_uses_nhl else "partial" if rw_forwards else "missing"
+                attack_gap = (None if attack_measure["complete"] else
+                              f"NHL.com: {attack_measure['captured']}/{attack_measure['expected']} plazas capturadas y "
+                              f"{attack_measure['resolved']}/{attack_measure['expected']} identidades resueltas; "
+                              "se conservan las líneas conocidas y no se sustituyen por una lista sin agrupación.") if attack_uses_nhl else (
+                              "NHL.com no entregó líneas para este equipo; RotoWire sólo permite mostrar jugadores por posición." if rw_forwards else
+                              "No hay líneas proyectadas capturadas en las fuentes pregame.")
+                rows.append(_row("Delanteros / líneas de ataque", "lines", attack_status,
+                                 attack, attack_source, gap=attack_gap))
+                defense_measure = unit_measure(defense, 3, 6)
+                defense_uses_nhl = bool(defense)
+                defense_source = _source(editorial_url, editorial_at) if defense_uses_nhl else _source(rw_source.get("url"), rw_source.get("captured_at_utc"))
+                defense_value = {"team": team, "projected_pairs": defense if defense_uses_nhl else None,
+                                 "players": None if defense_uses_nhl else (rw_defense or None),
+                                 "source_grouping": "NHL.com · pares defensivos" if defense_uses_nhl else "RotoWire · defensores por posición, sin pares",
+                                 "coverage": defense_measure if defense_uses_nhl else None,
+                                 "complete": defense_measure["complete"] if defense_uses_nhl else False}
+                defense_status = ("captured" if defense_measure["complete"] else "partial") if defense_uses_nhl else "partial" if rw_defense else "missing"
+                defense_gap = (None if defense_measure["complete"] else
+                               f"NHL.com: {defense_measure['captured']}/{defense_measure['expected']} plazas capturadas y "
+                               f"{defense_measure['resolved']}/{defense_measure['expected']} identidades resueltas; "
+                               "se conservan los pares conocidos y no se sustituyen por una lista sin agrupación.") if defense_uses_nhl else (
+                               "NHL.com no entregó pares para este equipo; RotoWire sólo permite mostrar defensores por posición." if rw_defense else
+                               "No hay pares defensivos proyectados capturados en las fuentes pregame.")
+                rows.append(_row("Pares defensivos", "lines", defense_status,
+                                 defense_value, defense_source, gap=defense_gap))
                 for pp_label, pp_key in (("Power play 1", "power_play_1"), ("Power play 2", "power_play_2")):
                     unit = rw_side.get(pp_key) or {}
                     pp_players = unit.get("players") if unit.get("status") == "observed" else None
@@ -495,12 +534,13 @@ def build(report, schedule, pregame, lineups, schedule_context, team_form,
 def main():
     parser = argparse.ArgumentParser()
     for arg in ("report", "schedule", "pregame", "lineups", "schedule-context", "team-form",
-                "special-teams", "exposure", "minute-ml", "publication", "forecast-dir", "rotowire", "output", "run-id"):
+                "special-teams", "exposure", "minute-ml", "publication", "forecast-dir", "rotowire", "projected-lineups", "output", "run-id"):
         parser.add_argument("--" + arg, required=arg in ("report", "schedule", "pregame", "lineups", "schedule-context", "team-form", "special-teams", "exposure", "minute-ml", "publication", "forecast-dir", "rotowire", "output", "run-id"))
     args = parser.parse_args()
     inputs = {name.replace("-", "_"): read(getattr(args, name.replace("-", "_"))) for name in
               ("report", "schedule", "pregame", "lineups", "schedule_context", "team_form", "special_teams", "exposure", "minute_ml", "publication")}
-    result = build(**inputs, run_id=args.run_id, as_of=datetime.now(timezone.utc).isoformat(), training_records=read_forecasts(args.forecast_dir), rotowire=read(args.rotowire))
+    result = build(**inputs, run_id=args.run_id, as_of=datetime.now(timezone.utc).isoformat(), training_records=read_forecasts(args.forecast_dir), rotowire=read(args.rotowire),
+                   projected_lineups=read(args.projected_lineups) if args.projected_lineups else None)
     destination = Path(args.output)
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(json.dumps(result, indent=2) + "\n")

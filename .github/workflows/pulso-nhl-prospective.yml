@@ -506,6 +506,7 @@ jobs:
             --publication frontend/data/nhl-daily-predictions-latest.json \
             --forecast-dir "frontend/data/nhl-forecasts/run-${{ github.run_id }}" \
             --rotowire "results/pulso/nhl/$DAY/rotowire_evidence_475.json" \
+            --projected-lineups "results/pulso/nhl/$DAY/rotowire_lineup_evidence.json" \
             --run-id "${{ github.run_id }}" \
             --output "frontend/data/nhl-pregame-inputs/run-${{ github.run_id }}.json"
           cp "frontend/data/nhl-pregame-inputs/run-${{ github.run_id }}.json" frontend/data/nhl-pregame-inputs-latest.json
@@ -575,7 +576,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - uses: actions/download-artifact@v6
+      - uses: actions/download-artifact@v7
         with:
           name: pulso-nhl-pregame-evidence-${{ github.run_id }}
           path: .
@@ -798,7 +799,7 @@ jobs:
         with:
           ref: main
           token: ${{ github.token }}
-      - uses: actions/download-artifact@v6
+      - uses: actions/download-artifact@v7
         with:
           name: pulso-nhl-joint-model-${{ github.run_id }}
           path: .
