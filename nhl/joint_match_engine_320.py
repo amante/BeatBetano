@@ -586,17 +586,6 @@ def team_profile(team, team_code):
                  "assists": 0.0, "shots": 0.0, "ev_shots": 0.0,
                  "pim": 0.0, "ev_minutes": 0.0, "pp_minutes": 0.0,
                  "pk_minutes": 0.0}
-        return {
-            "team": team_code, "summary": summary, "players": [],
-            "lineup_coverage": coverage, "rates": rates,
-            "credit_ratios": {"EV": None, "PP": None, "PK": None},
-            "goal_event_rates_from_player_goals": {"EV": 0.0, "PP": 0.0, "PK": 0.0},
-            "historical_assists_per_goal": None,
-            "season": {"games": gp, "shots_for_per_game": shots_for,
-                       "shots_against_per_game": shots_against,
-                       "goals_for_per_game": goals_for,
-                       "goals_against_per_game": goals_against,
-                       "goals_for_per_game_before_availability": raw_goals_for},
             special_games = _num(st.get("games_played"), "special teams games", positive=True)
         pp_opportunities = _num(st.get("powerplay_opportunities"), "PP opportunities")
         pp_goals = _num(st.get("powerplay_goals"), "PP goals")
