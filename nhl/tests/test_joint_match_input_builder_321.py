@@ -1,12 +1,31 @@
 import unittest
 from unittest.mock import patch
 import nhl.joint_match_input_builder_321 as builder
+import nhl.nhlcom_primary_lineup_bridge as lineup_bridge
 
 class BuilderTests(unittest.TestCase):
     def test_expected_missing_lineups_are_labeled_separately_from_other_gaps(self):
         self.assertEqual(builder.blocker_category('BOS lineup evidence incomplete'),'lineup_not_confirmed')
         self.assertEqual(builder.blocker_category('BOS projected lines projections incomplete'),'lineup_not_confirmed')
         self.assertEqual(builder.blocker_category('BOS missing official prior player/TOI stats'),'other_input_unavailable')
+
+    def test_multi_team_history_uses_safe_team_aggregate_fallback(self):
+        self.assertTrue(builder.aggregate_fallback_required(False, 18, 1))
+        self.assertFalse(builder.aggregate_fallback_required(False, 18, 0))
+        self.assertTrue(builder.aggregate_fallback_required(True, 18, 0))
+
+    def test_bridge_coverage_counts_partial_teams_as_present(self):
+        report = {"games": [{"teams": {
+            "BOS": {"status": "observed", "projected_skaters_identity_coverage": {"resolved": 18}},
+            "MTL": {"status": "partial", "projected_skaters_identity_coverage": {"resolved": 15}},
+            "NYR": {"status": "unavailable", "projected_skaters_identity_coverage": {"resolved": 0}},
+        }}]}
+        coverage = lineup_bridge.summarize_coverage(report)
+        self.assertEqual(coverage["teams_with_lineup"], 2)
+        self.assertEqual(coverage["complete_teams"], 1)
+        self.assertEqual(coverage["partial_teams"], 1)
+        self.assertEqual(coverage["unavailable_teams"], 1)
+        self.assertEqual(coverage["resolved_skaters"], 33)
 
     def test_season_uses_nhl_season_boundary(self):
         self.assertEqual(builder.season_for('2026-11-03'),'20262027')
