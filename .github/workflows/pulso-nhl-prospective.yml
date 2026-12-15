@@ -560,7 +560,9 @@ jobs:
 
   integrated-model:
     if: github.event_name != 'pull_request'
-    needs: capture
+    needs: [schedule-window, capture]
+    outputs:
+      day: ${{ needs.schedule-window.outputs.day }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
