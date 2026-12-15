@@ -1,0 +1,610 @@
+{
+  "sport": "nhl",
+  "as_of_utc": "2026-12-15T06:36:45.848004Z",
+  "odds_used_in_sport_model": false,
+  "events": [
+    {
+      "event_id": "2026020541",
+      "start_utc": "2026-12-16T00:00:00Z",
+      "participants": [
+        "CBJ",
+        "CAR"
+      ],
+      "official_baseline": null,
+      "challenger": null,
+      "final_probability": null,
+      "forecast": {
+        "stage": "initial",
+        "probabilities": {
+          "home": 0.381187,
+          "away": 0.6188130000000001
+        },
+        "model_version": "nhl-prior-day-standings",
+        "assumptions": [
+          "Baseline NHL estimate uses prior-day standings only; it is exploratory and not calibrated.",
+          "RotoWire names/statuses are source observations; they do not independently confirm a lineup or goalie.",
+          "RotoWire player observations do not change the win probability in this revision.",
+          "RotoWire pregame no disponible: fuente o roster no disponible."
+        ],
+        "unresolved_inputs": [
+          "Current lineup and availability not verified by this adapter"
+        ],
+        "selection_status": "NOT_EVALUATED",
+        "calibration_certified": false,
+        "forecast_role": "base",
+        "point_in_time_sources_verified": true,
+        "source_probability_field": "statistical_p_home",
+        "source_classification": "unvalidated_model_output",
+        "rotowire_pregame_evidence": {
+          "game_id": "2026020541",
+          "home": "CBJ",
+          "away": "CAR",
+          "start_utc": "2026-12-16T00:00:00Z",
+          "status": "unavailable",
+          "teams": {
+            "CBJ": {
+              "status": "unavailable",
+              "reason": "source_capture_missing",
+              "players": [],
+              "goalie": null,
+              "power_play_1": {
+                "status": "not_identified",
+                "players": [],
+                "text": null
+              },
+              "power_play_2": {
+                "status": "not_identified",
+                "players": [],
+                "text": null
+              },
+              "injuries": {
+                "status": "not_identified",
+                "players": [],
+                "text": null
+              }
+            },
+            "CAR": {
+              "status": "unavailable",
+              "reason": "source_capture_missing",
+              "players": [],
+              "goalie": null,
+              "power_play_1": {
+                "status": "not_identified",
+                "players": [],
+                "text": null
+              },
+              "power_play_2": {
+                "status": "not_identified",
+                "players": [],
+                "text": null
+              },
+              "injuries": {
+                "status": "not_identified",
+                "players": [],
+                "text": null
+              }
+            }
+          },
+          "market_observation": null,
+          "source": {
+            "provider": "RotoWire",
+            "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+            "captured_at_utc": "2026-12-15T06:36:45.824500+00:00",
+            "page_sha256": "465c086e45a09ae07662a22a9a885048ca72e8882a9d6a0ccf3c0ea3aee4f6f4",
+            "card_sha256": null,
+            "official": false
+          },
+          "probabilities_modified": false
+        },
+        "release": {
+          "forecast_model_version": "nhl-prior-day-standings",
+          "serving_state": "legacy_unregistered",
+          "release_status": "legacy_unregistered",
+          "serving_approved": false,
+          "statistically_certified": false,
+          "release_approval_ref": null,
+          "registry_fingerprint": null
+        }
+      },
+      "experimental_forecasts": [],
+      "forecast_unavailable_reason": null,
+      "source_candidate_available": true,
+      "point_in_time_sources_verified": true,
+      "quality_evidence": {},
+      "quality_gate": {
+        "version": "data-quality-2026-27.1-v1",
+        "status": "incomplete",
+        "missing": [
+          "common_distribution",
+          "independent_schedule_coverage",
+          "market_definitions",
+          "required_input_policy",
+          "scenario_sensitivity"
+        ],
+        "contradictions": [],
+        "coverage_expected": null,
+        "coverage_actual": 11,
+        "scenario_sensitivity": null,
+        "model_comparison": {
+          "official": null,
+          "challenger": null,
+          "difference_pp": null
+        },
+        "computed_markets": null,
+        "calibration_certified": false,
+        "selection_approved": false,
+        "evidence_sha256": "dcd82a4e410eb79f7d61d7628cfc0249c4f77ba82818ddb7ccd973f9eb95aa77"
+      }
+    }
+  ],
+  "source_revision": "nhl-prior-day-standings",
+  "verified_point_in_time_source": true,
+  "source_input_declares_no_odds": true,
+  "automatic_promotion": false,
+  "quality_context": {
+    "source_input_declares_no_odds": true,
+    "expected_event_ids": null,
+    "actual_event_ids": [
+      "2026020536",
+      "2026020537",
+      "2026020539",
+      "2026020540",
+      "2026020541",
+      "2026020538",
+      "2026020542",
+      "2026020543",
+      "2026020544",
+      "2026020545",
+      "2026020546"
+    ]
+  },
+  "source_model_output": {
+    "event_id": "2026020541",
+    "home_team": "CBJ",
+    "away_team": "CAR",
+    "model_version": "nhl-prior-day-standings",
+    "assumptions": [
+      "Baseline NHL estimate uses prior-day standings only; it is exploratory and not calibrated.",
+      "RotoWire names/statuses are source observations; they do not independently confirm a lineup or goalie.",
+      "RotoWire player observations do not change the win probability in this revision.",
+      "RotoWire pregame no disponible: fuente o roster no disponible."
+    ],
+    "baseline_statistical_p_home": 0.381187,
+    "line_pair_probability_effect": {
+      "status": "insufficient_prior_5v5_evidence",
+      "applied": false,
+      "probability_effect": false,
+      "baseline_p_home": 0.381187,
+      "candidate_p_home": null,
+      "line_pair_only_p_home": null,
+      "delta_percentage_points": 0.0,
+      "blend": {
+        "standings_baseline": 0.75,
+        "5v5_units": 0.25
+      }
+    },
+    "rotowire_pregame_evidence": {
+      "game_id": "2026020541",
+      "home": "CBJ",
+      "away": "CAR",
+      "start_utc": "2026-12-16T00:00:00Z",
+      "status": "unavailable",
+      "teams": {
+        "CBJ": {
+          "status": "unavailable",
+          "reason": "source_capture_missing",
+          "players": [],
+          "goalie": null,
+          "power_play_1": {
+            "status": "not_identified",
+            "players": [],
+            "text": null
+          },
+          "power_play_2": {
+            "status": "not_identified",
+            "players": [],
+            "text": null
+          },
+          "injuries": {
+            "status": "not_identified",
+            "players": [],
+            "text": null
+          }
+        },
+        "CAR": {
+          "status": "unavailable",
+          "reason": "source_capture_missing",
+          "players": [],
+          "goalie": null,
+          "power_play_1": {
+            "status": "not_identified",
+            "players": [],
+            "text": null
+          },
+          "power_play_2": {
+            "status": "not_identified",
+            "players": [],
+            "text": null
+          },
+          "injuries": {
+            "status": "not_identified",
+            "players": [],
+            "text": null
+          }
+        }
+      },
+      "market_observation": null,
+      "source": {
+        "provider": "RotoWire",
+        "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+        "captured_at_utc": "2026-12-15T06:36:45.824500+00:00",
+        "page_sha256": "465c086e45a09ae07662a22a9a885048ca72e8882a9d6a0ccf3c0ea3aee4f6f4",
+        "card_sha256": null,
+        "official": false
+      },
+      "probabilities_modified": false
+    },
+    "goalie_daily_evidence": {
+      "home": {
+        "status": "missing_or_wrong_team",
+        "confirmed": false,
+        "rating": null
+      },
+      "away": {
+        "status": "missing_or_wrong_team",
+        "confirmed": false,
+        "rating": null
+      },
+      "both_starters_confirmed": false,
+      "calibrated_goalie_impact": null
+    },
+    "line_pair_history_evidence": {
+      "status": "backfill_unavailable",
+      "target_game_date_exclusive": "2026-12-15",
+      "same_day_results_excluded": true,
+      "probability_effect": false,
+      "probability_adjustment": {
+        "status": "insufficient_prior_5v5_evidence",
+        "applied": false,
+        "probability_effect": false,
+        "baseline_p_home": 0.381187,
+        "candidate_p_home": null,
+        "line_pair_only_p_home": null,
+        "delta_percentage_points": 0.0,
+        "blend": {
+          "standings_baseline": 0.75,
+          "5v5_units": 0.25
+        }
+      },
+      "current_projected_lineup_joined": false,
+      "home": {
+        "team": "CBJ",
+        "status": "unavailable"
+      },
+      "away": {
+        "team": "CAR",
+        "status": "unavailable"
+      }
+    },
+    "unit_strength_evidence": null,
+    "official_team_stats": {
+      "home": {
+        "gamesPlayed": 31,
+        "goalFor": 81,
+        "goalAgainst": 95,
+        "goalDifferential": -14,
+        "powerPlayPct": null,
+        "penaltyKillPct": null,
+        "goal_diff_per_game_shrunk": -0.34146341463414637,
+        "goals_for_per_game": 2.6129032258064515,
+        "goals_against_per_game": 3.064516129032258,
+        "power_play_pct_observed": null,
+        "penalty_kill_pct_observed": null,
+        "sustainable_special_teams_strength": null,
+        "crs": null,
+        "goalie_rating": null,
+        "source_url": "https://api-web.nhle.com/v1/standings/2026-12-14",
+        "observed_at_utc": "2026-12-15T06:36:45.848004+00:00"
+      },
+      "away": {
+        "gamesPlayed": 32,
+        "goalFor": 130,
+        "goalAgainst": 67,
+        "goalDifferential": 63,
+        "powerPlayPct": null,
+        "penaltyKillPct": null,
+        "goal_diff_per_game_shrunk": 1.5,
+        "goals_for_per_game": 4.0625,
+        "goals_against_per_game": 2.09375,
+        "power_play_pct_observed": null,
+        "penalty_kill_pct_observed": null,
+        "sustainable_special_teams_strength": null,
+        "crs": null,
+        "goalie_rating": null,
+        "source_url": "https://api-web.nhle.com/v1/standings/2026-12-14",
+        "observed_at_utc": "2026-12-15T06:36:45.848004+00:00"
+      }
+    },
+    "start_utc": "2026-12-16T00:00:00+00:00",
+    "statistical_p_home": 0.381187,
+    "statistical_p_away": 0.618813,
+    "official_baseline": null,
+    "challenger": null,
+    "final_probability": null,
+    "regulation_win_home": null,
+    "regulation_draw": null,
+    "regulation_win_away": null,
+    "three_goal_lead_home": null,
+    "three_goal_lead_away": null,
+    "first_to_plus_three_home": null,
+    "first_to_plus_three_away": null,
+    "goalie_confirmed": false,
+    "special_teams_verified": false,
+    "roster_verified": false,
+    "rivalry_verified": false,
+    "eligible_for_bet": false,
+    "status": "exploratory_statistical_only",
+    "market_odds_evidence": {
+      "event_id": "2026020541",
+      "home": "CBJ",
+      "away": "CAR",
+      "start_utc": "2026-12-16T00:00:00Z",
+      "provider": "the-odds-api",
+      "status": "skipped_no_api_key",
+      "market": "h2h",
+      "odds_format": "american",
+      "probabilities_modified": false
+    }
+  },
+  "source_output_sha256": "d203b1cd20bd6b7572caee5a1cb97372efe98485fc2449734eadffbf76b52fff",
+  "source_output_sha256_scope": "event",
+  "model_provenance": {
+    "model_code_sha256": "1c8badc850554d72d7739eaa0f2fd9c8bd6cd8fa1ab22ae7c31976cf73d84f5c",
+    "data_role": "prior_day_standings_heuristic_inputs",
+    "predictor_input_sha256": "a99f4d8c1f72fa48a8525c37ecea749ff551426d8f65723807f5323cd6eca2d3",
+    "predictor_input_as_of_utc": "2026-12-15T06:36:45.848004+00:00",
+    "schedule_input_sha256": "f953cd3a5634a2d4f775e0614e784a6c54530c572491297e05591e83d9b30b3a",
+    "point_in_time_source_snapshots": {
+      "standings": {
+        "source_id": "https://api-web.nhle.com/v1/standings/2026-12-14",
+        "observed_at_utc": "2026-12-15T06:36:45.569872+00:00",
+        "content_sha256": "a99f4d8c1f72fa48a8525c37ecea749ff551426d8f65723807f5323cd6eca2d3",
+        "data": {
+          "CAR": {
+            "games": 32,
+            "goal_diff": 63
+          },
+          "EDM": {
+            "games": 36,
+            "goal_diff": 30
+          },
+          "NJD": {
+            "games": 33,
+            "goal_diff": 45
+          },
+          "MIN": {
+            "games": 35,
+            "goal_diff": 33
+          },
+          "OTT": {
+            "games": 36,
+            "goal_diff": 19
+          },
+          "VGK": {
+            "games": 34,
+            "goal_diff": 16
+          },
+          "COL": {
+            "games": 33,
+            "goal_diff": 35
+          },
+          "FLA": {
+            "games": 34,
+            "goal_diff": 15
+          },
+          "DAL": {
+            "games": 31,
+            "goal_diff": 19
+          },
+          "NSH": {
+            "games": 33,
+            "goal_diff": 11
+          },
+          "UTA": {
+            "games": 35,
+            "goal_diff": -1
+          },
+          "TBL": {
+            "games": 32,
+            "goal_diff": 7
+          },
+          "MTL": {
+            "games": 35,
+            "goal_diff": -3
+          },
+          "BOS": {
+            "games": 32,
+            "goal_diff": 14
+          },
+          "STL": {
+            "games": 34,
+            "goal_diff": -2
+          },
+          "WPG": {
+            "games": 35,
+            "goal_diff": -4
+          },
+          "NYR": {
+            "games": 33,
+            "goal_diff": -8
+          },
+          "NYI": {
+            "games": 32,
+            "goal_diff": 0
+          },
+          "BUF": {
+            "games": 33,
+            "goal_diff": -6
+          },
+          "ANA": {
+            "games": 35,
+            "goal_diff": -3
+          },
+          "SJS": {
+            "games": 37,
+            "goal_diff": -36
+          },
+          "WSH": {
+            "games": 30,
+            "goal_diff": 10
+          },
+          "SEA": {
+            "games": 31,
+            "goal_diff": -11
+          },
+          "CGY": {
+            "games": 34,
+            "goal_diff": -36
+          },
+          "PHI": {
+            "games": 35,
+            "goal_diff": -22
+          },
+          "CBJ": {
+            "games": 31,
+            "goal_diff": -14
+          },
+          "TOR": {
+            "games": 34,
+            "goal_diff": -13
+          },
+          "LAK": {
+            "games": 30,
+            "goal_diff": -7
+          },
+          "PIT": {
+            "games": 33,
+            "goal_diff": -15
+          },
+          "CHI": {
+            "games": 34,
+            "goal_diff": -49
+          },
+          "DET": {
+            "games": 32,
+            "goal_diff": -23
+          },
+          "VAN": {
+            "games": 36,
+            "goal_diff": -64
+          }
+        }
+      },
+      "schedule": {
+        "source_id": "https://api-web.nhle.com/v1/score/2026-12-15",
+        "observed_at_utc": "2026-12-15T06:36:45.512569+00:00",
+        "content_sha256": "f953cd3a5634a2d4f775e0614e784a6c54530c572491297e05591e83d9b30b3a",
+        "data": [
+          {
+            "event_id": "2026020536",
+            "game_type": 2,
+            "game_state": "FUT",
+            "home_team": "BOS",
+            "away_team": "FLA",
+            "start_utc": "2026-12-16T00:00:00+00:00"
+          },
+          {
+            "event_id": "2026020537",
+            "game_type": 2,
+            "game_state": "FUT",
+            "home_team": "BUF",
+            "away_team": "CGY",
+            "start_utc": "2026-12-16T00:00:00+00:00"
+          },
+          {
+            "event_id": "2026020539",
+            "game_type": 2,
+            "game_state": "FUT",
+            "home_team": "NJD",
+            "away_team": "NYR",
+            "start_utc": "2026-12-16T00:00:00+00:00"
+          },
+          {
+            "event_id": "2026020540",
+            "game_type": 2,
+            "game_state": "FUT",
+            "home_team": "PIT",
+            "away_team": "TBL",
+            "start_utc": "2026-12-16T00:00:00+00:00"
+          },
+          {
+            "event_id": "2026020541",
+            "game_type": 2,
+            "game_state": "FUT",
+            "home_team": "CBJ",
+            "away_team": "CAR",
+            "start_utc": "2026-12-16T00:00:00+00:00"
+          },
+          {
+            "event_id": "2026020538",
+            "game_type": 2,
+            "game_state": "FUT",
+            "home_team": "DET",
+            "away_team": "LAK",
+            "start_utc": "2026-12-16T00:30:00+00:00"
+          },
+          {
+            "event_id": "2026020542",
+            "game_type": 2,
+            "game_state": "FUT",
+            "home_team": "STL",
+            "away_team": "WPG",
+            "start_utc": "2026-12-16T01:00:00+00:00"
+          },
+          {
+            "event_id": "2026020543",
+            "game_type": 2,
+            "game_state": "FUT",
+            "home_team": "NSH",
+            "away_team": "SEA",
+            "start_utc": "2026-12-16T01:00:00+00:00"
+          },
+          {
+            "event_id": "2026020544",
+            "game_type": 2,
+            "game_state": "FUT",
+            "home_team": "MIN",
+            "away_team": "TOR",
+            "start_utc": "2026-12-16T01:00:00+00:00"
+          },
+          {
+            "event_id": "2026020545",
+            "game_type": 2,
+            "game_state": "FUT",
+            "home_team": "UTA",
+            "away_team": "NYI",
+            "start_utc": "2026-12-16T02:00:00+00:00"
+          },
+          {
+            "event_id": "2026020546",
+            "game_type": 2,
+            "game_state": "FUT",
+            "home_team": "DAL",
+            "away_team": "WSH",
+            "start_utc": "2026-12-16T02:30:00+00:00"
+          }
+        ]
+      }
+    },
+    "model_code_revision": "8c44f31edd27b3dc180151223cda9bd2941944b8",
+    "model_family": "nhl-prior-day-standings-with-optional-experimental-5v5-blend",
+    "forecast_model_version": "nhl-prior-day-standings",
+    "source_output_sha256": "d203b1cd20bd6b7572caee5a1cb97372efe98485fc2449734eadffbf76b52fff"
+  },
+  "revision": 1,
+  "parent_snapshot_sha256": null,
+  "changes": [],
+  "emitted_at_utc": "2026-12-15T06:36:45.865666+00:00",
+  "emission_kind": "pregame",
+  "content_sha256": "c4faae9600e0a246a9202f8664973012ff8564de2352bc9e6e9cbbd0840de339"
+}
