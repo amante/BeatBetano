@@ -153,7 +153,7 @@ def parse_rotowire(payload, observed):
         raw_status = (row.get("status") or row.get("InjuryStatus")
                       or row.get("NBAInjuryStatus") or "")
         status_text = BeautifulSoup(str(raw_status), "html.parser").get_text(" ", strip=True).strip()
-        normalized = re.sub(r"\\s+", " ", status_text).casefold()
+        normalized = re.sub(r"\s+", " ", status_text).casefold()
         status_candidate = status_aliases.get(normalized) or extract_status_candidate(status_text)
         if not player or not team or not status_candidate:
             continue
