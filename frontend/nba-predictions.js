@@ -419,10 +419,10 @@
        if(evidenceRows.length){
         const sourceDetails=el("details","");
         sourceDetails.append(el("summary","Ver fuente y captura"));
+        item.append(sourceDetails);
         for(const evidence of evidenceRows){
          const source=evidence.source||"Fuente sin URL";
          const observed=evidence.observed_at_utc?" · "+local(evidence.observed_at_utc):"";
-         item.append(sourceDetails);
          sourceDetails.append(el("p",source+observed));
         }
        }
