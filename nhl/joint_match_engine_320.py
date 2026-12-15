@@ -597,11 +597,33 @@ def team_profile(team, team_code):
                        "goals_for_per_game": goals_for,
                        "goals_against_per_game": goals_against,
                        "goals_for_per_game_before_availability": raw_goals_for},
-            "special": {"games": 0, "pp_per_game": 0.0, "pp_goal_rate": None,
-                        "pk_opportunities_per_game": 0.0, "pk_goals_allowed_rate": None,
-                        "pp_goals_per_game": 0.0},
-            "team_pim_per_game": None, "projected_pim_per_game": 0.0,
-            "penalty_rate_ratio": None, "projected_pp_goals_per_game": 0.0,
+            special_games = _num(st.get("games_played"), "special teams games", positive=True)
+        pp_opportunities = _num(st.get("powerplay_opportunities"), "PP opportunities")
+        pp_goals = _num(st.get("powerplay_goals"), "PP goals")
+        pk_opportunities = _num(st.get("times_shorthanded"), "times shorthanded")
+        pk_goals_allowed = _num(st.get("opponent_powerplay_goals"), "PP goals allowed")
+        team_pim = team.get("team_roster_penalty_minutes") or {}
+        pim_games = _num(team_pim.get("games_played"), "team PIM games", positive=True)
+        pim_per_game = _num(team_pim.get("total"), "team penalty minutes") / pim_games
+        return {
+            "team": team_code, "summary": summary, "players": [],
+            "lineup_coverage": coverage, "rates": rates,
+            "credit_ratios": {"EV": None, "PP": None, "PK": None},
+            "goal_event_rates_from_player_goals": {"EV": 0.0, "PP": 0.0, "PK": 0.0},
+            "historical_assists_per_goal": None,
+            "season": {"games": gp, "shots_for_per_game": shots_for,
+                       "shots_against_per_game": shots_against,
+                       "goals_for_per_game": goals_for,
+                       "goals_against_per_game": goals_against,
+                       "goals_for_per_game_before_availability": raw_goals_for},
+            "special": {"games": special_games, "pp_per_game": pp_opportunities / special_games,
+                        "pp_goal_rate": pp_goals / pp_opportunities if pp_opportunities else None,
+                        "pk_opportunities_per_game": pk_opportunities / special_games,
+                        "pk_goals_allowed_rate": pk_goals_allowed / pk_opportunities if pk_opportunities else None,
+                        "pp_goals_per_game": pp_goals / special_games},
+            "team_pim_per_game": pim_per_game, "projected_pim_per_game": 0.0,
+            "penalty_rate_ratio": 1.0, "penalty_rate_ratio_source": "neutral_team_aggregate",
+            "projected_pp_goals_per_game": 0.0,
             "projected_pp_minutes_per_game": 0.0,
             "faceoff_win_pct": summary.get("faceoffWinPct"), "ev_share": 0.0,
             "goalies": goalies, "schedule": team.get("schedule", {}),
@@ -731,8 +753,8 @@ def team_profile(team, team_code):
     if team_pim_per_game <= 0:
         raise ValueError("No team penalty-minute reference for " + team_code)
     full_roster = team.get("team_roster_production", {})
-    if full_roster.get("unattributed_multi_team_players"):
-        raise ValueError("Cannot attribute current team production after player trades")
+    if partial_lineup and full_roster.get("unattributed_multi_team_players"):
+        raise ValueError("Cannot attribute partial team production after player trades")
     full_totals = full_roster.get("totals", {})
     partial_ledger=None
     if partial_lineup:
@@ -1124,18 +1146,27 @@ def run(inputs):
     if cutoff == start.date().isoformat() and captured >= start:
         raise ValueError("Same-day exclusive cutoff requires capture before puck drop")
     original_team_inputs = inputs["teams"]
-    aggregate_fallback = any(
-        original_team_inputs[code].get("lineup_coverage", {}).get("mode") == "team_aggregate_fallback"
-        for code in (home_code, away_code)
-    )
-    # Keep source-attested RotoWire PP units available in aggregate mode.
-    # The aggregate profile applies only a separate PP personnel delta; it does
-    # not infer 5v5 lines or promote a partial roster to a confirmed lineup.
     profile_inputs = original_team_inputs
     home = team_profile(profile_inputs[home_code], home_code)
     away = team_profile(profile_inputs[away_code], away_code)
+    home_aggregate = home.get("lineup_coverage", {}).get("mode") == "team_aggregate_fallback"
+    away_aggregate = away.get("lineup_coverage", {}).get("mode") == "team_aggregate_fallback"
+    aggregate_fallback = home_aggregate or away_aggregate
+    aggregate_teams = [code for code, fallback in ((home_code, home_aggregate),
+                                                    (away_code, away_aggregate)) if fallback]
+    if home_aggregate and away_aggregate:
+        forecast_basis = "team_aggregate_fallback"
+    elif aggregate_fallback:
+        forecast_basis = "mixed_team_aggregate_and_projected_skaters"
+    else:
+        forecast_basis = "projected_skaters_and_goalie_scenarios"
     league_pk_rate = _num(inputs["league_context"].get("powerplay_goals_allowed_per_opportunity"),
                           "league PK rate", positive=True)
+
+    def scoring_rate(attacking, defending, goalie):
+        if attacking.get("lineup_coverage", {}).get("mode") == "team_aggregate_fallback":
+            return _aggregate_scoring_rate(attacking, defending, goalie)
+        return _scoring_rate(attacking, defending, goalie, league_pk_rate)
     unknowns = list(inputs.get("unknowns", []))
     rotowire_pp_applied = any(
         profile.get("minute_distribution", {}).get("rotowire_power_play", {}).get("applied") is True
@@ -1180,16 +1211,14 @@ def run(inputs):
     home_goalies, away_goalies = _goalie_scenarios(home), _goalie_scenarios(away)
     for hg in home_goalies:
         for ag in away_goalies:
-            rate = _aggregate_scoring_rate if aggregate_fallback else None
-            h = rate(home, away, ag) if rate else _scoring_rate(home, away, ag, league_pk_rate)
-            a = rate(away, home, hg) if rate else _scoring_rate(away, home, hg, league_pk_rate)
+            h = scoring_rate(home, away, ag)
+            a = scoring_rate(away, home, hg)
             division_rivalry = _apply_division_rivalry(h, a, inputs.get("division_rivalry"))
             markets = calculate(h["expected_goals"], a["expected_goals"])
             pp_impact = None
             if rotowire_pp_applied:
-                base_rate = _aggregate_scoring_rate if aggregate_fallback else None
-                base_h = base_rate(base_home, base_away, ag) if base_rate else _scoring_rate(base_home, base_away, ag, league_pk_rate)
-                base_a = base_rate(base_away, base_home, hg) if base_rate else _scoring_rate(base_away, base_home, hg, league_pk_rate)
+                base_h = scoring_rate(base_home, base_away, ag)
+                base_a = scoring_rate(base_away, base_home, hg)
                 base_markets = calculate(base_h["expected_goals"], base_a["expected_goals"])
 
                 def difference(after, before):
@@ -1211,8 +1240,8 @@ def run(inputs):
                     "official": False,
                     "calibrated": False,
                 }
-            home_player_probabilities = [] if aggregate_fallback else _player_probabilities(home, h)
-            away_player_probabilities = [] if aggregate_fallback else _player_probabilities(away, a)
+            home_player_probabilities = [] if home_aggregate else _player_probabilities(home, h)
+            away_player_probabilities = [] if away_aggregate else _player_probabilities(away, a)
             weight=(hg["starter_probability"]*ag["starter_probability"]
                     if hg["starter_probability"] is not None and ag["starter_probability"] is not None else None)
             scenarios.append({"home_goalie": hg, "away_goalie": ag, "scenario_weight": weight,
@@ -1224,7 +1253,7 @@ def run(inputs):
                                   if h["expected_goals_by_strength"] is not None
                                   and a["expected_goals_by_strength"] is not None else None),
                               "rotowire_pp_impact": pp_impact,
-                              "forecast_basis": "team_aggregate_fallback" if aggregate_fallback else "projected_skaters_and_goalie_scenarios",
+                              "forecast_basis": forecast_basis,
                               "division_rivalry": division_rivalry,
                               "home_components": h["components"], "away_components": a["components"],
                               "player_probabilities": {home_code: home_player_probabilities,
@@ -1265,13 +1294,21 @@ def run(inputs):
         "home": home_code,
         "away": away_code,
         "start_utc": inputs["start_utc"],
-        "forecast_basis": "team_aggregate_fallback" if aggregate_fallback else "projected_skaters_and_goalie_scenarios",
+        "forecast_basis": forecast_basis,
         "lineup_fallback": {
             "applied": aggregate_fallback,
-            "player_props_available": not aggregate_fallback,
-            "reason": "At least one team has no identified projected skaters; team-season goal rates and goalie scenarios used for both teams." if aggregate_fallback else None,
-            "omitted_factors": (["projected 5v5 lines", "player-level props", "5v5 absence and replacement effects"] +
-                                ([] if rotowire_pp_applied else ["RotoWire PP1/PP2 deployment"])) if aggregate_fallback else [],
+            "teams_using_aggregate_baseline": aggregate_teams,
+            "teams_using_individual_skaters": [code for code, fallback in
+                                                ((home_code, home_aggregate), (away_code, away_aggregate))
+                                                if not fallback],
+            "player_props_available": not (home_aggregate and away_aggregate),
+            "player_props_by_team": {home_code: not home_aggregate, away_code: not away_aggregate},
+            "reason": ("Team aggregate baseline retained for " + ", ".join(aggregate_teams) +
+                       "; individually resolved skaters are still modeled for the other team.")
+                      if aggregate_fallback else None,
+            "omitted_factors": (["individual projected skaters and player props for " + code
+                                 for code in aggregate_teams] +
+                                (["RotoWire PP1/PP2 deployment"] if aggregate_fallback and not rotowire_pp_applied else [])),
         },
         "source_cutoff_exclusive": cutoff,
         "captured_at_utc": inputs["captured_at_utc"],
@@ -1300,14 +1337,14 @@ def run(inputs):
             home_code: home["lineup_impact"],
             away_code: away["lineup_impact"],
         },
-        "player_contributions": {home_code: [] if aggregate_fallback else home["player_contributions"],
-                                 away_code: [] if aggregate_fallback else away["player_contributions"]},
+        "player_contributions": {home_code: [] if home_aggregate else home["player_contributions"],
+                                 away_code: [] if away_aggregate else away["player_contributions"]},
         "player_scoring_model": {
             "team_score_influence": "player goal rates by EV/PP/SH deployment feed team expected goals and game outcome probabilities",
             "assists_role": "individual assists are distributed by EV/PP/SH historical points-minus-goals rates and projected minutes; assists contribute to individual points but not extra team goals",
             "point_identity": "points = goals + assists",
-            "player_probabilities_vary_by_goalie_scenario": not aggregate_fallback,
-            "status": "omitted_projected_lineup_unavailable" if aggregate_fallback else "experimental_player_rates",
+            "player_probabilities_vary_by_goalie_scenario": not (home_aggregate and away_aggregate),
+            "status": "omitted_projected_lineup_unavailable" if home_aggregate and away_aggregate else "experimental_player_rates",
             "calibrated": False,
         },
         "schedule_context": {home_code: {"context": home["schedule"], "probability_effect_applied": False},
@@ -1327,7 +1364,7 @@ def run(inputs):
             "Referee assignments do not change this goal projection; historical penalty-opportunity rates by assigned referee crew are not connected.",
             "Schedule, travel and back-to-back context have no estimated coefficient in the goal-rate calculation.",
             "For partial projected lineups, only identified skaters are minute-adjusted; unresolved roster contribution stays at its aggregate team baseline.",
-            "If either team has no identified projected lineup, the matchup falls back symmetrically to official team-season goals-for/goals-against rates and goalie scenarios; no player props, lineup, injury-replacement, or PP-unit effects are issued for that matchup.",
+            "When a team has no individually identified projected lineup, that team uses official team-aggregate goal rates; an opponent with resolved skaters still contributes its individual rates, lineup changes, and player probabilities. No individual effects are inferred for the aggregate-baseline team.",
             "Player-level anytime goal, assist, and point probabilities are exploratory independent-Poisson estimates and require walk-forward calibration.",
             "Player goals feed expected team goals by EV/PP/SH deployment. Assists are allocated by situation-specific historical player points-minus-goals per minute and projected deployment; PP1/PP2 reallocations therefore change individual assist and point shares without adding assists to team goals.",
             "Division/rivalry shifts expected goal differential using a bounded, shrunk split of strictly prior two-year regulation goal results; it is experimental, not calibrated, and is omitted when history is insufficient.",
