@@ -268,8 +268,9 @@ def build(report, editorial_capture, rosters_capture, editorial_raw, rotowire):
             "teams": sides, "editorial_source": {"provider": "NHL.com", "url": url,
               "sha256": digest, "captured_at_utc": captured, "publication_date": published,
               "certainty": "projected", "official": False}})
-    return {"kind": KIND, "games": source_out, "source": {"provider": "NHL.com",
-        "url": url, "sha256": digest, "captured_at_utc": captured, "publication_date": published},
+    return {"kind": KIND, "games": source_out, "as_of_utc": captured_at.isoformat(),
+        "source": {"provider": "NHL.com", "url": url, "sha256": digest,
+                   "captured_at_utc": captured, "publication_date": published},
         "supplemental_source": {"provider": "RotoWire", "source": rw_source,
         "role": "availability, goalie assertions and supplementary player statuses"},
         "certainty": "projected", "probabilities_modified": False, "official": False,
@@ -278,6 +279,26 @@ def build(report, editorial_capture, rosters_capture, editorial_raw, rotowire):
          "Goalies named in the NHL.com article are not treated as confirmed starters.",
          "Projections do not mean confirmed participation; unresolved identities remain excluded.",
          "This bridge feeds Experimental only; Base is unchanged."]}
+
+def summarize_coverage(result):
+    """Summarize the same reconciled NHL.com artifact consumed by Experimental."""
+    teams = [team for game in result.get("games", []) for team in game.get("teams", {}).values()]
+    complete = sum(team.get("status") == "observed" for team in teams)
+    partial = sum(team.get("status") == "partial" for team in teams)
+    unavailable = sum(team.get("status") == "unavailable" for team in teams)
+    coverage = [team.get("projected_skaters_identity_coverage", {}) for team in teams]
+    return {
+        "games": len(result.get("games", [])),
+        "teams_with_lineup": complete + partial,
+        "complete_teams": complete,
+        "partial_teams": partial,
+        "unavailable_teams": unavailable,
+        "resolved_skaters": sum(int(row.get("resolved", 0) or 0) for row in coverage),
+        "source_primary": "NHL.com",
+        "supplement": "RotoWire",
+        "probabilities_modified": False,
+    }
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -291,13 +312,7 @@ def main():
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
-    print(json.dumps({"games": len(result["games"]), "teams_with_lineup": sum(
-        bool(team.get("projected_skaters_identity_complete"))
-        for game in result["games"] for team in game["teams"].values()),
-        "partial_teams": sum(team.get("status") == "partial"
-        for game in result["games"] for team in game["teams"].values()),
-        "source_primary": "NHL.com", "supplement": "RotoWire",
-        "probabilities_modified": False}, indent=2))
+    print(json.dumps(summarize_coverage(result), indent=2))
 
 if __name__ == "__main__":
     main()
