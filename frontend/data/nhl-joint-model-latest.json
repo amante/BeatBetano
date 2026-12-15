@@ -4,2267 +4,10 @@
   "date": "2026-12-14",
   "games": [
     {
-      "away": "UTA",
-      "calibrated": false,
-      "captured_at_utc": "2026-12-15T01:11:54.269960+00:00",
-      "forecast_basis": "team_aggregate_fallback",
-      "game_id": "2026020534",
-      "goalie_start_distribution": {
-        "COL": {
-          "candidate_starts": 13,
-          "independently_confirmed": false,
-          "method": "RotoWire_reported_CONFIRMED_identity_reconciled_to_same_team_goalie_history",
-          "player_id": 8475809,
-          "probabilities_sum_to_one": true,
-          "provider_confirmed": true,
-          "provider_status": "CONFIRMED",
-          "source": "RotoWire",
-          "status": "source_confirmed_provider",
-          "team_games_played": 32
-        },
-        "UTA": {
-          "candidate_starts": 34,
-          "independently_confirmed": false,
-          "method": "candidate_games_started_divided_by_team_games_played",
-          "probabilities_sum_to_one": true,
-          "provider_confirmed": false,
-          "status": "complete_empirical_share",
-          "team_games_played": 34
-        }
-      },
-      "home": "COL",
-      "kind": "nhl_joint_match_scenarios_v1",
-      "limitations": [
-        "Poisson rates use observed per-game player production and shot rates, not fitted coefficients.",
-        "Individual defender on-ice suppression and line-pair effects are unavailable; team shots-against is used.",
-        "Projected trios/pairs identify personnel and deployment, but no line-chemistry or pair-specific matchup coefficient is estimated.",
-        "Referee assignments do not change this goal projection; historical penalty-opportunity rates by assigned referee crew are not connected.",
-        "Schedule, travel and back-to-back context have no estimated coefficient in the goal-rate calculation.",
-        "For partial projected lineups, only identified skaters are minute-adjusted; unresolved roster contribution stays at its aggregate team baseline.",
-        "If either team has no identified projected lineup, the matchup falls back symmetrically to official team-season goals-for/goals-against rates and goalie scenarios; no player props, lineup, injury-replacement, or PP-unit effects are issued for that matchup.",
-        "Player-level anytime goal, assist, and point probabilities are exploratory independent-Poisson estimates and require walk-forward calibration.",
-        "Player goals feed expected team goals by EV/PP/SH deployment. Assists are allocated by situation-specific historical player points-minus-goals per minute and projected deployment; PP1/PP2 reallocations therefore change individual assist and point shares without adding assists to team goals.",
-        "Division/rivalry shifts expected goal differential using a bounded, shrunk split of strictly prior two-year regulation goal results; it is experimental, not calibrated, and is omitted when history is insufficient.",
-        "Comeback probability means falling behind by at least two regulation goals and still winning the illustrative ML outcome; a regulation tie receives the same 50/50 overtime split as that market.",
-        "PIM affects opportunity volume through an observed roster-to-team exposure ratio, not a fixed minutes-to-power-play conversion.",
-        "Schedule, travel and back-to-back context are retained in source inputs but have no estimated coefficient.",
-        "When candidate goalie starts exactly cover all prior team games, an experimental mix weights paired scenarios by each candidate's current-season gamesStarted share; this is an uncalibrated historical frequency, not a confirmed starter probability. Incomplete coverage leaves the mix unavailable.",
-        "The engine must be wired to a fresh pregame capture before use in PULSO; this fixture was captured after puck drop."
-      ],
-      "lineup_coverage": {
-        "COL": {
-          "by_unit": {
-            "defense": {
-              "captured": 6,
-              "ev_toi_derived": 6,
-              "expected": 6,
-              "resolved": 6
-            },
-            "forwards": {
-              "captured": 12,
-              "ev_toi_derived": 11,
-              "expected": 12,
-              "resolved": 11
-            }
-          },
-          "captured_skaters": 18,
-          "ev_toi_derived_player_count": 17,
-          "excluded_names": [
-            "Gavin Brindley (upper body)",
-            "Josh Manson (lower body)",
-            "Mackenzie Blackwood (lower body)",
-            "Nathan MacKinnon (lower body)",
-            "Nicholas Roy"
-          ],
-          "expected_skaters": 18,
-          "fallback_reasons": [
-            "No hay comparaci\u00f3n verificable con la alineaci\u00f3n anterior.",
-            "Hay identidades de jugadores de la alineaci\u00f3n sin resolver.",
-            "Hay jugadores sin estad\u00edsticas individuales atribuibles con certeza.",
-            "Hay estad\u00edsticas de jugadores transferidos que no se pueden atribuir al equipo actual.",
-            "Se usa el agregado oficial del equipo para evitar una atribuci\u00f3n individual incorrecta."
-          ],
-          "mode": "team_aggregate_fallback",
-          "modeled_skaters": 0,
-          "partial": true
-        },
-        "UTA": {
-          "by_unit": {
-            "defense": {
-              "captured": 6,
-              "ev_toi_derived": 6,
-              "expected": 6,
-              "resolved": 6
-            },
-            "forwards": {
-              "captured": 12,
-              "ev_toi_derived": 12,
-              "expected": 12,
-              "resolved": 12
-            }
-          },
-          "captured_skaters": 18,
-          "ev_toi_derived_player_count": 18,
-          "excluded_names": [
-            "Maveric Lamoureux (shoulder)",
-            "Michael Carcone (upper body)",
-            "Mikhail Sergachev (lower body)"
-          ],
-          "expected_skaters": 18,
-          "fallback_reasons": [
-            "No hay comparaci\u00f3n verificable con la alineaci\u00f3n anterior.",
-            "Hay identidades de jugadores de la alineaci\u00f3n sin resolver.",
-            "Hay jugadores sin estad\u00edsticas individuales atribuibles con certeza.",
-            "Hay estad\u00edsticas de jugadores transferidos que no se pueden atribuir al equipo actual.",
-            "Se usa el agregado oficial del equipo para evitar una atribuci\u00f3n individual incorrecta."
-          ],
-          "mode": "team_aggregate_fallback",
-          "modeled_skaters": 0,
-          "partial": true
-        }
-      },
-      "lineup_fallback": {
-        "applied": true,
-        "omitted_factors": [
-          "projected 5v5 lines",
-          "player-level props",
-          "5v5 absence and replacement effects",
-          "RotoWire PP1/PP2 deployment"
-        ],
-        "player_props_available": false,
-        "reason": "At least one team has no identified projected skaters; team-season goal rates and goalie scenarios used for both teams."
-      },
-      "lineup_impact": {
-        "COL": {
-          "availability": {
-            "applied": true,
-            "calibrated": false,
-            "excluded_PP_goal_rate": 0.09375,
-            "excluded_goal_rate": 0.34375,
-            "excluded_non_PP_goal_rate": 0.25,
-            "method": "subtract_explicit_OUT_IR_historical_team_game_goal_contribution; no replacement goals imputed",
-            "players": [
-              {
-                "historical_PP_goals": 3.0,
-                "historical_goals": 10.0,
-                "historical_goals_per_team_game": 0.3125,
-                "name": "Nathan MacKinnon",
-                "player_id": 8477492,
-                "status": "IR"
-              },
-              {
-                "historical_PP_goals": 0.0,
-                "historical_goals": 1.0,
-                "historical_goals_per_team_game": 0.03125,
-                "name": "Josh Manson",
-                "player_id": 8476312,
-                "status": "IR-LT"
-              }
-            ],
-            "power_play_overlap_handled_by_PP1_PP2_adjustment": false,
-            "reason": null,
-            "replacement_effect": "not_estimated_without_identified_active_replacement",
-            "team_games_reference": 32.0,
-            "unresolved": [
-              {
-                "name": "Mackenzie Blackwood",
-                "status": "OUT"
-              }
-            ]
-          },
-          "status": "team_aggregate_availability_only"
-        },
-        "UTA": {
-          "availability": {
-            "applied": true,
-            "calibrated": false,
-            "excluded_PP_goal_rate": 0.08823529411764706,
-            "excluded_goal_rate": 0.23529411764705882,
-            "excluded_non_PP_goal_rate": 0.14705882352941177,
-            "method": "subtract_explicit_OUT_IR_historical_team_game_goal_contribution; no replacement goals imputed",
-            "players": [
-              {
-                "historical_PP_goals": 0.0,
-                "historical_goals": 1.0,
-                "historical_goals_per_team_game": 0.029411764705882353,
-                "name": "Michael Carcone",
-                "player_id": 8479619,
-                "status": "IR"
-              },
-              {
-                "historical_PP_goals": 3.0,
-                "historical_goals": 7.0,
-                "historical_goals_per_team_game": 0.20588235294117646,
-                "name": "Mikhail Sergachev",
-                "player_id": 8479410,
-                "status": "IR"
-              }
-            ],
-            "power_play_overlap_handled_by_PP1_PP2_adjustment": false,
-            "reason": null,
-            "replacement_effect": "not_estimated_without_identified_active_replacement",
-            "team_games_reference": 34.0,
-            "unresolved": [
-              {
-                "name": "Maveric Lamoureux",
-                "status": "IR"
-              }
-            ]
-          },
-          "status": "team_aggregate_availability_only"
-        }
-      },
-      "lineup_sources": {
-        "COL": {
-          "captured_at_utc": "2026-12-15T01:11:13.801732+00:00",
-          "certainty": "projected",
-          "official": false,
-          "provider": "NHL.com",
-          "publication_date": "2026-12-14",
-          "sha256": "ba590a643df8741148520eac727091a439c2bcd35ed67e9732c638dcf8c5e84d",
-          "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season"
-        },
-        "UTA": {
-          "captured_at_utc": "2026-12-15T01:11:13.801732+00:00",
-          "certainty": "projected",
-          "official": false,
-          "provider": "NHL.com",
-          "publication_date": "2026-12-14",
-          "sha256": "ba590a643df8741148520eac727091a439c2bcd35ed67e9732c638dcf8c5e84d",
-          "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season"
-        }
-      },
-      "minute_distribution": {
-        "COL": {
-          "rotowire_power_play": {
-            "applied": false,
-            "reason": "no_historical_PP_minutes_for_RotoWire_units"
-          },
-          "status": "omitted_team_aggregate_fallback"
-        },
-        "UTA": {
-          "rotowire_power_play": {
-            "applied": false,
-            "reason": "no_historical_PP_minutes_for_RotoWire_units"
-          },
-          "status": "omitted_team_aggregate_fallback"
-        }
-      },
-      "model_version": "nhl-joint-match-320-v10",
-      "odds_used": false,
-      "official": false,
-      "opponent_style_matchup": {
-        "candidate_probability": null,
-        "official_probability_changed": false,
-        "status": "source_report_not_available_before_puck_drop"
-      },
-      "player_contributions": {
-        "COL": [],
-        "UTA": []
-      },
-      "player_scoring_model": {
-        "assists_role": "individual assists are distributed by EV/PP/SH historical points-minus-goals rates and projected minutes; assists contribute to individual points but not extra team goals",
-        "calibrated": false,
-        "player_probabilities_vary_by_goalie_scenario": false,
-        "point_identity": "points = goals + assists",
-        "status": "omitted_projected_lineup_unavailable",
-        "team_score_influence": "player goal rates by EV/PP/SH deployment feed team expected goals and game outcome probabilities"
-      },
-      "possession_context": {
-        "COL": {
-          "faceoff_win_pct": 0.471668,
-          "probability_effect": "embedded in observed shot and scoring rates"
-        },
-        "UTA": {
-          "faceoff_win_pct": 0.549851,
-          "probability_effect": "embedded in observed shot and scoring rates"
-        }
-      },
-      "projected_unit_history": {
-        "official": false,
-        "probability_effect": false,
-        "status": "historical_unit_report_unavailable"
-      },
-      "publishable": false,
-      "rotowire_depth_chart": {
-        "away": "UTA",
-        "game_id": "2026020534",
-        "home": "COL",
-        "probabilities_modified": false,
-        "source": {
-          "captured_at_utc": "2026-12-15T01:11:14.384476+00:00",
-          "official": false,
-          "provider": "RotoWire",
-          "sha256": "26673f8843feef2e75667cae127fafefcaeb77f9f8c139d4e750ef75bfefdbf4",
-          "url": "https://www.rotowire.com/hockey/nhl-depth-charts/"
-        },
-        "start_utc": "2026-12-15T02:00:00Z",
-        "status": "observed",
-        "teams": {
-          "COL": {
-            "positions": {},
-            "status": "subscriber_restricted"
-          },
-          "UTA": {
-            "positions": {},
-            "status": "subscriber_restricted"
-          }
-        }
-      },
-      "rotowire_pregame": {
-        "availability_adjustment_applied": true,
-        "market_observation": {
-          "moneyline": {
-            "american_odds": "-162",
-            "raw": "LINE COL -162",
-            "team": "COL"
-          },
-          "total_goals": {
-            "line": 6.5,
-            "raw": "O/U 6.5 Goals"
-          }
-        },
-        "power_play_adjustment_applied": false,
-        "probabilities_modified": true,
-        "source": {
-          "captured_at_utc": "2026-12-15T01:11:14.044642+00:00",
-          "card_sha256": "b5cc6b0f02cacd462cdbc22209a42531b1bc64d0c7c346f1a328215b865c4c3a",
-          "official": false,
-          "page_sha256": "2b6cd3e48d31488373eea9d01f5e57fab7760cf974f8919c94d9106a4e8c58cf",
-          "provider": "RotoWire",
-          "url": "https://www.rotowire.com/hockey/nhl-lineups.php"
-        },
-        "status": "observed",
-        "teams": {
-          "COL": {
-            "capture_status": "captured",
-            "goalie": {
-              "identity_status": "exact",
-              "name": "Scott Wedgewood",
-              "officially_confirmed": false,
-              "player_id": 8475809,
-              "position_group": "goalie",
-              "reported_status": "CONFIRMED",
-              "resolved_name": "Scott Wedgewood",
-              "source_text": "Scott Wedgewood Confirmed"
-            },
-            "goalie_identity_issue": null,
-            "identity_coverage": {
-              "player_observations": 14,
-              "players": 14
-            },
-            "identity_coverage_by_section": {
-              "goalie": {
-                "ambiguous": 0,
-                "observations": 1,
-                "resolved": 1,
-                "unresolved": 0,
-                "unresolved_names": []
-              },
-              "injuries": {
-                "ambiguous": 0,
-                "observations": 3,
-                "resolved": 3,
-                "unresolved": 0,
-                "unresolved_names": []
-              },
-              "power_play_1": {
-                "ambiguous": 0,
-                "observations": 5,
-                "resolved": 5,
-                "unresolved": 0,
-                "unresolved_names": []
-              },
-              "power_play_2": {
-                "ambiguous": 0,
-                "observations": 5,
-                "resolved": 5,
-                "unresolved": 0,
-                "unresolved_names": []
-              },
-              "projected_players": {
-                "ambiguous": 0,
-                "observations": 14,
-                "resolved": 14,
-                "unresolved": 0,
-                "unresolved_names": []
-              }
-            },
-            "injuries": {
-              "players": [
-                {
-                  "identity_status": "unique_initial_and_surname",
-                  "name": "M. Blackwood",
-                  "player_id": 8478406,
-                  "position_group": "goalie",
-                  "position_observation": "G",
-                  "reported_status": "OUT",
-                  "resolved_name": "Mackenzie Blackwood",
-                  "row_text": "G M. Blackwood OUT",
-                  "source_href": "/hockey/player/mackenzie-blackwood-4804"
-                },
-                {
-                  "identity_status": "unique_initial_and_surname",
-                  "name": "N. MacKinnon",
-                  "player_id": 8477492,
-                  "position_group": "forward",
-                  "position_observation": "C",
-                  "reported_status": "IR",
-                  "resolved_name": "Nathan MacKinnon",
-                  "row_text": "C N. MacKinnon IR",
-                  "source_href": "/hockey/player/nathan-mackinnon-4075"
-                },
-                {
-                  "identity_status": "exact",
-                  "name": "Josh Manson",
-                  "player_id": 8476312,
-                  "position_group": "defense",
-                  "position_observation": "C",
-                  "reported_status": "IR-LT",
-                  "resolved_name": "Josh Manson",
-                  "row_text": "D Josh Manson IR-LT",
-                  "source_href": "/hockey/player/josh-manson-4335"
-                }
-              ],
-              "status": "observed",
-              "text": "G M. Blackwood OUT C N. MacKinnon IR D Josh Manson IR-LT",
-              "unresolved_observations": []
-            },
-            "line_order": {
-              "defense_players_observed": 3,
-              "forward_players_observed": 9,
-              "interpretation": "Forward listing grouped in threes and defense listing in pairs; inferred from order, not a numbered label printed by RotoWire."
-            },
-            "players": [
-              {
-                "identity_status": "exact",
-                "name": "Scott Wedgewood",
-                "player_id": 8475809,
-                "position_group": "goalie",
-                "position_observation": null,
-                "provider_order": 1,
-                "reported_status": "CONFIRMED",
-                "resolved_name": "Scott Wedgewood",
-                "row_text": "Scott Wedgewood Confirmed",
-                "source_href": "/hockey/player/scott-wedgewood-3926",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "exact",
-                "line_slot_order": 1,
-                "name": "Nazem Kadri",
-                "player_id": 8475172,
-                "position_group": "forward",
-                "position_observation": "C",
-                "projected_line_number": 1,
-                "provider_order": 2,
-                "reported_status": null,
-                "resolved_name": "Nazem Kadri",
-                "row_text": "C Nazem Kadri",
-                "source_href": "/hockey/player/nazem-kadri-3254",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "unique_initial_and_surname",
-                "line_slot_order": 2,
-                "name": "G. Landeskog",
-                "player_id": 8476455,
-                "position_group": "forward",
-                "position_observation": "LW",
-                "projected_line_number": 1,
-                "provider_order": 3,
-                "reported_status": null,
-                "resolved_name": "Gabriel Landeskog",
-                "row_text": "LW G. Landeskog",
-                "source_href": "/hockey/player/gabriel-landeskog-3745",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "exact",
-                "line_slot_order": 3,
-                "name": "Martin Necas",
-                "player_id": 8480039,
-                "position_group": "forward",
-                "position_observation": "RW",
-                "projected_line_number": 1,
-                "provider_order": 4,
-                "reported_status": null,
-                "resolved_name": "Martin Necas",
-                "row_text": "RW Martin Necas",
-                "source_href": "/hockey/player/martin-necas-5412",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "exact",
-                "line_slot_order": 1,
-                "name": "Nicolas Roy",
-                "player_id": 8478462,
-                "position_group": "forward",
-                "position_observation": "LD",
-                "projected_line_number": 2,
-                "provider_order": 5,
-                "reported_status": null,
-                "resolved_name": "Nicolas Roy",
-                "row_text": "LD Nicolas Roy",
-                "source_href": "/hockey/player/nicolas-roy-4794",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "exact",
-                "name": "Cale Makar",
-                "pair_slot_order": 1,
-                "player_id": 8480069,
-                "position_group": "defense",
-                "position_observation": "RD",
-                "projected_pair_number": 1,
-                "provider_order": 6,
-                "reported_status": null,
-                "resolved_name": "Cale Makar",
-                "row_text": "RD Cale Makar",
-                "source_href": "/hockey/player/cale-makar-5417",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "exact",
-                "line_slot_order": 2,
-                "name": "Brock Nelson",
-                "player_id": 8475754,
-                "position_group": "forward",
-                "position_observation": "C",
-                "projected_line_number": 2,
-                "provider_order": 7,
-                "reported_status": null,
-                "resolved_name": "Brock Nelson",
-                "row_text": "C Brock Nelson",
-                "source_href": "/hockey/player/brock-nelson-3531",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "unique_initial_and_surname",
-                "line_slot_order": 3,
-                "name": "A. Lehkonen",
-                "player_id": 8477476,
-                "position_group": "forward",
-                "position_observation": "LW",
-                "projected_line_number": 2,
-                "provider_order": 8,
-                "reported_status": null,
-                "resolved_name": "Artturi Lehkonen",
-                "row_text": "LW A. Lehkonen",
-                "source_href": "/hockey/player/artturi-lehkonen-4176",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "exact",
-                "line_slot_order": 1,
-                "name": "T.J. Hughes",
-                "player_id": 8486171,
-                "position_group": "forward",
-                "position_observation": "RW",
-                "projected_line_number": 3,
-                "provider_order": 9,
-                "reported_status": null,
-                "resolved_name": "T.J. Hughes",
-                "row_text": "RW T.J. Hughes",
-                "source_href": "/hockey/player/tj-hughes-7677",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "exact",
-                "name": "Devon Toews",
-                "pair_slot_order": 2,
-                "player_id": 8478038,
-                "position_group": "defense",
-                "position_observation": "LD",
-                "projected_pair_number": 1,
-                "provider_order": 10,
-                "reported_status": null,
-                "resolved_name": "Devon Toews",
-                "row_text": "LD Devon Toews",
-                "source_href": "/hockey/player/devon-toews-5101",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "unique_initial_and_surname",
-                "line_slot_order": 2,
-                "name": "J. Schwartz",
-                "player_id": 8475768,
-                "position_group": "forward",
-                "position_observation": "RD",
-                "projected_line_number": 3,
-                "provider_order": 11,
-                "reported_status": null,
-                "resolved_name": "Jaden Schwartz",
-                "row_text": "RD J. Schwartz",
-                "source_href": "/hockey/player/jaden-schwartz-3532",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "unique_initial_and_surname",
-                "name": "M. Blackwood",
-                "player_id": 8478406,
-                "position_group": "goalie",
-                "position_observation": "G",
-                "provider_order": 12,
-                "reported_status": "OUT",
-                "resolved_name": "Mackenzie Blackwood",
-                "row_text": "G M. Blackwood OUT",
-                "source_href": "/hockey/player/mackenzie-blackwood-4804",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "unique_initial_and_surname",
-                "name": "N. MacKinnon",
-                "player_id": 8477492,
-                "position_group": "forward",
-                "position_observation": "C",
-                "provider_order": 13,
-                "reported_status": "IR",
-                "resolved_name": "Nathan MacKinnon",
-                "row_text": "C N. MacKinnon IR",
-                "source_href": "/hockey/player/nathan-mackinnon-4075",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "exact",
-                "name": "Josh Manson",
-                "player_id": 8476312,
-                "position_group": "defense",
-                "position_observation": null,
-                "provider_order": 14,
-                "reported_status": "IR-LT",
-                "resolved_name": "Josh Manson",
-                "row_text": "D Josh Manson IR-LT",
-                "source_href": "/hockey/player/josh-manson-4335",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              }
-            ],
-            "power_play_1": {
-              "players": [
-                {
-                  "identity_status": "exact",
-                  "name": "Nazem Kadri",
-                  "player_id": 8475172,
-                  "position_group": "forward",
-                  "position_observation": "C",
-                  "reported_status": null,
-                  "resolved_name": "Nazem Kadri",
-                  "row_text": "C Nazem Kadri",
-                  "source_href": "/hockey/player/nazem-kadri-3254"
-                },
-                {
-                  "identity_status": "unique_initial_and_surname",
-                  "name": "G. Landeskog",
-                  "player_id": 8476455,
-                  "position_group": "forward",
-                  "position_observation": "LW",
-                  "reported_status": null,
-                  "resolved_name": "Gabriel Landeskog",
-                  "row_text": "LW G. Landeskog",
-                  "source_href": "/hockey/player/gabriel-landeskog-3745"
-                },
-                {
-                  "identity_status": "exact",
-                  "name": "Martin Necas",
-                  "player_id": 8480039,
-                  "position_group": "forward",
-                  "position_observation": "RW",
-                  "reported_status": null,
-                  "resolved_name": "Martin Necas",
-                  "row_text": "RW Martin Necas",
-                  "source_href": "/hockey/player/martin-necas-5412"
-                },
-                {
-                  "identity_status": "exact",
-                  "name": "Nicolas Roy",
-                  "player_id": 8478462,
-                  "position_group": "forward",
-                  "position_observation": "LD",
-                  "reported_status": null,
-                  "resolved_name": "Nicolas Roy",
-                  "row_text": "LD Nicolas Roy",
-                  "source_href": "/hockey/player/nicolas-roy-4794"
-                },
-                {
-                  "identity_status": "exact",
-                  "name": "Cale Makar",
-                  "player_id": 8480069,
-                  "position_group": "defense",
-                  "position_observation": "RD",
-                  "reported_status": null,
-                  "resolved_name": "Cale Makar",
-                  "row_text": "RD Cale Makar",
-                  "source_href": "/hockey/player/cale-makar-5417"
-                }
-              ],
-              "status": "observed",
-              "text": "C Nazem Kadri LW G. Landeskog RW Martin Necas LD Nicolas Roy RD Cale Makar",
-              "unresolved_observations": []
-            },
-            "power_play_2": {
-              "players": [
-                {
-                  "identity_status": "exact",
-                  "name": "Brock Nelson",
-                  "player_id": 8475754,
-                  "position_group": "forward",
-                  "position_observation": "C",
-                  "reported_status": null,
-                  "resolved_name": "Brock Nelson",
-                  "row_text": "C Brock Nelson",
-                  "source_href": "/hockey/player/brock-nelson-3531"
-                },
-                {
-                  "identity_status": "unique_initial_and_surname",
-                  "name": "A. Lehkonen",
-                  "player_id": 8477476,
-                  "position_group": "forward",
-                  "position_observation": "LW",
-                  "reported_status": null,
-                  "resolved_name": "Artturi Lehkonen",
-                  "row_text": "LW A. Lehkonen",
-                  "source_href": "/hockey/player/artturi-lehkonen-4176"
-                },
-                {
-                  "identity_status": "exact",
-                  "name": "T.J. Hughes",
-                  "player_id": 8486171,
-                  "position_group": "forward",
-                  "position_observation": "RW",
-                  "reported_status": null,
-                  "resolved_name": "T.J. Hughes",
-                  "row_text": "RW T.J. Hughes",
-                  "source_href": "/hockey/player/tj-hughes-7677"
-                },
-                {
-                  "identity_status": "exact",
-                  "name": "Devon Toews",
-                  "player_id": 8478038,
-                  "position_group": "defense",
-                  "position_observation": "LD",
-                  "reported_status": null,
-                  "resolved_name": "Devon Toews",
-                  "row_text": "LD Devon Toews",
-                  "source_href": "/hockey/player/devon-toews-5101"
-                },
-                {
-                  "identity_status": "unique_initial_and_surname",
-                  "name": "J. Schwartz",
-                  "player_id": 8475768,
-                  "position_group": "forward",
-                  "position_observation": "RD",
-                  "reported_status": null,
-                  "resolved_name": "Jaden Schwartz",
-                  "row_text": "RD J. Schwartz",
-                  "source_href": "/hockey/player/jaden-schwartz-3532"
-                }
-              ],
-              "status": "observed",
-              "text": "C Brock Nelson LW A. Lehkonen RW T.J. Hughes LD Devon Toews RD J. Schwartz",
-              "unresolved_observations": []
-            },
-            "status": "observed"
-          },
-          "UTA": {
-            "capture_status": "captured",
-            "goalie": {
-              "identity_status": "exact",
-              "name": "Karel Vejmelka",
-              "officially_confirmed": false,
-              "player_id": 8478872,
-              "position_group": "goalie",
-              "reported_status": "EXPECTED",
-              "resolved_name": "Karel Vejmelka",
-              "source_text": "Karel Vejmelka Expected"
-            },
-            "goalie_identity_issue": null,
-            "identity_coverage": {
-              "player_observations": 14,
-              "players": 14
-            },
-            "identity_coverage_by_section": {
-              "goalie": {
-                "ambiguous": 0,
-                "observations": 1,
-                "resolved": 1,
-                "unresolved": 0,
-                "unresolved_names": []
-              },
-              "injuries": {
-                "ambiguous": 0,
-                "observations": 3,
-                "resolved": 3,
-                "unresolved": 0,
-                "unresolved_names": []
-              },
-              "power_play_1": {
-                "ambiguous": 0,
-                "observations": 5,
-                "resolved": 5,
-                "unresolved": 0,
-                "unresolved_names": []
-              },
-              "power_play_2": {
-                "ambiguous": 0,
-                "observations": 5,
-                "resolved": 5,
-                "unresolved": 0,
-                "unresolved_names": []
-              },
-              "projected_players": {
-                "ambiguous": 0,
-                "observations": 14,
-                "resolved": 14,
-                "unresolved": 0,
-                "unresolved_names": []
-              }
-            },
-            "injuries": {
-              "players": [
-                {
-                  "identity_status": "unique_initial_and_surname",
-                  "name": "M. Carcone",
-                  "player_id": 8479619,
-                  "position_group": "forward",
-                  "position_observation": "C",
-                  "reported_status": "IR",
-                  "resolved_name": "Michael Carcone",
-                  "row_text": "C M. Carcone IR",
-                  "source_href": "/hockey/player/michael-carcone-5269"
-                },
-                {
-                  "identity_status": "unique_initial_and_surname",
-                  "name": "M. Lamoureux",
-                  "player_id": 8483472,
-                  "position_group": "defense",
-                  "position_observation": "C",
-                  "reported_status": "IR",
-                  "resolved_name": "Maveric Lamoureux",
-                  "row_text": "D M. Lamoureux IR",
-                  "source_href": "/hockey/player/maveric-lamoureux-6726"
-                },
-                {
-                  "identity_status": "unique_initial_and_surname",
-                  "name": "M. Sergachev",
-                  "player_id": 8479410,
-                  "position_group": "defense",
-                  "position_observation": null,
-                  "reported_status": "IR",
-                  "resolved_name": "Mikhail Sergachev",
-                  "row_text": "D M. Sergachev IR",
-                  "source_href": "/hockey/player/mikhail-sergachev-5133"
-                }
-              ],
-              "status": "observed",
-              "text": "C M. Carcone IR D M. Lamoureux IR D M. Sergachev IR",
-              "unresolved_observations": []
-            },
-            "line_order": {
-              "defense_players_observed": 4,
-              "forward_players_observed": 9,
-              "interpretation": "Forward listing grouped in threes and defense listing in pairs; inferred from order, not a numbered label printed by RotoWire."
-            },
-            "players": [
-              {
-                "identity_status": "exact",
-                "name": "Karel Vejmelka",
-                "player_id": 8478872,
-                "position_group": "goalie",
-                "position_observation": null,
-                "provider_order": 1,
-                "reported_status": "EXPECTED",
-                "resolved_name": "Karel Vejmelka",
-                "row_text": "Karel Vejmelka Expected",
-                "source_href": "/hockey/player/karel-vejmelka-6428",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "exact",
-                "line_slot_order": 1,
-                "name": "Logan Cooley",
-                "player_id": 8483431,
-                "position_group": "forward",
-                "position_observation": "C",
-                "projected_line_number": 1,
-                "provider_order": 2,
-                "reported_status": null,
-                "resolved_name": "Logan Cooley",
-                "row_text": "C Logan Cooley",
-                "source_href": "/hockey/player/logan-cooley-6677",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "unique_initial_and_surname",
-                "line_slot_order": 2,
-                "name": "C. Keller",
-                "player_id": 8479343,
-                "position_group": "forward",
-                "position_observation": "LW",
-                "projected_line_number": 1,
-                "provider_order": 3,
-                "reported_status": null,
-                "resolved_name": "Clayton Keller",
-                "row_text": "LW C. Keller",
-                "source_href": "/hockey/player/clayton-keller-5137",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "unique_initial_and_surname",
-                "line_slot_order": 3,
-                "name": "D. Guenther",
-                "player_id": 8482699,
-                "position_group": "forward",
-                "position_observation": "RW",
-                "projected_line_number": 1,
-                "provider_order": 4,
-                "reported_status": null,
-                "resolved_name": "Dylan Guenther",
-                "row_text": "RW D. Guenther",
-                "source_href": "/hockey/player/dylan-guenther-6456",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "unique_initial_and_surname",
-                "name": "D. Simashev",
-                "pair_slot_order": 1,
-                "player_id": 8484386,
-                "position_group": "defense",
-                "position_observation": "LD",
-                "projected_pair_number": 1,
-                "provider_order": 5,
-                "reported_status": null,
-                "resolved_name": "Dmitri Simashev",
-                "row_text": "LD D. Simashev",
-                "source_href": "/hockey/player/dmitri-simashev-6925",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "unique_initial_and_surname",
-                "line_slot_order": 1,
-                "name": "N. Schmaltz",
-                "player_id": 8477951,
-                "position_group": "forward",
-                "position_observation": "RD",
-                "projected_line_number": 2,
-                "provider_order": 6,
-                "reported_status": null,
-                "resolved_name": "Nick Schmaltz",
-                "row_text": "RD N. Schmaltz",
-                "source_href": "/hockey/player/nick-schmaltz-4413",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "unique_initial_and_surname",
-                "line_slot_order": 2,
-                "name": "V. Trocheck",
-                "player_id": 8476389,
-                "position_group": "forward",
-                "position_observation": "C",
-                "projected_line_number": 2,
-                "provider_order": 7,
-                "reported_status": null,
-                "resolved_name": "Vincent Trocheck",
-                "row_text": "C V. Trocheck",
-                "source_href": "/hockey/player/vincent-trocheck-3784",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "exact",
-                "line_slot_order": 3,
-                "name": "Anders Lee",
-                "player_id": 8475314,
-                "position_group": "forward",
-                "position_observation": "LW",
-                "projected_line_number": 2,
-                "provider_order": 8,
-                "reported_status": null,
-                "resolved_name": "Anders Lee",
-                "row_text": "LW Anders Lee",
-                "source_href": "/hockey/player/anders-lee-3685",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "unique_initial_and_surname",
-                "line_slot_order": 1,
-                "name": "K. Yamamoto",
-                "player_id": 8479977,
-                "position_group": "forward",
-                "position_observation": "RW",
-                "projected_line_number": 3,
-                "provider_order": 9,
-                "reported_status": null,
-                "resolved_name": "Kailer Yamamoto",
-                "row_text": "RW K. Yamamoto",
-                "source_href": "/hockey/player/kailer-yamamoto-5424",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "exact",
-                "name": "Zac Jones",
-                "pair_slot_order": 2,
-                "player_id": 8481708,
-                "position_group": "defense",
-                "position_observation": "LD",
-                "projected_pair_number": 1,
-                "provider_order": 10,
-                "reported_status": null,
-                "resolved_name": "Zac Jones",
-                "row_text": "LD Zac Jones",
-                "source_href": "/hockey/player/zac-jones-6080",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "unique_initial_and_surname",
-                "line_slot_order": 2,
-                "name": "B. Hayton",
-                "player_id": 8480849,
-                "position_group": "forward",
-                "position_observation": "RD",
-                "projected_line_number": 3,
-                "provider_order": 11,
-                "reported_status": null,
-                "resolved_name": "Barrett Hayton",
-                "row_text": "RD B. Hayton",
-                "source_href": "/hockey/player/barrett-hayton-5711",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "unique_initial_and_surname",
-                "name": "M. Carcone",
-                "player_id": 8479619,
-                "position_group": "forward",
-                "position_observation": "C",
-                "provider_order": 12,
-                "reported_status": "IR",
-                "resolved_name": "Michael Carcone",
-                "row_text": "C M. Carcone IR",
-                "source_href": "/hockey/player/michael-carcone-5269",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "unique_initial_and_surname",
-                "name": "M. Lamoureux",
-                "player_id": 8483472,
-                "position_group": "defense",
-                "position_observation": null,
-                "provider_order": 13,
-                "reported_status": "IR",
-                "resolved_name": "Maveric Lamoureux",
-                "row_text": "D M. Lamoureux IR",
-                "source_href": "/hockey/player/maveric-lamoureux-6726",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              },
-              {
-                "identity_status": "unique_initial_and_surname",
-                "name": "M. Sergachev",
-                "player_id": 8479410,
-                "position_group": "defense",
-                "position_observation": null,
-                "provider_order": 14,
-                "reported_status": "IR",
-                "resolved_name": "Mikhail Sergachev",
-                "row_text": "D M. Sergachev IR",
-                "source_href": "/hockey/player/mikhail-sergachev-5133",
-                "unit_assignment_source": "RotoWire listed order + NHL roster role"
-              }
-            ],
-            "power_play_1": {
-              "players": [
-                {
-                  "identity_status": "exact",
-                  "name": "Logan Cooley",
-                  "player_id": 8483431,
-                  "position_group": "forward",
-                  "position_observation": "C",
-                  "reported_status": null,
-                  "resolved_name": "Logan Cooley",
-                  "row_text": "C Logan Cooley",
-                  "source_href": "/hockey/player/logan-cooley-6677"
-                },
-                {
-                  "identity_status": "unique_initial_and_surname",
-                  "name": "C. Keller",
-                  "player_id": 8479343,
-                  "position_group": "forward",
-                  "position_observation": "LW",
-                  "reported_status": null,
-                  "resolved_name": "Clayton Keller",
-                  "row_text": "LW C. Keller",
-                  "source_href": "/hockey/player/clayton-keller-5137"
-                },
-                {
-                  "identity_status": "unique_initial_and_surname",
-                  "name": "D. Guenther",
-                  "player_id": 8482699,
-                  "position_group": "forward",
-                  "position_observation": "RW",
-                  "reported_status": null,
-                  "resolved_name": "Dylan Guenther",
-                  "row_text": "RW D. Guenther",
-                  "source_href": "/hockey/player/dylan-guenther-6456"
-                },
-                {
-                  "identity_status": "unique_initial_and_surname",
-                  "name": "D. Simashev",
-                  "player_id": 8484386,
-                  "position_group": "defense",
-                  "position_observation": "LD",
-                  "reported_status": null,
-                  "resolved_name": "Dmitri Simashev",
-                  "row_text": "LD D. Simashev",
-                  "source_href": "/hockey/player/dmitri-simashev-6925"
-                },
-                {
-                  "identity_status": "unique_initial_and_surname",
-                  "name": "N. Schmaltz",
-                  "player_id": 8477951,
-                  "position_group": "forward",
-                  "position_observation": "RD",
-                  "reported_status": null,
-                  "resolved_name": "Nick Schmaltz",
-                  "row_text": "RD N. Schmaltz",
-                  "source_href": "/hockey/player/nick-schmaltz-4413"
-                }
-              ],
-              "status": "observed",
-              "text": "C Logan Cooley LW C. Keller RW D. Guenther LD D. Simashev RD N. Schmaltz",
-              "unresolved_observations": []
-            },
-            "power_play_2": {
-              "players": [
-                {
-                  "identity_status": "unique_initial_and_surname",
-                  "name": "V. Trocheck",
-                  "player_id": 8476389,
-                  "position_group": "forward",
-                  "position_observation": "C",
-                  "reported_status": null,
-                  "resolved_name": "Vincent Trocheck",
-                  "row_text": "C V. Trocheck",
-                  "source_href": "/hockey/player/vincent-trocheck-3784"
-                },
-                {
-                  "identity_status": "exact",
-                  "name": "Anders Lee",
-                  "player_id": 8475314,
-                  "position_group": "forward",
-                  "position_observation": "LW",
-                  "reported_status": null,
-                  "resolved_name": "Anders Lee",
-                  "row_text": "LW Anders Lee",
-                  "source_href": "/hockey/player/anders-lee-3685"
-                },
-                {
-                  "identity_status": "unique_initial_and_surname",
-                  "name": "K. Yamamoto",
-                  "player_id": 8479977,
-                  "position_group": "forward",
-                  "position_observation": "RW",
-                  "reported_status": null,
-                  "resolved_name": "Kailer Yamamoto",
-                  "row_text": "RW K. Yamamoto",
-                  "source_href": "/hockey/player/kailer-yamamoto-5424"
-                },
-                {
-                  "identity_status": "exact",
-                  "name": "Zac Jones",
-                  "player_id": 8481708,
-                  "position_group": "defense",
-                  "position_observation": "LD",
-                  "reported_status": null,
-                  "resolved_name": "Zac Jones",
-                  "row_text": "LD Zac Jones",
-                  "source_href": "/hockey/player/zac-jones-6080"
-                },
-                {
-                  "identity_status": "unique_initial_and_surname",
-                  "name": "B. Hayton",
-                  "player_id": 8480849,
-                  "position_group": "forward",
-                  "position_observation": "RD",
-                  "reported_status": null,
-                  "resolved_name": "Barrett Hayton",
-                  "row_text": "RD B. Hayton",
-                  "source_href": "/hockey/player/barrett-hayton-5711"
-                }
-              ],
-              "status": "observed",
-              "text": "C V. Trocheck LW Anders Lee RW K. Yamamoto LD Zac Jones RD B. Hayton",
-              "unresolved_observations": []
-            },
-            "status": "observed"
-          }
-        }
-      },
-      "scenario_count": 4,
-      "scenario_weighted_summary": {
-        "calibrated": false,
-        "expected_goals": {
-          "away": 3.157112155580138,
-          "home": 3.060970850359911,
-          "total": 6.218083005940049
-        },
-        "expected_goals_by_strength": null,
-        "markets": {
-          "comeback_after_two_goal_deficit": {
-            "away": 0.05697117647058823,
-            "home": 0.05531588235294119
-          },
-          "double_chance_regulation": {
-            "away": 0.596925294117647,
-            "home": 0.5662764705882353
-          },
-          "first_to_three_goal_lead": {
-            "away": 0.24100470588235295,
-            "home": 0.21965705882352943
-          },
-          "illustrative_ml": {
-            "away": 0.5153276470588236,
-            "home": 0.4846723529411765
-          },
-          "regulation": {
-            "away": 0.43372352941176473,
-            "draw": 0.16320529411764706,
-            "home": 0.40307470588235295
-          },
-          "strong_win_regulation": {
-            "away": 0.2818129411764706,
-            "home": 0.256034705882353
-          },
-          "three_goal_lead": {
-            "away": 0.2416994117647059,
-            "home": 0.22030588235294118
-          }
-        },
-        "method": "independent home/away candidate starter shares from season-to-date gamesStarted divided by team games played",
-        "official": false,
-        "scenario_weight_sum": 1.0,
-        "status": "empirically_weighted_scenarios"
-      },
-      "scenarios": [
-        {
-          "away_components": {
-            "aggregate_baseline_PP_goal_delta": 0.0,
-            "attacking_goals_for_per_game": 3.088225882352941,
-            "division_rivalry_goal_rate_factor": 1.058683238882394,
-            "forecast_basis": "official_team_season_goal_rates_and_goalie_scenario",
-            "individual_lineup_adjustment": "omitted_projected_lineup_unavailable",
-            "opponent_goalie_factor": 1.0291645222165033,
-            "opponent_goalie_save_pct": 0.8955223880597015,
-            "opponent_goals_against_per_game": 2.71875,
-            "rotowire_PP1_PP2_adjustment": {
-              "applied": false,
-              "reason": "no_historical_PP_minutes_for_RotoWire_units"
-            },
-            "rotowire_confirmed_availability_adjustment": {
-              "applied": true,
-              "calibrated": false,
-              "excluded_PP_goal_rate": 0.08823529411764706,
-              "excluded_goal_rate": 0.23529411764705882,
-              "excluded_non_PP_goal_rate": 0.14705882352941177,
-              "method": "subtract_explicit_OUT_IR_historical_team_game_goal_contribution; no replacement goals imputed",
-              "players": [
-                {
-                  "historical_PP_goals": 0.0,
-                  "historical_goals": 1.0,
-                  "historical_goals_per_team_game": 0.029411764705882353,
-                  "name": "Michael Carcone",
-                  "player_id": 8479619,
-                  "status": "IR"
-                },
-                {
-                  "historical_PP_goals": 3.0,
-                  "historical_goals": 7.0,
-                  "historical_goals_per_team_game": 0.20588235294117646,
-                  "name": "Mikhail Sergachev",
-                  "player_id": 8479410,
-                  "status": "IR"
-                }
-              ],
-              "power_play_overlap_handled_by_PP1_PP2_adjustment": false,
-              "reason": null,
-              "replacement_effect": "not_estimated_without_identified_active_replacement",
-              "team_games_reference": 34.0,
-              "unresolved": [
-                {
-                  "name": "Maveric Lamoureux",
-                  "status": "IR"
-                }
-              ]
-            },
-            "special_teams_personnel_adjustment": "omitted_projected_lineup_unavailable",
-            "team_aggregate_baseline": 2.8976048932949876
-          },
-          "away_goalie": {
-            "confirmation_source": null,
-            "id": 8478872,
-            "independently_confirmed": false,
-            "name": "Karel Vejmelka",
-            "provider_confirmed": false,
-            "provider_status": null,
-            "save_pct": 0.8804554079696395,
-            "shots_faced": 527.0,
-            "source_status": "EXPECTED",
-            "starter_confirmed": false,
-            "starter_probability": 0.6470588235294118
-          },
-          "division_rivalry": {
-            "applied_goal_differential_delta": -0.35,
-            "applied_to_percentages": true,
-            "away_expected_goals_delta": 0.175,
-            "calibrated": false,
-            "cutoff_exclusive": "2026-12-14",
-            "division_adjustment_goal_differential": -0.4295665634674922,
-            "divisional": true,
-            "evidence": {
-              "COL": {
-                "division_games": 50,
-                "division_goal_diff_per_game": 0.7,
-                "other_games": 95,
-                "other_goal_diff_per_game": 1.3263157894736841
-              },
-              "UTA": {
-                "division_games": 45,
-                "division_goal_diff_per_game": 0.5555555555555556,
-                "other_games": 102,
-                "other_goal_diff_per_game": -0.0392156862745098
-              },
-              "head_to_head_games": 5
-            },
-            "expected_goal_differential_delta": -0.35,
-            "historical_games_eligible": 2339,
-            "history_window_days": 730,
-            "home_expected_goals_delta": -0.175,
-            "reason": "historical_goal_differential_split_shrunk_to_zero",
-            "requested_goal_differential_delta": -0.35,
-            "rivalry": false,
-            "rivalry_adjustment_goal_differential": 0.0,
-            "rivalry_tier": null,
-            "source": {
-              "first_label_date": "2024-10-04",
-              "latest_label_date": "2026-10-26",
-              "path": "reports/nhl/goalie-candidate-2026-11-02/evidence/labels.csv",
-              "rows": 2811,
-              "sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
-              "source": "NHL official Gamecenter labels, regulation scores"
-            },
-            "status": "applied"
-          },
-          "expected_goals": {
-            "away": 3.157112155580138,
-            "home": 2.9476816357647193,
-            "total": 6.104793791344857
-          },
-          "expected_goals_by_strength": null,
-          "forecast_basis": "team_aggregate_fallback",
-          "home_components": {
-            "aggregate_baseline_PP_goal_delta": 0.0,
-            "attacking_goals_for_per_game": 3.46875,
-            "division_rivalry_goal_rate_factor": 0.9439584240686951,
-            "forecast_basis": "official_team_season_goal_rates_and_goalie_scenario",
-            "individual_lineup_adjustment": "omitted_projected_lineup_unavailable",
-            "opponent_goalie_factor": 0.9116579764767815,
-            "opponent_goalie_save_pct": 0.8804554079696395,
-            "opponent_goals_against_per_game": 3.38235,
-            "rotowire_PP1_PP2_adjustment": {
-              "applied": false,
-              "reason": "no_historical_PP_minutes_for_RotoWire_units"
-            },
-            "rotowire_confirmed_availability_adjustment": {
-              "applied": true,
-              "calibrated": false,
-              "excluded_PP_goal_rate": 0.09375,
-              "excluded_goal_rate": 0.34375,
-              "excluded_non_PP_goal_rate": 0.25,
-              "method": "subtract_explicit_OUT_IR_historical_team_game_goal_contribution; no replacement goals imputed",
-              "players": [
-                {
-                  "historical_PP_goals": 3.0,
-                  "historical_goals": 10.0,
-                  "historical_goals_per_team_game": 0.3125,
-                  "name": "Nathan MacKinnon",
-                  "player_id": 8477492,
-                  "status": "IR"
-                },
-                {
-                  "historical_PP_goals": 0.0,
-                  "historical_goals": 1.0,
-                  "historical_goals_per_team_game": 0.03125,
-                  "name": "Josh Manson",
-                  "player_id": 8476312,
-                  "status": "IR-LT"
-                }
-              ],
-              "power_play_overlap_handled_by_PP1_PP2_adjustment": false,
-              "reason": null,
-              "replacement_effect": "not_estimated_without_identified_active_replacement",
-              "team_games_reference": 32.0,
-              "unresolved": [
-                {
-                  "name": "Mackenzie Blackwood",
-                  "status": "OUT"
-                }
-              ]
-            },
-            "special_teams_personnel_adjustment": "omitted_projected_lineup_unavailable",
-            "team_aggregate_baseline": 3.4252775891159537
-          },
-          "home_goalie": {
-            "confirmation_source": "RotoWire",
-            "id": 8475809,
-            "independently_confirmed": false,
-            "name": "Scott Wedgewood",
-            "provider_confirmed": true,
-            "provider_status": "CONFIRMED",
-            "save_pct": 0.8955223880597015,
-            "shots_faced": 268.0,
-            "source_status": "CONFIRMED",
-            "starter_confirmed": true,
-            "starter_probability": 1.0
-          },
-          "markets": {
-            "bet_authorized": false,
-            "calibrated": false,
-            "challenger": false,
-            "comeback_after_two_goal_deficit": {
-              "away": 0.05641,
-              "home": 0.05269
-            },
-            "comeback_definition": "falls behind by at least two regulation goals, then wins illustrative ML; a regulation tie is split 50/50 for overtime",
-            "double_chance_regulation": {
-              "away": 0.61537,
-              "home": 0.54924
-            },
-            "first_to_three_goal_lead": {
-              "away": 0.24968,
-              "home": 0.20321
-            },
-            "illustrative_ml": {
-              "away": 0.53307,
-              "home": 0.46693
-            },
-            "lambda_away": 3.1571,
-            "lambda_home": 2.9477,
-            "model": "unfitted_independent_poisson_shrunken_goals",
-            "official": false,
-            "regulation": {
-              "away": 0.45076,
-              "draw": 0.16461,
-              "home": 0.38463
-            },
-            "strong_dual_definition": "FUERTE = ganar por 2+ goles en 60 minutos; DUAL = ganar o empatar en 60 minutos (1X/X2)",
-            "strong_win_regulation": {
-              "away": 0.29508,
-              "home": 0.23927
-            },
-            "three_goal_lead": {
-              "away": 0.25035,
-              "home": 0.20376
-            }
-          },
-          "player_probabilities": {
-            "COL": [],
-            "UTA": []
-          },
-          "rotowire_pp_impact": null,
-          "scenario_weight": 0.6470588235294118
-        },
-        {
-          "away_components": {
-            "aggregate_baseline_PP_goal_delta": 0.0,
-            "attacking_goals_for_per_game": 3.088225882352941,
-            "division_rivalry_goal_rate_factor": 1.058683238882394,
-            "forecast_basis": "official_team_season_goal_rates_and_goalie_scenario",
-            "individual_lineup_adjustment": "omitted_projected_lineup_unavailable",
-            "opponent_goalie_factor": 1.0291645222165033,
-            "opponent_goalie_save_pct": 0.8955223880597015,
-            "opponent_goals_against_per_game": 2.71875,
-            "rotowire_PP1_PP2_adjustment": {
-              "applied": false,
-              "reason": "no_historical_PP_minutes_for_RotoWire_units"
-            },
-            "rotowire_confirmed_availability_adjustment": {
-              "applied": true,
-              "calibrated": false,
-              "excluded_PP_goal_rate": 0.08823529411764706,
-              "excluded_goal_rate": 0.23529411764705882,
-              "excluded_non_PP_goal_rate": 0.14705882352941177,
-              "method": "subtract_explicit_OUT_IR_historical_team_game_goal_contribution; no replacement goals imputed",
-              "players": [
-                {
-                  "historical_PP_goals": 0.0,
-                  "historical_goals": 1.0,
-                  "historical_goals_per_team_game": 0.029411764705882353,
-                  "name": "Michael Carcone",
-                  "player_id": 8479619,
-                  "status": "IR"
-                },
-                {
-                  "historical_PP_goals": 3.0,
-                  "historical_goals": 7.0,
-                  "historical_goals_per_team_game": 0.20588235294117646,
-                  "name": "Mikhail Sergachev",
-                  "player_id": 8479410,
-                  "status": "IR"
-                }
-              ],
-              "power_play_overlap_handled_by_PP1_PP2_adjustment": false,
-              "reason": null,
-              "replacement_effect": "not_estimated_without_identified_active_replacement",
-              "team_games_reference": 34.0,
-              "unresolved": [
-                {
-                  "name": "Maveric Lamoureux",
-                  "status": "IR"
-                }
-              ]
-            },
-            "special_teams_personnel_adjustment": "omitted_projected_lineup_unavailable",
-            "team_aggregate_baseline": 2.8976048932949876
-          },
-          "away_goalie": {
-            "confirmation_source": null,
-            "id": 8482657,
-            "independently_confirmed": false,
-            "name": "Sebastian Cossa",
-            "provider_confirmed": false,
-            "provider_status": null,
-            "save_pct": 0.8681672025723473,
-            "shots_faced": 311.0,
-            "source_status": "projected",
-            "starter_confirmed": false,
-            "starter_probability": 0.35294117647058826
-          },
-          "division_rivalry": {
-            "applied_goal_differential_delta": -0.35,
-            "applied_to_percentages": true,
-            "away_expected_goals_delta": 0.175,
-            "calibrated": false,
-            "cutoff_exclusive": "2026-12-14",
-            "division_adjustment_goal_differential": -0.4295665634674922,
-            "divisional": true,
-            "evidence": {
-              "COL": {
-                "division_games": 50,
-                "division_goal_diff_per_game": 0.7,
-                "other_games": 95,
-                "other_goal_diff_per_game": 1.3263157894736841
-              },
-              "UTA": {
-                "division_games": 45,
-                "division_goal_diff_per_game": 0.5555555555555556,
-                "other_games": 102,
-                "other_goal_diff_per_game": -0.0392156862745098
-              },
-              "head_to_head_games": 5
-            },
-            "expected_goal_differential_delta": -0.35,
-            "historical_games_eligible": 2339,
-            "history_window_days": 730,
-            "home_expected_goals_delta": -0.175,
-            "reason": "historical_goal_differential_split_shrunk_to_zero",
-            "requested_goal_differential_delta": -0.35,
-            "rivalry": false,
-            "rivalry_adjustment_goal_differential": 0.0,
-            "rivalry_tier": null,
-            "source": {
-              "first_label_date": "2024-10-04",
-              "latest_label_date": "2026-10-26",
-              "path": "reports/nhl/goalie-candidate-2026-11-02/evidence/labels.csv",
-              "rows": 2811,
-              "sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
-              "source": "NHL official Gamecenter labels, regulation scores"
-            },
-            "status": "applied"
-          },
-          "expected_goals": {
-            "away": 3.157112155580138,
-            "home": 3.268667743784429,
-            "total": 6.425779899364567
-          },
-          "expected_goals_by_strength": null,
-          "forecast_basis": "team_aggregate_fallback",
-          "home_components": {
-            "aggregate_baseline_PP_goal_delta": 0.0,
-            "attacking_goals_for_per_game": 3.46875,
-            "division_rivalry_goal_rate_factor": 0.9491820892663463,
-            "forecast_basis": "official_team_season_goal_rates_and_goalie_scenario",
-            "individual_lineup_adjustment": "omitted_projected_lineup_unavailable",
-            "opponent_goalie_factor": 1.005368953081908,
-            "opponent_goalie_save_pct": 0.8681672025723473,
-            "opponent_goals_against_per_game": 3.38235,
-            "rotowire_PP1_PP2_adjustment": {
-              "applied": false,
-              "reason": "no_historical_PP_minutes_for_RotoWire_units"
-            },
-            "rotowire_confirmed_availability_adjustment": {
-              "applied": true,
-              "calibrated": false,
-              "excluded_PP_goal_rate": 0.09375,
-              "excluded_goal_rate": 0.34375,
-              "excluded_non_PP_goal_rate": 0.25,
-              "method": "subtract_explicit_OUT_IR_historical_team_game_goal_contribution; no replacement goals imputed",
-              "players": [
-                {
-                  "historical_PP_goals": 3.0,
-                  "historical_goals": 10.0,
-                  "historical_goals_per_team_game": 0.3125,
-                  "name": "Nathan MacKinnon",
-                  "player_id": 8477492,
-                  "status": "IR"
-                },
-                {
-                  "historical_PP_goals": 0.0,
-                  "historical_goals": 1.0,
-                  "historical_goals_per_team_game": 0.03125,
-                  "name": "Josh Manson",
-                  "player_id": 8476312,
-                  "status": "IR-LT"
-                }
-              ],
-              "power_play_overlap_handled_by_PP1_PP2_adjustment": false,
-              "reason": null,
-              "replacement_effect": "not_estimated_without_identified_active_replacement",
-              "team_games_reference": 32.0,
-              "unresolved": [
-                {
-                  "name": "Mackenzie Blackwood",
-                  "status": "OUT"
-                }
-              ]
-            },
-            "special_teams_personnel_adjustment": "omitted_projected_lineup_unavailable",
-            "team_aggregate_baseline": 3.4252775891159537
-          },
-          "home_goalie": {
-            "confirmation_source": "RotoWire",
-            "id": 8475809,
-            "independently_confirmed": false,
-            "name": "Scott Wedgewood",
-            "provider_confirmed": true,
-            "provider_status": "CONFIRMED",
-            "save_pct": 0.8955223880597015,
-            "shots_faced": 268.0,
-            "source_status": "CONFIRMED",
-            "starter_confirmed": true,
-            "starter_probability": 1.0
-          },
-          "markets": {
-            "bet_authorized": false,
-            "calibrated": false,
-            "challenger": false,
-            "comeback_after_two_goal_deficit": {
-              "away": 0.058,
-              "home": 0.06013
-            },
-            "comeback_definition": "falls behind by at least two regulation goals, then wins illustrative ML; a regulation tie is split 50/50 for overtime",
-            "double_chance_regulation": {
-              "away": 0.56311,
-              "home": 0.59751
-            },
-            "first_to_three_goal_lead": {
-              "away": 0.2251,
-              "home": 0.24981
-            },
-            "illustrative_ml": {
-              "away": 0.4828,
-              "home": 0.5172
-            },
-            "lambda_away": 3.1571,
-            "lambda_home": 3.2687,
-            "model": "unfitted_independent_poisson_shrunken_goals",
-            "official": false,
-            "regulation": {
-              "away": 0.40249,
-              "draw": 0.16063,
-              "home": 0.43689
-            },
-            "strong_dual_definition": "FUERTE = ganar por 2+ goles en 60 minutos; DUAL = ganar o empatar en 60 minutos (1X/X2)",
-            "strong_win_regulation": {
-              "away": 0.25749,
-              "home": 0.28677
-            },
-            "three_goal_lead": {
-              "away": 0.22584,
-              "home": 0.25064
-            }
-          },
-          "player_probabilities": {
-            "COL": [],
-            "UTA": []
-          },
-          "rotowire_pp_impact": null,
-          "scenario_weight": 0.35294117647058826
-        },
-        {
-          "away_components": {
-            "aggregate_baseline_PP_goal_delta": 0.0,
-            "attacking_goals_for_per_game": 3.088225882352941,
-            "division_rivalry_goal_rate_factor": 1.0648143235417484,
-            "forecast_basis": "official_team_season_goal_rates_and_goalie_scenario",
-            "individual_lineup_adjustment": "omitted_projected_lineup_unavailable",
-            "opponent_goalie_factor": 0.9318111214662943,
-            "opponent_goalie_save_pct": 0.9054054054054054,
-            "opponent_goals_against_per_game": 2.71875,
-            "rotowire_PP1_PP2_adjustment": {
-              "applied": false,
-              "reason": "no_historical_PP_minutes_for_RotoWire_units"
-            },
-            "rotowire_confirmed_availability_adjustment": {
-              "applied": true,
-              "calibrated": false,
-              "excluded_PP_goal_rate": 0.08823529411764706,
-              "excluded_goal_rate": 0.23529411764705882,
-              "excluded_non_PP_goal_rate": 0.14705882352941177,
-              "method": "subtract_explicit_OUT_IR_historical_team_game_goal_contribution; no replacement goals imputed",
-              "players": [
-                {
-                  "historical_PP_goals": 0.0,
-                  "historical_goals": 1.0,
-                  "historical_goals_per_team_game": 0.029411764705882353,
-                  "name": "Michael Carcone",
-                  "player_id": 8479619,
-                  "status": "IR"
-                },
-                {
-                  "historical_PP_goals": 3.0,
-                  "historical_goals": 7.0,
-                  "historical_goals_per_team_game": 0.20588235294117646,
-                  "name": "Mikhail Sergachev",
-                  "player_id": 8479410,
-                  "status": "IR"
-                }
-              ],
-              "power_play_overlap_handled_by_PP1_PP2_adjustment": false,
-              "reason": null,
-              "replacement_effect": "not_estimated_without_identified_active_replacement",
-              "team_games_reference": 34.0,
-              "unresolved": [
-                {
-                  "name": "Maveric Lamoureux",
-                  "status": "IR"
-                }
-              ]
-            },
-            "special_teams_personnel_adjustment": "omitted_projected_lineup_unavailable",
-            "team_aggregate_baseline": 2.8976048932949876
-          },
-          "away_goalie": {
-            "confirmation_source": null,
-            "id": 8478872,
-            "independently_confirmed": false,
-            "name": "Karel Vejmelka",
-            "provider_confirmed": false,
-            "provider_status": null,
-            "save_pct": 0.8804554079696395,
-            "shots_faced": 527.0,
-            "source_status": "EXPECTED",
-            "starter_confirmed": false,
-            "starter_probability": 0.6470588235294118
-          },
-          "division_rivalry": {
-            "applied_goal_differential_delta": -0.35,
-            "applied_to_percentages": true,
-            "away_expected_goals_delta": 0.175,
-            "calibrated": false,
-            "cutoff_exclusive": "2026-12-14",
-            "division_adjustment_goal_differential": -0.4295665634674922,
-            "divisional": true,
-            "evidence": {
-              "COL": {
-                "division_games": 50,
-                "division_goal_diff_per_game": 0.7,
-                "other_games": 95,
-                "other_goal_diff_per_game": 1.3263157894736841
-              },
-              "UTA": {
-                "division_games": 45,
-                "division_goal_diff_per_game": 0.5555555555555556,
-                "other_games": 102,
-                "other_goal_diff_per_game": -0.0392156862745098
-              },
-              "head_to_head_games": 5
-            },
-            "expected_goal_differential_delta": -0.35,
-            "historical_games_eligible": 2339,
-            "history_window_days": 730,
-            "home_expected_goals_delta": -0.175,
-            "reason": "historical_goal_differential_split_shrunk_to_zero",
-            "requested_goal_differential_delta": -0.35,
-            "rivalry": false,
-            "rivalry_adjustment_goal_differential": 0.0,
-            "rivalry_tier": null,
-            "source": {
-              "first_label_date": "2024-10-04",
-              "latest_label_date": "2026-10-26",
-              "path": "reports/nhl/goalie-candidate-2026-11-02/evidence/labels.csv",
-              "rows": 2811,
-              "sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
-              "source": "NHL official Gamecenter labels, regulation scores"
-            },
-            "status": "applied"
-          },
-          "expected_goals": {
-            "away": 2.8750204651874243,
-            "home": 2.9476816357647193,
-            "total": 5.822702100952144
-          },
-          "expected_goals_by_strength": null,
-          "forecast_basis": "team_aggregate_fallback",
-          "home_components": {
-            "aggregate_baseline_PP_goal_delta": 0.0,
-            "attacking_goals_for_per_game": 3.46875,
-            "division_rivalry_goal_rate_factor": 0.9439584240686951,
-            "forecast_basis": "official_team_season_goal_rates_and_goalie_scenario",
-            "individual_lineup_adjustment": "omitted_projected_lineup_unavailable",
-            "opponent_goalie_factor": 0.9116579764767815,
-            "opponent_goalie_save_pct": 0.8804554079696395,
-            "opponent_goals_against_per_game": 3.38235,
-            "rotowire_PP1_PP2_adjustment": {
-              "applied": false,
-              "reason": "no_historical_PP_minutes_for_RotoWire_units"
-            },
-            "rotowire_confirmed_availability_adjustment": {
-              "applied": true,
-              "calibrated": false,
-              "excluded_PP_goal_rate": 0.09375,
-              "excluded_goal_rate": 0.34375,
-              "excluded_non_PP_goal_rate": 0.25,
-              "method": "subtract_explicit_OUT_IR_historical_team_game_goal_contribution; no replacement goals imputed",
-              "players": [
-                {
-                  "historical_PP_goals": 3.0,
-                  "historical_goals": 10.0,
-                  "historical_goals_per_team_game": 0.3125,
-                  "name": "Nathan MacKinnon",
-                  "player_id": 8477492,
-                  "status": "IR"
-                },
-                {
-                  "historical_PP_goals": 0.0,
-                  "historical_goals": 1.0,
-                  "historical_goals_per_team_game": 0.03125,
-                  "name": "Josh Manson",
-                  "player_id": 8476312,
-                  "status": "IR-LT"
-                }
-              ],
-              "power_play_overlap_handled_by_PP1_PP2_adjustment": false,
-              "reason": null,
-              "replacement_effect": "not_estimated_without_identified_active_replacement",
-              "team_games_reference": 32.0,
-              "unresolved": [
-                {
-                  "name": "Mackenzie Blackwood",
-                  "status": "OUT"
-                }
-              ]
-            },
-            "special_teams_personnel_adjustment": "omitted_projected_lineup_unavailable",
-            "team_aggregate_baseline": 3.4252775891159537
-          },
-          "home_goalie": {
-            "confirmation_source": null,
-            "id": 8484996,
-            "independently_confirmed": false,
-            "name": "Ilya Nabokov",
-            "provider_confirmed": false,
-            "provider_status": null,
-            "save_pct": 0.9054054054054054,
-            "shots_faced": 74.0,
-            "source_status": "projected",
-            "starter_confirmed": false,
-            "starter_probability": 0.0
-          },
-          "markets": {
-            "bet_authorized": false,
-            "calibrated": false,
-            "challenger": false,
-            "comeback_after_two_goal_deficit": {
-              "away": 0.05022,
-              "home": 0.05144
-            },
-            "comeback_definition": "falls behind by at least two regulation goals, then wins illustrative ML; a regulation tie is split 50/50 for overtime",
-            "double_chance_regulation": {
-              "away": 0.57288,
-              "home": 0.59636
-            },
-            "first_to_three_goal_lead": {
-              "away": 0.2074,
-              "home": 0.22353
-            },
-            "illustrative_ml": {
-              "away": 0.48826,
-              "home": 0.51174
-            },
-            "lambda_away": 2.875,
-            "lambda_home": 2.9477,
-            "model": "unfitted_independent_poisson_shrunken_goals",
-            "official": false,
-            "regulation": {
-              "away": 0.40364,
-              "draw": 0.16924,
-              "home": 0.42712
-            },
-            "strong_dual_definition": "FUERTE = ganar por 2+ goles en 60 minutos; DUAL = ganar o empatar en 60 minutos (1X/X2)",
-            "strong_win_regulation": {
-              "away": 0.25162,
-              "home": 0.27127
-            },
-            "three_goal_lead": {
-              "away": 0.20786,
-              "home": 0.22402
-            }
-          },
-          "player_probabilities": {
-            "COL": [],
-            "UTA": []
-          },
-          "rotowire_pp_impact": null,
-          "scenario_weight": 0.0
-        },
-        {
-          "away_components": {
-            "aggregate_baseline_PP_goal_delta": 0.0,
-            "attacking_goals_for_per_game": 3.088225882352941,
-            "division_rivalry_goal_rate_factor": 1.0648143235417484,
-            "forecast_basis": "official_team_season_goal_rates_and_goalie_scenario",
-            "individual_lineup_adjustment": "omitted_projected_lineup_unavailable",
-            "opponent_goalie_factor": 0.9318111214662943,
-            "opponent_goalie_save_pct": 0.9054054054054054,
-            "opponent_goals_against_per_game": 2.71875,
-            "rotowire_PP1_PP2_adjustment": {
-              "applied": false,
-              "reason": "no_historical_PP_minutes_for_RotoWire_units"
-            },
-            "rotowire_confirmed_availability_adjustment": {
-              "applied": true,
-              "calibrated": false,
-              "excluded_PP_goal_rate": 0.08823529411764706,
-              "excluded_goal_rate": 0.23529411764705882,
-              "excluded_non_PP_goal_rate": 0.14705882352941177,
-              "method": "subtract_explicit_OUT_IR_historical_team_game_goal_contribution; no replacement goals imputed",
-              "players": [
-                {
-                  "historical_PP_goals": 0.0,
-                  "historical_goals": 1.0,
-                  "historical_goals_per_team_game": 0.029411764705882353,
-                  "name": "Michael Carcone",
-                  "player_id": 8479619,
-                  "status": "IR"
-                },
-                {
-                  "historical_PP_goals": 3.0,
-                  "historical_goals": 7.0,
-                  "historical_goals_per_team_game": 0.20588235294117646,
-                  "name": "Mikhail Sergachev",
-                  "player_id": 8479410,
-                  "status": "IR"
-                }
-              ],
-              "power_play_overlap_handled_by_PP1_PP2_adjustment": false,
-              "reason": null,
-              "replacement_effect": "not_estimated_without_identified_active_replacement",
-              "team_games_reference": 34.0,
-              "unresolved": [
-                {
-                  "name": "Maveric Lamoureux",
-                  "status": "IR"
-                }
-              ]
-            },
-            "special_teams_personnel_adjustment": "omitted_projected_lineup_unavailable",
-            "team_aggregate_baseline": 2.8976048932949876
-          },
-          "away_goalie": {
-            "confirmation_source": null,
-            "id": 8482657,
-            "independently_confirmed": false,
-            "name": "Sebastian Cossa",
-            "provider_confirmed": false,
-            "provider_status": null,
-            "save_pct": 0.8681672025723473,
-            "shots_faced": 311.0,
-            "source_status": "projected",
-            "starter_confirmed": false,
-            "starter_probability": 0.35294117647058826
-          },
-          "division_rivalry": {
-            "applied_goal_differential_delta": -0.35,
-            "applied_to_percentages": true,
-            "away_expected_goals_delta": 0.175,
-            "calibrated": false,
-            "cutoff_exclusive": "2026-12-14",
-            "division_adjustment_goal_differential": -0.4295665634674922,
-            "divisional": true,
-            "evidence": {
-              "COL": {
-                "division_games": 50,
-                "division_goal_diff_per_game": 0.7,
-                "other_games": 95,
-                "other_goal_diff_per_game": 1.3263157894736841
-              },
-              "UTA": {
-                "division_games": 45,
-                "division_goal_diff_per_game": 0.5555555555555556,
-                "other_games": 102,
-                "other_goal_diff_per_game": -0.0392156862745098
-              },
-              "head_to_head_games": 5
-            },
-            "expected_goal_differential_delta": -0.35,
-            "historical_games_eligible": 2339,
-            "history_window_days": 730,
-            "home_expected_goals_delta": -0.175,
-            "reason": "historical_goal_differential_split_shrunk_to_zero",
-            "requested_goal_differential_delta": -0.35,
-            "rivalry": false,
-            "rivalry_adjustment_goal_differential": 0.0,
-            "rivalry_tier": null,
-            "source": {
-              "first_label_date": "2024-10-04",
-              "latest_label_date": "2026-10-26",
-              "path": "reports/nhl/goalie-candidate-2026-11-02/evidence/labels.csv",
-              "rows": 2811,
-              "sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
-              "source": "NHL official Gamecenter labels, regulation scores"
-            },
-            "status": "applied"
-          },
-          "expected_goals": {
-            "away": 2.8750204651874243,
-            "home": 3.268667743784429,
-            "total": 6.143688208971853
-          },
-          "expected_goals_by_strength": null,
-          "forecast_basis": "team_aggregate_fallback",
-          "home_components": {
-            "aggregate_baseline_PP_goal_delta": 0.0,
-            "attacking_goals_for_per_game": 3.46875,
-            "division_rivalry_goal_rate_factor": 0.9491820892663463,
-            "forecast_basis": "official_team_season_goal_rates_and_goalie_scenario",
-            "individual_lineup_adjustment": "omitted_projected_lineup_unavailable",
-            "opponent_goalie_factor": 1.005368953081908,
-            "opponent_goalie_save_pct": 0.8681672025723473,
-            "opponent_goals_against_per_game": 3.38235,
-            "rotowire_PP1_PP2_adjustment": {
-              "applied": false,
-              "reason": "no_historical_PP_minutes_for_RotoWire_units"
-            },
-            "rotowire_confirmed_availability_adjustment": {
-              "applied": true,
-              "calibrated": false,
-              "excluded_PP_goal_rate": 0.09375,
-              "excluded_goal_rate": 0.34375,
-              "excluded_non_PP_goal_rate": 0.25,
-              "method": "subtract_explicit_OUT_IR_historical_team_game_goal_contribution; no replacement goals imputed",
-              "players": [
-                {
-                  "historical_PP_goals": 3.0,
-                  "historical_goals": 10.0,
-                  "historical_goals_per_team_game": 0.3125,
-                  "name": "Nathan MacKinnon",
-                  "player_id": 8477492,
-                  "status": "IR"
-                },
-                {
-                  "historical_PP_goals": 0.0,
-                  "historical_goals": 1.0,
-                  "historical_goals_per_team_game": 0.03125,
-                  "name": "Josh Manson",
-                  "player_id": 8476312,
-                  "status": "IR-LT"
-                }
-              ],
-              "power_play_overlap_handled_by_PP1_PP2_adjustment": false,
-              "reason": null,
-              "replacement_effect": "not_estimated_without_identified_active_replacement",
-              "team_games_reference": 32.0,
-              "unresolved": [
-                {
-                  "name": "Mackenzie Blackwood",
-                  "status": "OUT"
-                }
-              ]
-            },
-            "special_teams_personnel_adjustment": "omitted_projected_lineup_unavailable",
-            "team_aggregate_baseline": 3.4252775891159537
-          },
-          "home_goalie": {
-            "confirmation_source": null,
-            "id": 8484996,
-            "independently_confirmed": false,
-            "name": "Ilya Nabokov",
-            "provider_confirmed": false,
-            "provider_status": null,
-            "save_pct": 0.9054054054054054,
-            "shots_faced": 74.0,
-            "source_status": "projected",
-            "starter_confirmed": false,
-            "starter_probability": 0.0
-          },
-          "markets": {
-            "bet_authorized": false,
-            "calibrated": false,
-            "challenger": false,
-            "comeback_after_two_goal_deficit": {
-              "away": 0.05114,
-              "home": 0.05814
-            },
-            "comeback_definition": "falls behind by at least two regulation goals, then wins illustrative ML; a regulation tie is split 50/50 for overtime",
-            "double_chance_regulation": {
-              "away": 0.51955,
-              "home": 0.64316
-            },
-            "first_to_three_goal_lead": {
-              "away": 0.18576,
-              "home": 0.27299
-            },
-            "illustrative_ml": {
-              "away": 0.43819,
-              "home": 0.56181
-            },
-            "lambda_away": 2.875,
-            "lambda_home": 3.2687,
-            "model": "unfitted_independent_poisson_shrunken_goals",
-            "official": false,
-            "regulation": {
-              "away": 0.35684,
-              "draw": 0.16271,
-              "home": 0.48045
-            },
-            "strong_dual_definition": "FUERTE = ganar por 2+ goles en 60 minutos; DUAL = ganar o empatar en 60 minutos (1X/X2)",
-            "strong_win_regulation": {
-              "away": 0.21731,
-              "home": 0.32182
-            },
-            "three_goal_lead": {
-              "away": 0.18627,
-              "home": 0.27373
-            }
-          },
-          "player_probabilities": {
-            "COL": [],
-            "UTA": []
-          },
-          "rotowire_pp_impact": null,
-          "scenario_weight": 0.0
-        }
-      ],
-      "schedule_context": {
-        "COL": {
-          "context": {
-            "actual_rest_hours": null,
-            "applied_to_probability": false,
-            "back_to_back": false,
-            "feature_as_of_utc": "2026-12-15T01:11:16.118994+00:00",
-            "game_date": "2026-12-14",
-            "home_stand_game_number": 2,
-            "hours_between_starts": 48.0,
-            "is_home": true,
-            "observed_road_venues": [],
-            "previous_consecutive_home_games": 1,
-            "previous_consecutive_road_games": 0,
-            "previous_game_date": "2026-12-12",
-            "previous_game_id": "2026020524",
-            "previous_game_state": "OFF",
-            "previous_start_utc": "2026-12-13T02:00:00Z",
-            "previous_venue": "Ball Arena",
-            "previous_venue_timezone": "America/Denver",
-            "previous_venue_utc_offset": "-07:00",
-            "probability_effect_applied": false,
-            "rest_days_before_game": 1,
-            "returning_home_after_road_trip": false,
-            "road_trip_game_number": null,
-            "source": {
-              "retrieved_at": "2026-12-15T01:11:15.987302+00:00",
-              "sha256": "72a869f3535554849463f01f348aa0e15c380ea26df4d5a6c9b76fc8b9c51a56",
-              "url": "https://api-web.nhle.com/v1/club-schedule-season/COL/20262027"
-            },
-            "status": "observed_schedule_context",
-            "team_code": "COL",
-            "timezone_shift_hours": 0.0,
-            "timezone_shift_status": "observed",
-            "travel_direction_by_timezone": "no_offset_change",
-            "travel_km": null,
-            "trip_sequence_status": "observed_complete",
-            "venue": "Ball Arena",
-            "venue_changed": false,
-            "venue_timezone": "America/Denver",
-            "venue_utc_offset": "-07:00"
-          },
-          "probability_effect_applied": false
-        },
-        "UTA": {
-          "context": {
-            "actual_rest_hours": null,
-            "applied_to_probability": false,
-            "back_to_back": false,
-            "feature_as_of_utc": "2026-12-15T01:11:16.118994+00:00",
-            "game_date": "2026-12-14",
-            "home_stand_game_number": null,
-            "hours_between_starts": 50.0,
-            "is_home": false,
-            "observed_road_venues": [
-              "United Center"
-            ],
-            "previous_consecutive_home_games": 0,
-            "previous_consecutive_road_games": 1,
-            "previous_game_date": "2026-12-12",
-            "previous_game_id": "2026020522",
-            "previous_game_state": "OFF",
-            "previous_start_utc": "2026-12-13T00:00:00Z",
-            "previous_venue": "United Center",
-            "previous_venue_timezone": "America/Chicago",
-            "previous_venue_utc_offset": "-06:00",
-            "probability_effect_applied": false,
-            "rest_days_before_game": 1,
-            "returning_home_after_road_trip": false,
-            "road_trip_game_number": 2,
-            "source": {
-              "retrieved_at": "2026-12-15T01:11:15.975484+00:00",
-              "sha256": "e4d69de4d414b33d8db88054e8e0f6a170b7604d08b0dfe9251e0d65deaa9b6b",
-              "url": "https://api-web.nhle.com/v1/club-schedule-season/UTA/20262027"
-            },
-            "status": "observed_schedule_context",
-            "team_code": "UTA",
-            "timezone_shift_hours": -1.0,
-            "timezone_shift_status": "observed",
-            "travel_direction_by_timezone": "westward",
-            "travel_km": null,
-            "trip_sequence_status": "observed_complete",
-            "venue": "Ball Arena",
-            "venue_changed": true,
-            "venue_timezone": "America/Denver",
-            "venue_utc_offset": "-07:00"
-          },
-          "probability_effect_applied": false
-        }
-      },
-      "source_cutoff_exclusive": "2026-12-14",
-      "start_utc": "2026-12-15T02:00:00Z",
-      "status": "conditional_unvalidated_scenarios",
-      "unresolved": [
-        "COL RotoWire goalie injury tracked in goalie scenarios, not skater availability: Mackenzie Blackwood",
-        "COL multi-team player statistics excluded from individual attribution; team aggregate fallback selected",
-        "COL prior-lineup comparison unavailable; no removals inferred",
-        "COL projected player history excluded for Mike Reilly: COL player season stats are multi-team or wrong-team: Mike Reilly",
-        "COL projected skaters excluded (identity unresolved): Gavin Brindley (upper body), Josh Manson (lower body), Mackenzie Blackwood (lower body), Nathan MacKinnon (lower body), Nicholas Roy",
-        "COL scratches player history excluded for Mackenzie Blackwood: COL missing official prior player/TOI stats for Mackenzie Blackwood",
-        "Hay estad\u00edsticas de jugadores transferidos que no se pueden atribuir al equipo actual.",
-        "Hay identidades de jugadores de la alineaci\u00f3n sin resolver.",
-        "Hay jugadores sin estad\u00edsticas individuales atribuibles con certeza.",
-        "No hay comparaci\u00f3n verificable con la alineaci\u00f3n anterior.",
-        "Se usa el agregado oficial del equipo para evitar una atribuci\u00f3n individual incorrecta.",
-        "UTA RotoWire unavailable player excluded for Maveric Lamoureux: UTA missing official prior player/TOI stats for Maveric Lamoureux",
-        "UTA injuries player history excluded for Maveric Lamoureux: UTA missing official prior player/TOI stats for Maveric Lamoureux"
-      ]
-    },
-    {
       "away": "VAN",
       "calibrated": false,
-      "captured_at_utc": "2026-12-15T01:11:54.274203+00:00",
-      "forecast_basis": "team_aggregate_fallback",
+      "captured_at_utc": "2026-12-15T02:51:18.036107+00:00",
+      "forecast_basis": "mixed_team_aggregate_and_projected_skaters",
       "game_id": "2026020535",
       "goalie_start_distribution": {
         "SJS": {
@@ -2301,7 +44,7 @@
         "Referee assignments do not change this goal projection; historical penalty-opportunity rates by assigned referee crew are not connected.",
         "Schedule, travel and back-to-back context have no estimated coefficient in the goal-rate calculation.",
         "For partial projected lineups, only identified skaters are minute-adjusted; unresolved roster contribution stays at its aggregate team baseline.",
-        "If either team has no identified projected lineup, the matchup falls back symmetrically to official team-season goals-for/goals-against rates and goalie scenarios; no player props, lineup, injury-replacement, or PP-unit effects are issued for that matchup.",
+        "When a team has no individually identified projected lineup, that team uses official team-aggregate goal rates; an opponent with resolved skaters still contributes its individual rates, lineup changes, and player probabilities. No individual effects are inferred for the aggregate-baseline team.",
         "Player-level anytime goal, assist, and point probabilities are exploratory independent-Poisson estimates and require walk-forward calibration.",
         "Player goals feed expected team goals by EV/PP/SH deployment. Assists are allocated by situation-specific historical player points-minus-goals per minute and projected deployment; PP1/PP2 reallocations therefore change individual assist and point shares without adding assists to team goals.",
         "Division/rivalry shifts expected goal differential using a bounded, shrunk split of strictly prior two-year regulation goal results; it is experimental, not calibrated, and is omitted when history is insufficient.",
@@ -2335,16 +78,11 @@
           ],
           "expected_skaters": 18,
           "fallback_reasons": [
-            "Hay identidades de jugadores de la alineaci\u00f3n sin resolver.",
-            "No hay comparaci\u00f3n verificable con la alineaci\u00f3n anterior.",
-            "Se detect\u00f3 una baja de portero; no se atribuye como baja de patinador.",
-            "Hay jugadores sin estad\u00edsticas individuales atribuibles con certeza.",
-            "Hay estad\u00edsticas de jugadores transferidos que no se pueden atribuir al equipo actual.",
-            "Se usa el agregado oficial del equipo para evitar una atribuci\u00f3n individual incorrecta."
+            "Hay identidades de jugadores de la alineaci\u00f3n sin resolver."
           ],
-          "mode": "team_aggregate_fallback",
-          "modeled_skaters": 0,
-          "partial": true
+          "mode": "projected_lineup",
+          "modeled_skaters": 18,
+          "partial": false
         },
         "VAN": {
           "by_unit": {
@@ -2373,63 +111,154 @@
           ],
           "expected_skaters": 18,
           "fallback_reasons": [
-            "Hay identidades de jugadores de la alineaci\u00f3n sin resolver.",
             "No hay comparaci\u00f3n verificable con la alineaci\u00f3n anterior.",
+            "Hay identidades de jugadores de la alineaci\u00f3n sin resolver.",
             "Se detect\u00f3 una baja de portero; no se atribuye como baja de patinador.",
             "Hay jugadores sin estad\u00edsticas individuales atribuibles con certeza.",
-            "Hay estad\u00edsticas de jugadores transferidos que no se pueden atribuir al equipo actual.",
-            "Se usa el agregado oficial del equipo para evitar una atribuci\u00f3n individual incorrecta."
+            "Hay registros hist\u00f3ricos multiequipo sin desglose atribuible; solo se excluyen esas filas del historial individual."
           ],
           "mode": "team_aggregate_fallback",
-          "modeled_skaters": 0,
+          "modeled_skaters": 17,
           "partial": true
         }
       },
       "lineup_fallback": {
         "applied": true,
         "omitted_factors": [
-          "projected 5v5 lines",
-          "player-level props",
-          "5v5 absence and replacement effects",
+          "individual projected skaters and player props for VAN",
           "RotoWire PP1/PP2 deployment"
         ],
-        "player_props_available": false,
-        "reason": "At least one team has no identified projected skaters; team-season goal rates and goalie scenarios used for both teams."
+        "player_props_available": true,
+        "player_props_by_team": {
+          "SJS": true,
+          "VAN": false
+        },
+        "reason": "Team aggregate baseline retained for VAN; individually resolved skaters are still modeled for the other team.",
+        "teams_using_aggregate_baseline": [
+          "VAN"
+        ],
+        "teams_using_individual_skaters": [
+          "SJS"
+        ]
       },
       "lineup_impact": {
         "SJS": {
-          "availability": {
-            "applied": true,
-            "calibrated": false,
-            "excluded_PP_goal_rate": 0.1388888888888889,
-            "excluded_goal_rate": 0.3055555555555556,
-            "excluded_non_PP_goal_rate": 0.16666666666666666,
-            "method": "subtract_explicit_OUT_IR_historical_team_game_goal_contribution; no replacement goals imputed",
-            "players": [
-              {
-                "historical_PP_goals": 5.0,
-                "historical_goals": 9.0,
-                "historical_goals_per_team_game": 0.25,
-                "name": "Tyler Toffoli",
-                "player_id": 8475726,
-                "status": "OUT"
+          "identity_coverage": null,
+          "incoming_to_projected_lineup": [
+            {
+              "minute_and_production_delta_vs_historical_usage": {
+                "EV": 0.0,
+                "PK": 0.0,
+                "PP": 0.0,
+                "assists": 0.0,
+                "goals": -0.05555555555555555,
+                "minutes": 0.0,
+                "pim": 0.0,
+                "shots": 0.0
               },
-              {
-                "historical_PP_goals": 0.0,
-                "historical_goals": 2.0,
-                "historical_goals_per_team_game": 0.05555555555555555,
-                "name": "Igor Chernyshov",
-                "player_id": 8484994,
-                "status": "IR"
+              "name": "Adam Gaudette",
+              "player_id": 8478874,
+              "projected_contribution_per_game": {
+                "EV": 11.087962833333334,
+                "EV_assists": 0.1111111111111111,
+                "EV_goals": 0.1111111111111111,
+                "PK": 0.0,
+                "PP": 0.0,
+                "PP_assists": 0.0,
+                "PP_goals": 0.0,
+                "SH_assists": 0.0,
+                "SH_goals": 0.0,
+                "assists": 0.1111111111111111,
+                "goals": 0.1111111111111111,
+                "minutes": 11.087962833333334,
+                "pim": 0.6111111111111112,
+                "shots": 0.8888888888888888
               }
-            ],
-            "power_play_overlap_handled_by_PP1_PP2_adjustment": false,
-            "reason": null,
-            "replacement_effect": "not_estimated_without_identified_active_replacement",
-            "team_games_reference": 36.0,
-            "unresolved": []
+            }
+          ],
+          "incoming_total_after_reallocation_per_game": {
+            "assists": 0.1111111111111111,
+            "goals": 0.1111111111111111,
+            "minutes": 11.087962833333334,
+            "pim": 0.6111111111111112,
+            "shots": 0.8888888888888888
           },
-          "status": "team_aggregate_availability_only"
+          "out_of_projection": [
+            {
+              "contribution_per_game": {
+                "assists": 0.3055555555555556,
+                "goals": 0.25,
+                "minutes": 13.0675925,
+                "pim": 0.2777777777777778,
+                "shots": 1.8333333333333333
+              },
+              "name": "T. Toffoli",
+              "player_id": 8475726
+            },
+            {
+              "contribution_per_game": {
+                "assists": 0.18181818181818182,
+                "goals": 0.18181818181818182,
+                "minutes": 13.572727166666665,
+                "pim": 0.18181818181818182,
+                "shots": 1.0909090909090908
+              },
+              "name": "Igor Chernyshov",
+              "player_id": 8484994
+            },
+            {
+              "contribution_per_game": {
+                "assists": 0.058823529411764705,
+                "goals": 0.17647058823529413,
+                "minutes": 16.3862745,
+                "pim": 0.5882352941176471,
+                "shots": 1.0
+              },
+              "name": "Nolan Allan",
+              "player_id": 8482700
+            },
+            {
+              "contribution_per_game": {
+                "assists": 0.12,
+                "goals": 0.0,
+                "minutes": 12.816,
+                "pim": 1.04,
+                "shots": 0.88
+              },
+              "name": "Ty Dellandrea",
+              "player_id": 8480848
+            }
+          ],
+          "out_of_projection_total_per_game": {
+            "assists": 0.6661972667855021,
+            "goals": 0.6082887700534759,
+            "minutes": 55.842594166666665,
+            "pim": 2.087831253713607,
+            "shots": 4.804242424242424
+          },
+          "partial_projection": false,
+          "projected_lineup_totals_per_game": {
+            "assists": 2.9912226763464136,
+            "goals": 1.7034409381831987,
+            "minutes": 300.0000000000001,
+            "pim": 11.072368613317781,
+            "shots": 28.261587777898125
+          },
+          "reference_lineup_totals_per_game": {
+            "assists": 4.523341472265092,
+            "goals": 2.5734903321521516,
+            "minutes": 300.0,
+            "pim": 10.911440218763527,
+            "shots": 27.958886639242472
+          },
+          "team_net_change_vs_previous_roster_per_game": {
+            "assists": -1.5321187959186786,
+            "goals": -0.8700493939689529,
+            "minutes": 1.1368683772161603e-13,
+            "pim": 0.16092839455425434,
+            "shots": 0.30270113865565307
+          },
+          "unresolved_roster_residual_per_game": null
         },
         "VAN": {
           "availability": {
@@ -2473,31 +302,70 @@
       },
       "lineup_sources": {
         "SJS": {
-          "captured_at_utc": "2026-12-15T01:11:13.801732+00:00",
+          "captured_at_utc": "2026-12-15T02:50:46.765580+00:00",
           "certainty": "projected",
           "official": false,
           "provider": "NHL.com",
           "publication_date": "2026-12-14",
-          "sha256": "ba590a643df8741148520eac727091a439c2bcd35ed67e9732c638dcf8c5e84d",
+          "sha256": "90ba59acd8ab00a6877967b50a872b31065e7801d52a80656b9055545190a997",
           "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season"
         },
         "VAN": {
-          "captured_at_utc": "2026-12-15T01:11:13.801732+00:00",
+          "captured_at_utc": "2026-12-15T02:50:46.765580+00:00",
           "certainty": "projected",
           "official": false,
           "provider": "NHL.com",
           "publication_date": "2026-12-14",
-          "sha256": "ba590a643df8741148520eac727091a439c2bcd35ed67e9732c638dcf8c5e84d",
+          "sha256": "90ba59acd8ab00a6877967b50a872b31065e7801d52a80656b9055545190a997",
           "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season"
         }
       },
       "minute_distribution": {
         "SJS": {
+          "allocated_minutes": 300.0000000000001,
+          "by_group": {
+            "defense": {
+              "allocated_minutes": 120.00000000000001,
+              "full_target_minutes": 120.0,
+              "incoming_historical_minutes": 0,
+              "modeled_player_count": 6,
+              "outgoing_minutes": 16.3862745,
+              "projected_historical_reference_minutes": 116.61868016666666,
+              "target_minutes": 120.0,
+              "unresolved_reserved_minutes": 0.0
+            },
+            "forwards": {
+              "allocated_minutes": 180.00000000000003,
+              "full_target_minutes": 180.0,
+              "incoming_historical_minutes": 11.087962833333334,
+              "modeled_player_count": 12,
+              "outgoing_minutes": 39.456319666666666,
+              "projected_historical_reference_minutes": 184.60336666666666,
+              "target_minutes": 180.0,
+              "unresolved_reserved_minutes": 0.0
+            }
+          },
+          "full_reference_minutes": 300.0,
+          "historical_reference_minutes": 301.2220468333333,
+          "incoming_historical_minutes": 11.087962833333334,
+          "incoming_player_ids": [
+            8478874
+          ],
+          "outgoing_minutes": 55.842594166666665,
+          "partial_projection": false,
+          "reference_minutes": 300.0,
+          "return_to_play": {
+            "applied": false,
+            "players": [],
+            "status": "no_supported_adjustment"
+          },
           "rotowire_power_play": {
             "applied": false,
-            "reason": "no_historical_PP_minutes_for_RotoWire_units"
+            "probability_delta": null,
+            "reason": "no_projected_team_power_play_minutes",
+            "status": "not_applied"
           },
-          "status": "omitted_team_aggregate_fallback"
+          "unresolved_reserved_minutes": 0.0
         },
         "VAN": {
           "rotowire_power_play": {
@@ -2516,15 +384,772 @@
         "status": "source_report_not_available_before_puck_drop"
       },
       "player_contributions": {
-        "SJS": [],
+        "SJS": [
+          {
+            "baseline": {
+              "EV": 17.0555555,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.3888888888888889,
+              "goals": 0.3611111111111111,
+              "minutes": 17.0555555,
+              "pim": 0.3333333333333333,
+              "shots": 1.7777777777777777
+            },
+            "delta": {
+              "EV": -0.45248418258933043,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": -0.19960305892073524,
+              "goals": -0.17182528114295745,
+              "minutes": -0.45248418258933043,
+              "pim": -0.008843339102212744,
+              "shots": -0.04716447521180145
+            },
+            "line": 1,
+            "name": "Ivar Stenberg",
+            "player_id": 8486103,
+            "projected": {
+              "EV": 16.60307131741067,
+              "EV_assists": 0.18928582996815366,
+              "EV_goals": 0.18928582996815366,
+              "PK": 0.0,
+              "PP": 0.0,
+              "PP_assists": 0.0,
+              "PP_goals": 0.0,
+              "SH_assists": 0.0,
+              "SH_goals": 0.0,
+              "assists": 0.18928582996815366,
+              "goals": 0.18928582996815366,
+              "minutes": 16.60307131741067,
+              "pim": 0.32448999423112057,
+              "shots": 1.7306133025659762
+            },
+            "unit": "forwards"
+          },
+          {
+            "baseline": {
+              "EV": 22.302941166666667,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.9705882352941176,
+              "goals": 0.4411764705882353,
+              "minutes": 22.302941166666667,
+              "pim": 0.8823529411764706,
+              "shots": 3.764705882352941
+            },
+            "delta": {
+              "EV": -0.5916974151406009,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": -0.42659030378900364,
+              "goals": -0.15486176979607003,
+              "minutes": -0.5916974151406009,
+              "pim": -0.023408838799974796,
+              "shots": -0.09987771221322639
+            },
+            "line": 1,
+            "name": "Macklin Celebrini",
+            "player_id": 8484801,
+            "projected": {
+              "EV": 21.711243751526066,
+              "EV_assists": 0.543997931505114,
+              "EV_goals": 0.28631470079216526,
+              "PK": 0.0,
+              "PP": 0.0,
+              "PP_assists": 0.0,
+              "PP_goals": 0.0,
+              "SH_assists": 0.0,
+              "SH_goals": 0.0,
+              "assists": 0.543997931505114,
+              "goals": 0.28631470079216526,
+              "minutes": 21.711243751526066,
+              "pim": 0.8589441023764958,
+              "shots": 3.6648281701397147
+            },
+            "unit": "forwards"
+          },
+          {
+            "baseline": {
+              "EV": 18.577314666666666,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.4166666666666667,
+              "goals": 0.3333333333333333,
+              "minutes": 18.577314666666666,
+              "pim": 0.3888888888888889,
+              "shots": 2.3333333333333335
+            },
+            "delta": {
+              "EV": -0.49285647961752943,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": -0.14625833814073286,
+              "goals": -0.11700667051258623,
+              "minutes": -0.49285647961752943,
+              "pim": -0.010317228952581525,
+              "shots": -0.06190337371548926
+            },
+            "line": 1,
+            "name": "Will Smith",
+            "player_id": 8484227,
+            "projected": {
+              "EV": 18.084458187049137,
+              "EV_assists": 0.2704083285259338,
+              "EV_goals": 0.21632666282074708,
+              "PK": 0.0,
+              "PP": 0.0,
+              "PP_assists": 0.0,
+              "PP_goals": 0.0,
+              "SH_assists": 0.0,
+              "SH_goals": 0.0,
+              "assists": 0.2704083285259338,
+              "goals": 0.21632666282074708,
+              "minutes": 18.084458187049137,
+              "pim": 0.37857165993630737,
+              "shots": 2.271429959617844
+            },
+            "unit": "forwards"
+          },
+          {
+            "baseline": {
+              "EV": 16.241666666666667,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.23529411764705882,
+              "goals": 0.2647058823529412,
+              "minutes": 16.241666666666667,
+              "pim": 1.0294117647058822,
+              "shots": 1.9411764705882353
+            },
+            "delta": {
+              "EV": -0.43089169775531566,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": -0.12076823733019273,
+              "goals": -0.06428559179842552,
+              "minutes": -0.43089169775531566,
+              "pim": -0.02731031193330402,
+              "shots": -0.051499445359944884
+            },
+            "line": 2,
+            "name": "Mason Marchment",
+            "player_id": 8478975,
+            "projected": {
+              "EV": 15.810774968911351,
+              "EV_assists": 0.11452588031686609,
+              "EV_goals": 0.20042029055451566,
+              "PK": 0.0,
+              "PP": 0.0,
+              "PP_assists": 0.0,
+              "PP_goals": 0.0,
+              "SH_assists": 0.0,
+              "SH_goals": 0.0,
+              "assists": 0.11452588031686609,
+              "goals": 0.20042029055451566,
+              "minutes": 15.810774968911351,
+              "pim": 1.0021014527725782,
+              "shots": 1.8896770252282904
+            },
+            "unit": "forwards"
+          },
+          {
+            "baseline": {
+              "EV": 19.514583333333334,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.3333333333333333,
+              "goals": 0.16666666666666666,
+              "minutes": 19.514583333333334,
+              "pim": 0.3333333333333333,
+              "shots": 1.875
+            },
+            "delta": {
+              "EV": -0.5177222335651663,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": -0.13052708693888296,
+              "goals": -0.0855441681088865,
+              "minutes": -0.5177222335651663,
+              "pim": -0.008843339102212688,
+              "shots": -0.04974378244994648
+            },
+            "line": 2,
+            "name": "Alexander Wennberg",
+            "player_id": 8477505,
+            "projected": {
+              "EV": 18.996861099768168,
+              "EV_assists": 0.20280624639445036,
+              "EV_goals": 0.08112249855778016,
+              "PK": 0.0,
+              "PP": 0.0,
+              "PP_assists": 0.0,
+              "PP_goals": 0.0,
+              "SH_assists": 0.0,
+              "SH_goals": 0.0,
+              "assists": 0.20280624639445036,
+              "goals": 0.08112249855778016,
+              "minutes": 18.996861099768168,
+              "pim": 0.3244899942311206,
+              "shots": 1.8252562175500535
+            },
+            "unit": "forwards"
+          },
+          {
+            "baseline": {
+              "EV": 15.9039215,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.20588235294117646,
+              "goals": 0.08823529411764706,
+              "minutes": 15.9039215,
+              "pim": 0.2647058823529412,
+              "shots": 1.1470588235294117
+            },
+            "delta": {
+              "EV": -0.42193131263841543,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": -0.005462062386660804,
+              "goals": -0.03097235395921403,
+              "minutes": -0.42193131263841543,
+              "pim": -0.007022651639992494,
+              "shots": -0.0304314904399674
+            },
+            "line": 2,
+            "name": "Collin Graf",
+            "player_id": 8484911,
+            "projected": {
+              "EV": 15.481990187361584,
+              "EV_assists": 0.20042029055451566,
+              "EV_goals": 0.057262940158433036,
+              "PK": 0.0,
+              "PP": 0.0,
+              "PP_assists": 0.0,
+              "PP_goals": 0.0,
+              "SH_assists": 0.0,
+              "SH_goals": 0.0,
+              "assists": 0.20042029055451566,
+              "goals": 0.057262940158433036,
+              "minutes": 15.481990187361584,
+              "pim": 0.2576832307129487,
+              "shots": 1.1166273330894443
+            },
+            "unit": "forwards"
+          },
+          {
+            "baseline": {
+              "EV": 11.1805555,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.0,
+              "goals": 0.0,
+              "minutes": 11.1805555,
+              "pim": 0.0,
+              "shots": 1.1666666666666667
+            },
+            "delta": {
+              "EV": -0.2966203309128286,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.0,
+              "goals": 0.0,
+              "minutes": -0.2966203309128286,
+              "pim": 0.0,
+              "shots": -0.03095168685774463
+            },
+            "line": 3,
+            "name": "Cam Lund",
+            "player_id": 8483481,
+            "projected": {
+              "EV": 10.883935169087172,
+              "EV_assists": 0.0,
+              "EV_goals": 0.0,
+              "PK": 0.0,
+              "PP": 0.0,
+              "PP_assists": 0.0,
+              "PP_goals": 0.0,
+              "SH_assists": 0.0,
+              "SH_goals": 0.0,
+              "assists": 0.0,
+              "goals": 0.0,
+              "minutes": 10.883935169087172,
+              "pim": 0.0,
+              "shots": 1.135714979808922
+            },
+            "unit": "forwards"
+          },
+          {
+            "baseline": {
+              "EV": 15.253240666666667,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.3055555555555556,
+              "goals": 0.19444444444444445,
+              "minutes": 15.253240666666667,
+              "pim": 0.2777777777777778,
+              "shots": 1.6666666666666667
+            },
+            "delta": {
+              "EV": -0.40466873886898647,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": -0.08922889273480855,
+              "goals": -0.03219944732888419,
+              "minutes": -0.40466873886898647,
+              "pim": -0.007369449251844018,
+              "shots": -0.044216695511063886
+            },
+            "line": 3,
+            "name": "Michael Misa",
+            "player_id": 8485402,
+            "projected": {
+              "EV": 14.84857192779768,
+              "EV_assists": 0.21632666282074703,
+              "EV_goals": 0.16224499711556026,
+              "PK": 0.0,
+              "PP": 0.0,
+              "PP_assists": 0.0,
+              "PP_goals": 0.0,
+              "SH_assists": 0.0,
+              "SH_goals": 0.0,
+              "assists": 0.21632666282074703,
+              "goals": 0.16224499711556026,
+              "minutes": 14.84857192779768,
+              "pim": 0.27040832852593377,
+              "shots": 1.6224499711556029
+            },
+            "unit": "forwards"
+          },
+          {
+            "baseline": {
+              "EV": 15.778571333333334,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.21428571428571427,
+              "goals": 0.10714285714285714,
+              "minutes": 15.778571333333334,
+              "pim": 1.3928571428571428,
+              "shots": 1.8571428571428572
+            },
+            "delta": {
+              "EV": -0.4186057705473605,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": -0.04045178880475683,
+              "goals": -0.07237607204666566,
+              "minutes": -0.4186057705473605,
+              "pim": -0.03695252410567473,
+              "shots": -0.049270032140899644
+            },
+            "line": 3,
+            "name": "Kiefer Sherwood",
+            "player_id": 8480748,
+            "projected": {
+              "EV": 15.359965562785973,
+              "EV_assists": 0.17383392548095744,
+              "EV_goals": 0.03476678509619149,
+              "PK": 0.0,
+              "PP": 0.0,
+              "PP_assists": 0.0,
+              "PP_goals": 0.0,
+              "SH_assists": 0.0,
+              "SH_goals": 0.0,
+              "assists": 0.17383392548095744,
+              "goals": 0.03476678509619149,
+              "minutes": 15.359965562785973,
+              "pim": 1.355904618751468,
+              "shots": 1.8078728250019576
+            },
+            "unit": "forwards"
+          },
+          {
+            "baseline": {
+              "EV": 11.408095166666667,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.05714285714285714,
+              "goals": 0.02857142857142857,
+              "minutes": 11.408095166666667,
+              "pim": 0.8,
+              "shots": 0.6857142857142857
+            },
+            "delta": {
+              "EV": -0.3026569622074433,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": -0.029329429065903953,
+              "goals": -0.0007580004944753825,
+              "minutes": -0.3026569622074433,
+              "pim": -0.021224013845310696,
+              "shots": -0.018192011867409152
+            },
+            "line": 4,
+            "name": "Barclay Goodrow",
+            "player_id": 8476624,
+            "projected": {
+              "EV": 11.105438204459224,
+              "EV_assists": 0.027813428076953188,
+              "EV_goals": 0.027813428076953188,
+              "PK": 0.0,
+              "PP": 0.0,
+              "PP_assists": 0.0,
+              "PP_goals": 0.0,
+              "SH_assists": 0.0,
+              "SH_goals": 0.0,
+              "assists": 0.027813428076953188,
+              "goals": 0.027813428076953188,
+              "minutes": 11.105438204459224,
+              "pim": 0.7787759861546893,
+              "shots": 0.6675222738468766
+            },
+            "unit": "forwards"
+          },
+          {
+            "baseline": {
+              "EV": 10.298958333333333,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.0,
+              "goals": 0.09375,
+              "minutes": 10.298958333333333,
+              "pim": 1.375,
+              "shots": 0.8125
+            },
+            "delta": {
+              "EV": -0.27323154282368023,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.0,
+              "goals": -0.03290812608166489,
+              "minutes": -0.27323154282368023,
+              "pim": -0.03647877379662767,
+              "shots": -0.021555639061643594
+            },
+            "line": 4,
+            "name": "Zack Ostapchuk",
+            "player_id": 8482859,
+            "projected": {
+              "EV": 10.025726790509653,
+              "EV_assists": 0.0,
+              "EV_goals": 0.06084187391833511,
+              "PK": 0.0,
+              "PP": 0.0,
+              "PP_assists": 0.0,
+              "PP_goals": 0.0,
+              "SH_assists": 0.0,
+              "SH_goals": 0.0,
+              "assists": 0.0,
+              "goals": 0.06084187391833511,
+              "minutes": 10.025726790509653,
+              "pim": 1.3385212262033723,
+              "shots": 0.7909443609383564
+            },
+            "unit": "forwards"
+          },
+          {
+            "baseline": {
+              "EV": 11.087962833333334,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.1111111111111111,
+              "goals": 0.16666666666666666,
+              "minutes": 11.087962833333334,
+              "pim": 0.6111111111111112,
+              "shots": 0.8888888888888888
+            },
+            "delta": {
+              "EV": 0.0,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.0,
+              "goals": -0.05555555555555555,
+              "minutes": 0.0,
+              "pim": 0.0,
+              "shots": 0.0
+            },
+            "line": 4,
+            "name": "Adam Gaudette",
+            "player_id": 8478874,
+            "projected": {
+              "EV": 11.087962833333334,
+              "EV_assists": 0.1111111111111111,
+              "EV_goals": 0.1111111111111111,
+              "PK": 0.0,
+              "PP": 0.0,
+              "PP_assists": 0.0,
+              "PP_goals": 0.0,
+              "SH_assists": 0.0,
+              "SH_goals": 0.0,
+              "assists": 0.1111111111111111,
+              "goals": 0.1111111111111111,
+              "minutes": 11.087962833333334,
+              "pim": 0.6111111111111112,
+              "shots": 0.8888888888888888
+            },
+            "unit": "forwards"
+          },
+          {
+            "baseline": {
+              "EV": 21.312380833333336,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.11428571428571428,
+              "goals": 0.02857142857142857,
+              "minutes": 21.312380833333336,
+              "pim": 1.0,
+              "shots": 1.6
+            },
+            "delta": {
+              "EV": 0.6179453918044011,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.003313676263774129,
+              "goals": 0.0008284190659435323,
+              "minutes": 0.6179453918044011,
+              "pim": 0.02899466730802369,
+              "shots": 0.04639146769283764
+            },
+            "line": 1,
+            "name": "Darnell Nurse",
+            "player_id": 8477498,
+            "projected": {
+              "EV": 21.930326225137737,
+              "EV_assists": 0.11759939054948841,
+              "EV_goals": 0.029399847637372103,
+              "PK": 0.0,
+              "PP": 0.0,
+              "PP_assists": 0.0,
+              "PP_goals": 0.0,
+              "SH_assists": 0.0,
+              "SH_goals": 0.0,
+              "assists": 0.11759939054948841,
+              "goals": 0.029399847637372103,
+              "minutes": 21.930326225137737,
+              "pim": 1.0289946673080237,
+              "shots": 1.6463914676928377
+            },
+            "unit": "defense"
+          },
+          {
+            "baseline": {
+              "EV": 18.997619,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.17142857142857143,
+              "goals": 0.0,
+              "minutes": 18.997619,
+              "pim": 0.5714285714285714,
+              "shots": 1.5142857142857142
+            },
+            "delta": {
+              "EV": 0.5508296425495942,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.004970514395661263,
+              "goals": 0.0,
+              "minutes": 0.5508296425495942,
+              "pim": 0.01656838131887084,
+              "shots": 0.04390621049500787
+            },
+            "line": 1,
+            "name": "Michael Kesselring",
+            "player_id": 8480891,
+            "projected": {
+              "EV": 19.548448642549594,
+              "EV_assists": 0.1763990858242327,
+              "EV_goals": 0.0,
+              "PK": 0.0,
+              "PP": 0.0,
+              "PP_assists": 0.0,
+              "PP_goals": 0.0,
+              "SH_assists": 0.0,
+              "SH_goals": 0.0,
+              "assists": 0.1763990858242327,
+              "goals": 0.0,
+              "minutes": 19.548448642549594,
+              "pim": 0.5879969527474422,
+              "shots": 1.558191924780722
+            },
+            "unit": "defense"
+          },
+          {
+            "baseline": {
+              "EV": 18.88125,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.1875,
+              "goals": 0.0625,
+              "minutes": 18.88125,
+              "pim": 0.375,
+              "shots": 1.125
+            },
+            "delta": {
+              "EV": 0.5474555621096222,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": -0.02671958323312132,
+              "goals": 0.0018121667067514807,
+              "minutes": 0.5474555621096222,
+              "pim": 0.010873000240508857,
+              "shots": 0.03261900072152657
+            },
+            "line": 2,
+            "name": "Sam Dickinson",
+            "player_id": 8484806,
+            "projected": {
+              "EV": 19.428705562109624,
+              "EV_assists": 0.16078041676687868,
+              "EV_goals": 0.06431216670675148,
+              "PK": 0.0,
+              "PP": 0.0,
+              "PP_assists": 0.0,
+              "PP_goals": 0.0,
+              "SH_assists": 0.0,
+              "SH_goals": 0.0,
+              "assists": 0.16078041676687868,
+              "goals": 0.06431216670675148,
+              "minutes": 19.428705562109624,
+              "pim": 0.38587300024050886,
+              "shots": 1.1576190007215266
+            },
+            "unit": "defense"
+          },
+          {
+            "baseline": {
+              "EV": 21.821875,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.34375,
+              "goals": 0.09375,
+              "minutes": 21.821875,
+              "pim": 0.96875,
+              "shots": 1.5
+            },
+            "delta": {
+              "EV": 0.6327180056622836,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": -0.08650133317299402,
+              "goals": 0.002718250060127242,
+              "minutes": 0.6327180056622836,
+              "pim": 0.028088583954648194,
+              "shots": 0.04349200096203587
+            },
+            "line": 2,
+            "name": "Jacob Trouba",
+            "player_id": 8476885,
+            "projected": {
+              "EV": 22.454593005662282,
+              "EV_assists": 0.257248666827006,
+              "EV_goals": 0.09646825006012724,
+              "PK": 0.0,
+              "PP": 0.0,
+              "PP_assists": 0.0,
+              "PP_goals": 0.0,
+              "SH_assists": 0.0,
+              "SH_goals": 0.0,
+              "assists": 0.257248666827006,
+              "goals": 0.09646825006012724,
+              "minutes": 22.454593005662282,
+              "pim": 0.9968385839546482,
+              "shots": 1.5434920009620359
+            },
+            "unit": "defense"
+          },
+          {
+            "baseline": {
+              "EV": 17.649074,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.4722222222222222,
+              "goals": 0.08333333333333333,
+              "minutes": 17.649074,
+              "pim": 0.2222222222222222,
+              "shots": 1.1388888888888888
+            },
+            "delta": {
+              "EV": 0.5117290289246945,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": -0.24355674059821686,
+              "goals": -0.05475014813033266,
+              "minutes": 0.5117290289246945,
+              "pim": 0.006443259401783141,
+              "shots": 0.033021704434138544
+            },
+            "line": 3,
+            "name": "Dmitry Orlov",
+            "player_id": 8475200,
+            "projected": {
+              "EV": 18.160803028924693,
+              "EV_assists": 0.22866548162400535,
+              "EV_goals": 0.02858318520300067,
+              "PK": 0.0,
+              "PP": 0.0,
+              "PP_assists": 0.0,
+              "PP_goals": 0.0,
+              "SH_assists": 0.0,
+              "SH_goals": 0.0,
+              "assists": 0.22866548162400535,
+              "goals": 0.02858318520300067,
+              "minutes": 18.160803028924693,
+              "pim": 0.22866548162400535,
+              "shots": 1.1719105933230274
+            },
+            "unit": "defense"
+          },
+          {
+            "baseline": {
+              "EV": 17.956481333333333,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": 0.16666666666666666,
+              "goals": 0.05555555555555555,
+              "minutes": 17.956481333333333,
+              "pim": 0.3333333333333333,
+              "shots": 1.7222222222222223
+            },
+            "delta": {
+              "EV": 0.5206422022827404,
+              "PK": 0.0,
+              "PP": 0.0,
+              "assists": -0.16666666666666666,
+              "goals": 0.0016108148504457714,
+              "minutes": 0.5206422022827404,
+              "pim": 0.009664889102674601,
+              "shots": 0.04993526036381879
+            },
+            "line": 3,
+            "name": "Luca Cagnoni",
+            "player_id": 8484152,
+            "projected": {
+              "EV": 18.477123535616073,
+              "EV_assists": 0.0,
+              "EV_goals": 0.057166370406001324,
+              "PK": 0.0,
+              "PP": 0.0,
+              "PP_assists": 0.0,
+              "PP_goals": 0.0,
+              "SH_assists": 0.0,
+              "SH_goals": 0.0,
+              "assists": 0.0,
+              "goals": 0.057166370406001324,
+              "minutes": 18.477123535616073,
+              "pim": 0.3429982224360079,
+              "shots": 1.772157482586041
+            },
+            "unit": "defense"
+          }
+        ],
         "VAN": []
       },
       "player_scoring_model": {
         "assists_role": "individual assists are distributed by EV/PP/SH historical points-minus-goals rates and projected minutes; assists contribute to individual points but not extra team goals",
         "calibrated": false,
-        "player_probabilities_vary_by_goalie_scenario": false,
+        "player_probabilities_vary_by_goalie_scenario": true,
         "point_identity": "points = goals + assists",
-        "status": "omitted_projected_lineup_unavailable",
+        "status": "experimental_player_rates",
         "team_score_influence": "player goal rates by EV/PP/SH deployment feed team expected goals and game outcome probabilities"
       },
       "possession_context": {
@@ -2549,10 +1174,10 @@
         "home": "SJS",
         "probabilities_modified": false,
         "source": {
-          "captured_at_utc": "2026-12-15T01:11:14.384476+00:00",
+          "captured_at_utc": "2026-12-15T02:50:47.376698+00:00",
           "official": false,
           "provider": "RotoWire",
-          "sha256": "26673f8843feef2e75667cae127fafefcaeb77f9f8c139d4e750ef75bfefdbf4",
+          "sha256": "afd60058f8c3c237d48230d1591eee17d559dc7baa3ec8450b74641bd369dd74",
           "url": "https://www.rotowire.com/hockey/nhl-depth-charts/"
         },
         "start_utc": "2026-12-15T03:00:00Z",
@@ -2584,10 +1209,10 @@
         "power_play_adjustment_applied": false,
         "probabilities_modified": true,
         "source": {
-          "captured_at_utc": "2026-12-15T01:11:14.044642+00:00",
+          "captured_at_utc": "2026-12-15T02:50:47.038552+00:00",
           "card_sha256": "49be81a7e15e0d42cb1db2a0250976721c8e92932fcbc0940313f457841da5d4",
           "official": false,
-          "page_sha256": "2b6cd3e48d31488373eea9d01f5e57fab7760cf974f8919c94d9106a4e8c58cf",
+          "page_sha256": "dca8f72dbf7555c756aa333e625727d255ca7557217eb653346e41e2b9bcb402",
           "provider": "RotoWire",
           "url": "https://www.rotowire.com/hockey/nhl-lineups.php"
         },
@@ -3508,39 +2133,39 @@
         "calibrated": false,
         "expected_goals": {
           "away": 2.6680499337289754,
-          "home": 3.368100150394667,
-          "total": 6.036150084123642
+          "home": 1.8303070284873584,
+          "total": 4.4983569622163335
         },
         "expected_goals_by_strength": null,
         "markets": {
           "comeback_after_two_goal_deficit": {
-            "away": 0.04592,
-            "home": 0.05775
+            "away": 0.0342,
+            "home": 0.02563
           },
           "double_chance_regulation": {
-            "away": 0.47005,
-            "home": 0.69002
+            "away": 0.7405,
+            "home": 0.44075
           },
           "first_to_three_goal_lead": {
-            "away": 0.15284,
-            "home": 0.30747
+            "away": 0.26508,
+            "home": 0.08558
           },
           "illustrative_ml": {
-            "away": 0.39002,
-            "home": 0.60998
+            "away": 0.64988,
+            "home": 0.35012
           },
           "regulation": {
-            "away": 0.30998,
-            "draw": 0.16007,
-            "home": 0.52995
+            "away": 0.55925,
+            "draw": 0.18125,
+            "home": 0.2595
           },
           "strong_win_regulation": {
-            "away": 0.18001,
-            "home": 0.36587
+            "away": 0.36713,
+            "home": 0.1277
           },
           "three_goal_lead": {
-            "away": 0.15322,
-            "home": 0.30824
+            "away": 0.26525,
+            "home": 0.08563
           }
         },
         "method": "independent home/away candidate starter shares from season-to-date gamesStarted divided by team games played",
@@ -3659,57 +2284,39 @@
           },
           "expected_goals": {
             "away": 2.6680499337289754,
-            "home": 3.368100150394667,
-            "total": 6.036150084123642
+            "home": 1.8303070284873584,
+            "total": 4.4983569622163335
           },
           "expected_goals_by_strength": null,
-          "forecast_basis": "team_aggregate_fallback",
+          "forecast_basis": "mixed_team_aggregate_and_projected_skaters",
           "home_components": {
-            "aggregate_baseline_PP_goal_delta": 0.0,
-            "attacking_goals_for_per_game": 2.4166644444444447,
-            "division_rivalry_goal_rate_factor": 1.0067786118063873,
-            "forecast_basis": "official_team_season_goal_rates_and_goalie_scenario",
-            "individual_lineup_adjustment": "omitted_projected_lineup_unavailable",
-            "opponent_goalie_factor": 1.0292753506687058,
+            "division_rivalry_goal_rate_factor": 1.012545336361996,
+            "ev_minutes_per_game": 300.0000000000001,
+            "ev_points_per_goal_credit_ratio": 2.712121212121212,
+            "ev_shot_matchup_factor": 1.030787270680212,
+            "expected_ev_shots": 29.131684930668843,
+            "expected_pp_opportunities": 3.306349206349206,
+            "goalie_matchup_factor": 1.0292753506687058,
+            "league_pk_goals_allowed_rate": 0.22093023255813954,
+            "lineup_assists_per_game_context": 2.9912226763464136,
+            "lineup_pim_per_game": 11.072368613317781,
+            "opponent_ev_shots_allowed_proxy": 30.02857,
             "opponent_goalie_save_pct": 0.8501628664495114,
-            "opponent_goals_against_per_game": 4.37142,
-            "rotowire_PP1_PP2_adjustment": {
-              "applied": false,
-              "reason": "no_historical_PP_minutes_for_RotoWire_units"
-            },
-            "rotowire_confirmed_availability_adjustment": {
-              "applied": true,
-              "calibrated": false,
-              "excluded_PP_goal_rate": 0.1388888888888889,
-              "excluded_goal_rate": 0.3055555555555556,
-              "excluded_non_PP_goal_rate": 0.16666666666666666,
-              "method": "subtract_explicit_OUT_IR_historical_team_game_goal_contribution; no replacement goals imputed",
-              "players": [
-                {
-                  "historical_PP_goals": 5.0,
-                  "historical_goals": 9.0,
-                  "historical_goals_per_team_game": 0.25,
-                  "name": "Tyler Toffoli",
-                  "player_id": 8475726,
-                  "status": "OUT"
-                },
-                {
-                  "historical_PP_goals": 0.0,
-                  "historical_goals": 2.0,
-                  "historical_goals_per_team_game": 0.05555555555555555,
-                  "name": "Igor Chernyshov",
-                  "player_id": 8484994,
-                  "status": "IR"
-                }
-              ],
-              "power_play_overlap_handled_by_PP1_PP2_adjustment": false,
-              "reason": null,
-              "replacement_effect": "not_estimated_without_identified_active_replacement",
-              "team_games_reference": 36.0,
-              "unresolved": []
-            },
-            "special_teams_personnel_adjustment": "omitted_projected_lineup_unavailable",
-            "team_aggregate_baseline": 3.2502700327408696
+            "opponent_lineup_pim_ratio": 1.0,
+            "opponent_pk_goals_allowed_rate": 0.4205607476635514,
+            "opponent_pk_matchup_factor": 0.0004571428571428574,
+            "opponent_pk_rate_after_league_shrinkage": 0.30481893606883,
+            "pk_minutes_per_game": 0.0,
+            "pp_minutes_per_game": 0.0,
+            "pp_points_per_goal_credit_ratio": 2.9642857142857144,
+            "projected_ev_goals_per_game": 1.7034409381831987,
+            "projected_ev_scoring_events_from_player_goals": 1.7034409381831987,
+            "projected_ev_shots_per_game": 28.261587777898125,
+            "projected_pp_goals_per_game": 0.0,
+            "projected_pp_line_goal_rate": 0.0,
+            "projected_pp_scoring_events_from_player_goals": 0.0,
+            "projected_short_handed_goals_per_game": 0.0,
+            "team_pp_goal_rate": 0.21875
           },
           "home_goalie": {
             "confirmation_source": "RotoWire",
@@ -3729,43 +2336,494 @@
             "calibrated": false,
             "challenger": false,
             "comeback_after_two_goal_deficit": {
-              "away": 0.04592,
-              "home": 0.05775
+              "away": 0.0342,
+              "home": 0.02563
             },
             "comeback_definition": "falls behind by at least two regulation goals, then wins illustrative ML; a regulation tie is split 50/50 for overtime",
             "double_chance_regulation": {
-              "away": 0.47005,
-              "home": 0.69002
+              "away": 0.7405,
+              "home": 0.44075
             },
             "first_to_three_goal_lead": {
-              "away": 0.15284,
-              "home": 0.30747
+              "away": 0.26508,
+              "home": 0.08558
             },
             "illustrative_ml": {
-              "away": 0.39002,
-              "home": 0.60998
+              "away": 0.64988,
+              "home": 0.35012
             },
             "lambda_away": 2.668,
-            "lambda_home": 3.3681,
+            "lambda_home": 1.8303,
             "model": "unfitted_independent_poisson_shrunken_goals",
             "official": false,
             "regulation": {
-              "away": 0.30998,
-              "draw": 0.16007,
-              "home": 0.52995
+              "away": 0.55925,
+              "draw": 0.18125,
+              "home": 0.2595
             },
             "strong_dual_definition": "FUERTE = ganar por 2+ goles en 60 minutos; DUAL = ganar o empatar en 60 minutos (1X/X2)",
             "strong_win_regulation": {
-              "away": 0.18001,
-              "home": 0.36587
+              "away": 0.36713,
+              "home": 0.1277
             },
             "three_goal_lead": {
-              "away": 0.15322,
-              "home": 0.30824
+              "away": 0.26525,
+              "home": 0.08563
             }
           },
           "player_probabilities": {
-            "SJS": [],
+            "SJS": [
+              {
+                "expected": {
+                  "assists": 0.1982649953381687,
+                  "assists_by_strength": {
+                    "EV": 0.1982649953381687,
+                    "PP": 0.0,
+                    "SH": 0.0
+                  },
+                  "goals": 0.20334486062984655,
+                  "points": 0.40160985596801524
+                },
+                "line": 1,
+                "name": "Ivar Stenberg",
+                "player_id": 8486103,
+                "points_identity": "expected_points = expected_goals + expected_assists",
+                "probability": {
+                  "assist_at_least_one": 0.1798475122471458,
+                  "goal_at_least_one": 0.18400321226891955,
+                  "point_at_least_one": 0.33075820454401667,
+                  "point_two_or_more": 0.06198410346316319
+                },
+                "probability_model": "independent Poisson player goal and assist counts; assists allocated by EV/PP/SH-specific historical credits and projected deployment",
+                "status": "experimental_probability",
+                "unit": "forwards"
+              },
+              {
+                "expected": {
+                  "assists": 0.5698036000475102,
+                  "assists_by_strength": {
+                    "EV": 0.5698036000475102,
+                    "PP": 0.0,
+                    "SH": 0.0
+                  },
+                  "goals": 0.3075804614569108,
+                  "points": 0.877384061504421
+                },
+                "line": 1,
+                "name": "Macklin Celebrini",
+                "player_id": 8484801,
+                "points_identity": "expected_points = expected_goals + expected_assists",
+                "probability": {
+                  "assist_at_least_one": 0.4343634812234667,
+                  "goal_at_least_one": 0.26477629200290004,
+                  "point_at_least_one": 0.5841306212865459,
+                  "point_two_or_more": 0.21925345673561536
+                },
+                "probability_model": "independent Poisson player goal and assist counts; assists allocated by EV/PP/SH-specific historical credits and projected deployment",
+                "status": "experimental_probability",
+                "unit": "forwards"
+              },
+              {
+                "expected": {
+                  "assists": 0.28323570762595535,
+                  "assists_by_strength": {
+                    "EV": 0.28323570762595535,
+                    "PP": 0.0,
+                    "SH": 0.0
+                  },
+                  "goals": 0.2323941264341104,
+                  "points": 0.5156298340600658
+                },
+                "line": 1,
+                "name": "Will Smith",
+                "player_id": 8484227,
+                "points_identity": "expected_points = expected_goals + expected_assists",
+                "probability": {
+                  "assist_at_least_one": 0.24665780157017586,
+                  "goal_at_least_one": 0.2073663361430278,
+                  "point_at_least_one": 0.40287561312050235,
+                  "point_two_or_more": 0.0949804646006085
+                },
+                "probability_model": "independent Poisson player goal and assist counts; assists allocated by EV/PP/SH-specific historical credits and projected deployment",
+                "status": "experimental_probability",
+                "unit": "forwards"
+              },
+              {
+                "expected": {
+                  "assists": 0.11995865264158107,
+                  "assists_by_strength": {
+                    "EV": 0.11995865264158107,
+                    "PP": 0.0,
+                    "SH": 0.0
+                  },
+                  "goals": 0.21530632301983754,
+                  "points": 0.3352649756614186
+                },
+                "line": 2,
+                "name": "Mason Marchment",
+                "player_id": 8478975,
+                "points_identity": "expected_points = expected_goals + expected_assists",
+                "probability": {
+                  "assist_at_least_one": 0.11304289070750463,
+                  "goal_at_least_one": 0.1937055841956948,
+                  "point_at_least_one": 0.28485143571953214,
+                  "point_two_or_more": 0.04508716972174276
+                },
+                "probability_model": "independent Poisson player goal and assist counts; assists allocated by EV/PP/SH-specific historical credits and projected deployment",
+                "status": "experimental_probability",
+                "unit": "forwards"
+              },
+              {
+                "expected": {
+                  "assists": 0.21242678071946647,
+                  "assists_by_strength": {
+                    "EV": 0.21242678071946647,
+                    "PP": 0.0,
+                    "SH": 0.0
+                  },
+                  "goals": 0.0871477974127914,
+                  "points": 0.29957457813225785
+                },
+                "line": 2,
+                "name": "Alexander Wennberg",
+                "player_id": 8477505,
+                "points_identity": "expected_points = expected_goals + expected_assists",
+                "probability": {
+                  "assist_at_least_one": 0.1913804793064942,
+                  "goal_at_least_one": 0.08345837685845893,
+                  "point_at_least_one": 0.2588665519996392,
+                  "point_two_or_more": 0.036841811975225514
+                },
+                "probability_model": "independent Poisson player goal and assist counts; assists allocated by EV/PP/SH-specific historical credits and projected deployment",
+                "status": "experimental_probability",
+                "unit": "forwards"
+              },
+              {
+                "expected": {
+                  "assists": 0.20992764212276688,
+                  "assists_by_strength": {
+                    "EV": 0.20992764212276688,
+                    "PP": 0.0,
+                    "SH": 0.0
+                  },
+                  "goals": 0.06151609229138214,
+                  "points": 0.27144373441414904
+                },
+                "line": 2,
+                "name": "Collin Graf",
+                "player_id": 8484911,
+                "points_identity": "expected_points = expected_goals + expected_assists",
+                "probability": {
+                  "assist_at_least_one": 0.18935709975243198,
+                  "goal_at_least_one": 0.05966218657241912,
+                  "point_at_least_one": 0.23772182771060935,
+                  "point_two_or_more": 0.030806193961984918
+                },
+                "probability_model": "independent Poisson player goal and assist counts; assists allocated by EV/PP/SH-specific historical credits and projected deployment",
+                "status": "experimental_probability",
+                "unit": "forwards"
+              },
+              {
+                "expected": {
+                  "assists": 0.0,
+                  "assists_by_strength": {
+                    "EV": 0.0,
+                    "PP": 0.0,
+                    "SH": 0.0
+                  },
+                  "goals": 0.0,
+                  "points": 0.0
+                },
+                "line": 3,
+                "name": "Cam Lund",
+                "player_id": 8483481,
+                "points_identity": "expected_points = expected_goals + expected_assists",
+                "probability": {
+                  "assist_at_least_one": 0.0,
+                  "goal_at_least_one": 0.0,
+                  "point_at_least_one": 0.0,
+                  "point_two_or_more": 0.0
+                },
+                "probability_model": "independent Poisson player goal and assist counts; assists allocated by EV/PP/SH-specific historical credits and projected deployment",
+                "status": "experimental_probability",
+                "unit": "forwards"
+              },
+              {
+                "expected": {
+                  "assists": 0.22658856610076422,
+                  "assists_by_strength": {
+                    "EV": 0.22658856610076422,
+                    "PP": 0.0,
+                    "SH": 0.0
+                  },
+                  "goals": 0.17429559482558274,
+                  "points": 0.40088416092634693
+                },
+                "line": 3,
+                "name": "Michael Misa",
+                "player_id": 8485402,
+                "points_identity": "expected_points = expected_goals + expected_assists",
+                "probability": {
+                  "assist_at_least_one": 0.20275127002524956,
+                  "goal_at_least_one": 0.15995145304906927,
+                  "point_at_least_one": 0.33027236282623595,
+                  "point_two_or_more": 0.061789160948646615
+                },
+                "probability_model": "independent Poisson player goal and assist counts; assists allocated by EV/PP/SH-specific historical credits and projected deployment",
+                "status": "experimental_probability",
+                "unit": "forwards"
+              },
+              {
+                "expected": {
+                  "assists": 0.18208009775954268,
+                  "assists_by_strength": {
+                    "EV": 0.18208009775954268,
+                    "PP": 0.0,
+                    "SH": 0.0
+                  },
+                  "goals": 0.037349056034053446,
+                  "points": 0.21942915379359612
+                },
+                "line": 3,
+                "name": "Kiefer Sherwood",
+                "player_id": 8480748,
+                "points_identity": "expected_points = expected_goals + expected_assists",
+                "probability": {
+                  "assist_at_least_one": 0.16646542651000748,
+                  "goal_at_least_one": 0.03666018292048801,
+                  "point_at_least_one": 0.19702295644470158,
+                  "point_two_or_more": 0.02082638326167885
+                },
+                "probability_model": "independent Poisson player goal and assist counts; assists allocated by EV/PP/SH-specific historical credits and projected deployment",
+                "status": "experimental_probability",
+                "unit": "forwards"
+              },
+              {
+                "expected": {
+                  "assists": 0.029132815641526828,
+                  "assists_by_strength": {
+                    "EV": 0.029132815641526828,
+                    "PP": 0.0,
+                    "SH": 0.0
+                  },
+                  "goals": 0.029879244827242756,
+                  "points": 0.059012060468769584
+                },
+                "line": 4,
+                "name": "Barclay Goodrow",
+                "player_id": 8476624,
+                "points_identity": "expected_points = expected_goals + expected_assists",
+                "probability": {
+                  "assist_at_least_one": 0.028712546266801725,
+                  "goal_at_least_one": 0.02943727305772483,
+                  "point_at_least_one": 0.05730460025988815,
+                  "point_two_or_more": 0.0016742023267937167
+                },
+                "probability_model": "independent Poisson player goal and assist counts; assists allocated by EV/PP/SH-specific historical credits and projected deployment",
+                "status": "experimental_probability",
+                "unit": "forwards"
+              },
+              {
+                "expected": {
+                  "assists": 0.0,
+                  "assists_by_strength": {
+                    "EV": 0.0,
+                    "PP": 0.0,
+                    "SH": 0.0
+                  },
+                  "goals": 0.06536084805959354,
+                  "points": 0.06536084805959354
+                },
+                "line": 4,
+                "name": "Zack Ostapchuk",
+                "player_id": 8482859,
+                "points_identity": "expected_points = expected_goals + expected_assists",
+                "probability": {
+                  "assist_at_least_one": 0.0,
+                  "goal_at_least_one": 0.06327061459740548,
+                  "point_at_least_one": 0.06327061459740548,
+                  "point_two_or_more": 0.0020451875651500417
+                },
+                "probability_model": "independent Poisson player goal and assist counts; assists allocated by EV/PP/SH-specific historical credits and projected deployment",
+                "status": "experimental_probability",
+                "unit": "forwards"
+              },
+              {
+                "expected": {
+                  "assists": 0.1163818967863021,
+                  "assists_by_strength": {
+                    "EV": 0.1163818967863021,
+                    "PP": 0.0,
+                    "SH": 0.0
+                  },
+                  "goals": 0.11936378653974036,
+                  "points": 0.23574568332604245
+                },
+                "line": 4,
+                "name": "Adam Gaudette",
+                "player_id": 8478874,
+                "points_identity": "expected_points = expected_goals + expected_assists",
+                "probability": {
+                  "assist_at_least_one": 0.10986478140110316,
+                  "goal_at_least_one": 0.11251511302643755,
+                  "point_at_least_one": 0.21001844613057072,
+                  "point_two_or_more": 0.023783704898653335
+                },
+                "probability_model": "independent Poisson player goal and assist counts; assists allocated by EV/PP/SH-specific historical credits and projected deployment",
+                "status": "experimental_probability",
+                "unit": "forwards"
+              },
+              {
+                "expected": {
+                  "assists": 0.12317796119756332,
+                  "assists_by_strength": {
+                    "EV": 0.12317796119756332,
+                    "PP": 0.0,
+                    "SH": 0.0
+                  },
+                  "goals": 0.031583494239193564,
+                  "points": 0.15476145543675687
+                },
+                "line": 1,
+                "name": "Darnell Nurse",
+                "player_id": 8477498,
+                "points_identity": "expected_points = expected_goals + expected_assists",
+                "probability": {
+                  "assist_at_least_one": 0.11589368805796263,
+                  "goal_at_least_one": 0.03108994533149136,
+                  "point_at_least_one": 0.14338050496346702,
+                  "point_two_or_more": 0.010808825156113366
+                },
+                "probability_model": "independent Poisson player goal and assist counts; assists allocated by EV/PP/SH-specific historical credits and projected deployment",
+                "status": "experimental_probability",
+                "unit": "defense"
+              },
+              {
+                "expected": {
+                  "assists": 0.18476694179634506,
+                  "assists_by_strength": {
+                    "EV": 0.18476694179634506,
+                    "PP": 0.0,
+                    "SH": 0.0
+                  },
+                  "goals": 0.0,
+                  "points": 0.18476694179634506
+                },
+                "line": 1,
+                "name": "Michael Kesselring",
+                "player_id": 8480891,
+                "points_identity": "expected_points = expected_goals + expected_assists",
+                "probability": {
+                  "assist_at_least_one": 0.16870199790349366,
+                  "goal_at_least_one": 0.0,
+                  "point_at_least_one": 0.16870199790349366,
+                  "point_two_or_more": 0.015105608334710419
+                },
+                "probability_model": "independent Poisson player goal and assist counts; assists allocated by EV/PP/SH-specific historical credits and projected deployment",
+                "status": "experimental_probability",
+                "unit": "defense"
+              },
+              {
+                "expected": {
+                  "assists": 0.1684073688247936,
+                  "assists_by_strength": {
+                    "EV": 0.1684073688247936,
+                    "PP": 0.0,
+                    "SH": 0.0
+                  },
+                  "goals": 0.06908889364823594,
+                  "points": 0.23749626247302952
+                },
+                "line": 2,
+                "name": "Sam Dickinson",
+                "player_id": 8484806,
+                "points_identity": "expected_points = expected_goals + expected_assists",
+                "probability": {
+                  "assist_at_least_one": 0.15499046598007155,
+                  "goal_at_least_one": 0.06675628304788402,
+                  "point_at_least_one": 0.21140016161126648,
+                  "point_two_or_more": 0.024110647407107222
+                },
+                "probability_model": "independent Poisson player goal and assist counts; assists allocated by EV/PP/SH-specific historical credits and projected deployment",
+                "status": "experimental_probability",
+                "unit": "defense"
+              },
+              {
+                "expected": {
+                  "assists": 0.26945179011966985,
+                  "assists_by_strength": {
+                    "EV": 0.26945179011966985,
+                    "PP": 0.0,
+                    "SH": 0.0
+                  },
+                  "goals": 0.10363334047235391,
+                  "points": 0.37308513059202375
+                },
+                "line": 2,
+                "name": "Jacob Trouba",
+                "player_id": 8476885,
+                "points_identity": "expected_points = expected_goals + expected_assists",
+                "probability": {
+                  "assist_at_least_one": 0.2362018987501709,
+                  "goal_at_least_one": 0.09844419914952714,
+                  "point_at_least_one": 0.31139339113963976,
+                  "point_two_or_more": 0.0544845045464416
+                },
+                "probability_model": "independent Poisson player goal and assist counts; assists allocated by EV/PP/SH-specific historical credits and projected deployment",
+                "status": "experimental_probability",
+                "unit": "defense"
+              },
+              {
+                "expected": {
+                  "assists": 0.23951270232859545,
+                  "assists_by_strength": {
+                    "EV": 0.23951270232859545,
+                    "PP": 0.0,
+                    "SH": 0.0
+                  },
+                  "goals": 0.030706174954771535,
+                  "points": 0.27021887728336696
+                },
+                "line": 3,
+                "name": "Dmitry Orlov",
+                "player_id": 8475200,
+                "points_identity": "expected_points = expected_goals + expected_assists",
+                "probability": {
+                  "assist_at_least_one": 0.2129887235973738,
+                  "goal_at_least_one": 0.030239528866824513,
+                  "point_at_least_one": 0.2367875738086674,
+                  "point_two_or_more": 0.030553168874530967
+                },
+                "probability_model": "independent Poisson player goal and assist counts; assists allocated by EV/PP/SH-specific historical credits and projected deployment",
+                "status": "experimental_probability",
+                "unit": "defense"
+              },
+              {
+                "expected": {
+                  "assists": 0.0,
+                  "assists_by_strength": {
+                    "EV": 0.0,
+                    "PP": 0.0,
+                    "SH": 0.0
+                  },
+                  "goals": 0.06141234990954306,
+                  "points": 0.06141234990954306
+                },
+                "line": 3,
+                "name": "Luca Cagnoni",
+                "player_id": 8484152,
+                "points_identity": "expected_points = expected_goals + expected_assists",
+                "probability": {
+                  "assist_at_least_one": 0.0,
+                  "goal_at_least_one": 0.0595646286275615,
+                  "point_at_least_one": 0.0595646286275615,
+                  "point_two_or_more": 0.0018102825335262196
+                },
+                "probability_model": "independent Poisson player goal and assist counts; assists allocated by EV/PP/SH-specific historical credits and projected deployment",
+                "status": "experimental_probability",
+                "unit": "defense"
+              }
+            ],
             "VAN": []
           },
           "rotowire_pp_impact": null,
@@ -3778,7 +2836,7 @@
             "actual_rest_hours": null,
             "applied_to_probability": false,
             "back_to_back": false,
-            "feature_as_of_utc": "2026-12-15T01:11:16.118994+00:00",
+            "feature_as_of_utc": "2026-12-15T02:50:48.532314+00:00",
             "game_date": "2026-12-14",
             "home_stand_game_number": 2,
             "hours_between_starts": 72.0,
@@ -3798,8 +2856,8 @@
             "returning_home_after_road_trip": false,
             "road_trip_game_number": null,
             "source": {
-              "retrieved_at": "2026-12-15T01:11:15.981495+00:00",
-              "sha256": "7b5e9b43a3ec00ce6471d2823c98c9cbb16cf24804329bad94e62e1a421696e3",
+              "retrieved_at": "2026-12-15T02:50:48.532314+00:00",
+              "sha256": "76b0db87b692e4f1e347b0ddf9ff30cbacd98ee6aad3c5a4c6ba3343085d8801",
               "url": "https://api-web.nhle.com/v1/club-schedule-season/SJS/20262027"
             },
             "status": "observed_schedule_context",
@@ -3821,7 +2879,7 @@
             "actual_rest_hours": null,
             "applied_to_probability": false,
             "back_to_back": false,
-            "feature_as_of_utc": "2026-12-15T01:11:16.118994+00:00",
+            "feature_as_of_utc": "2026-12-15T02:50:48.532314+00:00",
             "game_date": "2026-12-14",
             "home_stand_game_number": null,
             "hours_between_starts": 48.0,
@@ -3843,8 +2901,8 @@
             "returning_home_after_road_trip": false,
             "road_trip_game_number": 2,
             "source": {
-              "retrieved_at": "2026-12-15T01:11:16.118994+00:00",
-              "sha256": "22223753d570847f17d2de4a120c8a32959e980c8389de1141457457506b1247",
+              "retrieved_at": "2026-12-15T02:50:48.520493+00:00",
+              "sha256": "601a64089ff2ef0455b4c248447d158d0796a53ad5aba943d06e8d3d221ad6d1",
               "url": "https://api-web.nhle.com/v1/club-schedule-season/VAN/20262027"
             },
             "status": "observed_schedule_context",
@@ -3866,16 +2924,15 @@
       "start_utc": "2026-12-15T03:00:00Z",
       "status": "conditional_unvalidated_scenarios",
       "unresolved": [
-        "Hay estad\u00edsticas de jugadores transferidos que no se pueden atribuir al equipo actual.",
         "Hay identidades de jugadores de la alineaci\u00f3n sin resolver.",
         "Hay jugadores sin estad\u00edsticas individuales atribuibles con certeza.",
+        "Hay registros hist\u00f3ricos multiequipo sin desglose atribuible; solo se excluyen esas filas del historial individual.",
         "No hay comparaci\u00f3n verificable con la alineaci\u00f3n anterior.",
         "Se detect\u00f3 una baja de portero; no se atribuye como baja de patinador.",
-        "Se usa el agregado oficial del equipo para evitar una atribuci\u00f3n individual incorrecta.",
         "VAN RotoWire goalie injury tracked in goalie scenarios, not skater availability: Thatcher Demko",
         "VAN goalie injury excluded from skater availability: Guillaume Brisebois",
         "VAN goalie injury excluded from skater availability: Thatcher Demko",
-        "VAN multi-team player statistics excluded from individual attribution; team aggregate fallback selected",
+        "VAN multi-team season rows are not attributed to this club",
         "VAN prior-lineup comparison unavailable; no removals inferred",
         "VAN projected skaters excluded (identity unresolved): Filip Chytil (upper body), Guillaume Brisebois (undisclosed), Jake DeBrusk (upper body), Kirill Kudryatsev, Thatcher Demko (hip), Zeev Buium (lower body)",
         "VAN scratches player history excluded for Cameron Crotty: VAN player season stats are multi-team or wrong-team: Cameron Crotty",
@@ -3883,7 +2940,7 @@
       ]
     }
   ],
-  "generated_at_utc": "2026-12-15T01:11:54.276375+00:00",
+  "generated_at_utc": "2026-12-15T02:51:18.038845+00:00",
   "kind": "nhl_joint_match_daily_runs_v322",
   "note": "Internal execution evidence only; not the public PULSO forecast feed.",
   "odds_used": false,
@@ -3892,7 +2949,7 @@
     "connected": true,
     "data_status": "source_report_unavailable",
     "experimental_candidates": 0,
-    "games_connected": 2,
+    "games_connected": 1,
     "note": "El candidato de estilo se calcula por separado para evaluaci\u00f3n; no reemplaza ni modifica la probabilidad base publicada.",
     "odds_used": false,
     "official_probabilities_changed": false,
@@ -3908,6 +2965,6 @@
     "validation_report_available": false
   },
   "public_base_replaced": false,
-  "published_at_utc": "2026-12-15T01:12:12.026722+00:00",
-  "run_id": "49435866740"
+  "published_at_utc": "2026-12-15T02:51:36.252082+00:00",
+  "run_id": "49450053895"
 }
