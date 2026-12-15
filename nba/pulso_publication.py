@@ -7,6 +7,33 @@ from datetime import datetime
 def digest(value):
  return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
 
+MODULE_STAGES = {
+ 'official_injury_report':'injury', 'injury_source_reconciliation':'injury',
+ 'rotation_minutes':'injury', 'availability_impact':'injury',
+ 'starting_lineups':'injury', 'player_matchups':'matchup',
+ 'travel_time_zones':'travel',
+}
+def _evidence_records(value):
+ rows=[];seen=set()
+ def visit(node,depth=0):
+  if depth>8:return
+  if isinstance(node,dict):
+   source=node.get('source_url') or node.get('source') or node.get('url')
+   observed=node.get('observed_at_utc') or node.get('captured_at_utc') or node.get('reported_at_utc')
+   if source is not None or observed is not None:
+    item={}
+    if isinstance(source,str) and source.strip():item['source']=source.strip()
+    if isinstance(observed,str) and observed.strip():item['observed_at_utc']=observed.strip()
+    if item:
+     key=json.dumps(item,sort_keys=True,separators=(',',':'))
+     if key not in seen:seen.add(key);rows.append(item)
+   for child in node.values():
+    if isinstance(child,(dict,list)):visit(child,depth+1)
+  elif isinstance(node,list):
+   for child in node:visit(child,depth+1)
+ visit(value)
+ return rows[:40]
+
 def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adjustment=None,matchup_adjustment=None,player_stat_projections=None,score_audit=None,rotowire_context=None):
  body={k:v for k,v in snapshot.items() if k!='content_sha256'}
  snapshot_digest=digest(body)
@@ -123,6 +150,10 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
  for row in snapshot['predictions']:
   gid=str(row['game_id']);copy=dict(row)
   baseline=row['hybrid_p_home']
+  # The canonical Base is the frozen guardrail-selected hybrid, consistently
+  # available even when no sporting research candidate exists.
+  copy['statistical_baseline_p_home']=baseline
+  copy['statistical_baseline_p_away']=1.0-baseline
   modules=json.loads(json.dumps(module_games.get(gid,{}))) if module_context else {}
   candidate=adjustment_games.get(gid)
   official_candidate=candidate
@@ -230,14 +261,15 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
   if module_context:
    copy['supporting_modules']=modules
    effect_rows=[]
+   stage_by_name={row.get('stage'):row for row in probability_stages}
+   entered_by_stage={}
+   for module_id,module in modules.items():
+    stage_name=MODULE_STAGES.get(module_id)
+    if stage_name and isinstance(module,dict) and module.get('entered_prediction') is True:
+     entered_by_stage.setdefault(stage_name,[]).append(module_id)
    for module_id,module in modules.items():
     if not isinstance(module,dict):continue
     entered=module.get('entered_prediction') is True
-    source_data=module.get('data') if isinstance(module.get('data'),dict) else {}
-    evidence={"source":source_data.get("source") or source_data.get("source_url"),
-              "observed_at_utc":source_data.get("observed_at_utc") or source_data.get("captured_at_utc"),
-              "capture_status":module.get("status")}
-    if not any(value is not None for value in evidence.values()):evidence={}
     raw_status=module.get('status')
     effect_status=("applied_baseline" if entered and module_id=="statistical_baseline" else
                    "applied_experimental" if entered else
@@ -245,11 +277,25 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
                    "blocked" if raw_status in ("blocked","failed","error") else
                    "missing" if raw_status in ("pending","missing","unavailable","not_captured") else
                    "captured_not_used")
-    effect_rows.append(build_effect(
+    stage_name=MODULE_STAGES.get(module_id)
+    stage=stage_by_name.get(stage_name)
+    stage_delta=stage.get('delta_percentage_points') if stage else None
+    stage_members=entered_by_stage.get(stage_name,[]) if stage_name else []
+    uniquely_attributable=bool(entered and stage and len(stage_members)==1)
+    evidence_rows=_evidence_records(module)
+    effect=build_effect(
      module_id,effect_status,entered_prediction=entered,
-     target_markets=["moneyline"] if module_id!="statistical_baseline" else ["moneyline"],
-     evidence=evidence,validation_state="experimental" if effect_status=="applied_experimental" else "not_evaluated",
-     reason=module.get("detail") or module.get("reason")))
+     target_markets=["moneyline"],
+     probability_before=stage.get('home_probability_before') if uniquely_attributable else None,
+     probability_after=stage.get('home_probability_after') if uniquely_attributable else None,
+     evidence=evidence_rows,
+     validation_state="experimental" if effect_status=="applied_experimental" else "not_evaluated",
+     reason=module.get("detail") or module.get("reason"))
+    effect["candidate_stage"]=stage_name
+    effect["effect_attribution"]="module_stage" if uniquely_attributable else ("shared_stage" if entered and stage else "unattributed")
+    effect["probability_changed"]=bool(entered and stage and abs(float(stage_delta or 0.0))>1e-12)
+    effect["shared_stage_delta_percentage_points"]=stage_delta if entered and stage and len(stage_members)>1 else None
+    effect_rows.append(effect)
    copy['module_effects']=effect_rows
   if candidate or travel or matchup:
    copy['probability_adjustment_summary']={
@@ -260,16 +306,33 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
   # A game-level ledger distinguishes collection, research participation, and the
   # probability that was actually selected for display and prospective scoring.
   trace_modules=[]
+  stage_by_name={row.get('stage'):row for row in probability_stages}
+  entered_by_stage={}
+  for module_id,module in modules.items():
+   stage_name=MODULE_STAGES.get(module_id)
+   if stage_name and isinstance(module,dict) and module.get('entered_prediction') is True:
+    entered_by_stage.setdefault(stage_name,[]).append(module_id)
   for module_id,module in modules.items():
    if not isinstance(module,dict):continue
-   data=module.get('data') if isinstance(module.get('data'),dict) else {}
-   source=data.get('source') or data.get('source_url')
-   observed=data.get('observed_at_utc') or data.get('captured_at_utc')
+   stage_name=MODULE_STAGES.get(module_id)
+   stage=stage_by_name.get(stage_name)
+   stage_members=entered_by_stage.get(stage_name,[]) if stage_name else []
+   entered=module.get('entered_prediction') is True
+   records=_evidence_records(module)
+   stage_delta=stage.get('delta_percentage_points') if stage else None
+   if not entered:effect_state="not_entered"
+   elif not stage:effect_state="entered_no_probability_stage"
+   elif abs(float(stage_delta or 0.0))<=1e-12:effect_state="entered_zero_delta"
+   else:effect_state="entered_shared_stage" if len(stage_members)>1 else "entered_stage"
    trace_modules.append({
     "module_id":module_id,"capture_status":module.get('status') or "not_reported",
-    "evidence_present":bool(data or source or observed),"source":source,
-    "observed_at_utc":observed,"entered_research_candidate":module.get('entered_prediction') is True,
-    "validation_state":"experimental" if module.get('entered_prediction') is True else "not_evaluated",
+    "evidence_present":bool(records),"evidence":records,"candidate_stage":stage_name,
+    "entered_research_candidate":entered,"effect_state":effect_state,
+    "probability_changed":bool(entered and stage and abs(float(stage_delta or 0.0))>1e-12),
+    "stage_delta_percentage_points":stage_delta if entered and stage else None,
+    "delta_percentage_points":stage_delta if entered and stage and len(stage_members)==1 else None,
+    "effect_attribution":"shared_stage" if entered and stage and len(stage_members)>1 else ("module_stage" if entered and stage else "unattributed"),
+    "validation_state":"experimental" if entered else "not_evaluated",
     "detail":module.get('detail') or module.get('reason')})
   trace_candidate=model_home
   trace_calibrated=False
@@ -277,6 +340,9 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
   probability_traces[gid]={
    "schema":"nba_game_probability_trace_v1",
    "baseline":{"home_probability":baseline,"away_probability":1.0-baseline,"source":"frozen_hybrid_baseline"},
+   "statistical_models":{"elo_home_probability":row.get("elo_p_home"),
+    "challenger_home_probability":row.get("challenger_p_home"),
+    "selected_base_route":row.get("hybrid_route")},
    "research_candidate":{"home_probability":trace_candidate,"away_probability":1.0-trace_candidate,
     "delta_from_baseline_percentage_points":round((trace_candidate-baseline)*100.0,6),
     "calibrated":trace_calibrated,"validation_state":"experimental" if probability_stages else "not_evaluated"},

@@ -58,7 +58,7 @@ test('calendar-only fixture is visible and clearly marked as lacking a forecast'
 });
 test('calendar-only game still shows RotoWire market when current run has its matchup',async()=>{
  const schedule={data_kind:'fixtures_and_results_only',games:[{id:'2',sport:'nba',home:'Toronto Raptors',away:'New York Knicks',start_utc:'2026-11-05T01:30:00Z',status:'STATUS_SCHEDULED',completed:false}]};
- const run={kind:'nba_pulso_research_publication_v1',created_at_utc:'2026-11-05T00:15:00Z',predictions:[{game_id:'2',tipoff_utc:'2026-11-05T01:30:00Z',model_p_home:.24,market_context:{source_provider:'rotowire',display_only:true,model_input:false,observed_at_utc:'2026-11-05T00:10:00Z',moneyline:{team:'Toronto Raptors',american_odds:-120},spread:{team:'Toronto Raptors',points:-2.5},total_points:220}}]};
+ const run={kind:'nba_pulso_research_publication_v1',created_at_utc:'2026-11-05T00:15:00Z',predictions:[{game_id:'2',tipoff_utc:'2026-11-05T01:30:00Z',statistical_baseline_p_home:.24,model_p_home:.70,market_context:{source_provider:'rotowire',display_only:true,model_input:false,observed_at_utc:'2026-11-05T00:10:00Z',moneyline:{team:'Toronto Raptors',american_odds:-120},spread:{team:'Toronto Raptors',points:-2.5},total_points:220}}]};
  const text=await render(packet(),'2026-11-04',true,schedule,run);
  assert.match(text,/ML · Toronto Raptors -120/);
  assert.match(text,/Spread · Toronto Raptors -2\.5/);

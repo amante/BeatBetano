@@ -1,4 +1,4 @@
-"""Experimental NBA win-probability sensitivity from exact official OUT claims.
+"""Experimental NBA win-probability sensitivity from official/provider OUT claims.
 
 This creates a side-by-side research scenario. It never overwrites the
 statistical baseline or represents the adjustment as calibrated or approved.
@@ -116,7 +116,7 @@ def _eligible_out_claims(team_evidence):
             continue
         provider_claims = [claim for claim in claims
                            if claim.get("source_type") == "provider_injury_report"
-                           and claim.get("source") in ("CBS Sports", "ESPN")
+                           and claim.get("source") in ("CBS Sports", "ESPN", "RotoWire")
                            and claim.get("status") == "out" and not claim.get("editorial_claim")]
         providers = {claim.get("source") for claim in provider_claims}
         if player.get("status_agreement") == "out" and len(providers) >= 2:
@@ -156,7 +156,7 @@ def _eligible_uncertain_claims(team_evidence):
             continue
         provider_claims = [claim for claim in uncertain
                            if claim.get("source_type") == "provider_injury_report"
-                           and claim.get("source") in ("CBS Sports", "ESPN")
+                           and claim.get("source") in ("CBS Sports", "ESPN", "RotoWire")
                            and not claim.get("editorial_claim")]
         providers = {claim.get("source") for claim in provider_claims}
         if player.get("status_agreement") == state and len(providers) >= 2:

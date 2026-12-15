@@ -377,10 +377,14 @@
      card.append(el("p","Base no disponible en esta corrida; el Experimental se muestra separado y no se usa como Base.","nba-model-probability nba-model-probability--missing"));
     }
     if(typeof hybridHome==="number"&&Number.isFinite(hybridHome)&&hybridHome>0&&hybridHome<1){
-     const hybridDelta=baselineAvailable?(hybridHome-baseline)*100:null;
-     const hybridRoute=prediction.hybrid_route||"guardrail";
-     const deltaLabel=hybridDelta===null?" · Base no disponible":" · "+(hybridDelta>0?"+":"")+hybridDelta.toFixed(1)+" p.p. respecto a Base";
-     card.append(el("p","EXPERIMENTAL · Híbrido ("+hybridRoute+"): "+teamName(prediction.away_team)+" "+((1-hybridHome)*100).toFixed(1)+"% · "+teamName(prediction.home_team)+" "+(hybridHome*100).toFixed(1)+"%"+deltaLabel+". No reemplaza la Base.","nba-hybrid-scenario"));
+     const models=el("details","");
+     models.className="nba-module-run-status";
+     models.append(el("summary","Ver Elo y Challenger"));
+     const elo=prediction.elo_p_home,challenger=prediction.challenger_p_home,route=prediction.hybrid_route||"sin ruta";
+     if(typeof elo==="number"&&Number.isFinite(elo))models.append(el("p","Elo: "+teamName(prediction.away_team)+" "+((1-elo)*100).toFixed(1)+"% · "+teamName(prediction.home_team)+" "+(elo*100).toFixed(1)+"%","nba-module-run-status__item"));
+     if(typeof challenger==="number"&&Number.isFinite(challenger))models.append(el("p","Challenger: "+teamName(prediction.away_team)+" "+((1-challenger)*100).toFixed(1)+"% · "+teamName(prediction.home_team)+" "+(challenger*100).toFixed(1)+"%","nba-module-run-status__item"));
+     models.append(el("p","Base: Híbrido estadístico · ruta "+route+" · "+teamName(prediction.away_team)+" "+((1-hybridHome)*100).toFixed(1)+"% · "+teamName(prediction.home_team)+" "+(hybridHome*100).toFixed(1)+"%.","nba-module-run-status__item"));
+     card.append(models);
     }
     const market=marketPanel(prediction,modelHome,prediction.point_projection);if(market)card.append(market);
     const trace=currentRun.probability_traces?.[String(prediction.game_id)];
@@ -392,25 +396,46 @@
      const candidate=trace.research_candidate||{};
      const asPercent=value=>Number.isFinite(value)?(value*100).toFixed(1)+"%":"—";
      audit.append(el("p","Porcentaje oficial usado y evaluado: "+asPercent(selected.home_probability)+" local · "+asPercent(selected.away_probability)+" visita · "+(selected.source==="frozen_hybrid_baseline"?"modelo base congelado":"candidato validado")+" · variación oficial "+(Number.isFinite(selected.delta_from_baseline_percentage_points)?selected.delta_from_baseline_percentage_points.toFixed(2):"—")+" pp.","nba-module-run-status__item"));
-     audit.append(el("p","Base: "+asPercent(base.home_probability)+" local. Candidato experimental: "+asPercent(candidate.home_probability)+" local · variación conjunta "+(Number.isFinite(candidate.delta_from_baseline_percentage_points)?(candidate.delta_from_baseline_percentage_points>0?"+":"")+candidate.delta_from_baseline_percentage_points.toFixed(2):"—")+" pp · "+(candidate.validation_state||"sin validar")+".","nba-module-run-status__item"));
+     audit.append(el("p","Base seleccionada: "+asPercent(base.home_probability)+" local · Experimental: "+asPercent(candidate.home_probability)+" local · variación "+(Number.isFinite(candidate.delta_from_baseline_percentage_points)?(candidate.delta_from_baseline_percentage_points>0?"+":"")+candidate.delta_from_baseline_percentage_points.toFixed(2):"—")+" pp · "+(candidate.validation_state||"sin validar")+".","nba-module-run-status__item"));
+     const statistical=trace.statistical_models||{};
+     audit.append(el("p","Elo "+asPercent(statistical.elo_home_probability)+" · Challenger "+asPercent(statistical.challenger_home_probability)+" · la Base usa la ruta "+(statistical.selected_base_route||"sin informar")+".","nba-module-run-status__item"));
      const stageLabels={injury:"Lesiones y minutos",matchup:"Cruces",travel:"Viajes y descanso"};
      for(const stage of trace.stages||[]){
       audit.append(el("p",(stageLabels[stage.stage]||stage.stage)+": "+asPercent(stage.home_probability_before)+" → "+asPercent(stage.home_probability_after)+" local · "+(stage.delta_percentage_points>0?"+":"")+Number(stage.delta_percentage_points||0).toFixed(2)+" pp (candidato, no porcentaje oficial).","nba-module-run-status__item nba-module-run-status__item--research_scenario"));
      }
      const inputs=trace.inputs||[];
      if(inputs.length){
-      audit.append(el("h5","Entradas por módulo"));
+      audit.append(el("h5","Módulos del escenario"));
+      const stageNames={injury:"lesiones y minutos",matchup:"cruces",travel:"viajes y descanso"};
       for(const input of inputs){
-       let line=(moduleNames[input.module_id]||input.module_id)+": "+(input.capture_status||"estado no informado");
-       line+=" · "+(input.evidence_present?"evidencia adjunta":"sin evidencia identificable");
-       line+=" · "+(input.entered_research_candidate?"participó en candidato":"no participó en candidato");
-       line+=" · "+(input.validation_state==="experimental"?"sin validar":"sin evaluación predictiva");
-       if(input.source)line+=" · fuente "+input.source;
-       if(input.observed_at_utc)line+=" · captura "+local(input.observed_at_utc);
-       audit.append(el("p",line,"nba-module-run-status__item"));
+       const name=moduleNames[input.module_id]||input.module_id;
+       const evidenceLabel=input.evidence_present?"evidencia capturada":"sin evidencia identificable";
+       let participation;
+       if(input.effect_state==="entered_stage")participation="cambió el Experimental";
+       else if(input.effect_state==="entered_shared_stage")participation="incluido en "+(stageNames[input.candidate_stage]||"una etapa compartida");
+       else if(input.effect_state==="entered_zero_delta")participation="incluido; porcentaje sin cambio";
+       else if(input.effect_state==="entered_no_probability_stage")participation="incluido; efecto no trazado";
+       else participation=input.evidence_present?"solo contexto":"pendiente";
+       let line=name+" · "+evidenceLabel+" · "+participation;
+       if(input.validation_state==="experimental")line+=" · no validado";
+       const item=el("div","");
+       item.className="nba-module-run-status__item";
+       item.append(el("p",line));
+       const evidenceRows=Array.isArray(input.evidence)?input.evidence:[];
+       if(evidenceRows.length){
+        const sourceDetails=el("details","");
+        sourceDetails.append(el("summary","Ver fuente y captura"));
+        item.append(sourceDetails);
+        for(const evidence of evidenceRows){
+         const source=evidence.source||"Fuente sin URL";
+         const observed=evidence.observed_at_utc?" · "+local(evidence.observed_at_utc):"";
+         sourceDetails.append(el("p",source+observed));
+        }
+       }
+       audit.append(item);
       }
      }else audit.append(el("p","La corrida no entregó contexto de módulos para este partido.","nba-module-run-status__item nba-module-run-status__item--pending"));
-     audit.append(el("p","La participación de varios módulos se informa en conjunto cuando no es posible atribuir un efecto independiente. El post mortem debe puntuar el porcentaje oficial seleccionado; el archivo de traza conserva también el candidato experimental.","nba-module-run-status__item"));
+     audit.append(el("p","El cambio se atribuye a la etapa experimental completa. Si varios módulos participaron, no se adjudica el delta a uno solo. La Base congelada sigue siendo la probabilidad oficial mientras el candidato no esté validado.","nba-module-run-status__item"));
      card.append(audit);
     }
 
@@ -651,7 +676,7 @@
   const lastCapture=currentRun?.created_at_utc||data.last_source_capture_utc;
   const isStale=Date.now()-Date.parse(lastCapture)>8*3600000;
   if(source)source.textContent="Jornada NBA según fecha oficial de EE. UU. · horarios de Chile · captura calendario "+local(data.last_source_capture_utc)+(currentRun?" · última corrida "+local(currentRun.created_at_utc):"")+(rows.some(game=>game.calendar_only)?" · hay partidos sin emisión en la última corrida.":"");
-  root.append(el("p","Elo y Challenger experimentales · los ajustes de lesiones, quintetos, cruces y viajes dependen de evidencia suficiente."));
+  root.append(el("p","La Base usa la ruta estadística indicada en cada partido; los ajustes de lesiones, quintetos, cruces y viajes se muestran como experimentales hasta validar su mejora."));
   root.append(el("p","Última captura: "+local(lastCapture)+(isStale?" · Datos desactualizados; revisar la fuente.":"")));
   if(data.source_error_count)root.append(el("p","El registro conserva fallos de fuente. La cobertura requiere revisión."));
   if(data.sporting_evidence_errors.length)root.append(el("p","Hay evidencia deportiva que no pudo verificarse."));
@@ -662,7 +687,7 @@
    const matchData={sport:"nba",id:g.game_id,away:g.away_team,home:g.home_team,start_utc:g.tipoff_utc,status:g.source_status||g.status,completed:Boolean(g.outcome),away_score:g.outcome?.away_points,home_score:g.outcome?.home_points};
    const latest=currentRun?.predictions.find(row=>sameGame(row,g));
    const market=latest?.market_context||g.market_context;
-   const modelHome=latest?(latest.model_p_home??latest.statistical_baseline_p_home??latest.hybrid_p_home):null;
+   const modelHome=latest?(latest.statistical_baseline_p_home??latest.hybrid_p_home??latest.elo_p_home):null;
    if(g.calendar_only){
     const calendarRow=window.PulsoCalendar?.makeMatchRow(matchData,{sport:"nba"});
     if(calendarRow?.dataset)calendarRow.dataset.gameId=String(g.game_id);
