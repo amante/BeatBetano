@@ -19,8 +19,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       MANUAL_SOURCE_RUN: ${{ inputs.source_run_id }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
       - run: python -m pip install requests
@@ -52,7 +52,7 @@ jobs:
           print(f"Selected immutable prediction artifact from run {chosen}")
           PY
       - name: Download immutable pregame artifact from selected run
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: nba-automatic-pregame-${{ env.PREGAME_RUN }}
           run-id: ${{ env.PREGAME_RUN }}
@@ -207,7 +207,7 @@ jobs:
           git push origin HEAD:main
       - name: Preserve independent postmortem
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: nba-postmortem-${{ github.run_id }}
           path: |
