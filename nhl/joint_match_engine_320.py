@@ -15,8 +15,63 @@ from pathlib import Path
 from nhl.goal_process import calculate
 
 
-VERSION = "nhl-joint-match-320-v10"
+VERSION = "nhl-joint-match-320-v11"
 
+
+
+SCHEDULE_REST_LOGIT_COEFFICIENT = 0.06
+
+def _apply_schedule_rest_to_ml(markets, inputs, home_code, away_code, start, captured):
+    """Apply the existing fixed rest logit to experimental ML only, with source gates."""
+    sides = {}
+    for code in (home_code, away_code):
+        schedule = inputs.get("teams", {}).get(code, {}).get("schedule") or {}
+        if schedule.get("status") != "observed_schedule_context":
+            return {"status": "not_applied", "reason": code + "_rest_context_unavailable",
+                    "probability_delta_home_percentage_points": 0.0}
+        source = schedule.get("source") or {}
+        try:
+            retrieved = _time(source["retrieved_at"])
+            feature_as_of = _time(schedule["feature_as_of_utc"])
+        except (KeyError, TypeError, ValueError):
+            return {"status": "not_applied", "reason": code + "_rest_source_timestamp_missing",
+                    "probability_delta_home_percentage_points": 0.0}
+        if retrieved >= start or feature_as_of >= start or retrieved > captured or feature_as_of > captured:
+            return {"status": "not_applied", "reason": code + "_rest_context_not_pregame",
+                    "probability_delta_home_percentage_points": 0.0}
+        rest = schedule.get("rest_days_before_game")
+        if type(rest) is not int or rest < 0:
+            return {"status": "not_applied", "reason": code + "_rest_days_missing",
+                    "probability_delta_home_percentage_points": 0.0}
+        sides[code] = {"rest_days": rest, "source_retrieved_at_utc": retrieved.isoformat()}
+
+    home_rest, away_rest = sides[home_code]["rest_days"], sides[away_code]["rest_days"]
+    differential = max(-4, min(4, home_rest - away_rest))
+    probability_before = markets["illustrative_ml"].get("home")
+    if type(probability_before) not in (int, float) or not math.isfinite(probability_before) or not 0 < probability_before < 1:
+        raise ValueError("Invalid home ML before schedule-rest adjustment")
+    logit_before = math.log(probability_before / (1 - probability_before))
+    logit_delta = SCHEDULE_REST_LOGIT_COEFFICIENT * differential
+    probability_after = 1 / (1 + math.exp(-max(-30, min(30, logit_before + logit_delta))))
+    markets["illustrative_ml"] = {"home": probability_after, "away": 1 - probability_after}
+    changed = differential != 0
+    return {
+        "status": "applied_experimental" if changed else "observed_no_difference",
+        "feature": "home_rest_days_minus_away_rest_days",
+        "home_rest_days": home_rest, "away_rest_days": away_rest,
+        "rest_differential_days": differential,
+        "coefficient_logit_per_day": SCHEDULE_REST_LOGIT_COEFFICIENT,
+        "logit_adjustment": logit_delta,
+        "probability_before": probability_before,
+        "probability_after": probability_after,
+        "probability_delta_home_percentage_points": (probability_after - probability_before) * 100,
+        "source_retrieved_at_utc": {
+            home_code: sides[home_code]["source_retrieved_at_utc"],
+            away_code: sides[away_code]["source_retrieved_at_utc"],
+        },
+        "coefficient_note": "Fixed coefficient shared with NHL outcome model #218; not independently fitted or validated for this challenger.",
+        "calibrated": False,
+    }
 
 def _num(value, label, *, positive=False):
     if type(value) not in (int, float) or not math.isfinite(value):
@@ -1204,6 +1259,8 @@ def run(inputs):
             a = scoring_rate(away, home, hg)
             division_rivalry = _apply_division_rivalry(h, a, inputs.get("division_rivalry"))
             markets = calculate(h["expected_goals"], a["expected_goals"])
+            schedule_rest_effect = _apply_schedule_rest_to_ml(
+                markets, inputs, home_code, away_code, start, captured)
             pp_impact = None
             if rotowire_pp_applied:
                 base_h = scoring_rate(base_home, base_away, ag)
@@ -1244,6 +1301,7 @@ def run(inputs):
                               "rotowire_pp_impact": pp_impact,
                               "forecast_basis": forecast_basis,
                               "division_rivalry": division_rivalry,
+                              "schedule_rest_effect": schedule_rest_effect,
                               "home_components": h["components"], "away_components": a["components"],
                               "player_probabilities": {home_code: home_player_probabilities,
                                                        away_code: away_player_probabilities},
@@ -1274,6 +1332,17 @@ def run(inputs):
                          and all(isinstance(s["expected_goals_by_strength"].get(team),dict)
                                  for team in (home_code,away_code)) for s in scenarios) else None,
                 "markets":weighted_markets,
+                "schedule_rest_effect": ({
+                    "status": "applied_experimental",
+                    "home_rest_days": scenarios[0]["schedule_rest_effect"]["home_rest_days"],
+                    "away_rest_days": scenarios[0]["schedule_rest_effect"]["away_rest_days"],
+                    "rest_differential_days": scenarios[0]["schedule_rest_effect"]["rest_differential_days"],
+                    "probability_before": sum(s["scenario_weight"] * s["schedule_rest_effect"]["probability_before"] for s in scenarios),
+                    "probability_after": weighted_markets["illustrative_ml"]["home"],
+                    "probability_delta_home_percentage_points": (weighted_markets["illustrative_ml"]["home"] - sum(s["scenario_weight"] * s["schedule_rest_effect"]["probability_before"] for s in scenarios)) * 100,
+                    "coefficient_logit_per_day": SCHEDULE_REST_LOGIT_COEFFICIENT,
+                    "calibrated": False,
+                } if all(s["schedule_rest_effect"].get("status") in ("applied_experimental", "observed_no_difference") for s in scenarios) else {"status": "not_applied", "reason": "schedule_rest_scenario_incomplete", "calibrated": False}),
                 "calibrated":False,"official":False}
     reconstruction = bool(inputs.get("poststart_reconstruction")) or captured >= start
     return {
@@ -1336,8 +1405,9 @@ def run(inputs):
             "status": "omitted_projected_lineup_unavailable" if home_aggregate and away_aggregate else "experimental_player_rates",
             "calibrated": False,
         },
-        "schedule_context": {home_code: {"context": home["schedule"], "probability_effect_applied": False},
-                             away_code: {"context": away["schedule"], "probability_effect_applied": False}},
+        "schedule_context": {home_code: {"context": home["schedule"], "probability_effect_applied": any(s["schedule_rest_effect"].get("status") == "applied_experimental" for s in scenarios)},
+                             away_code: {"context": away["schedule"], "probability_effect_applied": any(s["schedule_rest_effect"].get("status") == "applied_experimental" for s in scenarios)}},
+        "schedule_rest_effect": (weighted_summary or {}).get("schedule_rest_effect") or (scenarios[0].get("schedule_rest_effect") if scenarios else {"status":"not_applied","reason":"no_goalie_scenarios"}),
         "possession_context": {home_code: {"faceoff_win_pct": home["faceoff_win_pct"],
                                             "probability_effect": "embedded in observed shot and scoring rates"},
                                away_code: {"faceoff_win_pct": away["faceoff_win_pct"],
@@ -1351,7 +1421,7 @@ def run(inputs):
             "Individual defender on-ice suppression and line-pair effects are unavailable; team shots-against is used.",
             "Projected trios/pairs identify personnel and deployment, but no line-chemistry or pair-specific matchup coefficient is estimated.",
             "Referee assignments do not change this goal projection; historical penalty-opportunity rates by assigned referee crew are not connected.",
-            "Schedule, travel and back-to-back context have no estimated coefficient in the goal-rate calculation.",
+            "Rest differential adjusts only the experimental illustrative moneyline through a fixed 0.06 logit/day coefficient shared with NHL model #218; it does not change projected goals and is not independently validated. Travel distance, time-zone transition and trip sequence remain contextual only.",
             "For partial projected lineups, only identified skaters are minute-adjusted; unresolved roster contribution stays at its aggregate team baseline.",
             "When a team has no individually identified projected lineup, that team uses official team-aggregate goal rates; an opponent with resolved skaters still contributes its individual rates, lineup changes, and player probabilities. No individual effects are inferred for the aggregate-baseline team.",
             "Player-level anytime goal, assist, and point probabilities are exploratory independent-Poisson estimates and require walk-forward calibration.",
