@@ -13,8 +13,6 @@ MODULE_STAGES = {
  'starting_lineups':'injury', 'player_matchups':'matchup',
  'travel_time_zones':'travel',
 }
-STAGE_LABELS = {'injury':'injury_minutes', 'matchup':'matchup', 'travel':'travel'}
-
 def _evidence_records(value):
  rows=[];seen=set()
  def visit(node,depth=0):
@@ -285,7 +283,6 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
     stage_members=entered_by_stage.get(stage_name,[]) if stage_name else []
     uniquely_attributable=bool(entered and stage and len(stage_members)==1)
     evidence_rows=_evidence_records(module)
-    evidence_rows.append({"capture_status":raw_status or "not_reported"})
     effect=build_effect(
      module_id,effect_status,entered_prediction=entered,
      target_markets=["moneyline"],
