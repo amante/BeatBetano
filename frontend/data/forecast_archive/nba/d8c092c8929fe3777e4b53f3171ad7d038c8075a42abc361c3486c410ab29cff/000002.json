@@ -1,0 +1,214 @@
+{
+  "sport": "nba",
+  "as_of_utc": "2026-12-16T09:29:56.769485Z",
+  "odds_used_in_sport_model": false,
+  "events": [
+    {
+      "event_id": "401910126",
+      "start_utc": "2026-12-17T01:00:00Z",
+      "participants": [
+        "NO",
+        "NY"
+      ],
+      "official_baseline": 0.33612623264877456,
+      "challenger": 0.325610657055888,
+      "final_probability": null,
+      "forecast": {
+        "stage": "update",
+        "probabilities": {
+          "home": 0.33612623264877456,
+          "away": 0.6638737673512254
+        },
+        "model_version": "nba-existing-baselines",
+        "assumptions": [
+          "Existing source-model forecast; availability has not been independently audited by this adapter."
+        ],
+        "unresolved_inputs": [
+          "Current lineup and availability not verified by this adapter"
+        ],
+        "selection_status": "NOT_EVALUATED",
+        "calibration_certified": false,
+        "forecast_role": "base",
+        "point_in_time_sources_verified": false,
+        "source_probability_field": "elo_p_home",
+        "source_classification": "unvalidated_model_output",
+        "release": {
+          "forecast_model_version": "nba-existing-baselines",
+          "serving_state": "legacy_unregistered",
+          "release_status": "legacy_unregistered",
+          "serving_approved": false,
+          "statistically_certified": false,
+          "release_approval_ref": null,
+          "registry_fingerprint": null
+        }
+      },
+      "experimental_forecasts": [
+        {
+          "stage": "initial",
+          "probabilities": {
+            "home": 0.325610657055888,
+            "away": 0.674389342944112
+          },
+          "model_version": "nba-existing-baselines-hybrid-challenger",
+          "assumptions": [
+            "Experimental guarded NBA challenger; shown separately from Elo baseline."
+          ],
+          "unresolved_inputs": [
+            "Out-of-sample calibration and production approval are pending."
+          ],
+          "selection_status": "NOT_EVALUATED",
+          "calibration_certified": false,
+          "forecast_role": "experimental"
+        }
+      ],
+      "forecast_unavailable_reason": null,
+      "source_candidate_available": true,
+      "point_in_time_sources_verified": false,
+      "quality_evidence": {},
+      "quality_gate": {
+        "version": "data-quality-2026-27.1-v1",
+        "status": "incomplete",
+        "missing": [
+          "common_distribution",
+          "explicit_no_odds_declaration",
+          "independent_schedule_coverage",
+          "market_definitions",
+          "nba_integrity",
+          "required_input_policy",
+          "scenario_sensitivity"
+        ],
+        "contradictions": [],
+        "coverage_expected": null,
+        "coverage_actual": 13,
+        "scenario_sensitivity": null,
+        "model_comparison": {
+          "official": 0.33612623264877456,
+          "challenger": 0.325610657055888,
+          "difference_pp": -1.0515575592886572
+        },
+        "computed_markets": null,
+        "calibration_certified": false,
+        "selection_approved": false,
+        "evidence_sha256": "9e55297d6542ba8cfc3125632cc2234269ee66c3ac1826b339277a29d0a56303"
+      }
+    }
+  ],
+  "source_revision": "nba-existing-baselines",
+  "verified_point_in_time_source": false,
+  "source_input_declares_no_odds": false,
+  "automatic_promotion": false,
+  "quality_context": {
+    "source_input_declares_no_odds": false,
+    "expected_event_ids": null,
+    "actual_event_ids": [
+      "401910117",
+      "401910118",
+      "401910119",
+      "401910120",
+      "401910121",
+      "401910122",
+      "401910123",
+      "401910124",
+      "401910125",
+      "401910126",
+      "401910127",
+      "401910128",
+      "401910129"
+    ]
+  },
+  "source_model_output": {
+    "game_id": "401910126",
+    "tipoff_utc": "2026-12-17T01:00:00Z",
+    "home_team": "NO",
+    "away_team": "NY",
+    "elo_p_home": 0.33612623264877456,
+    "challenger_p_home": 0.325610657055888,
+    "hybrid_p_home": 0.325610657055888,
+    "hybrid_route": "challenger",
+    "dual_challenger": false,
+    "eligible_for_bet": false,
+    "status": "unvalidated_candidate"
+  },
+  "source_output_sha256": "569c233a7d5890ef436b7297de5bd5fe6e7723ca89de72b9f41ffa85401827f7",
+  "source_output_sha256_scope": "event",
+  "model_provenance": {
+    "data_role": "historical_training_history",
+    "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
+    "training_data_sha256": "730109c1a595282bb4ffe8a036c171a3a95c40091e3b2aff20805a786c6b693e",
+    "training_cutoff_utc": "2026-12-16T04:00:00+00:00",
+    "model_code_revision": "5f39c9216547b1402da82470a74fc5523e940085",
+    "model_family": "nba-existing-baselines",
+    "forecast_model_version": "nba-existing-baselines",
+    "source_output_sha256": "569c233a7d5890ef436b7297de5bd5fe6e7723ca89de72b9f41ffa85401827f7"
+  },
+  "revision": 2,
+  "parent_snapshot_sha256": "a0682d300d88133beb878e550c270b603f2925b3d219c844c6790c2ea8a9553a",
+  "changes": [
+    {
+      "event_id": "401910126",
+      "before": {
+        "stage": "initial",
+        "probabilities": {
+          "home": 0.33612623264877456,
+          "away": 0.6638737673512254
+        },
+        "model_version": "nba-existing-baselines",
+        "assumptions": [
+          "Existing source-model forecast; availability has not been independently audited by this adapter."
+        ],
+        "unresolved_inputs": [
+          "Current lineup and availability not verified by this adapter"
+        ],
+        "selection_status": "NOT_EVALUATED",
+        "calibration_certified": false,
+        "forecast_role": "base",
+        "point_in_time_sources_verified": false,
+        "source_probability_field": "elo_p_home",
+        "source_classification": "unvalidated_model_output",
+        "release": {
+          "forecast_model_version": "nba-existing-baselines",
+          "serving_state": "legacy_unregistered",
+          "release_status": "legacy_unregistered",
+          "serving_approved": false,
+          "statistically_certified": false,
+          "release_approval_ref": null,
+          "registry_fingerprint": null
+        }
+      },
+      "after": {
+        "stage": "update",
+        "probabilities": {
+          "home": 0.33612623264877456,
+          "away": 0.6638737673512254
+        },
+        "model_version": "nba-existing-baselines",
+        "assumptions": [
+          "Existing source-model forecast; availability has not been independently audited by this adapter."
+        ],
+        "unresolved_inputs": [
+          "Current lineup and availability not verified by this adapter"
+        ],
+        "selection_status": "NOT_EVALUATED",
+        "calibration_certified": false,
+        "forecast_role": "base",
+        "point_in_time_sources_verified": false,
+        "source_probability_field": "elo_p_home",
+        "source_classification": "unvalidated_model_output",
+        "release": {
+          "forecast_model_version": "nba-existing-baselines",
+          "serving_state": "legacy_unregistered",
+          "release_status": "legacy_unregistered",
+          "serving_approved": false,
+          "statistically_certified": false,
+          "release_approval_ref": null,
+          "registry_fingerprint": null
+        }
+      },
+      "previous_start_utc": "2026-12-17T01:00:00Z",
+      "start_utc": "2026-12-17T01:00:00Z"
+    }
+  ],
+  "emitted_at_utc": "2026-12-16T09:29:57.388786+00:00",
+  "emission_kind": "pregame",
+  "content_sha256": "b346e0a30224c93a27422599a4e3de93830cefe3e167875e224842dbd5b69983"
+}
