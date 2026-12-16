@@ -1,0 +1,103 @@
+name: NHL refreshed goalie history — chronological EDGE ablation
+on:
+  workflow_dispatch:
+    inputs:
+      refresh_run_id:
+        description: "Successful #632 historical refresh run ID"
+        required: true
+        default: "49709912993"
+        type: string
+  pull_request:
+    paths:
+      - .github/workflows/nhl-refreshed-goalie-ablation-633.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Check Python syntax
+        run: python -m py_compile nhl/pulso_historical_edge_281.py nhl/pulso_edge_model_282.py
+  ablation:
+    if: github.event_name == 'workflow_dispatch'
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Download reconciled #632 goalie feature artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REFRESH_RUN_ID: ${{ inputs.refresh_run_id }}
+        run: |
+          set -euo pipefail
+          mkdir -p .refresh results/nhl
+          gh run download "$REFRESH_RUN_ID" --repo "$GITHUB_REPOSITORY" \\
+            --name "nhl-historical-goalie-refresh-632-$REFRESH_RUN_ID" --dir .refresh
+          feature_file="$(find .refresh -type f -name historical_goalie_features_267.json -print -quit)"
+          refresh_file="$(find .refresh -type f -name historical_goalie_refresh_632.json -print -quit)"
+          test -n "$feature_file"
+          test -n "$refresh_file"
+          cp "$feature_file" results/nhl/historical_goalie_features_267.json
+          cp "$refresh_file" results/nhl/historical_goalie_refresh_632.json
+      - name: Verify fresh capture and chronology-safe starter features
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          refresh=json.loads(Path('results/nhl/historical_goalie_refresh_632.json').read_text())
+          features=json.loads(Path('results/nhl/historical_goalie_features_267.json').read_text())
+          expected={
+              'kind':'nhl_historical_goalie_refresh_632',
+              'immutable_label_count':2811,
+              'fresh_official_boxscores':2811,
+              'fresh_boxscores_with_both_explicit_starters':2811,
+              'feature_eligible_games':features.get('eligible_count'),
+              'odds_used':False,
+              'probabilities_changed':False,
+          }
+          for key, value in expected.items():
+              if refresh.get(key) != value:
+                  raise SystemExit(f'Refresh artifact failed provenance check: {key}')
+          if features.get('kind') != 'nhl_historical_goalie_features_267':
+              raise SystemExit('Unexpected feature artifact kind')
+          if features.get('source_game_count') != 2811 or features.get('source_records_with_verified_starters') != 2811:
+              raise SystemExit('Feature artifact does not contain all fresh verified starters')
+          if features.get('source_records_without_verified_starters') != 0:
+              raise SystemExit('Feature artifact includes records without explicit starters')
+          if len(features.get('eligible_rows', [])) != features.get('eligible_count'):
+              raise SystemExit('Feature count mismatch')
+          print(json.dumps({
+              'fresh_boxscores':refresh['fresh_official_boxscores'],
+              'both_explicit_starters':refresh['fresh_boxscores_with_both_explicit_starters'],
+              'feature_eligible_games':features['eligible_count'],
+              'feature_blocked_games':features['blocked_count'],
+              'odds_used':False,
+              'official_probabilities_changed':False
+          }))
+          PY
+      - name: Add preceding-season NHL EDGE metrics
+        run: |
+          python -m nhl.pulso_historical_edge_281 \\
+            --features results/nhl/historical_goalie_features_267.json \\
+            --out results/nhl/prior_season_edge_features_281.json
+      - name: Compare identical chronological holdout
+        run: |
+          python -m nhl.pulso_edge_model_282 \\
+            --features results/nhl/prior_season_edge_features_281.json \\
+            --out results/nhl/refreshed_goalie_edge_ablation_633.json
+          cat results/nhl/refreshed_goalie_edge_ablation_633.json
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: nhl-refreshed-goalie-ablation-633-${{ github.run_id }}
+          path: results/nhl/*.json
+          retention-days: 90
