@@ -1,0 +1,63 @@
+name: NHL historical goalie boxscore refresh and feature rebuild
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - nhl/pulso_historical_goalie_refresh_632.py
+      - .github/workflows/nhl-historical-goalie-refresh-632.yml
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Check Python syntax
+        run: python -m py_compile nhl/pulso_historical_goalie_refresh_632.py
+  historical-refresh:
+    if: github.event_name == 'workflow_dispatch'
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Download and verify immutable game labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .source/archive .source/labels .refresh_cache results/nhl
+          gh release download nhl-historical-2811-2026 --repo "$GITHUB_REPOSITORY" \
+            --pattern nhl-complete-2811-source.tar.gz --pattern archive_sha256.json --dir .source
+          gh release download nhl-historical-2811-2026 --repo "$GITHUB_REPOSITORY" \
+            --pattern nhl_postgame_labels.csv --pattern labels_manifest.json --dir .source/labels
+          tar -xzf .source/nhl-complete-2811-source.tar.gz -C .source/archive
+          python - <<'PY'
+          import csv, hashlib, json
+          from pathlib import Path
+          p=Path('.source/labels/nhl_postgame_labels.csv')
+          manifest=json.loads(Path('.source/labels/labels_manifest.json').read_text())
+          rows=list(csv.DictReader(p.open(newline='')))
+          if manifest.get('games') != 2811 or manifest.get('sha256') != hashlib.sha256(p.read_bytes()).hexdigest() or len(rows) != 2811:
+              raise SystemExit('Historical labels checksum/count mismatch')
+          hashes=json.loads(Path('.source/archive_sha256.json').read_text())
+          if len([name for name in hashes if name != 'manifest.json']) != 2811:
+              raise SystemExit('Immutable archive game count mismatch')
+          PY
+      - name: Refresh boxscores from official NHL Gamecenter
+        run: |
+          python -m nhl.pulso_historical_goalie_refresh_632 \
+            --labels .source/labels/nhl_postgame_labels.csv \
+            --output-dir results/nhl \
+            --archive-dir .refresh_cache
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: nhl-historical-goalie-refresh-632-${{ github.run_id }}
+          path: results/nhl/*.json
+          retention-days: 90
