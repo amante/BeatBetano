@@ -14,7 +14,7 @@ from urllib.error import HTTPError, URLError
 from nhl.pulso_goalie_edge_280 import ENDPOINTS, _profile_metrics, _walk, fetch_json
 
 HISTORICAL_ENDPOINTS = {key: ENDPOINTS[key] for key in ("goalie_detail", "five_on_five", "shot_location")}
-EDGE_TRACKING_START = 2021
+EDGE_TRACKING_START = 2024
 
 
 def prior_season(game_date):
@@ -88,6 +88,7 @@ def build(features, fetcher=fetch_json):
             "metrics": metrics, "source_numeric_fields": flat, "endpoints": grouped}
 
     eligible = []
+    missing_field_counts = {}
     for gid, (row, season) in lookup.items():
         if int(season[:4]) < EDGE_TRACKING_START:
             continue
@@ -104,6 +105,8 @@ def build(features, fetcher=fetch_json):
         }
         missing = [name for name, value in fields.items() if type(value) not in (int, float)]
         if missing:
+            for field in missing:
+                missing_field_counts[field] = missing_field_counts.get(field, 0) + 1
             blocked.append({"game_id": gid, "reason": "prior_season_edge_metrics_missing", "fields": missing})
             continue
         output = dict(row)
@@ -116,13 +119,22 @@ def build(features, fetcher=fetch_json):
         })
         eligible.append(output)
 
+    blocked_reason_counts = {}
+    for item in blocked:
+        reason = item.get("reason", "unknown")
+        blocked_reason_counts[reason] = blocked_reason_counts.get(reason, 0) + 1
+    profile_metric_coverage = {
+        metric: sum(type(profile["metrics"].get(metric)) in (int, float) for profile in profiles)
+        for metric in ("save_pct_5v5", "save_pct_high_danger", "goals_against_average")
+    }
     return {"kind": "nhl_historical_prior_season_edge_features_281", "source_game_count": features.get("source_game_count"),
         "input_feature_count": len(rows), "eligible_rows": eligible, "eligible_count": len(eligible),
-        "blocked_fixtures": blocked, "blocked_count": len(blocked), "candidate_goalie_season_profiles": len(profiles),
-        "profiles": list(profiles.values()),
+        "blocked_fixtures": blocked, "blocked_count": len(blocked), "blocked_reason_counts": blocked_reason_counts,
+        "missing_edge_field_counts": missing_field_counts, "profile_metric_coverage": profile_metric_coverage,
+        "candidate_goalie_season_profiles": len(profiles), "profiles": list(profiles.values()),
         "odds_used": False, "official_predictions": 0, "calibrated": False,
         "feature_policy": "Only the completed NHL EDGE season before each fixture; current-season aggregates are excluded from historical training.",
-        "limitations": ["EDGE tracking history begins in 2021-22; older rows are blocked.",
+        "limitations": ["NHL EDGE goalie tracking coverage starts in 2024-25; goalie shot-location coverage starts in 2025-26. Rows without the required prior-season metrics are blocked.",
             "A historical season aggregate is not a per-game snapshot; it is admissible only as a previous-season feature.",
             "The output is for research and does not change any published probability."]}
 
@@ -137,6 +149,9 @@ def main():
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(result, indent=2))
     print(json.dumps({"eligible": result["eligible_count"], "blocked": result["blocked_count"],
+        "blocked_reason_counts": result["blocked_reason_counts"],
+        "missing_edge_field_counts": result["missing_edge_field_counts"],
+        "profile_metric_coverage": result["profile_metric_coverage"],
         "goalie_season_profiles": result["candidate_goalie_season_profiles"], "official_predictions": 0}))
 
 

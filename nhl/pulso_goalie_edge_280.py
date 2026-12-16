@@ -55,9 +55,30 @@ def fetch_json(player_id, endpoint, season, timeout=20):
         }
 
 
+def _category_label(item):
+    """Return NHL EDGE's categorical shot-zone label when traversing arrays."""
+    if not isinstance(item, dict):
+        return None
+    for key in ("area", "zone", "danger", "dangerLevel", "shotLocation", "location", "name", "category"):
+        value = item.get(key)
+        if isinstance(value, dict):
+            value = value.get("default") or value.get("label") or value.get("name")
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    return None
+
+
 def _walk(value, path=""):
-    """Return auditable numeric leaves, handling NHL's {value, percentile} shape."""
+    """Return numeric leaves and preserve categorical labels such as highDanger."""
     found = {}
+    if isinstance(value, str):
+        stripped = value.strip()
+        if stripped.startswith(("{", "[")):
+            try:
+                return _walk(json.loads(stripped), path)
+            except json.JSONDecodeError:
+                return found
+        return found
     if isinstance(value, dict):
         numeric_value = value.get("value")
         if type(numeric_value) in (int, float) and path:
@@ -70,12 +91,14 @@ def _walk(value, path=""):
             child_path = path + "." + str(key) if path else str(key)
             if type(child) in (int, float):
                 found[child_path] = child
-            elif isinstance(child, (dict, list)):
+            elif isinstance(child, (dict, list, str)):
                 found.update(_walk(child, child_path))
     elif isinstance(value, list):
         for index, child in enumerate(value):
-            if isinstance(child, (dict, list)):
-                found.update(_walk(child, f"{path}[{index}]"))
+            if isinstance(child, (dict, list, str)):
+                label = _category_label(child)
+                segment = f"[{_key(label)}]" if label else f"[{index}]"
+                found.update(_walk(child, path + segment))
     return found
 
 
@@ -110,7 +133,9 @@ def _canonical_metrics(flat):
         "save_pct_mid_range": rate(first(lambda k: ("midrange" in k or "midrang" in k) and "save" in k and is_rate(k))),
         "save_pct_long_range": rate(first(lambda k: "longrange" in k and "save" in k and is_rate(k))),
         "games_above_900": first(lambda k: "gamesabove900" in k),
-        "goals_against_average": first(lambda k: k.endswith("gaa") or "goalsagainstaverage" in k),
+        # NHL EDGE uses the API field goalsAgainstAvg (not only goalsAgainstAverage/GAA).
+        "goals_against_average": first(lambda k: k.endswith("gaa") or any(alias in k for alias in (
+            "goalsagainstaverage", "goalsagainstavg", "playergoalsagainstavg"))),
         "goal_differential_per_60": first(lambda k: "goaldifferentialper60" in k),
         "goal_support_average": first(lambda k: "goalsupportavg" in k or "goalsupportaverage" in k),
     }
