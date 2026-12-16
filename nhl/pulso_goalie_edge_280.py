@@ -27,6 +27,11 @@ ENDPOINTS = {
     "save_percentage": "goalie-save-percentage-detail",
     "recent_comparison": "goalie-comparison",
 }
+PRIOR_SEASON_ENDPOINTS = {
+    "goalie_detail": ENDPOINTS["goalie_detail"],
+    "five_on_five": ENDPOINTS["five_on_five"],
+    "shot_location": ENDPOINTS["shot_location"],
+}
 MAX_BYTES = 2_000_000
 
 
@@ -111,6 +116,14 @@ def _canonical_metrics(flat):
     }
 
 
+def _profile_metrics(endpoints):
+    flat = {}
+    for label, result in endpoints.items():
+        for field, value in result.get("numeric_fields", {}).items():
+            flat[label + "." + field] = value
+    return _canonical_metrics(flat), flat
+
+
 def capture(report, scenarios, fetcher=fetch_json):
     if report.get("data_kind") != "source_readiness_only" or scenarios.get("kind") != "nhl_goalie_conditional_scenarios_258":
         raise ValueError("Expected prospective NHL report and goalie scenarios #258")
@@ -140,8 +153,12 @@ def capture(report, scenarios, fetcher=fetch_json):
                     "start_utc": fixture["start_utc"]})
 
     season = season_for(as_of.date().isoformat())
-    requested = [(pid, label, endpoint) for pid in sorted(candidates)
-                 for label, endpoint in ENDPOINTS.items()]
+    season_start = int(season[:4])
+    prior_season = f"{season_start - 1}{season_start}"
+    requested = ([(pid, season, label, endpoint) for pid in sorted(candidates)
+                  for label, endpoint in ENDPOINTS.items()] +
+                 [(pid, prior_season, label, endpoint) for pid in sorted(candidates)
+                  for label, endpoint in PRIOR_SEASON_ENDPOINTS.items()])
     records = {}
 
     request_lock = threading.Lock()
@@ -155,35 +172,37 @@ def capture(report, scenarios, fetcher=fetch_json):
             last_request[0] = time.monotonic()
         return fetcher(player_id, endpoint, season_value)
 
-    def request_one(player_id, label, endpoint):
+    def request_one(player_id, season_value, label, endpoint):
         try:
-            payload, meta = throttled_fetch(player_id, endpoint, season)
-            return player_id, label, {"status": "observed" if payload else "empty", "metadata": meta,
-                                      "numeric_fields": _walk(payload)}
+            payload, meta = throttled_fetch(player_id, endpoint, season_value)
+            return player_id, season_value, label, {"status": "observed" if payload else "empty", "metadata": meta,
+                                      "numeric_fields": _walk(payload), "season": season_value}
         except HTTPError as error:
-            return player_id, label, {"status": "blocked", "reason": "http_" + str(error.code)}
+            return player_id, season_value, label, {"status": "blocked", "reason": "http_" + str(error.code)}
         except (URLError, TimeoutError, OSError, ValueError, TypeError, json.JSONDecodeError) as error:
-            return player_id, label, {"status": "blocked", "reason": type(error).__name__}
+            return player_id, season_value, label, {"status": "blocked", "reason": type(error).__name__}
 
     # Keep the public endpoint load modest; do not retry repeated 429 responses.
     with ThreadPoolExecutor(max_workers=2) as pool:
         futures = [pool.submit(request_one, *item) for item in requested]
         for future in as_completed(futures):
-            player_id, label, result = future.result()
-            records.setdefault(player_id, {})[label] = result
+            player_id, season_value, label, result = future.result()
+            records.setdefault((player_id, season_value), {})[label] = result
 
     profiles = []
     for player_id, candidate in candidates.items():
-        endpoints = records.get(player_id, {})
-        flat = {}
-        for label, result in endpoints.items():
-            for field, value in result.get("numeric_fields", {}).items():
-                flat[label + "." + field] = value
+        endpoints = {"current_season": records.get((player_id, season), {}),
+                     "prior_season": records.get((player_id, prior_season), {})}
+        current_metrics, current_flat = _profile_metrics(endpoints["current_season"])
+        prior_metrics, prior_flat = _profile_metrics(endpoints["prior_season"])
         profile = {**candidate,
             "season": season,
-            "status": "observed" if any(x.get("status") == "observed" for x in endpoints.values()) else "unavailable",
-            "metrics": _canonical_metrics(flat),
-            "source_numeric_fields": flat,
+            "prior_completed_season": prior_season,
+            "status": "observed" if any(x.get("status") == "observed" for group in endpoints.values() for x in group.values()) else "unavailable",
+            "metrics": current_metrics,
+            "prior_season_metrics": prior_metrics,
+            "source_numeric_fields": current_flat,
+            "prior_season_numeric_fields": prior_flat,
             "endpoints": endpoints}
         profiles.append(profile)
 
@@ -196,12 +215,14 @@ def capture(report, scenarios, fetcher=fetch_json):
             for candidate in game["goalie_candidates"][team]:
                 profile = next(x for x in profiles if x["player_id"] == candidate["player_id"])
                 retrieved = [parse_utc(x["metadata"]["retrieved_at_utc"])
-                    for x in profile["endpoints"].values() if x.get("metadata")]
+                    for group in profile["endpoints"].values() for x in group.values() if x.get("metadata")]
                 timely = bool(retrieved) and all(as_of <= stamp < parse_utc(fixture["start_utc"])
                     for stamp in retrieved)
                 entries.append({"player_id": candidate["player_id"], "name": candidate["name"],
                     "provider_status": candidate["status"], "starter_confirmed": False,
                     "source_metrics": profile["metrics"] if timely else None,
+                    "prior_season_metrics": profile["prior_season_metrics"] if timely else None,
+                    "prior_completed_season": profile["prior_completed_season"],
                     "profile_status": profile["status"] if timely else "blocked_outside_pregame_window"})
             teams[team] = entries
         games.append({"game_id": str(game["game_id"]), "home": game["home"], "away": game["away"], "teams": teams})
