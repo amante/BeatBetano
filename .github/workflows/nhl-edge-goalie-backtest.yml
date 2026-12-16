@@ -1,0 +1,82 @@
+name: NHL EDGE goalie prior-season walk-forward ablation
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - nhl/pulso_historical_edge_281.py
+      - nhl/pulso_edge_model_282.py
+      - .github/workflows/nhl-edge-goalie-backtest.yml
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Check Python syntax
+        run: python -m py_compile nhl/pulso_historical_edge_281.py nhl/pulso_edge_model_282.py
+  historical-ablation:
+    if: github.event_name == 'workflow_dispatch'
+    needs: static
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Download audited historical NHL sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .source/archive .source/labels results/nhl
+          gh release download nhl-historical-2811-2026 --repo "$GITHUB_REPOSITORY" \
+            --pattern nhl-complete-2811-source.tar.gz --pattern archive_sha256.json --dir .source
+          gh release download nhl-historical-2811-2026 --repo "$GITHUB_REPOSITORY" \
+            --pattern nhl_postgame_labels.csv --pattern labels_manifest.json --dir .source/labels
+          tar -xzf .source/nhl-complete-2811-source.tar.gz -C .source/archive
+      - name: Verify immutable archive and outcome labels
+        run: |
+          python - <<'PY'
+          import csv, hashlib, json
+          from pathlib import Path
+          root=Path('.source/archive')
+          hashes=json.loads(Path('.source/archive_sha256.json').read_text())
+          if len([name for name in hashes if name!='manifest.json'])!=2811:
+              raise SystemExit('Historical archive must have 2,811 games')
+          for name,expected in hashes.items():
+              path=root/name
+              if Path(name).name!=name or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=expected:
+                  raise SystemExit('Archive checksum mismatch: '+name)
+          labels=Path('.source/labels/nhl_postgame_labels.csv')
+          manifest=json.loads(Path('.source/labels/labels_manifest.json').read_text())
+          rows=list(csv.DictReader(labels.open(newline='')))
+          if manifest.get('games')!=2811 or manifest.get('sha256')!=hashlib.sha256(labels.read_bytes()).hexdigest() or len(rows)!=2811:
+              raise SystemExit('Outcome labels checksum/count mismatch')
+          PY
+      - name: Rebuild chronology-safe goalie and team features
+        run: |
+          python -m nhl.pulso_historical_features_267 \
+            --labels .source/labels/nhl_postgame_labels.csv \
+            --cache-dir .source/archive \
+            --out results/nhl/goalie_features_267.json
+      - name: Capture completed-season NHL EDGE features for historical starters
+        run: |
+          python -m nhl.pulso_historical_edge_281 \
+            --features results/nhl/goalie_features_267.json \
+            --out results/nhl/prior_season_edge_features_281.json
+      - name: Compare identical-holdout baseline and EDGE challenger
+        run: |
+          python -m nhl.pulso_edge_model_282 \
+            --features results/nhl/prior_season_edge_features_281.json \
+            --out results/nhl/edge_goalie_ablation_282.json
+          cat results/nhl/edge_goalie_ablation_282.json
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: nhl-edge-goalie-ablation-${{ github.run_id }}
+          path: results/nhl/*.json
+          retention-days: 90

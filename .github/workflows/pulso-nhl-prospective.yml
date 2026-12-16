@@ -143,7 +143,7 @@ jobs:
     if: github.event_name != 'pull_request' && (github.event_name == 'workflow_dispatch' || needs.schedule-window.outputs.active == 'true')
     needs: schedule-window
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
         with:
@@ -252,6 +252,15 @@ jobs:
           DAY="${{ inputs.day || needs.schedule-window.outputs.day }}"
           DAY="${DAY:-$(date -u +%F)}"
           python -m nhl.pulso_goalie_candidates_260 --scenarios "results/pulso/nhl/$DAY/goalie_scenarios_258.json" --report "results/pulso/nhl/$DAY/report.json" --out "results/pulso/nhl/$DAY/all_goalie_candidates_260.json"
+      - name: Capture NHL EDGE goalie metrics for every candidate
+        env:
+          REQUESTED_DAY: ${{ inputs.day || needs.schedule-window.outputs.day }}
+        run: |
+          DAY="${REQUESTED_DAY:-$(date -u +%F)}"
+          python -m nhl.pulso_goalie_edge_280 \\
+            --report "results/pulso/nhl/$DAY/report.json" \\
+            --scenarios "results/pulso/nhl/$DAY/goalie_scenarios_258.json" \\
+            --out "results/pulso/nhl/$DAY/goalie_edge_280.json"
       - name: Compute non-calibrated goalie performance indicators
         run: |
 
