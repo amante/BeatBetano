@@ -10,19 +10,47 @@ from pathlib import Path
 from nhl.pulso_historical_boxscores_265 import capture
 from nhl.pulso_historical_goalie_join_264 import build
 
+def _count_value(value):
+    if type(value) is int and value >= 0:
+        return value
+    if isinstance(value, str) and value.isdigit():
+        return int(value)
+    return None
+
+
+def goalie_totals_detail(row):
+    """Normalize totals without guessing; ratio denominator must match official shotsAgainst."""
+    stats=row.get("source_row")
+    if not isinstance(stats, dict):
+        return {"totals": None, "status": "invalid_source_row"}
+    against=_count_value(stats.get("shotsAgainst"))
+    if against is None:
+        return {"totals": None, "status": "invalid_shots_against"}
+    raw_saves=stats.get("saves")
+    saves=_count_value(raw_saves)
+    saves_format="integer"
+    if saves is None and isinstance(raw_saves, str):
+        parts=raw_saves.split("/")
+        if len(parts)==2 and all(part.isdigit() for part in parts):
+            saves,denominator=map(int,parts)
+            saves_format="matched_saves_over_shots"
+            if denominator != against:
+                return {"totals": None, "status": "saves_ratio_denominator_mismatch"}
+        else:
+            return {"totals": None, "status": "invalid_saves_format"}
+    if saves is None or not 0 <= saves <= against:
+        return {"totals": None, "status": "invalid_saves_count"}
+    raw_goals=stats.get("goalsAgainst")
+    if raw_goals is not None:
+        goals=_count_value(raw_goals)
+        if goals is None or saves + goals != against:
+            return {"totals": None, "status": "saves_goals_shots_inconsistent"}
+    return {"totals": (saves, against), "status": "accepted_" + saves_format}
+
+
 def goalie_totals(row):
-    stats=row["source_row"]
-    against=stats.get("shotsAgainst")
-    saves=stats.get("saves")
-    if isinstance(saves,str) and "/" in saves:
-        # The API can express saves by situation (e.g. 23/25); do not confuse
-        # these strings with a verified total saves quantity.
-        saves=None
-    if isinstance(against,str) and against.isdigit():against=int(against)
-    if isinstance(saves,str) and saves.isdigit():saves=int(saves)
-    if type(against) is not int or type(saves) is not int or against<0 or not 0<=saves<=against:
-        return None
-    return saves,against
+    """Backward-compatible tuple interface for the audited normalized totals."""
+    return goalie_totals_detail(row)["totals"]
 
 def produce(labels,records,min_goalie_shots=50,min_team_games=5):
     if len({str(x["game_id"]) for x in labels})!=len(labels):raise ValueError("Duplicate labels")
@@ -37,7 +65,7 @@ def produce(labels,records,min_goalie_shots=50,min_team_games=5):
     observed={str(r["game_id"]):r for r in records}
     goalie=defaultdict(lambda:[0,0,0])
     team=defaultdict(lambda:[0,0])
-    observations=[];blocked=[]
+    observations=[];blocked=[];goalie_stat_counts=Counter()
     for day in sorted(by_day):
         date.fromisoformat(day)
         pending=[]
@@ -52,7 +80,9 @@ def produce(labels,records,min_goalie_shots=50,min_team_games=5):
                 side_record=rec["teams"][side]
                 ids=[x for x in side_record["goalies"] if x["player_id"]==side_record["starter_id"] and x["explicit_starter"] is True]
                 if len(ids)!=1:break
-                totals=goalie_totals(ids[0])
+                parsed=goalie_totals_detail(ids[0])
+                goalie_stat_counts[parsed["status"]]+=1
+                totals=parsed["totals"]
                 if totals is None:break
                 player=side_record["starter_id"];name=label[side]
                 shots=goalie[player][1];n=team[name][1]
@@ -82,8 +112,13 @@ def produce(labels,records,min_goalie_shots=50,min_team_games=5):
             team[label["home"]][1]+=1;team[label["away"]][1]+=1
             team[label[label["ml_winner"]]][0]+=1
     joined=build(labels,observations)
+    blocked_reason_counts=Counter(row["reason"] for row in blocked)
     return {"kind":"nhl_historical_goalie_features_267","eligible_rows":joined["eligible_rows"],
         "eligible_count":joined["eligible_count"],"blocked_count":len(blocked),
+        "blocked_reason_counts":dict(sorted(blocked_reason_counts.items())),
+        "goalie_stat_reconciliation_counts":dict(sorted(goalie_stat_counts.items())),
+        "source_records_with_verified_starters":sum(bool(row.get("verified_starters")) for row in records),
+        "source_records_without_verified_starters":sum(not bool(row.get("verified_starters")) for row in records),
         "blocked_fixtures":blocked,"training_audit":joined["training_audit"],
         "source_game_count":len(records),"odds_used":False,"calibrated":False,"official_predictions":0}
 
@@ -106,5 +141,7 @@ def main():
     report=produce(labels,records)
     dest=Path(args.out);dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(json.dumps(report,indent=2))
-    print(json.dumps({k:report[k] for k in ("source_game_count","eligible_count","blocked_count")}))
+    print(json.dumps({k:report[k] for k in ("source_game_count","eligible_count","blocked_count",
+        "blocked_reason_counts","goalie_stat_reconciliation_counts",
+        "source_records_with_verified_starters","source_records_without_verified_starters")}))
 if __name__=="__main__":main()
