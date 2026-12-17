@@ -86,9 +86,9 @@ class GoalieEdgeExperimental638Tests(unittest.TestCase):
         overall0, ev0, _ = goalie_factor(baseline, .10)
         overall1, ev1, audit = goalie_factor(better, .10)
         self.assertEqual(overall0, overall1)
-        self.assertEqual(overall1, 1.0)
-        self.assertEqual(ev0, 1.0)
-        self.assertEqual(ev1, .8)
+        self.assertAlmostEqual(overall1, 1.0)
+        self.assertAlmostEqual(ev0, 1.0)
+        self.assertAlmostEqual(ev1, .8)
         self.assertEqual(audit["status"], "applied_experimental")
         self.assertFalse(audit["official"])
         self.assertFalse(audit["calibrated"])
@@ -97,7 +97,7 @@ class GoalieEdgeExperimental638Tests(unittest.TestCase):
         goalie = {"save_pct": .905, "edge_goalie_metrics": {"status": "unavailable", "reason": "missing"}}
         overall, ev, audit = goalie_factor(goalie, .10)
         self.assertEqual(overall, ev)
-        self.assertEqual(overall, .95)
+        self.assertAlmostEqual(overall, .95)
         self.assertEqual(audit["status"], "not_applied")
 
 
