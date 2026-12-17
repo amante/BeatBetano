@@ -1275,7 +1275,9 @@ def run(inputs):
                 ag_without_edge = dict(ag, edge_goalie_metrics={"status": "unavailable"})
                 h_before = scoring_rate(home, away, ag_without_edge)
                 a_before = scoring_rate(away, home, hg_without_edge)
+                _apply_division_rivalry(h_before, a_before, inputs.get("division_rivalry"))
                 markets_before_edge = calculate(h_before["expected_goals"], a_before["expected_goals"])
+                _apply_schedule_rest_to_ml(markets_before_edge, inputs, home_code, away_code, start, captured)
                 goalie_edge_effect = {
                     "status": "applied_experimental",
                     "provider": "NHL EDGE",
