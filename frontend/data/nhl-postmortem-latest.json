@@ -6,13 +6,13 @@
     "selection_policy": "Un único pronóstico congelado por partido/modelo/mercado: primera emisión válida antes del inicio; resultados NHL oficiales.",
     "paired_policy": "Solo ganador (ML), fuentes pregame verificadas y mismos game_id con resultado oficial; no se imputan modelos ni se promedian escenarios.",
     "coverage": {
-      "official_games": 344,
-      "forecast_games": 329,
-      "graded_forecast_games": 314,
+      "official_games": 347,
+      "forecast_games": 332,
+      "graded_forecast_games": 317,
       "unpredicted_official_games": 15,
       "ungraded_forecast_games": 15,
       "partially_graded_forecast_games": 0,
-      "verified_scored_ml_predictions": 285,
+      "verified_scored_ml_predictions": 288,
       "unverified_scored_ml_predictions": 226,
       "two_way_market_paired_predictions": 0
     },
@@ -4355,8 +4355,8 @@
           "log_loss": 0.571095
         }
       ],
-      "revision_sha256": "0c5e9cd48a2e9b1953241ce7562dbdf99bef74422db99bf52d5d1413fc560688",
-      "generated_at_utc": "2026-12-16T21:11:45.277911+00:00",
+      "revision_sha256": "e4e67fe70705df8b6582531e981d1cc77864322744264f0781160391321ef645",
+      "generated_at_utc": "2026-12-17T17:58:28.323019+00:00",
       "market_probability_comparison": {
         "provider": "the-odds-api",
         "scope": "two_way_multibook_no_vig_h2h",
@@ -4435,6 +4435,58 @@
             "brier": 0.213744
           }
         ]
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "status": "complete",
+      "complete": true,
+      "official_games": 3,
+      "forecast_games": 3,
+      "graded_games": 3,
+      "market_forecasts_scored": 3,
+      "metrics": [
+        {
+          "model_version": "nhl-prior-day-standings",
+          "market": "ml",
+          "source_classification": "unvalidated_model_output",
+          "point_in_time_sources_verified": true,
+          "n": 3,
+          "modal_correct": 3,
+          "brier": 0.171102,
+          "log_loss": 0.531845
+        }
+      ],
+      "revision_sha256": "327a96c1aa6a781d3a114edfcfbff96e076cc172119da206c2bde617dd822f47",
+      "generated_at_utc": "2026-12-17T17:58:34.684279+00:00",
+      "market_probability_comparison": {
+        "provider": "the-odds-api",
+        "scope": "two_way_multibook_no_vig_h2h",
+        "status": "no_comparable_two_way_quotes",
+        "scored_forecasts": 0,
+        "bookmaker_quotes_total": 0,
+        "market_accuracy": null,
+        "market_brier": null,
+        "model_brier_on_market_sample": null,
+        "delta_brier_model_minus_market": null,
+        "market_log_loss": null,
+        "model_log_loss_on_market_sample": null,
+        "delta_log_loss_model_minus_market": null,
+        "model_market_agreement": 0,
+        "evidence_status_counts": {
+          "skipped_no_api_key": 3
+        },
+        "games": [],
+        "probabilities_modified": false,
+        "limitation": "Las métricas usan solo partidos con cuotas bilaterales, multicasa y capturadas antes de emitir el pronóstico y del inicio. No se usa este mercado para cambiar el modelo."
+      },
+      "player_props": {
+        "status": "no_frozen_player_forecasts",
+        "forecast_games": 0,
+        "graded_games": 0,
+        "forecast_players": 0,
+        "graded_players": 0,
+        "metrics": []
       }
     }
   ]
