@@ -59,7 +59,7 @@ def _category_label(item):
     """Return NHL EDGE's categorical shot-zone label when traversing arrays."""
     if not isinstance(item, dict):
         return None
-    for key in ("area", "zone", "danger", "dangerLevel", "shotLocation", "location", "name", "category"):
+    for key in ("area", "zone", "danger", "dangerLevel", "shotLocation", "location", "locationCode", "name", "category"):
         value = item.get(key)
         if isinstance(value, dict):
             value = value.get("default") or value.get("label") or value.get("name")
@@ -129,7 +129,7 @@ def _canonical_metrics(flat):
     return {
         "save_pct_5v5": rate(first(lambda k: "5v5" in k and "save" in k and is_rate(k))),
         "save_pct_5v5_close": rate(first(lambda k: "5v5" in k and "close" in k and "save" in k and is_rate(k))),
-        "save_pct_high_danger": rate(first(lambda k: "highdanger" in k and "save" in k and is_rate(k))),
+        "save_pct_high_danger": rate(first(lambda k: ("highdanger" in k or "shotlocationsummaryhigh" in k or "shotlocationtotalshigh" in k) and "save" in k and is_rate(k))),
         "save_pct_mid_range": rate(first(lambda k: ("midrange" in k or "midrang" in k) and "save" in k and is_rate(k))),
         "save_pct_long_range": rate(first(lambda k: "longrange" in k and "save" in k and is_rate(k))),
         "games_above_900": first(lambda k: "gamesabove900" in k),
