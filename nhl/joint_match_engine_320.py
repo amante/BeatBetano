@@ -1270,7 +1270,7 @@ def run(inputs):
             )
             goalie_edge_effect = {"status": "not_applied", "reason": "no_source_attested_5v5_goalie_metric",
                                   "official": False, "calibrated": False}
-            if edge_applied and forecast_basis == "projected_skaters_and_goalie_scenarios":
+            if edge_applied and not (home_aggregate and away_aggregate):
                 hg_without_edge = dict(hg, edge_goalie_metrics={"status": "unavailable"})
                 ag_without_edge = dict(ag, edge_goalie_metrics={"status": "unavailable"})
                 h_before = scoring_rate(home, away, ag_without_edge)
