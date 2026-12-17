@@ -14,7 +14,7 @@ from urllib.error import HTTPError, URLError
 from nhl.pulso_goalie_edge_280 import ENDPOINTS, _profile_metrics, _walk, fetch_json
 
 HISTORICAL_ENDPOINTS = {key: ENDPOINTS[key] for key in ("goalie_detail", "five_on_five", "shot_location")}
-EDGE_TRACKING_START = 2024
+EDGE_TRACKING_START = 2021
 
 
 def prior_season(game_date):
@@ -134,7 +134,7 @@ def build(features, fetcher=fetch_json):
         "candidate_goalie_season_profiles": len(profiles), "profiles": list(profiles.values()),
         "odds_used": False, "official_predictions": 0, "calibrated": False,
         "feature_policy": "Only the completed NHL EDGE season before each fixture; current-season aggregates are excluded from historical training.",
-        "limitations": ["NHL EDGE goalie tracking coverage starts in 2024-25; goalie shot-location coverage starts in 2025-26. Rows without the required prior-season metrics are blocked.",
+        "limitations": ["Historical EDGE coverage is evaluated from season-specific endpoint data. Rows are blocked only when the previous season predates the available source history or required metrics are absent.",
             "A historical season aggregate is not a per-game snapshot; it is admissible only as a previous-season feature.",
             "The output is for research and does not change any published probability."]}
 
