@@ -124,7 +124,7 @@ def build(features, fetcher=fetch_json):
         reason = item.get("reason", "unknown")
         blocked_reason_counts[reason] = blocked_reason_counts.get(reason, 0) + 1
     profile_metric_coverage = {
-        metric: sum(type(profile["metrics"].get(metric)) in (int, float) for profile in profiles)
+        metric: sum(type(profile["metrics"].get(metric)) in (int, float) for profile in profiles.values())
         for metric in ("save_pct_5v5", "save_pct_high_danger", "goals_against_average")
     }
     return {"kind": "nhl_historical_prior_season_edge_features_281", "source_game_count": features.get("source_game_count"),
