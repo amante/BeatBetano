@@ -8,6 +8,7 @@ import math
 import re
 
 from nhl.pulso_pregame_v7 import parse_utc
+from nhl.pulso_goalie_history_251 import season_for
 
 KIND = "nhl_edge_goalie_observations_280"
 SOURCE_ROOT = "https://api-web.nhle.com/v1/edge/"
@@ -48,6 +49,7 @@ def index_capture(report, capture):
         if (edge_game.get("home"), edge_game.get("away")) != (fixture.get("home"), fixture.get("away")):
             raise ValueError("NHL EDGE game identity mismatch")
         start = parse_utc(fixture["start_utc"])
+        season = season_for(start.date().isoformat())
         for team in (fixture["home"], fixture["away"]):
             candidates = edge_game.get("teams", {}).get(team)
             if not isinstance(candidates, list):
@@ -88,7 +90,10 @@ def index_capture(report, capture):
                         retrieved = None
                     valid = (
                         type(metric) in (int, float) and math.isfinite(metric) and .70 <= metric < 1.0
-                        and isinstance(url, str) and url.startswith(SOURCE_ROOT + "goalie-5v5-detail/")
+                        and str(profile.get("season")) == season
+                        and str(candidate.get("season", season)) == season
+                        and str(capture.get("season", season)) == season
+                        and url == f"{SOURCE_ROOT}goalie-5v5-detail/{player_id}/{season}/2"
                         and re.fullmatch(r"[a-f0-9]{64}", str(digest or "")) is not None
                         and source.get("http_status") == 200 and timely
                     )
