@@ -6,6 +6,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from nhl.pulso_goalie_multisource_257 import TEAM_NAMES, norm
+from nhl.joint_validation import overtime
 from nhl.division_rivalry import estimate as estimate_division_rivalry, load_history as load_division_history
 from nhl.goalie_edge_experimental_638 import index_capture as index_goalie_edge_capture
 
@@ -449,7 +450,7 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                         games_started=number(stat_rows_for_goalie[0],"gamesStarted") if stat_rows_for_goalie else 0
                         if games_started>team_games: raise ValueError("goalie starts exceed team games")
                         goalie_stats=g["metrics"]["season_to_date"]
-                        glist.append({"player_id":g["player_id"],"name":g["name"],"status":"observed","candidate_status":g.get("candidate_status"),"independently_confirmed_starter":False,"provider_confirmed_starter":False,"provider_status":None,"provider_confirmation_source":None,"games_started_before_cutoff":games_started,"team_games_played_before_cutoff":team_games,"metrics":{"season_to_date":{"shots_against":goalie_stats["shots_against"],"saves":goalie_stats["saves"]}}})
+                        glist.append({"player_id":g["player_id"],"name":g["name"],"status":"observed","candidate_status":g.get("candidate_status"),"independently_confirmed_starter":False,"provider_confirmed_starter":False,"provider_status":None,"provider_confirmation_source":None,"games_started_before_cutoff":games_started,"team_games_played_before_cutoff":team_games,"metrics":{"last_5_games":g["metrics"].get("last_5_games"),"season_to_date":{"shots_against":goalie_stats["shots_against"],"saves":goalie_stats["saves"]}}})
                     except (KeyError,TypeError,ValueError) as error:
                         fallback_reasons.append("Falta historial individual verificable de un portero.")
                         unknown.append(code+" goalie candidate omitted: "+str(error)[:120])
@@ -619,7 +620,9 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                                          "provider":"NHL EDGE","source_role":"goalie_5v5_save_percentage"})
             if any(utc(x["retrieved_at_utc"])>=start for x in manifest): raise ValueError("Post-start source")
             division_rivalry=estimate_division_rivalry(f["home"],f["away"],cutoff_for_engine,division_history,division_history_source)
-            output.append({"kind":"nhl_joint_match_inputs_v1","game_id":gid,"home":f["home"],"away":f["away"],"start_utc":f["start_utc"],"cutoff_exclusive":cutoff_for_engine,"captured_at_utc":captured.isoformat(),"poststart_reconstruction":False,"league_context":{"powerplay_goals_allowed_per_opportunity":league_pk_rate},"division_rivalry":division_rivalry,"teams":sides,"unknowns":unknown,"source_manifest":manifest})
+            ot = overtime(division_history, min(cutoff_for_engine, captured.date().isoformat()))
+            ot["source_sha256"] = (division_history_source or {}).get("sha256")
+            output.append({"ot_history":ot,"kind":"nhl_joint_match_inputs_v1","game_id":gid,"home":f["home"],"away":f["away"],"start_utc":f["start_utc"],"cutoff_exclusive":cutoff_for_engine,"captured_at_utc":captured.isoformat(),"poststart_reconstruction":False,"league_context":{"powerplay_goals_allowed_per_opportunity":league_pk_rate},"division_rivalry":division_rivalry,"teams":sides,"unknowns":unknown,"source_manifest":manifest})
         except (KeyError,TypeError,ValueError) as e:
             reason=str(e)[:240]
             category=blocker_category(reason)
