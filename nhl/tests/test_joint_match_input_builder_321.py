@@ -123,24 +123,3 @@ class BuilderTests(unittest.TestCase):
 
 
 if __name__=='__main__': unittest.main()
-
-class LiveStatsContract(unittest.TestCase):
-    def test_live_reports(self):
-        import os
-        if os.getenv('GITHUB_HEAD_REF') != 'codex/nhl-stats-dated-aggregate' or 'prospective' not in os.getenv('GITHUB_WORKFLOW',''):
-            self.skipTest("PR integration check")
-        from nhl import special_teams_capture as st
-        for resource in ('skater/summary','team/powerplay','goalie/summary','team/summary','skater/timeonice','team/penaltykill','team/penalties'):
-            with self.subTest(resource=resource):
-                sort='teamId:ASC' if resource.startswith('team/') else 'playerId:ASC'
-                rows,src=builder.stat_rows(resource,'20262027','2026-12-18',sort)
-                print("LIVE_REPORT",resource,len(rows),len(src),list(rows[0]),flush=True)
-                self.assertTrue(rows)
-        urls=st.urls("2026-12-17","20262027")
-        teams,_=st.parse_counts(*(builder.get_json(urls[k])[0] for k in ('pp','pk')), '20262027')
-        print("LIVE_REPORT special",len(teams),flush=True)
-        self.assertEqual(len(teams),32)
-        from datetime import datetime, timezone
-        report=dict(data_kind='source_readiness_only',official_predictions=0,generated_at_utc=datetime.now(timezone.utc).isoformat(),games=[dict(home='BOS',away='NYR')])
-        counts,archive=st.collect(report)
-        print('LIVE_REPORT verified',counts['effective_day'],list(counts['teams']),flush=True)
