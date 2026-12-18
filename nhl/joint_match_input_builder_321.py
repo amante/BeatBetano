@@ -4,6 +4,8 @@ from datetime import datetime, timezone, date, timedelta
 from pathlib import Path
 from urllib.parse import quote, urlencode
 from nhl.season_stats import season_filter
+from nhl.club_production import split_production
+from concurrent.futures import ThreadPoolExecutor
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from nhl.pulso_goalie_multisource_257 import TEAM_NAMES, norm
@@ -193,8 +195,10 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
             result[code]=row
         return result
     pp_index=index_teams(pp_rows);pk_index=index_teams(pk_rows);penalty_index=index_teams(penalty_rows)
-    league_opps=sum(number(x,"timesShorthanded") for x in pk_rows)
-    league_pp_goals=sum(number(x,"ppGoalsAgainst") for x in pk_rows)
+    excluded = set(special.get("excluded_current_day_teams", []))
+    prior_pk = [row for code, row in pk_index.items() if code not in excluded]
+    league_opps=sum(number(x,"timesShorthanded") for x in prior_pk)
+    league_pp_goals=sum(number(x,"ppGoalsAgainst") for x in prior_pk)
     if not league_opps: raise ValueError("League PK opportunity sample is empty")
     league_pk_rate=league_pp_goals/league_opps
     player={}
@@ -205,6 +209,23 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
     toi_by_id={str(x.get("playerId")):normalize_toi(x) for x in toi_rows}
     if len(toi_by_id)!=len(toi_rows): raise ValueError("Duplicate NHL TOI identity")
     team_by_code=index_teams(teams)
+    # Only recover the residual team ledger. Traded skaters without club-specific
+    # EV/PP/PK minutes remain excluded from individual projections.
+    requested = {f[k] for f in fixtures.values() for k in ("home", "away")}
+    traded = [r for r in skaters if "," in str(r.get("teamAbbrevs"))
+              and requested.intersection(r["teamAbbrevs"].split(","))]
+
+    def recover(row):
+        pid = row["playerId"]
+        try:
+            url = f"https://api-web.nhle.com/v1/player/{pid}/game-log/{season}/2"
+            payload, source = get_json(url)
+            return pid, (split_production(row, payload, season, cutoff, excluded), source)
+        except (OSError, ValueError, KeyError, TypeError):
+            return pid, None
+
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        splits = dict(executor.map(recover, traded))
     goalie_rows_by_identity={}
     for row in goalie_stats:
         pid=row.get("playerId"); code=row.get("teamAbbrevs")
@@ -262,7 +283,7 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
             if rg and rg.get("source",{}).get("captured_at_utc") and utc(rg["source"]["captured_at_utc"])>=start:
                 raise ValueError("late RotoWire evidence")
             change_teams=(lg or {}).get("teams",{})
-            sides={};unknown=[]
+            sides={};unknown=[];split_sources={}
             editorial_source=cg.get("editorial_source")
             if not editorial_source or not editorial_source.get("sha256") or not editorial_source.get("url") or not cg.get("feature_as_of_utc"):
                 game_fallback_reasons.append("No hay procedencia editorial fechada para validar líneas.")
@@ -303,6 +324,9 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                             unknown.append(code+" prior-lineup comparison unavailable; no removals inferred")
                         diff={"new_in_projection":[],"out_of_projection":[]}
                 if not teamrow: raise ValueError(code+" official team stats unavailable")
+                if sp and sp.get("games_played") != teamrow.get("gamesPlayed"):
+                    unknown.append(code+" PP/PK games disagree with team summary")
+                    sp = None
                 if not sp:
                     fallback_reasons.append("Faltan estadísticas oficiales de PP/PK para "+code+".")
                     sp={"source_status":"unavailable","games_played":0,"powerplay_goals":0,"powerplay_opportunities":0,"opponent_powerplay_goals":0,"times_shorthanded":0}
@@ -512,10 +536,19 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                     unknown.append(code+" incomplete availability report")
                 exact=[r for r in skaters if r.get("teamAbbrevs")==code]
                 multi=[r for r in skaters if code in str(r.get("teamAbbrevs","")).split(",") and r.get("teamAbbrevs")!=code]
-                if multi:
-                    fallback_reasons.append("Hay registros históricos multiequipo sin desglose atribuible; solo se excluyen esas filas del historial individual.")
-                    unknown.append(code+" multi-team season rows are not attributed to this club")
-                totals={k:sum(number(r,k) for r in exact) for k in ("goals","assists","shots","penaltyMinutes","evGoals","evPoints","ppGoals","ppPoints","shGoals","shPoints")}
+                recovered = []
+                unresolved = []
+                for row in multi:
+                    split = splits.get(row["playerId"])
+                    if not split or code not in split[0] or utc(split[1]["retrieved_at_utc"]) >= start:
+                        unresolved.append(row)
+                        continue
+                    recovered.append(split[0][code])
+                    split_sources[row["playerId"]] = split[1]
+                if unresolved:
+                    fallback_reasons.append("Falta desglose por club de jugadores traspasados.")
+                    unknown.append(code+" incomplete multi-team skater production")
+                totals={k:sum(number(r,k) for r in exact + recovered) for k in ("goals","assists","shots","penaltyMinutes","evGoals","evPoints","ppGoals","ppPoints","shGoals","shPoints")}
                 # Keep a full, identity-safe team skater pool for the aggregate
                 # fallback. RotoWire's PP units can then affect the experimental
                 # goal rate even when 5v5 line combinations are unavailable.
@@ -539,7 +572,7 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                 # a complete, individually resolved projected lineup. Partial
                 # lineups still use team aggregates when their residual baseline
                 # cannot be attributed safely.
-                aggregate_only=aggregate_fallback_required(lineup_missing, modeled_count, len(multi),
+                aggregate_only=aggregate_fallback_required(lineup_missing, modeled_count, len(unresolved),
                                                            complete_projected_lineup=complete_projected_lineup)
                 sides[code]={"projected_lines":lines,"lineup_source":side.get("lineup_source"),
                     "lineup_coverage":{"partial":aggregate_only or modeled_count<projected_slots,"mode":"team_aggregate_fallback" if aggregate_only else ("identified_partial_lineup" if modeled_count<projected_slots else "projected_lineup"),
@@ -552,7 +585,7 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                     "unavailable_players":absent,"availability_audit":{"provider":"RotoWire","capture_status":rw_side.get("capture_status"),"report_status":rw_injuries.get("status"),"source_captured_at_utc":(rg or {}).get("source",{}).get("captured_at_utc"),"players":availability_audit,"probabilities_modified":False},"goalie_candidates":glist,"goalie_start_distribution":goalie_start_distribution,
                     "team_summary":teamrow,"special_teams":{"source_status":sp.get("source_status","observed"),"games_played":sp["games_played"],"powerplay_goals":sp["powerplay_goals"],"powerplay_opportunities":sp["powerplay_opportunities"],"opponent_powerplay_goals":sp["opponent_powerplay_goals"],"times_shorthanded":sp["times_shorthanded"]},
                     "team_roster_penalty_minutes":{"total":team_pim_total,"games_played":gp,"unattributed_multi_team_players":0,"source":"official_team_penalties_report"},
-                    "team_roster_production":{"player_rows":len(exact),"games_played":gp,"totals":totals,"unattributed_multi_team_players":len(multi)},"team_roster_skaters":team_roster_skaters,
+                    "team_roster_production":{"player_rows":len(exact)+len(recovered),"club_splits":len(recovered),"games_played":gp,"totals":totals,"unattributed_multi_team_players":len(unresolved)},"team_roster_skaters":team_roster_skaters,
                     "rotowire_pregame":(rg.get("teams",{}).get(code) if rg else None),
                     "rotowire_market_observation":(rg.get("market_observation") if rg else None),
                     "rotowire_source":(rg.get("source") if rg else None),
@@ -582,7 +615,7 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
             if date.fromisoformat(cutoff_for_engine)>start.date(): raise ValueError("source cutoff date is after fixture UTC date")
             captured=datetime.now(timezone.utc)
             if captured>=start: raise ValueError("Assembly completed after puck drop")
-            manifest=s1+s2+s3+s4+s5+s6+s7
+            manifest=s1+s2+s3+s4+s5+s6+s7+list(split_sources.values())
             if rg and rg.get("source",{}).get("url") and rg.get("source",{}).get("page_sha256"):
                 stamp=utc(rg["source"].get("captured_at_utc"))
                 if stamp>=start: raise ValueError("late RotoWire source")
@@ -606,7 +639,7 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                 editorial_at=utc(cg["feature_as_of_utc"])
                 if editorial_at>=start: raise ValueError("late editorial lineup capture")
                 manifest.append({"url":editor["url"],"sha256":editor["sha256"],"retrieved_at_utc":editorial_at.isoformat()})
-            for source in special.get("sources",[]):
+            for source in special.get("sources",[])+([special["cutoff_check_source"]] if special.get("cutoff_check_source") else []):
                 stamp=source.get("retrieved_at_utc") or source.get("retrieved_at")
                 if stamp:
                     if utc(stamp)>=start: raise ValueError("late special-team source")

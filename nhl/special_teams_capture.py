@@ -81,22 +81,42 @@ def collect(report,get=fetch):
             or asof < max(parse_utc(s['retrieved_at']) for s in sources)
             or board.get('currentDate') != today or not isinstance(board.get('games'), list)):
         raise ValueError('Invalid season snapshot verification window')
+    # Season totals are team-specific. An earlier game contaminates its
+    # participants only, provided the board identifies every affected team.
+    excluded = set()
+    pending = set()
     for game in board['games']:
         if game.get('gameScheduleState') in ('PPD', 'CNCL'):
             continue
+        codes = {(game.get(side) or {}).get('abbrev') for side in ('homeTeam', 'awayTeam')}
+        identified = len(codes) == 2 and codes.issubset(TEAM_NAMES)
         if game.get('gameState') not in ('FUT', 'PRE') or parse_utc(game.get('startTimeUTC')) <= asof:
-            raise ValueError('Season totals may include current-day games')
+            if not identified:
+                raise ValueError('Season totals may include unidentified current-day games')
+            excluded.update(codes)
+        elif identified:
+            pending.add(frozenset(codes))
     archive['cutoff_check'] = raw.decode()
     cutoff_check = dict(url=check_url, sha256=hashlib.sha256(raw).hexdigest(), retrieved_at=at)
     if any(parse_utc(s['retrieved_at'])<capture for s in sources):raise ValueError('Source timestamp predates capture request')
     counts,unmatched=parse_counts(payloads['pp'],payloads['pk'],season)
     selected={};errors=[]
+    if excluded:
+        eligible = set()
+        for fixture in report['games']:
+            pair = frozenset((fixture['home'], fixture['away']))
+            if pair in pending and pair.isdisjoint(excluded):
+                eligible.update(pair)
     for team in sorted({t for g in report['games'] for t in (g['home'],g['away'])}):
+        if excluded and team not in eligible:
+            errors.append(dict(team=team,reason='current_day_game_or_unverified_pair'))
+            continue
         value=counts.get(team,{})
         if not all(k in value for k in ('powerplay_goals','powerplay_opportunities','opponent_powerplay_goals','times_shorthanded')):
             errors.append(dict(team=team,reason='missing_complete_special_teams_counts'));continue
         selected[team]=value
     result=dict(kind='nhl_dated_special_teams_counts_v1',as_of_utc=asof.isoformat(),source_capture_as_of=report['generated_at_utc'],effective_day=day,season=season,cutoff_day_completed=True,cutoff_lag_days=(capture.date()-parse_utc(day+'T00:00:00Z').date()).days,teams=selected,cutoff_check_source=cutoff_check,sources=sources,errors=errors,unmatched_source_teams=unmatched,probabilities_modified=False)
+    result["excluded_current_day_teams"] = sorted(excluded)
     return result,archive
 
 
