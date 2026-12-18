@@ -35,7 +35,7 @@ def histories(records, cutoff):
             snapshots[game] = {
                 "season": {"goals_for_per_game": gf / n, "goals_against_per_game": ga / n,
                            "shots_against_per_game": total / n},
-                "rates": rates, "short": short, "baseline": pair["baseline"],
+                "rates": rates, "short": short, "shots": dict(shots), "baseline": pair["baseline"],
                 "rest": pair["challenger"],
                 "short_only": pair["challenger"] if short else pair["baseline"],
             }
@@ -102,7 +102,7 @@ def summary(games):
     return result
 
 
-def evaluate(cache, download=False):
+def matchups(cache, download=False):
     with SCHEDULE.open() as f:
         groups = schedule(csv.DictReader(f), limit=82)
     cache.mkdir(parents=True, exist_ok=True)
@@ -119,12 +119,17 @@ def evaluate(cache, download=False):
                       for (year, _), games in records.items() if year == y) for y in YEARS}
     snapshots = {key: histories(games, cutoffs[key[0]]) for key, games in records.items()}
     starts = {r[1]: r[0][0] for games in records.values() for r in games}
-    samples = defaultdict(list)
     for game, row in rows.items():
         year, day = game[:4], starts[game].date()
         if day <= cutoffs[year]:
             continue
         home, away = (snapshots[year, row[s]][game] for s in ("home", "away"))
+        yield year, day, home, away, row
+
+
+def evaluate(cache, download=False):
+    samples = defaultdict(list)
+    for year, day, home, away, row in matchups(cache, download):
         h, a = mixtures(home, away), mixtures(away, home)
         forecasts = {mode: markets(h[mode], a[mode]) for mode in MODES}
         scores = {market: {mode: score(forecasts[mode][market], row[field]) for mode in MODES}
