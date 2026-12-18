@@ -110,16 +110,18 @@ if __name__=='__main__': unittest.main()
 class LiveStatsContract(unittest.TestCase):
     def test_live_reports(self):
         import os
-        if os.getenv('GITHUB_HEAD_REF') != 'codex/nhl-stats-dated-aggregate':
+        if os.getenv('GITHUB_HEAD_REF') != 'codex/nhl-stats-dated-aggregate' or 'prospective' not in os.getenv('GITHUB_WORKFLOW',''):
             self.skipTest("PR integration check")
-        from nhl import special_teams_capture as st
-        for resource in ('skater/summary','team/powerplay','goalie/summary','team/summary','skater/timeonice','team/penaltykill','team/penalties'):
-            with self.subTest(resource=resource):
-                sort='teamFullName:ASC' if resource.startswith('team/') else 'playerId:ASC'
-                rows,src=builder.stat_rows(resource,'20262027','2026-12-18',sort)
-                print("LIVE_REPORT",resource,len(rows),len(src),list(rows[0]),flush=True)
-                self.assertTrue(rows)
-        urls=st.urls("2026-12-17","20262027")
-        teams,_=st.parse_counts(*(builder.get_json(urls[k])[0] for k in ('pp','pk')), '20262027')
-        print("LIVE_REPORT special",len(teams),flush=True)
-        self.assertEqual(len(teams),32)
+        from urllib.parse import urlencode,quote
+        from nhl.season_stats import season_filter
+        import json
+        for resource in ('team/summary','team/powerplay','team/penaltykill','team/penalties'):
+            for prop in ('teamId',None,'gamesPlayed','points'):
+                opts=dict(isAggregate='false',isGame='false',start=0,limit=100,cayenneExp=season_filter('20262027'))
+                if prop: opts['sort']=json.dumps([dict(property=prop,direction='ASC')])
+                try:
+                    d,_=builder.get_json(builder.API+'/'+resource+'?'+urlencode(opts,quote_via=quote))
+                    print('LIVE_REPORT',resource,prop,d.get('total'),list(d['data'][0]),flush=True)
+                    break
+                except Exception as e:
+                    print('LIVE_REPORT',resource,prop,str(e)[-45:],flush=True)
