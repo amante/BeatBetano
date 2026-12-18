@@ -76,3 +76,65 @@ class SpecialTeamsCapture(unittest.TestCase):
                 return json.dumps(obj).encode(),'2026-11-02T19:35:00Z'
             with self.subTest(state=state), self.assertRaisesRegex(ValueError,'current-day'):
                 collect(report,get)
+
+
+class TeamCutoffTests(unittest.TestCase):
+    def capture(self, early):
+        report = dict(data_kind="source_readiness_only", official_predictions=0,
+                      generated_at_utc="2026-11-02T19:30:00Z",
+                      games=[dict(home="BOS", away="VGK")])
+        pp, pk = stats()
+        pending = dict(gameState="FUT", homeTeam=dict(abbrev="BOS"), awayTeam=dict(abbrev="VGK"),
+                       startTimeUTC="2026-11-03T00:00:00Z")
+        def get(url):
+            if "/score/" in url:
+                obj = dict(currentDate=url[-10:], games=[early,pending] if url.endswith("11-02") else [])
+            else:
+                obj = pp if "/powerplay?" in url else pk
+            return json.dumps(obj).encode(), "2026-11-02T19:35:00Z"
+        return collect(report, get)[0]
+
+    def test_other_clubs_are_still_eligible(self):
+        result = self.capture(dict(gameState="OFF", homeTeam=dict(abbrev="OTT"), awayTeam=dict(abbrev="CHI")))
+        self.assertEqual(result["excluded_current_day_teams"], ["CHI","OTT"])
+        self.assertEqual(set(result["teams"]), {"BOS","VGK"})
+
+    def test_shared_club_excludes_pair(self):
+        result = self.capture(dict(gameState="LIVE", homeTeam=dict(abbrev="BOS"), awayTeam=dict(abbrev="CHI")))
+        self.assertEqual(result["teams"], {})
+
+    def test_unknown_early_game_stays_blocked(self):
+        with self.assertRaises(ValueError):
+            self.capture(dict(gameState="FINAL"))
+
+
+class TransferTests(unittest.TestCase):
+    def setUp(self):
+        self.row = dict(teamAbbrevs="NYR,CHI", gamesPlayed=2, goals=1, assists=1, shots=5,
+                        penaltyMinutes=2, evGoals=0, evPoints=1, ppGoals=1, ppPoints=1, shGoals=0, shPoints=0)
+        game = dict(gameId=2026020001, gameDate="2026-10-10", teamAbbrev="NYR", goals=0, assists=1,
+                    shots=2, pim=2, powerPlayGoals=0, powerPlayPoints=0, shorthandedGoals=0, shorthandedPoints=0)
+        self.log = dict(seasonId=20262027, gameTypeId=2, gameLog=[
+            game, dict(game, gameId=2026020560, teamAbbrev="CHI", gameDate="2026-12-18",
+                       goals=1, assists=0, shots=3, pim=0, powerPlayGoals=1, powerPlayPoints=1)])
+
+    def split(self, excluded=()):
+        from nhl.club_production import split_production
+        return split_production(self.row, self.log, "20262027", "2026-12-18", excluded)
+
+    def test_late_other_club_never_contributes(self):
+        with self.assertRaises(ValueError):
+            self.split()
+        result = self.split(["CHI"])
+        self.assertEqual(set(result), {"NYR"})
+        self.assertEqual(result["NYR"]["shots"], 2)
+        self.assertEqual(result["NYR"]["ppGoals"], 0)
+
+    def test_duplicate_or_wrong_totals(self):
+        self.row["shots"] = 6
+        with self.assertRaises(ValueError):
+            self.split(["CHI"])
+        self.row["shots"] = 5
+        self.log["gameLog"][1]["gameId"] = 2026020001
+        with self.assertRaises(ValueError):
+            self.split(["CHI"])
