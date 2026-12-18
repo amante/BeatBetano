@@ -6,7 +6,8 @@ import hashlib
 import json
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
+from nhl.season_stats import season_filter
 from urllib.request import Request,urlopen
 from nhl.pulso_goalie_multisource_257 import TEAM_NAMES,norm
 from nhl.pulso_pregame_v7 import parse_utc
@@ -22,7 +23,11 @@ def fetch(url):
 
 
 def urls(day,season):
-    query=urlencode(dict(isAggregate='false',isGame='false',start=0,limit=100,cayenneExp='seasonId='+season+' and gameTypeId=2 and gameDate<="'+day+'"'))
+    if season_for(day) != season:
+        raise ValueError("Wrong statistics season for cutoff day")
+    query=urlencode(dict(isAggregate='false',isGame='false',start=0,limit=100,
+                         sort='[{"property":"teamFullName","direction":"ASC"}]',
+                         cayenneExp=season_filter(season)),quote_via=quote)
     return {key:API+part+'?'+query for key,part in [('pp','powerplay'),('pk','penaltykill')]}
 
 
