@@ -6,7 +6,8 @@ import hashlib
 import json
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
+from nhl.season_stats import season_filter
 from urllib.request import Request,urlopen
 from nhl.pulso_goalie_multisource_257 import TEAM_NAMES,norm
 from nhl.pulso_pregame_v7 import parse_utc
@@ -22,7 +23,11 @@ def fetch(url):
 
 
 def urls(day,season):
-    query=urlencode(dict(isAggregate='false',isGame='false',start=0,limit=100,cayenneExp='seasonId='+season+' and gameTypeId=2 and gameDate<="'+day+'"'))
+    if season_for(day) != season:
+        raise ValueError("Wrong statistics season for cutoff day")
+    query=urlencode(dict(isAggregate='false',isGame='false',start=0,limit=100,
+                         sort='[{"property":"teamId","direction":"ASC"}]',
+                         cayenneExp=season_filter(season)),quote_via=quote)
     return {key:API+part+'?'+query for key,part in [('pp','powerplay'),('pk','penaltykill')]}
 
 
@@ -65,7 +70,24 @@ def collect(report,get=fetch):
     archive={'score':raw.decode()};sources=[dict(url=score_url,sha256=hashlib.sha256(raw).hexdigest(),retrieved_at=at)];payloads={}
     for key,url in urls(day,season).items():
         raw,at=get(url);payloads[key]=json.loads(raw);archive[key]=raw.decode();sources.append(dict(url=url,sha256=hashlib.sha256(raw).hexdigest(),retrieved_at=at))
-    asof=max(parse_utc(s['retrieved_at']) for s in sources)
+    # Season reports have no date dimension. Verify the league-wide window
+    # after both reads, including games absent from a filtered fixture report.
+    today = eastern_today.isoformat()
+    check_url = 'https://api-web.nhle.com/v1/score/' + today
+    raw, at = get(check_url)
+    board = json.loads(raw)
+    asof = parse_utc(at)
+    if (asof.astimezone(ZoneInfo('America/New_York')).date() != eastern_today
+            or asof < max(parse_utc(s['retrieved_at']) for s in sources)
+            or board.get('currentDate') != today or not isinstance(board.get('games'), list)):
+        raise ValueError('Invalid season snapshot verification window')
+    for game in board['games']:
+        if game.get('gameScheduleState') in ('PPD', 'CNCL'):
+            continue
+        if game.get('gameState') not in ('FUT', 'PRE') or parse_utc(game.get('startTimeUTC')) <= asof:
+            raise ValueError('Season totals may include current-day games')
+    archive['cutoff_check'] = raw.decode()
+    cutoff_check = dict(url=check_url, sha256=hashlib.sha256(raw).hexdigest(), retrieved_at=at)
     if any(parse_utc(s['retrieved_at'])<capture for s in sources):raise ValueError('Source timestamp predates capture request')
     counts,unmatched=parse_counts(payloads['pp'],payloads['pk'],season)
     selected={};errors=[]
@@ -74,7 +96,7 @@ def collect(report,get=fetch):
         if not all(k in value for k in ('powerplay_goals','powerplay_opportunities','opponent_powerplay_goals','times_shorthanded')):
             errors.append(dict(team=team,reason='missing_complete_special_teams_counts'));continue
         selected[team]=value
-    result=dict(kind='nhl_dated_special_teams_counts_v1',as_of_utc=asof.isoformat(),source_capture_as_of=report['generated_at_utc'],effective_day=day,season=season,cutoff_day_completed=True,cutoff_lag_days=(capture.date()-parse_utc(day+'T00:00:00Z').date()).days,teams=selected,sources=sources,errors=errors,unmatched_source_teams=unmatched,probabilities_modified=False)
+    result=dict(kind='nhl_dated_special_teams_counts_v1',as_of_utc=asof.isoformat(),source_capture_as_of=report['generated_at_utc'],effective_day=day,season=season,cutoff_day_completed=True,cutoff_lag_days=(capture.date()-parse_utc(day+'T00:00:00Z').date()).days,teams=selected,cutoff_check_source=cutoff_check,sources=sources,errors=errors,unmatched_source_teams=unmatched,probabilities_modified=False)
     return result,archive
 
 

@@ -19,11 +19,15 @@ class SpecialTeamsCapture(unittest.TestCase):
         report,rosters,crosswalk,history=fixtures.SportingConnections().data();report['official_predictions']=0
         pp,pk=stats()
         def get(url):
-            obj={'currentDate':'2026-11-01','games':[{'gameState':'OFF'}]} if '/score/' in url else pp if '/powerplay?' in url else pk
+            if url.endswith('/2026-11-02'):
+                obj = {'currentDate':'2026-11-02','games':[{'gameState':'FUT','startTimeUTC':'2026-11-03T00:00:00Z'}]}
+            else:
+                obj={'currentDate':'2026-11-01','games':[{'gameState':'OFF'}]} if '/score/' in url else pp if '/powerplay?' in url else pk
             return json.dumps(obj).encode(),'2026-11-02T19:35:00Z'
         st,archive=collect(report,get)
         self.assertEqual(st['teams']['BOS']['powerplay_goals'],4)
-        self.assertEqual(len(archive),3)
+        self.assertEqual(len(archive),4)
+        self.assertTrue(st['cutoff_check_source']['url'].endswith('/2026-11-02'))
         packages,_=build(report,crosswalk,history,rosters,'2026-11-02T19:45:00Z',st)
         q=compute(bridge(report,crosswalk,{'rosters':rosters},'2026-11-02T19:45:00Z'),packages)
         signal=q['games']['2026020232']['teams']['BOS']['signals']['special_teams']
@@ -48,8 +52,27 @@ class SpecialTeamsCapture(unittest.TestCase):
             if mutation=='counts':pp['data'][0]['powerPlayGoalsFor']=21
             with self.assertRaises(ValueError):parse_counts(pp,pk,'20262027')
 
-    def test_dated_url_and_zero_opportunities_preserve_missing_rate(self):
-        self.assertIn('gameDate',urls('2026-11-01','20262027')['pp'])
+    def test_season_url_and_zero_opportunities_preserve_missing_rate(self):
+        from urllib.parse import parse_qs, urlsplit
+        for url in urls('2026-11-01','20262027').values():
+            self.assertEqual(json.loads(parse_qs(urlsplit(url).query)["sort"][0]), [{"property":"teamId","direction":"ASC"}])
+            self.assertEqual(parse_qs(urlsplit(url).query)['cayenneExp'],
+                             ['gameTypeId=2 and seasonId<=20262027 and seasonId>=20262027'])
         pp,pk=stats();pp['data'][0].update(powerPlayGoalsFor=0,ppOpportunities=0)
         rows,_=parse_counts(pp,pk,'20262027')
         self.assertEqual(rows['BOS']['powerplay_opportunities'],0)
+
+    def test_current_day_game_rejects_season_totals(self):
+        report,*_=fixtures.SportingConnections().data()
+        report['official_predictions']=0
+        pp,pk=stats()
+        for state in ('LIVE', 'FINAL', 'FUT'):
+            def get(url):
+                obj = pp if '/powerplay?' in url else pk
+                if '/score/' in url:
+                    obj = dict(currentDate=url[-10:], games=[])
+                    if url.endswith('11-02'):
+                        obj['games']=[dict(gameState=state, startTimeUTC='2026-11-02T19:34:00Z')]
+                return json.dumps(obj).encode(),'2026-11-02T19:35:00Z'
+            with self.subTest(state=state), self.assertRaisesRegex(ValueError,'current-day'):
+                collect(report,get)
