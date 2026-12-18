@@ -645,11 +645,13 @@ def team_profile(team, team_code):
                  "assists": 0.0, "shots": 0.0, "ev_shots": 0.0,
                  "pim": 0.0, "ev_minutes": 0.0, "pp_minutes": 0.0,
                  "pk_minutes": 0.0}
-        special_games = _num(st.get("games_played"), "special teams games", positive=True)
+        special_games = _num(st.get("games_played"), "special teams games")
         pp_opportunities = _num(st.get("powerplay_opportunities"), "PP opportunities")
         pp_goals = _num(st.get("powerplay_goals"), "PP goals")
         pk_opportunities = _num(st.get("times_shorthanded"), "times shorthanded")
         pk_goals_allowed = _num(st.get("opponent_powerplay_goals"), "PP goals allowed")
+        if not special_games and any((pp_opportunities, pp_goals, pk_opportunities, pk_goals_allowed)):
+            raise ValueError("Nonzero special teams counts without games")
         team_pim = team.get("team_roster_penalty_minutes") or {}
         pim_games = _num(team_pim.get("games_played"), "team PIM games", positive=True)
         pim_per_game = _num(team_pim.get("total"), "team penalty minutes") / pim_games
@@ -664,11 +666,11 @@ def team_profile(team, team_code):
                        "goals_for_per_game": goals_for,
                        "goals_against_per_game": goals_against,
                        "goals_for_per_game_before_availability": raw_goals_for},
-            "special": {"games": special_games, "pp_per_game": pp_opportunities / special_games,
+            "special": {"games": special_games, "pp_per_game": pp_opportunities / special_games if special_games else None,
                         "pp_goal_rate": pp_goals / pp_opportunities if pp_opportunities else None,
-                        "pk_opportunities_per_game": pk_opportunities / special_games,
+                        "pk_opportunities_per_game": pk_opportunities / special_games if special_games else None,
                         "pk_goals_allowed_rate": pk_goals_allowed / pk_opportunities if pk_opportunities else None,
-                        "pp_goals_per_game": pp_goals / special_games},
+                        "pp_goals_per_game": pp_goals / special_games if special_games else None},
             "team_pim_per_game": pim_per_game, "projected_pim_per_game": 0.0,
             "penalty_rate_ratio": 1.0, "penalty_rate_ratio_source": "neutral_team_aggregate",
             "projected_pp_goals_per_game": 0.0,
@@ -1197,6 +1199,22 @@ def run(inputs):
         raise ValueError("Same-day exclusive cutoff requires capture before puck drop")
     original_team_inputs = inputs["teams"]
     profile_inputs = original_team_inputs
+    # The builder encodes an unavailable PP/PK feed as an all-zero record.
+    # A projected attack needs both clubs' rates. Fall back as a pair.
+    fields = ("games_played", "powerplay_goals", "powerplay_opportunities",
+              "opponent_powerplay_goals", "times_shorthanded")
+    missing = [t for t in original_team_inputs.values()
+               if all(t["special_teams"].get(k) == 0 for k in fields)]
+    if missing:
+        if any(t["special_teams"].get("source_status") != "unavailable" and not any("Faltan estadísticas oficiales de PP/PK" in reason
+                       for reason in t.get("lineup_coverage", {}).get("fallback_reasons", []))
+               for t in missing):
+            raise ValueError("Missing PP/PK source provenance")
+        profile_inputs = {
+            code: dict(t, lineup_coverage=dict(t.get("lineup_coverage", {}),
+                       mode="team_aggregate_fallback", partial=True))
+            for code, t in original_team_inputs.items()
+        }
     home = team_profile(profile_inputs[home_code], home_code)
     away = team_profile(profile_inputs[away_code], away_code)
     home_aggregate = home.get("lineup_coverage", {}).get("mode") == "team_aggregate_fallback"
@@ -1218,6 +1236,10 @@ def run(inputs):
             return _aggregate_scoring_rate(attacking, defending, goalie)
         return _scoring_rate(attacking, defending, goalie, league_pk_rate)
     unknowns = list(inputs.get("unknowns", []))
+    if any(not profile["special"]["games"] for profile in (home, away)):
+        if not (home_aggregate and away_aggregate):
+            raise ValueError("Mixed lineup requires dated special teams counts")
+        unknowns.append("Dated PP/PK counts unavailable. Both teams use aggregate season rates only for the scoring baseline.")
     rotowire_pp_applied = any(
         profile.get("minute_distribution", {}).get("rotowire_power_play", {}).get("applied") is True
         for profile in (home, away)
@@ -1247,8 +1269,8 @@ def run(inputs):
     )
     base_home = base_away = None
     if rotowire_pp_applied:
-        home_without_rotowire = dict(inputs["teams"][home_code], rotowire_pregame=None)
-        away_without_rotowire = dict(inputs["teams"][away_code], rotowire_pregame=None)
+        home_without_rotowire = dict(profile_inputs[home_code], rotowire_pregame=None)
+        away_without_rotowire = dict(profile_inputs[away_code], rotowire_pregame=None)
         base_home = team_profile(home_without_rotowire, home_code)
         base_away = team_profile(away_without_rotowire, away_code)
     for team in (home, away):
