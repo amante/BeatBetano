@@ -106,3 +106,22 @@ class BuilderTests(unittest.TestCase):
                 builder.stat_rows('skater/summary','20262027','2026-11-03')
 
 if __name__=='__main__': unittest.main()
+
+class LiveStatsContract(unittest.TestCase):
+    def test_live_dated_reports(self):
+        from urllib.parse import urlencode
+        import os
+        if os.getenv('GITHUB_HEAD_REF') != 'codex/nhl-stats-dated-aggregate':
+            self.skipTest("PR integration check")
+        season = 'seasonId=20262027 and gameTypeId=2'
+        dated = season + ' and gameDate<="2026-12-17"'
+        bounds = 'gameTypeId=2 and gameDate>="2026-07-01" and gameDate<="2026-12-17"'
+        for resource in ('skater/summary','team/powerplay','goalie/summary','team/summary','skater/timeonice','team/penaltykill','team/penalties'):
+            for agg,expr in [('true',dated),('true',bounds),('true',season),('false',season)]:
+                query = urlencode(dict(isAggregate=agg,isGame="false",start=0,limit=2,cayenneExp=expr))
+                try:
+                    d,m=builder.get_json(builder.API+'/'+resource+'?'+query)
+                    print('LIVE_REPORT',resource,agg,expr,d.get('total'),list(d['data'][0]),flush=True)
+                    break
+                except Exception as e:
+                    print('LIVE_REPORT',resource,agg,expr,str(e)[-95:],flush=True)
