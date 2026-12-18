@@ -134,8 +134,11 @@ def build(report, editorial_capture, rosters_capture, editorial_raw, rotowire):
     if not published:
         raise ValueError("NHL.com article publication date could not be verified")
     report_day = date.fromisoformat(report["date"])
-    if date.fromisoformat(published) != report_day:
-        raise ValueError("NHL.com projected lineup article is not for the requested NHL schedule day")
+    date_matches = date.fromisoformat(published) == report_day
+    source = {"provider": "NHL.com", "url": url, "sha256": digest,
+              "captured_at_utc": captured, "publication_date": published}
+    # Keep the capture for audit, but never cite another day's lines as game evidence.
+    projection = dict(source, certainty="projected", official=False) if date_matches else None
     if not editorial_capture.get("fixture_attested") is False:
         raise ValueError("Unexpected editorial capture attestation state")
     roster_rows = rosters_capture.get("rosters")
@@ -148,7 +151,7 @@ def build(report, editorial_capture, rosters_capture, editorial_raw, rotowire):
     if not isinstance(blocks, list):
         raise ValueError("NHL.com projected lineup blocks missing")
     block_by_team = {}
-    for block in blocks:
+    for block in (blocks if date_matches else []):
         code = TEAM_CODES.get(norm(block.get("reported_team_name")))
         if not code or code in block_by_team:
             continue
@@ -173,13 +176,16 @@ def build(report, editorial_capture, rosters_capture, editorial_raw, rotowire):
                 "projected_skaters_identity_coverage": {"unresolved_names": []},
                 "projected": {"forwards": [[], [], [], []], "defense": [[], [], []],
                               "injuries": [], "scratches": []},
-                "lineup_source": {"provider": "NHL.com", "url": url, "sha256": digest,
-                                  "captured_at_utc": captured, "publication_date": published,
-                                  "certainty": "projected", "official": False},
+                "lineup_source": projection,
                 "rotowire_supplement": {"provider": "RotoWire", "status": "unavailable",
                                         "goalie_and_status_data_used_by_separate_path": True},
                 "availability_conflict": False,
             }
+            if not date_matches:
+                side["reason"] = "NHL.com publication date differs from schedule day"
+                side["projected"] = {key: [] for key in side["projected"]}
+                sides[code] = side
+                continue
             if not roster or not block:
                 side["reason"] = "NHL.com projection or point-in-time roster missing"
                 sides[code] = side
@@ -265,15 +271,13 @@ def build(report, editorial_capture, rosters_capture, editorial_raw, rotowire):
             sides[code] = side
         source_out.append({"game_id": gid, "home": game["home"], "away": game["away"],
             "start_utc": game["start_utc"], "feature_as_of_utc": captured_at.isoformat(),
-            "teams": sides, "editorial_source": {"provider": "NHL.com", "url": url,
-              "sha256": digest, "captured_at_utc": captured, "publication_date": published,
-              "certainty": "projected", "official": False}})
+            "teams": sides, "editorial_source": projection})
     return {"kind": KIND, "games": source_out, "as_of_utc": captured_at.isoformat(),
-        "source": {"provider": "NHL.com", "url": url, "sha256": digest,
-                   "captured_at_utc": captured, "publication_date": published},
+        "source": source, "schedule_date": report["date"], "publication_date_matches": date_matches,
         "supplemental_source": {"provider": "RotoWire", "source": rw_source,
         "role": "availability, goalie assertions and supplementary player statuses"},
-        "certainty": "projected", "probabilities_modified": False, "official": False,
+        "certainty": "projected" if date_matches else "unavailable",
+        "probabilities_modified": False, "official": False,
         "limitations": ["NHL.com is primary for projected forward lines and defense pairs.",
          "RotoWire supplements provider player statuses; its lines do not replace NHL.com projections.",
          "Goalies named in the NHL.com article are not treated as confirmed starters.",
@@ -309,6 +313,9 @@ def main():
         return json.loads(Path(path).read_text())
     result = build(read(args.report), read(args.editorial), read(args.rosters),
                    Path(args.editorial_raw).read_bytes(), read(args.rotowire))
+    if not result["publication_date_matches"]:
+        print(f"::warning::Excluded NHL.com lines published {result['source']['publication_date']} "
+              f"for schedule {result['schedule_date']}. Individual lineup effects unavailable.")
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")

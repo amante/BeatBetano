@@ -1,7 +1,65 @@
+import hashlib
 import unittest
 from unittest.mock import patch
 import nhl.joint_match_input_builder_321 as builder
 import nhl.nhlcom_primary_lineup_bridge as lineup_bridge
+
+from nhl import lineup_changes
+
+
+class LineupDateTests(unittest.TestCase):
+    def capture(self, publication, digest=None, captured="2026-12-18T14:01:00Z"):
+        raw = f"<p>By NHL.com</p><p>{publication}</p>".encode()
+        report = dict(data_kind="source_readiness_only", official_predictions=0,
+                      date="2026-12-18", generated_at_utc="2026-12-18T14:00:00Z",
+                      games=[dict(game_id="2026020001", home="BOS", away="NYR",
+                                  start_utc="2026-12-19T00:00:00Z")])
+        observation = dict(source_url=lineup_bridge.NHL_URL, retrieved_at=captured,
+                           raw_sha256=digest or hashlib.sha256(raw).hexdigest(),
+                           blocks=[{"reported_team_name": "Bruins"}])
+        return lineup_bridge.build(
+            report, dict(fixture_attested=False, observation=observation),
+            dict(rosters=[]), raw, dict(kind=lineup_bridge.ROTOWIRE_KIND,
+                                        official=False, probabilities_modified=False, games=[]))
+
+    def test_other_days_are_audit_only(self):
+        for day in (17, 19):
+            with self.subTest(day=day):
+                result = self.capture(f"December {day}, 2026")
+                self.assertEqual(result["source"]["publication_date"], f"2026-12-{day}")
+                self.assertFalse(result["publication_date_matches"])
+                self.assertEqual(result["certainty"], "unavailable")
+                self.assertEqual(lineup_bridge.summarize_coverage(result)["unavailable_teams"], 2)
+                game, = result["games"]
+                self.assertIsNone(game["editorial_source"])
+                for team in game["teams"].values():
+                    self.assertIsNone(team["lineup_source"])
+                    self.assertFalse(any(team["projected"].values()))
+                    self.assertFalse(team["projected_skaters_identity_complete"])
+                prior = dict(game_id=game["game_id"], teams={t: {"players": [{"player_id": 1}]}
+                                                            for t in game["teams"]})
+                changes = lineup_changes.build(
+                    result, dict(kind="nhl_prior_lineup_reference_v1", games=[prior]),
+                    dict(kind="nhl_skater_history_capture_v1"))
+                for team in changes["games"][0]["teams"].values():
+                    self.assertEqual(team["status"], "blocked")
+                    self.assertNotIn("out_of_projection", team)
+
+    def test_same_day_preserves_editorial_provenance(self):
+        result = self.capture("December 18, 2026")
+        self.assertTrue(result["publication_date_matches"])
+        self.assertEqual(result["games"][0]["editorial_source"]["certainty"], "projected")
+
+    def test_invalid_evidence_still_fails(self):
+        with self.assertRaisesRegex(ValueError, "publication date"):
+            self.capture("unknown")
+        with self.assertRaisesRegex(ValueError, "digest"):
+            self.capture("December 17, 2026", digest="0" * 64)
+
+    def test_excluded_article_does_not_reopen_started_games(self):
+        result = self.capture("December 17, 2026", captured="2026-12-19T00:00:00Z")
+        self.assertEqual(result["games"], [])
+
 
 class BuilderTests(unittest.TestCase):
     def test_expected_missing_lineups_are_labeled_separately_from_other_gaps(self):
