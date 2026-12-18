@@ -120,11 +120,16 @@ class LiveStatsContract(unittest.TestCase):
         import json
         seasons='seasonId<=20262027 and seasonId>=20262027 and gameTypeId=2'
         dates='gameDate<="2026-12-17" and gameDate>="2026-10-01" and gameTypeId=2'
-        for expr in (seasons,dates,season,'gameTypeId=2 and seasonId=20262027','seasonId=20262027', 'seasonId>=20262027 and seasonId<=20262027 and gameTypeId=2'):
-            for options in (dict(isAggregate='true' if 'gameDate' in expr else 'false',isGame='false',factCayenneExp='gamesPlayed>=1',sort=json.dumps([dict(property='points',direction='DESC'),dict(property='playerId',direction='ASC')])), {}, dict(isAggregate='true',isGame='false')):
-                query=urlencode(dict(start=0,limit=50,cayenneExp=expr,**options),quote_via=quote)
+        from itertools import permutations
+        for expr in map(" and ".join,permutations(seasons.split(" and "))):
+            for ordering in ('web','original','minimal'):
+                sort=json.dumps([dict(property='points',direction='DESC'),dict(property='playerId',direction='ASC')],separators=(',',':'))
+                params={'web':dict(isAggregate='false',isGame='false',sort=sort,start=0,limit=50,factCayenneExp='gamesPlayed>=1',cayenneExp=expr),
+                        'original':dict(isAggregate='false',isGame='false',start=0,limit=100,sort=sort,cayenneExp=expr),
+                        'minimal':dict(cayenneExp=expr)}[ordering]
+                query=urlencode(params,quote_via=quote)
                 try:
                     d,m=builder.get_json(builder.API+'/skater/summary?'+query)
-                    print('LIVE_REPORT',expr,len(options),d.get('total'),flush=True)
+                    print('LIVE_REPORT',expr,ordering,d.get('total'),flush=True)
                 except Exception as e:
-                    print('LIVE_REPORT',expr,len(options),str(e)[-45:],flush=True)
+                    print('LIVE_REPORT',expr,ordering,str(e)[-45:],flush=True)
