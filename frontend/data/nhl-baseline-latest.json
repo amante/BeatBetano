@@ -6,10 +6,10 @@
       "home": "BUF",
       "away": "MTL",
       "start_utc": "2026-12-19T00:30:00Z",
-      "prediction_as_of_utc": "2026-12-18T14:32:56.514522+00:00",
-      "p_home_ml": 0.5289468277986838,
-      "p_away_ml": 0.47105317220131615,
-      "model_version": "outcome-only-206-rest-context-v1",
+      "prediction_as_of_utc": "2026-12-18T19:30:02.305846+00:00",
+      "p_home_ml": 0.53708213,
+      "p_away_ml": 0.46291786999999995,
+      "model_version": "outcome-only-206-rest-lineup-scenario-v1",
       "module_effects": {
         "rest": {
           "module": "schedule_rest",
@@ -20,72 +20,116 @@
           "rest_differential_days": -1,
           "coefficient_logit_per_day": 0.06,
           "logit_adjustment": -0.06,
-          "source_as_of_utc": "2026-12-18T14:32:34.699535+00:00",
+          "source_as_of_utc": "2026-12-18T19:29:45.828922+00:00",
           "probability_before": 0.54386617,
           "probability_after": 0.52894683,
           "probability_delta_percentage_points": -1.4919
         },
         "lineup_availability": {
           "module": "crs_lineup_availability",
-          "status": "unavailable",
-          "reason": "lineup_scenario_not_source_attested:BUF"
+          "status": "applied_experimental",
+          "source_as_of_utc": "2026-12-18T19:30:02.073995+00:00",
+          "baseline_probability_home": 0.52894683,
+          "scenario_probability_home": 0.53708213,
+          "scenario_probability_away": 0.46291787,
+          "probability_delta_home_percentage_points": 0.8135,
+          "adjusted_goal_expectations": {
+            "home": 3.2511530002620326,
+            "away": 3.013304068388765
+          },
+          "evidence_teams": {
+            "BUF": {
+              "team_code": "BUF",
+              "game_id": "2026020559",
+              "current_lineup": {
+                "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+                "sha256": "fe711a958c73421be685cbcfba886b94559cce2db7639943f9d0d3457100626e",
+                "page_sha256": null,
+                "provider": "NHL.com",
+                "certainty": "projected",
+                "reported_statuses": null,
+                "official": false,
+                "captured_at_utc": "2026-12-18T19:28:27.995341+00:00"
+              },
+              "previous_game_participation": {
+                "url": "https://api-web.nhle.com/v1/gamecenter/2026020537/boxscore",
+                "sha256": "69575fc8a45565ad8ddbd9eb696f668d27df682a624840b8f8e8ec176c3c7fe5",
+                "captured_at_utc": "2026-12-18T19:29:47.266224+00:00"
+              }
+            },
+            "MTL": {
+              "team_code": "MTL",
+              "game_id": "2026020559",
+              "current_lineup": {
+                "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+                "sha256": "fe711a958c73421be685cbcfba886b94559cce2db7639943f9d0d3457100626e",
+                "page_sha256": null,
+                "provider": "NHL.com",
+                "certainty": "projected",
+                "reported_statuses": null,
+                "official": false,
+                "captured_at_utc": "2026-12-18T19:28:27.995341+00:00"
+              },
+              "previous_game_participation": {
+                "url": "https://api-web.nhle.com/v1/gamecenter/2026020533/boxscore",
+                "sha256": "1cae32dc2bcb4f64d5f695e822e1284765f72b76cec5232e9a7ab98517a5766b",
+                "captured_at_utc": "2026-12-18T19:29:47.377529+00:00"
+              }
+            }
+          },
+          "lineup_delta_players": {
+            "BUF": {
+              "out_of_projection": [
+                {
+                  "player_id": 8481806,
+                  "name": "L. Crevier",
+                  "position_group": "defense"
+                }
+              ],
+              "replacements": [
+                {
+                  "player_id": 8484305,
+                  "name": "Zach Metsa",
+                  "position_group": "defense"
+                }
+              ]
+            },
+            "MTL": {
+              "out_of_projection": [
+                {
+                  "player_id": 8483686,
+                  "name": "A. Engstrom",
+                  "position_group": "defense"
+                }
+              ],
+              "replacements": [
+                {
+                  "player_id": 8484220,
+                  "name": "David Reinbacher",
+                  "position_group": "defense"
+                }
+              ]
+            }
+          },
+          "validated": false,
+          "assumptions": [
+            "Historical goals/minute held constant under redistributed minutes.",
+            "Independent Poisson goals; home rate anchored to preceding model probability.",
+            "Out of projection is not treated as confirmed injury."
+          ]
         }
       },
       "model_provenance": {
-        "model_code_revision": "3079756239827f1d249359836ac42882d9b5004d",
+        "model_code_revision": "fa17d954d157d96f2313e2017e626ae75108c619",
         "model_code_sha256": "e94bf850e5bbed151517f5d8d642ede587f8c2a066b4a69332cdb82ab18c74aa",
         "training_data_sha256": "876bb3170d79a34d5c3df0032110d7d114c641f491a6cb57119c0d359dc3c41b",
         "historical_labels_sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
         "latest_training_event_date": "2026-10-26",
         "training_cutoff_game_date_exclusive": "2026-12-18",
-        "predictor_input_sha256": "ae6f724d3fdd1d440aa69777114f7819db43d0956fa21cdbd58c5548bc7520bd",
-        "source_report_sha256": "65ff2848b1b20bd1e47378a7130aa57658876e0ff66dec1d622de5de75d9d3ad",
-        "schedule_context_sha256": "3de7bbdd5c7ab579d4c4a463b3ed3e36d3391e8789aa0dd71bc515232001c077",
-        "lineup_exposure_sha256": "2a2051dabfbc6bfac4c3f1a1a4157d2958715043712ee576599d5bad29115ebd",
-        "odds_used_in_model": false
-      }
-    },
-    {
-      "game_id": "2026020560",
-      "home": "OTT",
-      "away": "CHI",
-      "start_utc": "2026-12-18T18:00:00Z",
-      "prediction_as_of_utc": "2026-12-18T14:32:56.514522+00:00",
-      "p_home_ml": 0.5775794481096169,
-      "p_away_ml": 0.4224205518903831,
-      "model_version": "outcome-only-206-rest-context-v1",
-      "module_effects": {
-        "rest": {
-          "module": "schedule_rest",
-          "status": "applied",
-          "feature": "home_rest_days_minus_away_rest_days",
-          "home_rest_days": 3,
-          "away_rest_days": 5,
-          "rest_differential_days": -2,
-          "coefficient_logit_per_day": 0.06,
-          "logit_adjustment": -0.12,
-          "source_as_of_utc": "2026-12-18T14:32:34.699535+00:00",
-          "probability_before": 0.60655273,
-          "probability_after": 0.57757945,
-          "probability_delta_percentage_points": -2.8973
-        },
-        "lineup_availability": {
-          "module": "crs_lineup_availability",
-          "status": "unavailable",
-          "reason": "lineup_scenario_not_source_attested:OTT"
-        }
-      },
-      "model_provenance": {
-        "model_code_revision": "3079756239827f1d249359836ac42882d9b5004d",
-        "model_code_sha256": "e94bf850e5bbed151517f5d8d642ede587f8c2a066b4a69332cdb82ab18c74aa",
-        "training_data_sha256": "876bb3170d79a34d5c3df0032110d7d114c641f491a6cb57119c0d359dc3c41b",
-        "historical_labels_sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
-        "latest_training_event_date": "2026-10-26",
-        "training_cutoff_game_date_exclusive": "2026-12-18",
-        "predictor_input_sha256": "944597180767640f3504692ecda2c1df3cfca7286137ab41c6fea5bd05f11f87",
-        "source_report_sha256": "65ff2848b1b20bd1e47378a7130aa57658876e0ff66dec1d622de5de75d9d3ad",
-        "schedule_context_sha256": "3de7bbdd5c7ab579d4c4a463b3ed3e36d3391e8789aa0dd71bc515232001c077",
-        "lineup_exposure_sha256": "2a2051dabfbc6bfac4c3f1a1a4157d2958715043712ee576599d5bad29115ebd",
+        "predictor_input_sha256": "c8c5802905c3dcebdc402285be070b1bd6c1d28a00d96251d3479949720d6af9",
+        "source_report_sha256": "587568ed0a8f8bb6399b45953fb55e1831584da3c5d71c1effa76c2a38332948",
+        "schedule_context_sha256": "97b78764a0df0933329efe4ff6f74bc772ac371c69483844655462e8e4214560",
+        "lineup_exposure_sha256": "e6809425d54ea95beb64ac18a6c27b43934051e901e96ce932d228ded13a2b1a",
         "odds_used_in_model": false
       }
     },
@@ -94,7 +138,7 @@
       "home": "NYR",
       "away": "NSH",
       "start_utc": "2026-12-19T00:00:00Z",
-      "prediction_as_of_utc": "2026-12-18T14:32:56.514522+00:00",
+      "prediction_as_of_utc": "2026-12-18T19:30:02.305846+00:00",
       "p_home_ml": 0.5362919890956176,
       "p_away_ml": 0.4637080109043824,
       "model_version": "outcome-only-206-rest-context-v1",
@@ -108,7 +152,7 @@
           "rest_differential_days": -1,
           "coefficient_logit_per_day": 0.06,
           "logit_adjustment": -0.06,
-          "source_as_of_utc": "2026-12-18T14:32:34.699535+00:00",
+          "source_as_of_utc": "2026-12-18T19:29:45.828922+00:00",
           "probability_before": 0.55117609,
           "probability_after": 0.53629199,
           "probability_delta_percentage_points": -1.4884
@@ -116,20 +160,20 @@
         "lineup_availability": {
           "module": "crs_lineup_availability",
           "status": "unavailable",
-          "reason": "lineup_scenario_not_source_attested:NYR"
+          "reason": "empty_player_delta_cannot_adjust:NSH"
         }
       },
       "model_provenance": {
-        "model_code_revision": "3079756239827f1d249359836ac42882d9b5004d",
+        "model_code_revision": "fa17d954d157d96f2313e2017e626ae75108c619",
         "model_code_sha256": "e94bf850e5bbed151517f5d8d642ede587f8c2a066b4a69332cdb82ab18c74aa",
         "training_data_sha256": "876bb3170d79a34d5c3df0032110d7d114c641f491a6cb57119c0d359dc3c41b",
         "historical_labels_sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
         "latest_training_event_date": "2026-10-26",
         "training_cutoff_game_date_exclusive": "2026-12-18",
-        "predictor_input_sha256": "38a2cbc6536e3562616bc6ba618e40dcc698b9d2e15e8ac081d21865efa2fbe2",
-        "source_report_sha256": "65ff2848b1b20bd1e47378a7130aa57658876e0ff66dec1d622de5de75d9d3ad",
-        "schedule_context_sha256": "3de7bbdd5c7ab579d4c4a463b3ed3e36d3391e8789aa0dd71bc515232001c077",
-        "lineup_exposure_sha256": "2a2051dabfbc6bfac4c3f1a1a4157d2958715043712ee576599d5bad29115ebd",
+        "predictor_input_sha256": "7c6629b2adb8bb785719f16cb86e350d53f8f9c0e0909a9129cbb244fbbddd22",
+        "source_report_sha256": "587568ed0a8f8bb6399b45953fb55e1831584da3c5d71c1effa76c2a38332948",
+        "schedule_context_sha256": "97b78764a0df0933329efe4ff6f74bc772ac371c69483844655462e8e4214560",
+        "lineup_exposure_sha256": "e6809425d54ea95beb64ac18a6c27b43934051e901e96ce932d228ded13a2b1a",
         "odds_used_in_model": false
       }
     },
@@ -138,7 +182,7 @@
       "home": "PHI",
       "away": "DET",
       "start_utc": "2026-12-19T00:00:00Z",
-      "prediction_as_of_utc": "2026-12-18T14:32:56.514522+00:00",
+      "prediction_as_of_utc": "2026-12-18T19:30:02.305846+00:00",
       "p_home_ml": 0.5422926415943262,
       "p_away_ml": 0.4577073584056738,
       "model_version": "outcome-only-206-rest-context-v1",
@@ -152,7 +196,7 @@
           "rest_differential_days": 1,
           "coefficient_logit_per_day": 0.06,
           "logit_adjustment": 0.06,
-          "source_as_of_utc": "2026-12-18T14:32:34.699535+00:00",
+          "source_as_of_utc": "2026-12-18T19:29:45.828922+00:00",
           "probability_before": 0.52736656,
           "probability_after": 0.54229264,
           "probability_delta_percentage_points": 1.4926
@@ -160,20 +204,20 @@
         "lineup_availability": {
           "module": "crs_lineup_availability",
           "status": "unavailable",
-          "reason": "lineup_scenario_not_source_attested:PHI"
+          "reason": "empty_player_delta_cannot_adjust:PHI"
         }
       },
       "model_provenance": {
-        "model_code_revision": "3079756239827f1d249359836ac42882d9b5004d",
+        "model_code_revision": "fa17d954d157d96f2313e2017e626ae75108c619",
         "model_code_sha256": "e94bf850e5bbed151517f5d8d642ede587f8c2a066b4a69332cdb82ab18c74aa",
         "training_data_sha256": "876bb3170d79a34d5c3df0032110d7d114c641f491a6cb57119c0d359dc3c41b",
         "historical_labels_sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
         "latest_training_event_date": "2026-10-26",
         "training_cutoff_game_date_exclusive": "2026-12-18",
-        "predictor_input_sha256": "a5e2511f8a09e6266bb3863bea7390c0fe42e7d647eac5d56673356351751a14",
-        "source_report_sha256": "65ff2848b1b20bd1e47378a7130aa57658876e0ff66dec1d622de5de75d9d3ad",
-        "schedule_context_sha256": "3de7bbdd5c7ab579d4c4a463b3ed3e36d3391e8789aa0dd71bc515232001c077",
-        "lineup_exposure_sha256": "2a2051dabfbc6bfac4c3f1a1a4157d2958715043712ee576599d5bad29115ebd",
+        "predictor_input_sha256": "1dce244b197c83e0ee675a09c2b9d84a2b7845cb84a2d5f59c27ffa9029ff24f",
+        "source_report_sha256": "587568ed0a8f8bb6399b45953fb55e1831584da3c5d71c1effa76c2a38332948",
+        "schedule_context_sha256": "97b78764a0df0933329efe4ff6f74bc772ac371c69483844655462e8e4214560",
+        "lineup_exposure_sha256": "e6809425d54ea95beb64ac18a6c27b43934051e901e96ce932d228ded13a2b1a",
         "odds_used_in_model": false
       }
     },
@@ -182,7 +226,7 @@
       "home": "PIT",
       "away": "SEA",
       "start_utc": "2026-12-19T00:00:00Z",
-      "prediction_as_of_utc": "2026-12-18T14:32:56.514522+00:00",
+      "prediction_as_of_utc": "2026-12-18T19:30:02.305846+00:00",
       "p_home_ml": 0.5511760872141249,
       "p_away_ml": 0.4488239127858751,
       "model_version": "outcome-only-206-rest-context-v1",
@@ -196,7 +240,7 @@
           "rest_differential_days": 0,
           "coefficient_logit_per_day": 0.06,
           "logit_adjustment": 0.0,
-          "source_as_of_utc": "2026-12-18T14:32:34.699535+00:00",
+          "source_as_of_utc": "2026-12-18T19:29:45.828922+00:00",
           "probability_before": 0.55117609,
           "probability_after": 0.55117609,
           "probability_delta_percentage_points": 0.0
@@ -204,20 +248,20 @@
         "lineup_availability": {
           "module": "crs_lineup_availability",
           "status": "unavailable",
-          "reason": "lineup_scenario_not_source_attested:PIT"
+          "reason": "empty_player_delta_cannot_adjust:PIT"
         }
       },
       "model_provenance": {
-        "model_code_revision": "3079756239827f1d249359836ac42882d9b5004d",
+        "model_code_revision": "fa17d954d157d96f2313e2017e626ae75108c619",
         "model_code_sha256": "e94bf850e5bbed151517f5d8d642ede587f8c2a066b4a69332cdb82ab18c74aa",
         "training_data_sha256": "876bb3170d79a34d5c3df0032110d7d114c641f491a6cb57119c0d359dc3c41b",
         "historical_labels_sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
         "latest_training_event_date": "2026-10-26",
         "training_cutoff_game_date_exclusive": "2026-12-18",
-        "predictor_input_sha256": "e6010605f0ecc592ee7ebe22ab14f3e87306b37629038b46b87f42208014333f",
-        "source_report_sha256": "65ff2848b1b20bd1e47378a7130aa57658876e0ff66dec1d622de5de75d9d3ad",
-        "schedule_context_sha256": "3de7bbdd5c7ab579d4c4a463b3ed3e36d3391e8789aa0dd71bc515232001c077",
-        "lineup_exposure_sha256": "2a2051dabfbc6bfac4c3f1a1a4157d2958715043712ee576599d5bad29115ebd",
+        "predictor_input_sha256": "b35bda472eb7729e5c07db77f07696223d4c0031964b871bc9557988b7091413",
+        "source_report_sha256": "587568ed0a8f8bb6399b45953fb55e1831584da3c5d71c1effa76c2a38332948",
+        "schedule_context_sha256": "97b78764a0df0933329efe4ff6f74bc772ac371c69483844655462e8e4214560",
+        "lineup_exposure_sha256": "e6809425d54ea95beb64ac18a6c27b43934051e901e96ce932d228ded13a2b1a",
         "odds_used_in_model": false
       }
     },
@@ -226,7 +270,7 @@
       "home": "MIN",
       "away": "ANA",
       "start_utc": "2026-12-19T01:00:00Z",
-      "prediction_as_of_utc": "2026-12-18T14:32:56.514522+00:00",
+      "prediction_as_of_utc": "2026-12-18T19:30:02.305846+00:00",
       "p_home_ml": 0.5764886867708258,
       "p_away_ml": 0.42351131322917424,
       "model_version": "outcome-only-206-rest-context-v1",
@@ -240,7 +284,7 @@
           "rest_differential_days": 1,
           "coefficient_logit_per_day": 0.06,
           "logit_adjustment": 0.06,
-          "source_as_of_utc": "2026-12-18T14:32:34.699535+00:00",
+          "source_as_of_utc": "2026-12-18T19:29:45.828922+00:00",
           "probability_before": 0.56177661,
           "probability_after": 0.57648869,
           "probability_delta_percentage_points": 1.4712
@@ -248,20 +292,20 @@
         "lineup_availability": {
           "module": "crs_lineup_availability",
           "status": "unavailable",
-          "reason": "lineup_scenario_not_source_attested:MIN"
+          "reason": "empty_player_delta_cannot_adjust:MIN"
         }
       },
       "model_provenance": {
-        "model_code_revision": "3079756239827f1d249359836ac42882d9b5004d",
+        "model_code_revision": "fa17d954d157d96f2313e2017e626ae75108c619",
         "model_code_sha256": "e94bf850e5bbed151517f5d8d642ede587f8c2a066b4a69332cdb82ab18c74aa",
         "training_data_sha256": "876bb3170d79a34d5c3df0032110d7d114c641f491a6cb57119c0d359dc3c41b",
         "historical_labels_sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
         "latest_training_event_date": "2026-10-26",
         "training_cutoff_game_date_exclusive": "2026-12-18",
-        "predictor_input_sha256": "7960d74859669d2ce624b0fd85f0ef4739cca6c46b3f2009cce54b6c22343d31",
-        "source_report_sha256": "65ff2848b1b20bd1e47378a7130aa57658876e0ff66dec1d622de5de75d9d3ad",
-        "schedule_context_sha256": "3de7bbdd5c7ab579d4c4a463b3ed3e36d3391e8789aa0dd71bc515232001c077",
-        "lineup_exposure_sha256": "2a2051dabfbc6bfac4c3f1a1a4157d2958715043712ee576599d5bad29115ebd",
+        "predictor_input_sha256": "a4963d94f48328a28b093b7b5cf3f3be157e2304f3d1891e8256942f8f4e4186",
+        "source_report_sha256": "587568ed0a8f8bb6399b45953fb55e1831584da3c5d71c1effa76c2a38332948",
+        "schedule_context_sha256": "97b78764a0df0933329efe4ff6f74bc772ac371c69483844655462e8e4214560",
+        "lineup_exposure_sha256": "e6809425d54ea95beb64ac18a6c27b43934051e901e96ce932d228ded13a2b1a",
         "odds_used_in_model": false
       }
     },
@@ -270,7 +314,7 @@
       "home": "COL",
       "away": "CAR",
       "start_utc": "2026-12-19T02:00:00Z",
-      "prediction_as_of_utc": "2026-12-18T14:32:56.514522+00:00",
+      "prediction_as_of_utc": "2026-12-18T19:30:02.305846+00:00",
       "p_home_ml": 0.5669839062032834,
       "p_away_ml": 0.4330160937967166,
       "model_version": "outcome-only-206-rest-context-v1",
@@ -284,7 +328,7 @@
           "rest_differential_days": 1,
           "coefficient_logit_per_day": 0.06,
           "logit_adjustment": 0.06,
-          "source_as_of_utc": "2026-12-18T14:32:34.699535+00:00",
+          "source_as_of_utc": "2026-12-18T19:29:45.828922+00:00",
           "probability_before": 0.55219813,
           "probability_after": 0.56698391,
           "probability_delta_percentage_points": 1.4786
@@ -296,16 +340,16 @@
         }
       },
       "model_provenance": {
-        "model_code_revision": "3079756239827f1d249359836ac42882d9b5004d",
+        "model_code_revision": "fa17d954d157d96f2313e2017e626ae75108c619",
         "model_code_sha256": "e94bf850e5bbed151517f5d8d642ede587f8c2a066b4a69332cdb82ab18c74aa",
         "training_data_sha256": "876bb3170d79a34d5c3df0032110d7d114c641f491a6cb57119c0d359dc3c41b",
         "historical_labels_sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
         "latest_training_event_date": "2026-10-26",
         "training_cutoff_game_date_exclusive": "2026-12-18",
-        "predictor_input_sha256": "2429e8b52994492897df7fc9b7998b9bebf929d327597dc6e1d8307992c1e854",
-        "source_report_sha256": "65ff2848b1b20bd1e47378a7130aa57658876e0ff66dec1d622de5de75d9d3ad",
-        "schedule_context_sha256": "3de7bbdd5c7ab579d4c4a463b3ed3e36d3391e8789aa0dd71bc515232001c077",
-        "lineup_exposure_sha256": "2a2051dabfbc6bfac4c3f1a1a4157d2958715043712ee576599d5bad29115ebd",
+        "predictor_input_sha256": "516a0f593b3a6d694b895036f504ceaf7a09b4ad0b489ffaafffedabed23c14d",
+        "source_report_sha256": "587568ed0a8f8bb6399b45953fb55e1831584da3c5d71c1effa76c2a38332948",
+        "schedule_context_sha256": "97b78764a0df0933329efe4ff6f74bc772ac371c69483844655462e8e4214560",
+        "lineup_exposure_sha256": "e6809425d54ea95beb64ac18a6c27b43934051e901e96ce932d228ded13a2b1a",
         "odds_used_in_model": false
       }
     },
@@ -314,7 +358,7 @@
       "home": "VGK",
       "away": "NYI",
       "start_utc": "2026-12-19T03:00:00Z",
-      "prediction_as_of_utc": "2026-12-18T14:32:56.514522+00:00",
+      "prediction_as_of_utc": "2026-12-18T19:30:02.305846+00:00",
       "p_home_ml": 0.5660570395950772,
       "p_away_ml": 0.43394296040492275,
       "model_version": "outcome-only-206-rest-context-v1",
@@ -328,7 +372,7 @@
           "rest_differential_days": 0,
           "coefficient_logit_per_day": 0.06,
           "logit_adjustment": 0.0,
-          "source_as_of_utc": "2026-12-18T14:32:34.699535+00:00",
+          "source_as_of_utc": "2026-12-18T19:29:45.828922+00:00",
           "probability_before": 0.56605704,
           "probability_after": 0.56605704,
           "probability_delta_percentage_points": 0.0
@@ -340,16 +384,16 @@
         }
       },
       "model_provenance": {
-        "model_code_revision": "3079756239827f1d249359836ac42882d9b5004d",
+        "model_code_revision": "fa17d954d157d96f2313e2017e626ae75108c619",
         "model_code_sha256": "e94bf850e5bbed151517f5d8d642ede587f8c2a066b4a69332cdb82ab18c74aa",
         "training_data_sha256": "876bb3170d79a34d5c3df0032110d7d114c641f491a6cb57119c0d359dc3c41b",
         "historical_labels_sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
         "latest_training_event_date": "2026-10-26",
         "training_cutoff_game_date_exclusive": "2026-12-18",
-        "predictor_input_sha256": "5b36da6f053c13b08866285cf6e0b88a79ec8ceb031c26d37c6aafbc730d8aba",
-        "source_report_sha256": "65ff2848b1b20bd1e47378a7130aa57658876e0ff66dec1d622de5de75d9d3ad",
-        "schedule_context_sha256": "3de7bbdd5c7ab579d4c4a463b3ed3e36d3391e8789aa0dd71bc515232001c077",
-        "lineup_exposure_sha256": "2a2051dabfbc6bfac4c3f1a1a4157d2958715043712ee576599d5bad29115ebd",
+        "predictor_input_sha256": "35179a5b824ea40bd35bc87a639db597ca1818dfc249e5733ec40230edbee76f",
+        "source_report_sha256": "587568ed0a8f8bb6399b45953fb55e1831584da3c5d71c1effa76c2a38332948",
+        "schedule_context_sha256": "97b78764a0df0933329efe4ff6f74bc772ac371c69483844655462e8e4214560",
+        "lineup_exposure_sha256": "e6809425d54ea95beb64ac18a6c27b43934051e901e96ce932d228ded13a2b1a",
         "odds_used_in_model": false
       }
     }
