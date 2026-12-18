@@ -13,7 +13,7 @@ def evidence():
     }
     meta = {
         "http_status": 200,
-        "url": "https://api-web.nhle.com/v1/edge/goalie-5v5-detail/8479999/20252026/2",
+        "url": "https://api-web.nhle.com/v1/edge/goalie-5v5-detail/8479999/20262027/2",
         "sha256": "a" * 64,
         "retrieved_at_utc": "2026-12-16T17:01:00Z",
     }
@@ -59,6 +59,13 @@ class GoalieEdgeExperimental638Tests(unittest.TestCase):
         self.assertEqual(first["goals_against_average"], 2.4)
         self.assertEqual(first["provider"], "NHL EDGE")
         self.assertFalse(first["applied_to_experimental_probability"])
+
+    def test_wrong_source_identity_or_season(self):
+        for bad in ("8480000/20262027/2", "8479999/20252026/2"):
+            report, capture = evidence()
+            meta = capture["profiles"][0]["endpoints"]["current_season"]["five_on_five"]["metadata"]
+            meta["url"] = meta["url"].replace("8479999/20262027/2", bad)
+            self.assertEqual(index_capture(report, capture)[("2026020001","BOS",8479999)]["status"],"unavailable")
 
     def test_fixture_or_capture_time_mismatch_is_rejected(self):
         report, capture = evidence()

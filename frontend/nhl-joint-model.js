@@ -49,7 +49,7 @@
  function weighted(game,scenarioList){
   const scenarios=Array.isArray(scenarioList)?scenarioList:scenarioSelection(game).scenarios;if(!scenarios.length)return null;
   const rawWeights=scenarios.map(s=>s.scenario_weight),total=rawWeights.reduce((sum,value)=>sum+value,0);
-  if(!finite(total)||total<=0)return null;
+  if(!rawWeights.every(inRange)||!finite(total)||total<=0)return null;
   const weights=rawWeights.map(value=>value/total);
   const avg=(selector)=>scenarios.reduce((sum,s,i)=>sum+weights[i]*selector(s),0);
   const keys=["regulation","illustrative_ml","three_goal_lead","first_to_three_goal_lead"];
@@ -365,6 +365,23 @@
   const card=make("article",undefined,"nhl-joint-scenario"),goalie=(g)=>g.name+(g.provider_confirmed&&g.confirmation_source==="RotoWire"?" · confirmado por RotoWire":inRange(g.starter_probability)?" · peso experimental "+pct(g.starter_probability):" · candidato");
   card.append(make("h5","Escenario "+(index+1)+" · Local: "+goalie(scenario.home_goalie)+" · Visita: "+goalie(scenario.away_goalie)));
   card.append(make("p",goalProjectionText(game,scenario.expected_goals),"nhl-joint-goals"));
+  const audit=scenario.experimental_audit;
+  if(audit?.delta_pp){
+   const details=make("details",undefined,"nhl-joint-footnote");
+   const pp=x=>finite(x)?(x>0?"+":"")+x.toFixed(2).replace(".",",")+" pp":"—";
+   details.append(make("summary","Impacto experimental · "+game.home+" · sin calibrar"));
+   for(const [key,label] of [["without_goalie","Arqueros frente al promedio defensivo"],["without_rivalry","División y rivalidad"],["without_both","Efecto conjunto"]]){
+    const d=audit.delta_pp[key];
+    if(d)details.append(make("p",label+" · ML "+pp(d.illustrative_ml.home)+" · RT "+pp(d.regulation.home)+" · 1X "+pp(d.double_chance_regulation.home)+" · FUERTE "+pp(d.strong_win_regulation.home)+" · +3 "+pp(d.three_goal_lead.home)+" · Primero +3 "+pp(d.first_to_three_goal_lead.home)));
+   }
+   const ot=audit.ot;
+   if(ot)details.append(make("p","Alternativa sin descanso · ML local "+pct(ot.ml_home)+" · OT/SO local "+pct(ot.home)+" en "+ot.games+" empates históricos · "+pp(ot.delta_vs_even_pp)+" frente a reparto 50/50"));
+   for(const g of [scenario.home_goalie,scenario.away_goalie]){
+    if(g.form)details.append(make("p",g.name+" · Atajadas en últimos cinco partidos o menos "+pct(g.form.recent_sv)+" · anteriores "+(finite(g.form.previous_sv)?pct(g.form.previous_sv):"sin muestra")+" · temporada "+pct(g.form.pooled_sv)));
+   }
+   details.append(make("small","Cada diferencia compara el mismo escenario al retirar el factor indicado. Los efectos pueden solaparse."));
+   card.append(details);
+  }
   const restEffect=scenario.schedule_rest_effect;
   if(restEffect){
    const signed=finite(restEffect.probability_delta_home_percentage_points)?(restEffect.probability_delta_home_percentage_points>0?"+":"")+restEffect.probability_delta_home_percentage_points.toFixed(2).replace(".",",")+" pp":"—";
