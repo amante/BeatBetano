@@ -116,12 +116,15 @@ class LiveStatsContract(unittest.TestCase):
         from nhl.season_stats import season_filter
         import json
         for resource in ('team/summary','team/powerplay','team/penaltykill','team/penalties'):
-            for prop in ('teamId',None,'gamesPlayed','points'):
+            for sort in ('teamId:ASC','points:DESC','gamesPlayed:DESC','teamFullName:ASC,teamId:ASC','points:DESC,wins:DESC,teamId:ASC','powerPlayPct:DESC','penaltyKillPct:DESC','penaltyMinutes:DESC','playerId:ASC','teamId:DESC',''):
                 opts=dict(isAggregate='false',isGame='false',start=0,limit=100,cayenneExp=season_filter('20262027'))
-                if prop: opts['sort']=json.dumps([dict(property=prop,direction='ASC')])
+                opts['sort']=json.dumps([dict(property=p,direction=d) for p,d in (s.split(':') for s in sort.split(',') if s)],separators=(',',':'))
                 try:
                     d,_=builder.get_json(builder.API+'/'+resource+'?'+urlencode(opts,quote_via=quote))
-                    print('LIVE_REPORT',resource,prop,d.get('total'),list(d['data'][0]),flush=True)
+                    print('LIVE_REPORT',resource,sort,d.get('total'),list(d['data'][0]),flush=True)
                     break
                 except Exception as e:
-                    print('LIVE_REPORT',resource,prop,str(e)[-45:],flush=True)
+                    if 'SORT' not in str(e): print('LIVE_REPORT',resource,sort,str(e)[-45:],flush=True)
+            else: print('LIVE_REPORT',resource,'no results')
+        d,_=builder.get_json(builder.API+'/skater/timeonice?'+urlencode(dict(isAggregate='false',isGame='false',start=0,limit=100,cayenneExp=season_filter('20262027'),sort='[{"property":"playerId","direction":"ASC"}]'),quote_via=quote))
+        print('LIVE_REPORT', 'TOI', [d['data'][0].get(k) for k in ('timeOnIcePerGame','evTimeOnIcePerGame','ppTimeOnIcePerGame','shTimeOnIcePerGame')])
