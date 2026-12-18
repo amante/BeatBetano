@@ -9,6 +9,7 @@ from urllib.error import HTTPError
 from nhl.pulso_goalie_multisource_257 import TEAM_NAMES, norm
 from nhl.joint_validation import overtime
 from nhl.division_rivalry import estimate as estimate_division_rivalry, load_history as load_division_history
+from nhl.goalie_starter_shadow import candidate_distribution
 from nhl.goalie_edge_experimental_638 import index_capture as index_goalie_edge_capture
 
 API = "https://api.nhle.com/stats/rest/en"
@@ -497,6 +498,7 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                     for g in glist:
                         g["starter_probability"]=g["games_started_before_cutoff"]/team_games if complete_start_coverage else None
                     goalie_start_distribution={"status":"complete_empirical_share" if complete_start_coverage else "incomplete_candidate_coverage","method":"candidate_games_started_divided_by_team_games_played","team_games_played":team_games,"candidate_starts":candidate_starts,"probabilities_sum_to_one":complete_start_coverage,"provider_confirmed":False,"independently_confirmed":False}
+                goalie_start_distribution["shadow_candidate_distribution"]=candidate_distribution(glist, team_games, rw_goalie_id if rw_confirmed and matched_provider_goalie else None)
                 for goalie in glist:
                     goalie_id=goalie.get("player_id")
                     goalie["edge_goalie_metrics"]=edge_index.get((gid,code,goalie_id),{
