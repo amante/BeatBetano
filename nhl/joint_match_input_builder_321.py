@@ -305,7 +305,7 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                 if not teamrow: raise ValueError(code+" official team stats unavailable")
                 if not sp:
                     fallback_reasons.append("Faltan estadísticas oficiales de PP/PK para "+code+".")
-                    sp={"games_played":0,"powerplay_goals":0,"powerplay_opportunities":0,"opponent_powerplay_goals":0,"times_shorthanded":0}
+                    sp={"source_status":"unavailable","games_played":0,"powerplay_goals":0,"powerplay_opportunities":0,"opponent_powerplay_goals":0,"times_shorthanded":0}
                 elif number(sp,"powerplay_opportunities")<=0 or number(sp,"times_shorthanded")<=0:
                     fallback_reasons.append("La muestra oficial de PP/PK está incompleta para "+code+".")
                 lines=[]
@@ -550,7 +550,7 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                         "excluded_names":unresolved_names,"by_unit":coverage_counts},
                     "lineup_changes":{"new_in_projection":incoming,"out_of_projection":outgoing},
                     "unavailable_players":absent,"availability_audit":{"provider":"RotoWire","capture_status":rw_side.get("capture_status"),"report_status":rw_injuries.get("status"),"source_captured_at_utc":(rg or {}).get("source",{}).get("captured_at_utc"),"players":availability_audit,"probabilities_modified":False},"goalie_candidates":glist,"goalie_start_distribution":goalie_start_distribution,
-                    "team_summary":teamrow,"special_teams":{"games_played":sp["games_played"],"powerplay_goals":sp["powerplay_goals"],"powerplay_opportunities":sp["powerplay_opportunities"],"opponent_powerplay_goals":sp["opponent_powerplay_goals"],"times_shorthanded":sp["times_shorthanded"]},
+                    "team_summary":teamrow,"special_teams":{"source_status":sp.get("source_status","observed"),"games_played":sp["games_played"],"powerplay_goals":sp["powerplay_goals"],"powerplay_opportunities":sp["powerplay_opportunities"],"opponent_powerplay_goals":sp["opponent_powerplay_goals"],"times_shorthanded":sp["times_shorthanded"]},
                     "team_roster_penalty_minutes":{"total":team_pim_total,"games_played":gp,"unattributed_multi_team_players":0,"source":"official_team_penalties_report"},
                     "team_roster_production":{"player_rows":len(exact),"games_played":gp,"totals":totals,"unattributed_multi_team_players":len(multi)},"team_roster_skaters":team_roster_skaters,
                     "rotowire_pregame":(rg.get("teams",{}).get(code) if rg else None),
