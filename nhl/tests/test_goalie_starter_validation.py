@@ -23,3 +23,32 @@ class StarterValidationTests(unittest.TestCase):
         row=self.row()
         row["candidates"][0]["observed_at_utc"]=row["start_utc"]
         with self.assertRaises(ValueError): predict(row)
+
+    def test_unlisted_actual_is_scored(self):
+        import math
+        result = evaluate([dict(self.row(), actual_starter_id=3)])
+        self.assertEqual(result["missing_starter"], 1)
+        self.assertEqual(result["excluded"], 0)
+        self.assertEqual(result["metrics"]["baseline"]["brier"], 1.5)
+        self.assertAlmostEqual(result["metrics"]["challenger"]["log_loss"], -math.log(1e-15))
+
+    def test_segments_and_wrong_confirmation(self):
+        row = dict(self.row(), season="20262027")
+        row["candidates"][0]["provider_confirmed"] = True
+        result = evaluate([row, dict(self.row(), game_id=2)])
+        confirmed = result["by_confirmation"]["confirmed"]["metrics"]["challenger"]
+        self.assertEqual(confirmed["brier"], 2)
+        self.assertEqual(confirmed["reliability"], [
+            {"lower": 0.9, "n": 1, "confidence": 1, "accuracy": 0}])
+        self.assertEqual(result["by_confirmation"]["unconfirmed"]["eligible"], 1)
+        self.assertEqual(result["by_season"]["20262027"]["eligible"], 1)
+
+    def test_invalid_snapshot_and_label(self):
+        row = self.row()
+        row["candidates"][0].update(provider_confirmed=True, availability="out")
+        self.assertEqual(evaluate([row])["excluded"], 1)
+        self.assertIsNone(predict(dict(self.row(), candidate_pool_complete="false")))
+        with self.assertRaises(ValueError):
+            evaluate([dict(self.row(), actual_starter_id=None)])
+        with self.assertRaises(ValueError):
+            evaluate([self.row(), dict(self.row(), game_id="1", team="bos")])
