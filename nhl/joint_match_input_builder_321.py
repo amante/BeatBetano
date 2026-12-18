@@ -64,6 +64,8 @@ def stat_rows(resource, season, cutoff, sort="playerId:ASC"):
         q=urlencode({"isAggregate":"false","isGame":"false","start":start,"limit":100,"sort":sort_value,"cayenneExp":season_filter(season)},quote_via=quote)
         url=f"{API}/{resource}?{q}"; payload,meta=get_json(url); data=payload.get("data")
         if not isinstance(data,list) or type(payload.get("total")) is not int: raise ValueError("Invalid NHL Stats response: "+resource)
+        if any(str(row.get("seasonId")) != season for row in data):
+            raise ValueError("Wrong NHL Stats season: "+resource)
         if total is None: total=payload["total"]
         if payload["total"]!=total or len(data)>100 or (total and not data): raise ValueError("Incomplete NHL Stats pagination: "+resource)
         rows.extend(data);sources.append(meta);start+=len(data)
@@ -75,7 +77,17 @@ def number(row,key,positive=False):
     if type(x) not in (int,float) or not math.isfinite(x) or x < 0 or (positive and x<=0): raise ValueError("Missing/invalid NHL stat "+key)
     return x
 
-def toi(value, *, allow_missing=False, label="TOI"):
+def normalize_toi(row):
+    # The Stats REST timeonice report uses abbreviated strength columns.
+    result = dict(row)
+    for prefix, legacy in (("ev","evenStrength"), ("pp","powerPlay"), ("sh","shorthanded")):
+        field = prefix + "TimeOnIcePerGame"
+        if field in row:
+            result[legacy + "TimeOnIcePerGame"] = row[field]
+    return result
+
+
+def toi(value, *, allow_missing=False, label="TOI", seconds=False):
     # NHL stats can return null for zero PP/PK usage. When EV alone is null,
     # player_record derives it from the official total minus PP and PK TOI.
     # Total TOI remains required; no missing total is imputed.
@@ -84,7 +96,7 @@ def toi(value, *, allow_missing=False, label="TOI"):
             return 0.0
         raise ValueError("Missing NHL time-on-ice value for " + label)
     if type(value) in (float,int) and math.isfinite(value) and value>=0:
-        return value/60 if value>100 else value
+        return value/60 if seconds or value>100 else value
     if isinstance(value,str):
         value=value.strip()
         if ":" in value:
@@ -92,7 +104,7 @@ def toi(value, *, allow_missing=False, label="TOI"):
             if mm.isdigit() and ss.isdigit() and int(ss)<60:return int(mm)+int(ss)/60
         elif value.isdigit():
             numeric=int(value)
-            return numeric/60 if numeric>100 else float(numeric)
+            return numeric/60 if seconds or numeric>100 else float(numeric)
     raise ValueError("Invalid NHL time-on-ice value for " + label + ": " + repr(value))
 
 def build(report, context, changes, goalies, special, cutoff, division_history=None, division_history_source=None, return_to_play=None, rotowire=None, schedule_context=None, goalie_edge=None):
@@ -164,10 +176,10 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
             division_history,division_history_source=[],None
     skaters,s1=stat_rows("skater/summary",season,cutoff)
     toi_rows,s2=stat_rows("skater/timeonice",season,cutoff)
-    teams,s3=stat_rows("team/summary",season,cutoff,"teamFullName:ASC")
-    pp_rows,s4=stat_rows("team/powerplay",season,cutoff,"teamFullName:ASC")
-    pk_rows,s5=stat_rows("team/penaltykill",season,cutoff,"teamFullName:ASC")
-    penalty_rows,s6=stat_rows("team/penalties",season,cutoff,"teamFullName:ASC")
+    teams,s3=stat_rows("team/summary",season,cutoff,"teamId:ASC")
+    pp_rows,s4=stat_rows("team/powerplay",season,cutoff,"teamId:ASC")
+    pk_rows,s5=stat_rows("team/penaltykill",season,cutoff,"teamId:ASC")
+    penalty_rows,s6=stat_rows("team/penalties",season,cutoff,"teamId:ASC")
     goalie_stats,s7=stat_rows("goalie/summary",season,cutoff)
     # Stats API source observations must precede the earliest included fixture.
     observed=max(utc(x["retrieved_at_utc"]) for x in s1+s2+s3+s4+s5+s6+s7)
@@ -189,7 +201,7 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
         pid=str(row.get("playerId"))
         if not pid.isdigit() or pid in player: raise ValueError("Invalid/duplicate NHL player stats identity")
         player[pid]=row
-    toi_by_id={str(x.get("playerId")):x for x in toi_rows}
+    toi_by_id={str(x.get("playerId")):normalize_toi(x) for x in toi_rows}
     if len(toi_by_id)!=len(toi_rows): raise ValueError("Duplicate NHL TOI identity")
     team_by_code=index_teams(teams)
     goalie_rows_by_identity={}
@@ -208,9 +220,9 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
         abbrevs=str(s.get("teamAbbrevs",""))
         if abbrevs != code: raise ValueError(code+" player season stats are multi-team or wrong-team: "+str(person.get("name")))
         gp=number(s,"gamesPlayed",True)
-        pp=toi(t.get("powerPlayTimeOnIcePerGame"),allow_missing=True,label="PP")
-        pk=toi(t.get("shorthandedTimeOnIcePerGame"),allow_missing=True,label="PK")
-        total=toi(t.get("timeOnIcePerGame"),label="total")
+        pp=toi(t.get("powerPlayTimeOnIcePerGame"),allow_missing=True,label="PP",seconds=True)
+        pk=toi(t.get("shorthandedTimeOnIcePerGame"),allow_missing=True,label="PK",seconds=True)
+        total=toi(t.get("timeOnIcePerGame"),label="total",seconds=True)
         raw_ev=t.get("evenStrengthTimeOnIcePerGame")
         if raw_ev is None or (isinstance(raw_ev,str) and not raw_ev.strip()):
             ev=total-pp-pk
@@ -219,7 +231,7 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
             ev=max(0.0,ev)
             ev_source="derived_official_total_minus_PP_and_PK"
         else:
-            ev=toi(raw_ev,label="EV")
+            ev=toi(raw_ev,label="EV",seconds=True)
             ev_source="official_even_strength_time_on_ice_per_game"
         minutes={"EV":ev,"PP":pp,"PK":pk}
         minute_sources={"EV":ev_source,"PP":"official_power_play_time_on_ice_per_game_or_explicit_zero",
