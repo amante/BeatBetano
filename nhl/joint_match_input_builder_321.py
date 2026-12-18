@@ -2,7 +2,8 @@
 import argparse, hashlib, json, math, re
 from datetime import datetime, timezone, date, timedelta
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
+from nhl.season_stats import season_filter
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from nhl.pulso_goalie_multisource_257 import TEAM_NAMES, norm
@@ -60,7 +61,7 @@ def stat_rows(resource, season, cutoff, sort="playerId:ASC"):
     sort_value=json.dumps([{"property":sort_field,"direction":direction}],separators=(",",":"))
     rows=[];start=0;total=None; sources=[]
     while total is None or start < total:
-        q=urlencode({"isAggregate":"false","isGame":"false","start":start,"limit":100,"sort":sort_value,"cayenneExp":f'seasonId={season} and gameTypeId=2'})
+        q=urlencode({"isAggregate":"false","isGame":"false","start":start,"limit":100,"sort":sort_value,"cayenneExp":season_filter(season)},quote_via=quote)
         url=f"{API}/{resource}?{q}"; payload,meta=get_json(url); data=payload.get("data")
         if not isinstance(data,list) or type(payload.get("total")) is not int: raise ValueError("Invalid NHL Stats response: "+resource)
         if total is None: total=payload["total"]
