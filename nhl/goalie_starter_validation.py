@@ -43,6 +43,11 @@ def predict(row, recent_weight=0.5, rest_weight=0.25):
         return None
     if confirmed:
         return {i: float(i == player_key(confirmed[0]["player_id"])) for i in ids}
+    return rotation_distribution(active, ids, recent_weight, rest_weight)
+
+
+def rotation_distribution(active, ids, recent_weight=0.5, rest_weight=0.25):
+    """Shared fixed heuristic for validated inputs and retrospective replay."""
     scores = {}
     for c in active:
         season, recent, rest = (c.get(k) for k in ("season_starts", "recent_starts", "rest_hours"))
