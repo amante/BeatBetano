@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from nhl.goal_process import calculate
+from nhl.joint_validation import check, form_split, audit_scenario
 from nhl.goalie_edge_experimental_638 import goalie_factor as goalie_edge_factor
 
 
@@ -54,6 +55,8 @@ def _apply_schedule_rest_to_ml(markets, inputs, home_code, away_code, start, cap
     logit_before = math.log(probability_before / (1 - probability_before))
     logit_delta = SCHEDULE_REST_LOGIT_COEFFICIENT * differential
     probability_after = 1 / (1 + math.exp(-max(-30, min(30, logit_before + logit_delta))))
+    rt = markets["regulation"]
+    probability_after = min(1 - rt["away"], max(rt["home"], probability_after))
     markets["illustrative_ml"] = {"home": probability_after, "away": 1 - probability_after}
     changed = differential != 0
     return {
@@ -950,6 +953,7 @@ def _goalie_scenarios(team):
             if probability>1: raise ValueError("Goalie starter probability exceeds one")
         candidates.append({"id": goalie.get("player_id"), "name": goalie.get("name"),
                            "save_pct": saves / shots, "shots_faced": shots,
+                           "form": form_split(saves, shots, goalie["metrics"].get("last_5_games")),
                            "source_status": goalie.get("candidate_status"),
                            "starter_confirmed": bool(goalie.get("provider_confirmed_starter")),
                            "provider_confirmed": bool(goalie.get("provider_confirmed_starter")),
@@ -1259,14 +1263,15 @@ def run(inputs):
         for ag in away_goalies:
             h = scoring_rate(home, away, ag)
             a = scoring_rate(away, home, hg)
+            pre_rivalry = (h["expected_goals"], a["expected_goals"])
             division_rivalry = _apply_division_rivalry(h, a, inputs.get("division_rivalry"))
             markets = calculate(h["expected_goals"], a["expected_goals"])
             schedule_rest_effect = _apply_schedule_rest_to_ml(
                 markets, inputs, home_code, away_code, start, captured)
+            check(markets)
             edge_applied = any(
-                (candidate.get("edge_goalie_metrics") or {}).get("status") == "observed"
-                and (candidate.get("edge_goalie_metrics") or {}).get("save_pct_5v5") is not None
-                for candidate in (hg, ag)
+                scoring["components"].get("goalie_edge_5v5", {}).get("applied_to_experimental_probability")
+                for scoring in (h, a)
             )
             goalie_edge_effect = {"status": "not_applied", "reason": "no_source_attested_5v5_goalie_metric",
                                   "official": False, "calibrated": False}
@@ -1294,7 +1299,7 @@ def run(inputs):
                     "power_play_and_short_handed_use_all_situations_save_pct": True,
                     "official": False, "calibrated": False,
                 }
-            elif edge_applied:
+            elif any((g.get("edge_goalie_metrics") or {}).get("status") == "observed" for g in (hg, ag)):
                 goalie_edge_effect = {"status": "observed_not_applied",
                     "reason": "team_aggregate_fallback_has_no_even_strength_split",
                     "official": False, "calibrated": False}
@@ -1302,7 +1307,9 @@ def run(inputs):
             if rotowire_pp_applied:
                 base_h = scoring_rate(base_home, base_away, ag)
                 base_a = scoring_rate(base_away, base_home, hg)
+                _apply_division_rivalry(base_h, base_a, inputs.get("division_rivalry"))
                 base_markets = calculate(base_h["expected_goals"], base_a["expected_goals"])
+                _apply_schedule_rest_to_ml(base_markets, inputs, home_code, away_code, start, captured)
 
                 def difference(after, before):
                     if isinstance(after, dict) and isinstance(before, dict):
@@ -1327,7 +1334,26 @@ def run(inputs):
             away_player_probabilities = [] if away_aggregate else _player_probabilities(away, a)
             weight=(hg["starter_probability"]*ag["starter_probability"]
                     if hg["starter_probability"] is not None and ag["starter_probability"] is not None else None)
-            scenarios.append({"home_goalie": hg, "away_goalie": ag, "scenario_weight": weight,
+            # Keep lineup and shot prevention fixed. A team-average goalie has factor one.
+            def neutral(profile):
+                season = profile["season"]
+                return {"save_pct": 1 - season["goals_against_per_game"]/season["shots_against_per_game"]}
+
+            neutral_h = scoring_rate(home, away, neutral(away))
+            neutral_a = scoring_rate(away, home, neutral(home))
+            joint_rates = neutral_h["expected_goals"], neutral_a["expected_goals"]
+            _apply_division_rivalry(neutral_h, neutral_a, inputs.get("division_rivalry"))
+
+            def counterfactual(rates):
+                comparison = calculate(*rates)
+                _apply_schedule_rest_to_ml(comparison, inputs, home_code, away_code, start, captured)
+                return comparison
+
+            audit = audit_scenario(markets, inputs.get("ot_history"), min(cutoff, captured.date().isoformat()),
+                                   without_goalie=counterfactual((neutral_h["expected_goals"], neutral_a["expected_goals"])),
+                                   without_rivalry=counterfactual(pre_rivalry),
+                                   without_both=counterfactual(joint_rates))
+            scenarios.append({"experimental_audit": audit, "home_goalie": hg, "away_goalie": ag, "scenario_weight": weight,
                               "expected_goals": {"home": h["expected_goals"], "away": a["expected_goals"],
                                                  "total": h["expected_goals"] + a["expected_goals"]},
                               "expected_goals_by_strength": (
