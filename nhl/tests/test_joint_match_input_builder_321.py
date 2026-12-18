@@ -108,28 +108,18 @@ class BuilderTests(unittest.TestCase):
 if __name__=='__main__': unittest.main()
 
 class LiveStatsContract(unittest.TestCase):
-    def test_live_dated_reports(self):
-        from urllib.parse import urlencode
+    def test_live_reports(self):
         import os
         if os.getenv('GITHUB_HEAD_REF') != 'codex/nhl-stats-dated-aggregate':
             self.skipTest("PR integration check")
-        season = 'seasonId=20262027 and gameTypeId=2'
-        dated = season + ' and gameDate<="2026-12-17"'
-        bounds = 'gameTypeId=2 and gameDate>="2026-07-01" and gameDate<="2026-12-17"'
-        from urllib.parse import quote
-        import json
-        seasons='seasonId<=20262027 and seasonId>=20262027 and gameTypeId=2'
-        dates='gameDate<="2026-12-17" and gameDate>="2026-10-01" and gameTypeId=2'
-        from itertools import permutations
-        for expr in map(" and ".join,permutations(seasons.split(" and "))):
-            for ordering in ('web','original','minimal'):
-                sort=json.dumps([dict(property='points',direction='DESC'),dict(property='playerId',direction='ASC')],separators=(',',':'))
-                params={'web':dict(isAggregate='false',isGame='false',sort=sort,start=0,limit=50,factCayenneExp='gamesPlayed>=1',cayenneExp=expr),
-                        'original':dict(isAggregate='false',isGame='false',start=0,limit=100,sort=sort,cayenneExp=expr),
-                        'minimal':dict(cayenneExp=expr)}[ordering]
-                query=urlencode(params,quote_via=quote)
-                try:
-                    d,m=builder.get_json(builder.API+'/skater/summary?'+query)
-                    print('LIVE_REPORT',expr,ordering,d.get('total'),flush=True)
-                except Exception as e:
-                    print('LIVE_REPORT',expr,ordering,str(e)[-45:],flush=True)
+        from nhl import special_teams_capture as st
+        for resource in ('skater/summary','team/powerplay','goalie/summary','team/summary','skater/timeonice','team/penaltykill','team/penalties'):
+            with self.subTest(resource=resource):
+                sort='teamFullName:ASC' if resource.startswith('team/') else 'playerId:ASC'
+                rows,src=builder.stat_rows(resource,'20262027','2026-12-18',sort)
+                print("LIVE_REPORT",resource,len(rows),len(src),list(rows[0]),flush=True)
+                self.assertTrue(rows)
+        urls=st.urls("2026-12-17","20262027")
+        teams,_=st.parse_counts(*(builder.get_json(urls[k])[0] for k in ('pp','pk')), '20262027')
+        print("LIVE_REPORT special",len(teams),flush=True)
+        self.assertEqual(len(teams),32)
