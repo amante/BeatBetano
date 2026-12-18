@@ -22,6 +22,27 @@ def extract(box, team):
     return stamp(box["startTimeUTC"]), starter, played | {starter}
 
 
+def rotation_pairs(games, recent_weight, rest_weight):
+    last = {}
+    history = []
+    previous = None
+    for start, actual, played in sorted(games):
+        if previous and (start - previous).total_seconds() < 12 * 3600:
+            raise ValueError("overlapping or implausibly close team games")
+        if len(history) >= 5:
+            # Rest is measured between puck drops, not from final horn.
+            pool = [dict(player_id=i, season_starts=history.count(i),
+                         recent_starts=history[-5:].count(i),
+                         rest_hours=(start - last[i]).total_seconds() / 3600)
+                    for i in sorted(last)]
+            yield start, {"baseline": rotation_distribution(pool, last, 0, 0),
+                          "challenger": rotation_distribution(pool, last, recent_weight, rest_weight),
+                          "actual": actual}
+        history.append(actual)
+        last.update(dict.fromkeys(played, start))
+        previous = start
+
+
 def replay(boxes, team, recent_weight=0.5, rest_weight=0.25):
     seasons = defaultdict(list)
     seen = set()
@@ -34,25 +55,7 @@ def replay(boxes, team, recent_weight=0.5, rest_weight=0.25):
 
     reports = {}
     for season, games in sorted(seasons.items()):
-        last = {}
-        history = []
-        pairs = []
-        previous = None
-        for start, actual, played in sorted(games):
-            if previous and (start - previous).total_seconds() < 12 * 3600:
-                raise ValueError("overlapping or implausibly close team games")
-            if len(history) >= 5:
-                # Rest is measured between puck drops, not from final horn.
-                pool = [dict(player_id=i, season_starts=history.count(i),
-                             recent_starts=history[-5:].count(i),
-                             rest_hours=(start - last[i]).total_seconds() / 3600)
-                        for i in sorted(last)]
-                pairs.append({"baseline": rotation_distribution(pool, last, 0, 0),
-                              "challenger": rotation_distribution(pool, last, recent_weight, rest_weight),
-                              "actual": actual})
-            history.append(actual)
-            last.update(dict.fromkeys(played, start))
-            previous = start
+        pairs = [p for _, p in rotation_pairs(games, recent_weight, rest_weight)]
         reports[season] = {"games": len(games), **summarize(pairs)}
     return {"team": team, "retrospective_proxy": True, "official": False, "seasons": reports}
 

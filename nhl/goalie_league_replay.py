@@ -19,7 +19,7 @@ VARIANTS = {"challenger": (0.5, 0.25), "rest_only": (0, 0.25), "recent_only": (0
 YEARS = ("2024", "2025")
 
 
-def schedule(rows):
+def schedule(rows, limit=20):
     groups = defaultdict(list)
     seen = set()
     for row in sorted(rows, key=lambda r: (r["date"], r["game_id"])):
@@ -32,11 +32,11 @@ def schedule(rows):
         seen.add(game)
         for team in (row["home"], row["away"]):
             games = groups[year, team]
-            if len(games) < 20:
+            if len(games) < limit:
                 games.append(row)
     clubs = {team for _, team in groups}
-    if len(clubs) != 32 or any(len(groups[y, t]) != 20 for y in YEARS for t in clubs):
-        raise ValueError("expected 32 teams with 20 games each per season")
+    if len(clubs) != 32 or any(len(groups[y, t]) != limit for y in YEARS for t in clubs):
+        raise ValueError(f"expected 32 teams with {limit} games each per season")
     return groups
 
 
