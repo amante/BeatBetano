@@ -22,7 +22,7 @@ def extract(box, team):
     return stamp(box["startTimeUTC"]), starter, played | {starter}
 
 
-def replay(boxes, team):
+def replay(boxes, team, recent_weight=0.5, rest_weight=0.25):
     seasons = defaultdict(list)
     seen = set()
     for box in boxes:
@@ -48,7 +48,7 @@ def replay(boxes, team):
                              rest_hours=(start - last[i]).total_seconds() / 3600)
                         for i in sorted(last)]
                 pairs.append({"baseline": rotation_distribution(pool, last, 0, 0),
-                              "challenger": rotation_distribution(pool, last),
+                              "challenger": rotation_distribution(pool, last, recent_weight, rest_weight),
                               "actual": actual})
             history.append(actual)
             last.update(dict.fromkeys(played, start))
