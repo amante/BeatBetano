@@ -116,12 +116,15 @@ class LiveStatsContract(unittest.TestCase):
         season = 'seasonId=20262027 and gameTypeId=2'
         dated = season + ' and gameDate<="2026-12-17"'
         bounds = 'gameTypeId=2 and gameDate>="2026-07-01" and gameDate<="2026-12-17"'
-        for resource in ('skater/summary','team/powerplay','goalie/summary','team/summary','skater/timeonice','team/penaltykill','team/penalties'):
-            for agg,expr in [('true',dated),('true',bounds),('true',season),('false',season)]:
-                query = urlencode(dict(isAggregate=agg,isGame="false",start=0,limit=2,cayenneExp=expr))
+        from urllib.parse import quote
+        import json
+        seasons='seasonId<=20262027 and seasonId>=20262027 and gameTypeId=2'
+        dates='gameDate<="2026-12-17" and gameDate>="2026-10-01" and gameTypeId=2'
+        for expr in (seasons,dates,season,'gameTypeId=2 and seasonId=20262027','seasonId=20262027', 'seasonId>=20262027 and seasonId<=20262027 and gameTypeId=2'):
+            for options in (dict(isAggregate='true' if 'gameDate' in expr else 'false',isGame='false',factCayenneExp='gamesPlayed>=1',sort=json.dumps([dict(property='points',direction='DESC'),dict(property='playerId',direction='ASC')])), {}, dict(isAggregate='true',isGame='false')):
+                query=urlencode(dict(start=0,limit=50,cayenneExp=expr,**options),quote_via=quote)
                 try:
-                    d,m=builder.get_json(builder.API+'/'+resource+'?'+query)
-                    print('LIVE_REPORT',resource,agg,expr,d.get('total'),list(d['data'][0]),flush=True)
-                    break
+                    d,m=builder.get_json(builder.API+'/skater/summary?'+query)
+                    print('LIVE_REPORT',expr,len(options),d.get('total'),flush=True)
                 except Exception as e:
-                    print('LIVE_REPORT',resource,agg,expr,str(e)[-95:],flush=True)
+                    print('LIVE_REPORT',expr,len(options),str(e)[-45:],flush=True)
