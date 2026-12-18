@@ -96,14 +96,31 @@ class BuilderTests(unittest.TestCase):
         with self.assertRaises(ValueError): builder.toi('17:60')
 
     def test_paginated_stats_requires_exact_total(self):
-        responses=[({'total':2,'data':[{'playerId':1},{'playerId':2}]},{'url':'x','sha256':'a'*64,'retrieved_at_utc':'2026-11-01T00:00:00Z'})]
+        responses=[({'total':2,'data':[{'playerId':1,'seasonId':20262027},{'playerId':2,'seasonId':20262027}]},{'url':'x','sha256':'a'*64,'retrieved_at_utc':'2026-11-01T00:00:00Z'})]
         with patch.object(builder,'get_json',side_effect=responses) as get:
             rows,sources=builder.stat_rows('skater/summary','20262027','2026-11-03')
         self.assertEqual([r['playerId'] for r in rows],[1,2])
         self.assertEqual(len(sources),1)
-        with patch.object(builder,'get_json',side_effect=[({'total':3,'data':[{'playerId':1},{'playerId':2}]},responses[0][1]),({'total':3,'data':[]},responses[0][1])]):
+        with patch.object(builder,'get_json',side_effect=[({'total':3,'data':[{'playerId':1,'seasonId':20262027},{'playerId':2,'seasonId':20262027}]},responses[0][1]),({'total':3,'data':[]},responses[0][1])]):
             with self.assertRaisesRegex(ValueError,'Incomplete'):
                 builder.stat_rows('skater/summary','20262027','2026-11-03')
+
+    def test_nhl_strength_columns_and_short_shifts_use_seconds(self):
+        row = builder.normalize_toi(dict(evTimeOnIcePerGame=900, ppTimeOnIcePerGame=45,
+                                         shTimeOnIcePerGame=12))
+        self.assertEqual(builder.toi(row['evenStrengthTimeOnIcePerGame'], seconds=True), 15)
+        self.assertEqual(builder.toi(row['powerPlayTimeOnIcePerGame'], seconds=True), .75)
+        self.assertEqual(builder.toi(row['shorthandedTimeOnIcePerGame'], seconds=True), .2)
+        self.assertEqual(builder.toi('00:45', seconds=True), .75)
+
+    def test_stats_season_filter_and_mismatched_response(self):
+        from urllib.parse import parse_qs, urlsplit
+        with patch.object(builder, 'get_json', return_value=({'total':1,'data':[{'seasonId':20252026}]},{})) as get:
+            with self.assertRaisesRegex(ValueError,'Wrong NHL Stats season'):
+                builder.stat_rows('skater/summary','20262027','2026-12-18')
+        query = parse_qs(urlsplit(get.call_args.args[0]).query)
+        self.assertEqual(query['cayenneExp'], ['gameTypeId=2 and seasonId<=20262027 and seasonId>=20262027'])
+
 
 if __name__=='__main__': unittest.main()
 
@@ -112,19 +129,18 @@ class LiveStatsContract(unittest.TestCase):
         import os
         if os.getenv('GITHUB_HEAD_REF') != 'codex/nhl-stats-dated-aggregate' or 'prospective' not in os.getenv('GITHUB_WORKFLOW',''):
             self.skipTest("PR integration check")
-        from urllib.parse import urlencode,quote
-        from nhl.season_stats import season_filter
-        import json
-        for resource in ('team/summary','team/powerplay','team/penaltykill','team/penalties'):
-            for sort in ('teamId:ASC','points:DESC','gamesPlayed:DESC','teamFullName:ASC,teamId:ASC','points:DESC,wins:DESC,teamId:ASC','powerPlayPct:DESC','penaltyKillPct:DESC','penaltyMinutes:DESC','playerId:ASC','teamId:DESC',''):
-                opts=dict(isAggregate='false',isGame='false',start=0,limit=100,cayenneExp=season_filter('20262027'))
-                opts['sort']=json.dumps([dict(property=p,direction=d) for p,d in (s.split(':') for s in sort.split(',') if s)],separators=(',',':'))
-                try:
-                    d,_=builder.get_json(builder.API+'/'+resource+'?'+urlencode(opts,quote_via=quote))
-                    print('LIVE_REPORT',resource,sort,d.get('total'),list(d['data'][0]),flush=True)
-                    break
-                except Exception as e:
-                    if 'SORT' not in str(e): print('LIVE_REPORT',resource,sort,str(e)[-45:],flush=True)
-            else: print('LIVE_REPORT',resource,'no results')
-        d,_=builder.get_json(builder.API+'/skater/timeonice?'+urlencode(dict(isAggregate='false',isGame='false',start=0,limit=100,cayenneExp=season_filter('20262027'),sort='[{"property":"playerId","direction":"ASC"}]'),quote_via=quote))
-        print('LIVE_REPORT', 'TOI', [d['data'][0].get(k) for k in ('timeOnIcePerGame','evTimeOnIcePerGame','ppTimeOnIcePerGame','shTimeOnIcePerGame')])
+        from nhl import special_teams_capture as st
+        for resource in ('skater/summary','team/powerplay','goalie/summary','team/summary','skater/timeonice','team/penaltykill','team/penalties'):
+            with self.subTest(resource=resource):
+                sort='teamId:ASC' if resource.startswith('team/') else 'playerId:ASC'
+                rows,src=builder.stat_rows(resource,'20262027','2026-12-18',sort)
+                print("LIVE_REPORT",resource,len(rows),len(src),list(rows[0]),flush=True)
+                self.assertTrue(rows)
+        urls=st.urls("2026-12-17","20262027")
+        teams,_=st.parse_counts(*(builder.get_json(urls[k])[0] for k in ('pp','pk')), '20262027')
+        print("LIVE_REPORT special",len(teams),flush=True)
+        self.assertEqual(len(teams),32)
+        from datetime import datetime, timezone
+        report=dict(data_kind='source_readiness_only',official_predictions=0,generated_at_utc=datetime.now(timezone.utc).isoformat(),games=[dict(home='BOS',away='NYR')])
+        counts,archive=st.collect(report)
+        print('LIVE_REPORT verified',counts['effective_day'],list(counts['teams']),flush=True)
