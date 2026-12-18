@@ -7,6 +7,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from nhl.pulso_goalie_multisource_257 import TEAM_NAMES, norm
 from nhl.division_rivalry import estimate as estimate_division_rivalry, load_history as load_division_history
+from nhl.goalie_edge_experimental_638 import index_capture as index_goalie_edge_capture
 
 API = "https://api.nhle.com/stats/rest/en"
 
@@ -92,9 +93,10 @@ def toi(value, *, allow_missing=False, label="TOI"):
             return numeric/60 if numeric>100 else float(numeric)
     raise ValueError("Invalid NHL time-on-ice value for " + label + ": " + repr(value))
 
-def build(report, context, changes, goalies, special, cutoff, division_history=None, division_history_source=None, return_to_play=None, rotowire=None, schedule_context=None):
+def build(report, context, changes, goalies, special, cutoff, division_history=None, division_history_source=None, return_to_play=None, rotowire=None, schedule_context=None, goalie_edge=None):
     fixtures={str(g["game_id"]):g for g in report.get("games",[])}
     if len(fixtures)!=len(report.get("games",[])): raise ValueError("Duplicate schedule fixture")
+    edge_index=index_goalie_edge_capture(report,goalie_edge) if goalie_edge is not None else {}
     if context.get("kind")!="nhl_pregame_player_evidence_v1" or changes.get("kind")!="nhl_projected_lineup_changes_v1": raise ValueError("Wrong lineup evidence contract")
     if goalies.get("kind")!="nhl_all_goalie_candidates_history_260": raise ValueError("Wrong goalie history contract")
     day=date.fromisoformat(cutoff); season=season_for(cutoff)
@@ -481,6 +483,14 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                     for g in glist:
                         g["starter_probability"]=g["games_started_before_cutoff"]/team_games if complete_start_coverage else None
                     goalie_start_distribution={"status":"complete_empirical_share" if complete_start_coverage else "incomplete_candidate_coverage","method":"candidate_games_started_divided_by_team_games_played","team_games_played":team_games,"candidate_starts":candidate_starts,"probabilities_sum_to_one":complete_start_coverage,"provider_confirmed":False,"independently_confirmed":False}
+                for goalie in glist:
+                    goalie_id=goalie.get("player_id")
+                    goalie["edge_goalie_metrics"]=edge_index.get((gid,code,goalie_id),{
+                        "status":"unavailable","provider":"NHL EDGE","player_id":goalie_id,
+                        "save_pct_5v5":None,"save_pct_high_danger":None,"goals_against_average":None,
+                        "source_url":None,"source_sha256":None,"retrieved_at_utc":None,
+                        "reason":"no_source_attested_5v5_metric_for_candidate",
+                        "applied_to_experimental_probability":False})
                 if groups.get("injuries") is None or groups.get("scratches") is None:
                     fallback_reasons.append("El reporte de disponibilidad está incompleto.")
                     unknown.append(code+" incomplete availability report")
@@ -600,6 +610,13 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                         if stamp>=start: raise ValueError("post-start goalie statistics")
                         goalie_sources.append({"url":meta.get("url"),"sha256":meta.get("sha256"),"retrieved_at_utc":stamp.isoformat()})
             manifest+=goalie_sources
+            for code in (f["home"],f["away"]):
+                for goalie in sides[code].get("goalie_candidates",[]):
+                    edge=goalie.get("edge_goalie_metrics") or {}
+                    if edge.get("status")=="observed":
+                        manifest.append({"url":edge["source_url"],"sha256":edge["source_sha256"],
+                                         "retrieved_at_utc":edge["retrieved_at_utc"],
+                                         "provider":"NHL EDGE","source_role":"goalie_5v5_save_percentage"})
             if any(utc(x["retrieved_at_utc"])>=start for x in manifest): raise ValueError("Post-start source")
             division_rivalry=estimate_division_rivalry(f["home"],f["away"],cutoff_for_engine,division_history,division_history_source)
             output.append({"kind":"nhl_joint_match_inputs_v1","game_id":gid,"home":f["home"],"away":f["away"],"start_utc":f["start_utc"],"cutoff_exclusive":cutoff_for_engine,"captured_at_utc":captured.isoformat(),"poststart_reconstruction":False,"league_context":{"powerplay_goals_allowed_per_opportunity":league_pk_rate},"division_rivalry":division_rivalry,"teams":sides,"unknowns":unknown,"source_manifest":manifest})
@@ -618,13 +635,14 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
 def main():
     p=argparse.ArgumentParser()
     for key in ("report","context","changes","goalies","special-teams","output"):p.add_argument("--"+key,required=True)
-    p.add_argument("--cutoff",required=True);p.add_argument("--return-to-play");p.add_argument("--rotowire");p.add_argument("--schedule-context");a=p.parse_args()
+    p.add_argument("--cutoff",required=True);p.add_argument("--return-to-play");p.add_argument("--rotowire");p.add_argument("--schedule-context");p.add_argument("--goalie-edge");a=p.parse_args()
     def read(path):return json.loads(Path(path).read_text())
     return_data=read(a.return_to_play) if a.return_to_play else None
     rotowire_data=read(a.rotowire) if a.rotowire else None
     schedule_data=read(a.schedule_context) if a.schedule_context else None
+    edge_data=read(a.goalie_edge) if a.goalie_edge else None
     result=build(read(a.report),read(a.context),read(a.changes),read(a.goalies),read(a.special_teams),a.cutoff,
-                 return_to_play=return_data,rotowire=rotowire_data,schedule_context=schedule_data)
+                 return_to_play=return_data,rotowire=rotowire_data,schedule_context=schedule_data,goalie_edge=edge_data)
     out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps({"inputs":len(result["games"]),"blocked":len(result["blocked_games"]),"calibrated":False}))
 if __name__=="__main__":main()

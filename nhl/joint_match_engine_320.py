@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from nhl.goal_process import calculate
+from nhl.goalie_edge_experimental_638 import goalie_factor as goalie_edge_factor
 
 
 VERSION = "nhl-joint-match-320-v11"
@@ -955,7 +956,8 @@ def _goalie_scenarios(team):
                            "provider_status": goalie.get("provider_status"),
                            "confirmation_source": goalie.get("provider_confirmation_source"),
                            "independently_confirmed": bool(goalie.get("independently_confirmed_starter")),
-                           "starter_probability": probability})
+                           "starter_probability": probability,
+                           "edge_goalie_metrics": goalie.get("edge_goalie_metrics")})
     if not candidates:
         raise ValueError("No observed goalie rates")
     return candidates
@@ -997,9 +999,8 @@ def _scoring_rate(attacking, defending, goalie, league_pk_rate):
                                    defending["season"]["shots_against_per_game"])
     if opponent_baseline_goal_rate <= 0:
         raise ValueError("Invalid team defensive goal-per-shot rate")
-    goalie_goal_rate = 1 - goalie["save_pct"]
-    goalie_factor = goalie_goal_rate / opponent_baseline_goal_rate
-    expected_ev_goals = non_pp_rate * goalie_factor
+    goalie_factor, goalie_ev_factor, edge_audit = goalie_edge_factor(goalie, opponent_baseline_goal_rate)
+    expected_ev_goals = non_pp_rate * goalie_ev_factor
     expected_pp_goals = pp_rate * goalie_factor
     expected_sh_goals = short_handed_rate * goalie_factor
     rate = expected_ev_goals + expected_pp_goals + expected_sh_goals
@@ -1030,6 +1031,7 @@ def _scoring_rate(attacking, defending, goalie, league_pk_rate):
             "projected_short_handed_goals_per_game": short_handed_rate,
             "opponent_goalie_save_pct": goalie["save_pct"],
             "goalie_matchup_factor": goalie_factor,
+            "goalie_edge_5v5": edge_audit,
             "lineup_assists_per_game_context": ar["assists"],
             "lineup_pim_per_game": ar["pim"],
             "opponent_lineup_pim_ratio": defending["penalty_rate_ratio"],
@@ -1261,6 +1263,41 @@ def run(inputs):
             markets = calculate(h["expected_goals"], a["expected_goals"])
             schedule_rest_effect = _apply_schedule_rest_to_ml(
                 markets, inputs, home_code, away_code, start, captured)
+            edge_applied = any(
+                (candidate.get("edge_goalie_metrics") or {}).get("status") == "observed"
+                and (candidate.get("edge_goalie_metrics") or {}).get("save_pct_5v5") is not None
+                for candidate in (hg, ag)
+            )
+            goalie_edge_effect = {"status": "not_applied", "reason": "no_source_attested_5v5_goalie_metric",
+                                  "official": False, "calibrated": False}
+            if edge_applied and not (home_aggregate and away_aggregate):
+                hg_without_edge = dict(hg, edge_goalie_metrics={"status": "unavailable"})
+                ag_without_edge = dict(ag, edge_goalie_metrics={"status": "unavailable"})
+                h_before = scoring_rate(home, away, ag_without_edge)
+                a_before = scoring_rate(away, home, hg_without_edge)
+                _apply_division_rivalry(h_before, a_before, inputs.get("division_rivalry"))
+                markets_before_edge = calculate(h_before["expected_goals"], a_before["expected_goals"])
+                _apply_schedule_rest_to_ml(markets_before_edge, inputs, home_code, away_code, start, captured)
+                goalie_edge_effect = {
+                    "status": "applied_experimental",
+                    "provider": "NHL EDGE",
+                    "features": {
+                        "home_goalie_save_pct_5v5": (hg.get("edge_goalie_metrics") or {}).get("save_pct_5v5"),
+                        "away_goalie_save_pct_5v5": (ag.get("edge_goalie_metrics") or {}).get("save_pct_5v5"),
+                    },
+                    "probability_delta": {
+                        market: {side: markets[market][side] - markets_before_edge[market][side]
+                                 for side in markets[market] if side in markets_before_edge.get(market, {})}
+                        for market in markets if isinstance(markets.get(market), dict)
+                    },
+                    "affects_even_strength_goals": True,
+                    "power_play_and_short_handed_use_all_situations_save_pct": True,
+                    "official": False, "calibrated": False,
+                }
+            elif edge_applied:
+                goalie_edge_effect = {"status": "observed_not_applied",
+                    "reason": "team_aggregate_fallback_has_no_even_strength_split",
+                    "official": False, "calibrated": False}
             pp_impact = None
             if rotowire_pp_applied:
                 base_h = scoring_rate(base_home, base_away, ag)
@@ -1302,6 +1339,7 @@ def run(inputs):
                               "forecast_basis": forecast_basis,
                               "division_rivalry": division_rivalry,
                               "schedule_rest_effect": schedule_rest_effect,
+                              "goalie_edge_effect": goalie_edge_effect,
                               "home_components": h["components"], "away_components": a["components"],
                               "player_probabilities": {home_code: home_player_probabilities,
                                                        away_code: away_player_probabilities},
