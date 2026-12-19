@@ -36,7 +36,7 @@ if(new URLSearchParams(location.search).get("sport")==="nhl"){
  const sources=disclosure("Fuente y actualización del calendario","nhl-source-details",byId("feed-message"));
  agenda.append(sources);
  const research=byId("pulso-nhl-research");research.querySelector("h3").textContent="Comparación de modelos";
- const method=disclosure("Metodología y seguimiento experimental","panel nhl-disclosure",make("p",null,"Probabilidades experimentales; no son recomendaciones de apuesta. El modelo principal usa resultados históricos y no incorpora cuotas ni probabilidades condicionadas por arquero."),research);method.id="nhl-method";
+ const method=disclosure("Metodología y seguimiento experimental","panel nhl-disclosure",make("p",null,"Probabilidades experimentales; no son recomendaciones de apuesta. Base: referencia histórica. Experimental: equipos, patinadores y escenarios de arqueros; sin cuotas como entrada y sin certificación predictiva."),research);method.id="nhl-method";
  main.prepend(intro,agenda,run,predictions);main.append(history,method);
  for(const button of document.querySelectorAll("[data-nav]")){
   const target={overview:"nhl-overview",games:"nhl-five-market",calibration:"nhl-history"}[button.dataset.nav];
