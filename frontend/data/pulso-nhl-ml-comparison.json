@@ -1,6 +1,6 @@
 {
   "status": "prospective_paired_ml_evaluation",
-  "paired_completed": 32,
+  "paired_completed": 26,
   "paired_awaiting_official_final": [
     "2026020214",
     "2026020215",
@@ -251,7 +251,20 @@
     "2026020510",
     "2026020511",
     "2026020512",
-    "2026020513"
+    "2026020513",
+    "2026020514",
+    "2026020515",
+    "2026020516",
+    "2026020517",
+    "2026020518",
+    "2026020519",
+    "2026020520",
+    "2026020521",
+    "2026020522",
+    "2026020523",
+    "2026020524",
+    "2026020525",
+    "2026020526"
   ],
   "unpaired_baseline_only": [
     "2026020207",
@@ -263,14 +276,16 @@
     "2026020213",
     "2026020227",
     "2026020277",
-    "2026020559",
     "2026020560",
-    "2026020561",
-    "2026020562",
-    "2026020563",
-    "2026020564",
-    "2026020565",
-    "2026020566"
+    "2026020567",
+    "2026020568",
+    "2026020569",
+    "2026020570",
+    "2026020571",
+    "2026020572",
+    "2026020573",
+    "2026020574",
+    "2026020575"
   ],
   "unpaired_challenger_only": [
     "2026020265",
@@ -337,35 +352,35 @@
   ],
   "metrics": {
     "brier": {
-      "baseline": 0.2506322,
-      "challenger": 0.2541696,
-      "delta_challenger_minus_baseline": 0.0035374
+      "baseline": 0.2437261,
+      "challenger": 0.2487065,
+      "delta_challenger_minus_baseline": 0.0049804
     },
     "log_loss": {
-      "baseline": 0.6943381,
-      "challenger": 0.7014594,
-      "delta_challenger_minus_baseline": 0.0071213
+      "baseline": 0.6804112,
+      "challenger": 0.6906199,
+      "delta_challenger_minus_baseline": 0.0102087
     }
   },
   "calibration": {
     "baseline": {
-      "n": 32,
+      "n": 26,
       "bins": [
         {
           "lower": 0.4,
           "upper": 0.5,
-          "n": 2,
-          "mean_probability": 0.488708,
+          "n": 1,
+          "mean_probability": 0.494589,
           "observed_rate": 0.0,
-          "calibration_error": 0.488708
+          "calibration_error": 0.494589
         },
         {
           "lower": 0.5,
           "upper": 0.6,
-          "n": 29,
-          "mean_probability": 0.548898,
-          "observed_rate": 0.448276,
-          "calibration_error": 0.100622
+          "n": 24,
+          "mean_probability": 0.547454,
+          "observed_rate": 0.541667,
+          "calibration_error": 0.005787
         },
         {
           "lower": 0.6,
@@ -377,313 +392,53 @@
         }
       ],
       "brier_decomposition": {
-        "reliability": 0.0284851,
-        "resolution": 0.0219558,
-        "uncertainty": 0.2460938,
-        "within_bin_variance": 0.0003719,
-        "reconstructed_brier": 0.252995
+        "reliability": 0.014833,
+        "resolution": 0.019354,
+        "uncertainty": 0.2485207,
+        "within_bin_variance": 0.0002279,
+        "reconstructed_brier": 0.2442276
       },
       "interpretation": "Exploratory; bins are descriptive and unreliable at small n."
     },
     "challenger": {
-      "n": 32,
+      "n": 26,
       "bins": [
         {
           "lower": 0.4,
           "upper": 0.5,
-          "n": 2,
-          "mean_probability": 0.486343,
+          "n": 1,
+          "mean_probability": 0.485712,
           "observed_rate": 0.0,
-          "calibration_error": 0.486343
+          "calibration_error": 0.485712
         },
         {
           "lower": 0.5,
           "upper": 0.6,
-          "n": 29,
-          "mean_probability": 0.550947,
-          "observed_rate": 0.448276,
-          "calibration_error": 0.102672
+          "n": 23,
+          "mean_probability": 0.551216,
+          "observed_rate": 0.565217,
+          "calibration_error": -0.014002
         },
         {
           "lower": 0.6,
           "upper": 0.7,
-          "n": 1,
-          "mean_probability": 0.630715,
-          "observed_rate": 1.0,
-          "calibration_error": -0.369285
+          "n": 2,
+          "mean_probability": 0.622525,
+          "observed_rate": 0.5,
+          "calibration_error": 0.122525
         }
       ],
       "brier_decomposition": {
-        "reliability": 0.0285979,
-        "resolution": 0.0219558,
-        "uncertainty": 0.2460938,
-        "within_bin_variance": 0.000555,
-        "reconstructed_brier": 0.2532908
+        "reliability": 0.0104019,
+        "resolution": 0.0118986,
+        "uncertainty": 0.2485207,
+        "within_bin_variance": 0.0005385,
+        "reconstructed_brier": 0.2475624
       },
       "interpretation": "Exploratory; bins are descriptive and unreliable at small n."
     }
   },
   "games": [
-    {
-      "game_id": "2026020514",
-      "home": "BOS",
-      "away": "NJD",
-      "y_home_win": 0,
-      "baseline_probability": 0.52056407,
-      "challenger_probability": 0.56925058,
-      "baseline": {
-        "brier": 0.27098695097496495,
-        "log_loss": 0.7351450119388221
-      },
-      "challenger": {
-        "brier": 0.32404622283033635,
-        "log_loss": 0.842228750063687
-      },
-      "baseline_model": "outcome-only-206-rest-lineup-scenario-v1",
-      "challenger_model": "team-ml-challenger-v0-run-41073894805",
-      "baseline_frozen_at": "2026-12-12T16:26:17.137409+00:00",
-      "challenger_frozen_at": "2026-12-12T10:43:56.027013+00:00"
-    },
-    {
-      "game_id": "2026020515",
-      "home": "CBJ",
-      "away": "MTL",
-      "y_home_win": 0,
-      "baseline_probability": 0.5362951348331725,
-      "challenger_probability": 0.53589457,
-      "baseline": {
-        "brier": 0.28761247164573067,
-        "log_loss": 0.7685069955827705
-      },
-      "challenger": {
-        "brier": 0.2871829901554849,
-        "log_loss": 0.7676435327388108
-      },
-      "baseline_model": "outcome-only-206-rest-context-v1",
-      "challenger_model": "team-ml-challenger-v0-run-41073894805",
-      "baseline_frozen_at": "2026-12-12T16:26:17.137409+00:00",
-      "challenger_frozen_at": "2026-12-12T10:43:56.027013+00:00"
-    },
-    {
-      "game_id": "2026020516",
-      "home": "TBL",
-      "away": "PIT",
-      "y_home_win": 0,
-      "baseline_probability": 0.5987951348331726,
-      "challenger_probability": 0.57281642,
-      "baseline": {
-        "brier": 0.35855561349987736,
-        "log_loss": 0.9132830964304263
-      },
-      "challenger": {
-        "brier": 0.3281186510216164,
-        "log_loss": 0.8505414284044346
-      },
-      "baseline_model": "outcome-only-206-rest-context-v1",
-      "challenger_model": "team-ml-challenger-v0-run-41073894805",
-      "baseline_frozen_at": "2026-12-12T16:26:17.137409+00:00",
-      "challenger_frozen_at": "2026-12-12T10:43:56.027013+00:00"
-    },
-    {
-      "game_id": "2026020517",
-      "home": "MIN",
-      "away": "WPG",
-      "y_home_win": 1,
-      "baseline_probability": 0.5381236195313692,
-      "challenger_probability": 0.5442707,
-      "baseline": {
-        "brier": 0.21332979083480338,
-        "log_loss": 0.6196669691342211
-      },
-      "challenger": {
-        "brier": 0.20768919487849,
-        "log_loss": 0.6083085455990225
-      },
-      "baseline_model": "outcome-only-206-rest-context-v1",
-      "challenger_model": "team-ml-challenger-v0-run-41073894805",
-      "baseline_frozen_at": "2026-12-12T16:26:17.137409+00:00",
-      "challenger_frozen_at": "2026-12-12T10:43:56.027013+00:00"
-    },
-    {
-      "game_id": "2026020518",
-      "home": "BUF",
-      "away": "ANA",
-      "y_home_win": 1,
-      "baseline_probability": 0.5673447041660118,
-      "challenger_probability": 0.58994881,
-      "baseline": {
-        "brier": 0.18719060501319584,
-        "log_loss": 0.5667882161219869
-      },
-      "challenger": {
-        "brier": 0.16814197842041612,
-        "log_loss": 0.5277195085583382
-      },
-      "baseline_model": "outcome-only-206-rest-context-v1",
-      "challenger_model": "team-ml-challenger-v0-run-41073894805",
-      "baseline_frozen_at": "2026-12-12T16:26:17.137409+00:00",
-      "challenger_frozen_at": "2026-12-12T10:43:56.027013+00:00"
-    },
-    {
-      "game_id": "2026020519",
-      "home": "TOR",
-      "away": "VGK",
-      "y_home_win": 1,
-      "baseline_probability": 0.5509655740203727,
-      "challenger_probability": 0.53230597,
-      "baseline": {
-        "brier": 0.20163191571485337,
-        "log_loss": 0.5960829508730049
-      },
-      "challenger": {
-        "brier": 0.2187377056976409,
-        "log_loss": 0.6305368233863259
-      },
-      "baseline_model": "outcome-only-206-rest-context-v1",
-      "challenger_model": "team-ml-challenger-v0-run-41073894805",
-      "baseline_frozen_at": "2026-12-12T16:26:17.137409+00:00",
-      "challenger_frozen_at": "2026-12-12T10:43:56.027013+00:00"
-    },
-    {
-      "game_id": "2026020520",
-      "home": "OTT",
-      "away": "EDM",
-      "y_home_win": 0,
-      "baseline_probability": 0.5422475157855535,
-      "challenger_probability": 0.51854504,
-      "baseline": {
-        "brier": 0.2940323683756041,
-        "log_loss": 0.7814266684308909
-      },
-      "challenger": {
-        "brier": 0.2688889585086016,
-        "log_loss": 0.7309425931368438
-      },
-      "baseline_model": "outcome-only-206-rest-context-v1",
-      "challenger_model": "team-ml-challenger-v0-run-41073894805",
-      "baseline_frozen_at": "2026-12-12T16:26:17.137409+00:00",
-      "challenger_frozen_at": "2026-12-12T10:43:56.027013+00:00"
-    },
-    {
-      "game_id": "2026020521",
-      "home": "DET",
-      "away": "FLA",
-      "y_home_win": 0,
-      "baseline_probability": 0.5238693726622937,
-      "challenger_probability": 0.53344068,
-      "baseline": {
-        "brier": 0.2744391196135852,
-        "log_loss": 0.7420630352189128
-      },
-      "challenger": {
-        "brier": 0.2845589590788624,
-        "log_loss": 0.762370107078955
-      },
-      "baseline_model": "outcome-only-206-rest-context-v1",
-      "challenger_model": "team-ml-challenger-v0-run-41073894805",
-      "baseline_frozen_at": "2026-12-12T16:26:17.137409+00:00",
-      "challenger_frozen_at": "2026-12-12T10:43:56.027013+00:00"
-    },
-    {
-      "game_id": "2026020522",
-      "home": "CHI",
-      "away": "UTA",
-      "y_home_win": 0,
-      "baseline_probability": 0.4828259328519111,
-      "challenger_probability": 0.48697378,
-      "baseline": {
-        "brier": 0.23312088143431817,
-        "log_loss": 0.6593757741998263
-      },
-      "challenger": {
-        "brier": 0.23714346240748843,
-        "log_loss": 0.6674283240063847
-      },
-      "baseline_model": "outcome-only-206-rest-context-v1",
-      "challenger_model": "team-ml-challenger-v0-run-41073894805",
-      "baseline_frozen_at": "2026-12-12T16:26:17.137409+00:00",
-      "challenger_frozen_at": "2026-12-12T10:43:56.027013+00:00"
-    },
-    {
-      "game_id": "2026020523",
-      "home": "DAL",
-      "away": "STL",
-      "y_home_win": 1,
-      "baseline_probability": 0.5925246297045937,
-      "challenger_probability": 0.58558132,
-      "baseline": {
-        "brier": 0.16603617739737844,
-        "log_loss": 0.5233628377151456
-      },
-      "challenger": {
-        "brier": 0.17174284233294243,
-        "log_loss": 0.5351502157509201
-      },
-      "baseline_model": "outcome-only-206-rest-context-v1",
-      "challenger_model": "team-ml-challenger-v0-run-41073894805",
-      "baseline_frozen_at": "2026-12-12T16:26:17.137409+00:00",
-      "challenger_frozen_at": "2026-12-12T10:43:56.027013+00:00"
-    },
-    {
-      "game_id": "2026020524",
-      "home": "COL",
-      "away": "WSH",
-      "y_home_win": 0,
-      "baseline_probability": 0.5825767553537166,
-      "challenger_probability": 0.56737867,
-      "baseline": {
-        "brier": 0.3393956758784641,
-        "log_loss": 0.8736545967514221
-      },
-      "challenger": {
-        "brier": 0.32191855517096885,
-        "log_loss": 0.8378924601599811
-      },
-      "baseline_model": "outcome-only-206-rest-context-v1",
-      "challenger_model": "team-ml-challenger-v0-run-41073894805",
-      "baseline_frozen_at": "2026-12-12T16:26:17.137409+00:00",
-      "challenger_frozen_at": "2026-12-12T10:43:56.027013+00:00"
-    },
-    {
-      "game_id": "2026020525",
-      "home": "LAK",
-      "away": "VAN",
-      "y_home_win": 0,
-      "baseline_probability": 0.5366000511218543,
-      "challenger_probability": 0.55580517,
-      "baseline": {
-        "brier": 0.2879396148639766,
-        "log_loss": 0.7691647773029313
-      },
-      "challenger": {
-        "brier": 0.30891938699872884,
-        "log_loss": 0.8114920064909382
-      },
-      "baseline_model": "outcome-only-206-rest-context-v1",
-      "challenger_model": "team-ml-challenger-v0-run-41073894805",
-      "baseline_frozen_at": "2026-12-12T16:26:17.137409+00:00",
-      "challenger_frozen_at": "2026-12-12T10:43:56.027013+00:00"
-    },
-    {
-      "game_id": "2026020526",
-      "home": "SEA",
-      "away": "NSH",
-      "y_home_win": 0,
-      "baseline_probability": 0.5574705548022334,
-      "challenger_probability": 0.5619437,
-      "baseline": {
-        "brier": 0.31077341947150994,
-        "log_loss": 0.8152482739282165
-      },
-      "challenger": {
-        "brier": 0.31578072196969004,
-        "log_loss": 0.825407838053311
-      },
-      "baseline_model": "outcome-only-206-rest-context-v1",
-      "challenger_model": "team-ml-challenger-v0-run-41073894805",
-      "baseline_frozen_at": "2026-12-12T16:26:17.137409+00:00",
-      "challenger_frozen_at": "2026-12-12T10:43:56.027013+00:00"
-    },
     {
       "game_id": "2026020527",
       "home": "CAR",
@@ -1063,6 +818,146 @@
       "challenger_model": "team-ml-challenger-v0-run-41073894805",
       "baseline_frozen_at": "2026-12-15T22:47:04.727355+00:00",
       "challenger_frozen_at": "2026-12-15T11:36:52.283578+00:00"
+    },
+    {
+      "game_id": "2026020559",
+      "home": "BUF",
+      "away": "MTL",
+      "y_home_win": 1,
+      "baseline_probability": 0.5289468277986838,
+      "challenger_probability": 0.56331178,
+      "baseline": {
+        "brier": 0.2218910910409228,
+        "log_loss": 0.636867366734018
+      },
+      "challenger": {
+        "brier": 0.19069660148676837,
+        "log_loss": 0.5739220208201031
+      },
+      "baseline_model": "outcome-only-206-rest-context-v1",
+      "challenger_model": "team-ml-challenger-v0-run-41073894805",
+      "baseline_frozen_at": "2026-12-18T14:20:44.620025+00:00",
+      "challenger_frozen_at": "2026-12-18T19:10:56.121164+00:00"
+    },
+    {
+      "game_id": "2026020561",
+      "home": "NYR",
+      "away": "NSH",
+      "y_home_win": 0,
+      "baseline_probability": 0.5362919890956176,
+      "challenger_probability": 0.57015158,
+      "baseline": {
+        "brier": 0.287609097568134,
+        "log_loss": 0.7685002116839568
+      },
+      "challenger": {
+        "brier": 0.3250728241764964,
+        "log_loss": 0.8443226440692653
+      },
+      "baseline_model": "outcome-only-206-rest-context-v1",
+      "challenger_model": "team-ml-challenger-v0-run-41073894805",
+      "baseline_frozen_at": "2026-12-18T14:20:44.620025+00:00",
+      "challenger_frozen_at": "2026-12-18T19:10:56.121164+00:00"
+    },
+    {
+      "game_id": "2026020562",
+      "home": "PHI",
+      "away": "DET",
+      "y_home_win": 1,
+      "baseline_probability": 0.5422926415943262,
+      "challenger_probability": 0.54485673,
+      "baseline": {
+        "brier": 0.20949602593869993,
+        "log_loss": 0.61194949411096
+      },
+      "challenger": {
+        "brier": 0.2071553962262929,
+        "log_loss": 0.6072323996120348
+      },
+      "baseline_model": "outcome-only-206-rest-context-v1",
+      "challenger_model": "team-ml-challenger-v0-run-41073894805",
+      "baseline_frozen_at": "2026-12-18T14:20:44.620025+00:00",
+      "challenger_frozen_at": "2026-12-18T19:10:56.121164+00:00"
+    },
+    {
+      "game_id": "2026020563",
+      "home": "PIT",
+      "away": "SEA",
+      "y_home_win": 1,
+      "baseline_probability": 0.5511760872141249,
+      "challenger_probability": 0.58927745,
+      "baseline": {
+        "brier": 0.2014429046884228,
+        "log_loss": 0.5957009433621439
+      },
+      "challenger": {
+        "brier": 0.1686930130785025,
+        "log_loss": 0.5288581536094339
+      },
+      "baseline_model": "outcome-only-206-rest-context-v1",
+      "challenger_model": "team-ml-challenger-v0-run-41073894805",
+      "baseline_frozen_at": "2026-12-18T14:20:44.620025+00:00",
+      "challenger_frozen_at": "2026-12-18T19:10:56.121164+00:00"
+    },
+    {
+      "game_id": "2026020564",
+      "home": "MIN",
+      "away": "ANA",
+      "y_home_win": 1,
+      "baseline_probability": 0.5764886867708258,
+      "challenger_probability": 0.54914462,
+      "baseline": {
+        "brier": 0.17936183243309972,
+        "log_loss": 0.5507995634537363
+      },
+      "challenger": {
+        "brier": 0.20327057367494442,
+        "log_loss": 0.5993934477547093
+      },
+      "baseline_model": "outcome-only-206-rest-context-v1",
+      "challenger_model": "team-ml-challenger-v0-run-41073894805",
+      "baseline_frozen_at": "2026-12-18T14:20:44.620025+00:00",
+      "challenger_frozen_at": "2026-12-18T19:10:56.121164+00:00"
+    },
+    {
+      "game_id": "2026020565",
+      "home": "COL",
+      "away": "CAR",
+      "y_home_win": 0,
+      "baseline_probability": 0.5669839062032834,
+      "challenger_probability": 0.55092321,
+      "baseline": {
+        "brier": 0.3214707498935337,
+        "log_loss": 0.8369803835486175
+      },
+      "challenger": {
+        "brier": 0.3035163833167041,
+        "log_loss": 0.8005613813640187
+      },
+      "baseline_model": "outcome-only-206-rest-context-v1",
+      "challenger_model": "team-ml-challenger-v0-run-41073894805",
+      "baseline_frozen_at": "2026-12-18T14:20:44.620025+00:00",
+      "challenger_frozen_at": "2026-12-18T19:10:56.121164+00:00"
+    },
+    {
+      "game_id": "2026020566",
+      "home": "VGK",
+      "away": "NYI",
+      "y_home_win": 0,
+      "baseline_probability": 0.5660570395950772,
+      "challenger_probability": 0.61433506,
+      "baseline": {
+        "brier": 0.32042057207514285,
+        "log_loss": 0.834842181157528
+      },
+      "challenger": {
+        "brier": 0.37740756594520364,
+        "log_loss": 0.9527863175625303
+      },
+      "baseline_model": "outcome-only-206-rest-context-v1",
+      "challenger_model": "team-ml-challenger-v0-run-41073894805",
+      "baseline_frozen_at": "2026-12-18T14:20:44.620025+00:00",
+      "challenger_frozen_at": "2026-12-18T19:10:56.121164+00:00"
     }
   ],
   "source": "NHL official score API; final only",
