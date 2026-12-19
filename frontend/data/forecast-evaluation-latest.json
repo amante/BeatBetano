@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "kind": "sealed_forecast_outcome_evaluation",
-  "generated_at_utc": "2026-12-19T00:28:13.553508+00:00",
+  "generated_at_utc": "2026-12-19T14:58:54.499003+00:00",
   "inputs": {
-    "forecast_snapshot_count": 1382,
-    "forecast_snapshot_manifest_sha256": "1b58300b47673f4652c8aff891118c57d0e64afbee7ff3e5a4774f396907189e",
-    "settled_history_row_count": 1069,
-    "settled_history_sha256": "215d26d30cdea5ad0fbe16e25813a217986d89165d60cc3cd7892d26b1a03b43"
+    "forecast_snapshot_count": 1399,
+    "forecast_snapshot_manifest_sha256": "4abfc279320e60e0f20156c576ae4d6c66ed36940fe54541f38e2978b74055a8",
+    "settled_history_row_count": 1101,
+    "settled_history_sha256": "099770c54562f07d92556727b82c9d05d1b08b107e52723e2b136ee1d3ce2721"
   },
   "coverage": {
-    "verified_chains": 698,
-    "latest_pregame_forecasts": 718,
-    "forecasts_bound_to_history": 715,
-    "pending_forecasts": 18,
-    "scored_forecast_groups": 37,
+    "verified_chains": 715,
+    "latest_pregame_forecasts": 735,
+    "forecasts_bound_to_history": 732,
+    "pending_forecasts": 16,
+    "scored_forecast_groups": 38,
     "legacy_source_output_digest_scope_unverified": 423
   },
   "groups": [
@@ -21,12 +21,12 @@
       "sport": "nba",
       "model_version": "nba-existing-baselines",
       "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
-      "stage": "initial",
+      "stage": "final_pregame",
       "metrics": {
-        "n": 18,
-        "brier": 0.21978548008304244,
-        "log_loss": 0.6323281947497962,
-        "accuracy": 0.7222222222222222,
+        "n": 3,
+        "brier": 0.07989613670474534,
+        "log_loss": 0.3102997561082614,
+        "accuracy": 1.0,
         "reliability_bins": {
           "home": [
             {
@@ -46,16 +46,339 @@
             {
               "lower": 0.2,
               "upper": 0.3,
-              "n": 4,
-              "forecast_mean": 0.260926236488072,
-              "observed_rate": 0.5
+              "n": 0,
+              "forecast_mean": null,
+              "observed_rate": null
             },
             {
               "lower": 0.3,
               "upper": 0.4,
               "n": 1,
-              "forecast_mean": 0.39053181791073005,
+              "forecast_mean": 0.36708728527589424,
               "observed_rate": 0.0
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_rate": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_rate": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "forecast_mean": 0.6917729948443433,
+              "observed_rate": 1.0
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_rate": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_rate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 1,
+              "forecast_mean": 0.900343347458461,
+              "observed_rate": 1.0
+            }
+          ],
+          "away": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 1,
+              "forecast_mean": 0.09965665254153899,
+              "observed_rate": 0.0
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_rate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_rate": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 1,
+              "forecast_mean": 0.3082270051556567,
+              "observed_rate": 0.0
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_rate": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_rate": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "forecast_mean": 0.6329127147241058,
+              "observed_rate": 1.0
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_rate": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_rate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_rate": null
+            }
+          ]
+        }
+      },
+      "by_season": {
+        "2026-27": {
+          "n": 3,
+          "brier": 0.07989613670474534,
+          "log_loss": 0.3102997561082614,
+          "accuracy": 1.0,
+          "reliability_bins": {
+            "home": [
+              {
+                "lower": 0.0,
+                "upper": 0.1,
+                "n": 0,
+                "forecast_mean": null,
+                "observed_rate": null
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "n": 0,
+                "forecast_mean": null,
+                "observed_rate": null
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "n": 0,
+                "forecast_mean": null,
+                "observed_rate": null
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "n": 1,
+                "forecast_mean": 0.36708728527589424,
+                "observed_rate": 0.0
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "n": 0,
+                "forecast_mean": null,
+                "observed_rate": null
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 0,
+                "forecast_mean": null,
+                "observed_rate": null
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 1,
+                "forecast_mean": 0.6917729948443433,
+                "observed_rate": 1.0
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 0,
+                "forecast_mean": null,
+                "observed_rate": null
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 0,
+                "forecast_mean": null,
+                "observed_rate": null
+              },
+              {
+                "lower": 0.9,
+                "upper": 1.0,
+                "n": 1,
+                "forecast_mean": 0.900343347458461,
+                "observed_rate": 1.0
+              }
+            ],
+            "away": [
+              {
+                "lower": 0.0,
+                "upper": 0.1,
+                "n": 1,
+                "forecast_mean": 0.09965665254153899,
+                "observed_rate": 0.0
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "n": 0,
+                "forecast_mean": null,
+                "observed_rate": null
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "n": 0,
+                "forecast_mean": null,
+                "observed_rate": null
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "n": 1,
+                "forecast_mean": 0.3082270051556567,
+                "observed_rate": 0.0
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "n": 0,
+                "forecast_mean": null,
+                "observed_rate": null
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 0,
+                "forecast_mean": null,
+                "observed_rate": null
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 1,
+                "forecast_mean": 0.6329127147241058,
+                "observed_rate": 1.0
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 0,
+                "forecast_mean": null,
+                "observed_rate": null
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 0,
+                "forecast_mean": null,
+                "observed_rate": null
+              },
+              {
+                "lower": 0.9,
+                "upper": 1.0,
+                "n": 0,
+                "forecast_mean": null,
+                "observed_rate": null
+              }
+            ]
+          }
+        }
+      },
+      "lineage_coverage": {
+        "scored_forecasts": 3,
+        "with_model_code_revision": 3,
+        "with_model_code_sha256": 3,
+        "with_training_data_sha256": 3,
+        "with_training_cutoff_utc": 3,
+        "with_predictor_input_sha256": 0,
+        "with_predictor_input_as_of_utc": 0,
+        "with_any_data_cutoff": 3,
+        "with_any_data_fingerprint": 3
+      }
+    },
+    {
+      "sport": "nba",
+      "model_version": "nba-existing-baselines",
+      "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
+      "stage": "initial",
+      "metrics": {
+        "n": 21,
+        "brier": 0.23881267116466495,
+        "log_loss": 0.6722348093266436,
+        "accuracy": 0.6666666666666666,
+        "reliability_bins": {
+          "home": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_rate": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_rate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 5,
+              "forecast_mean": 0.267481520787743,
+              "observed_rate": 0.6
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 2,
+              "forecast_mean": 0.39121351548260774,
+              "observed_rate": 0.5
             },
             {
               "lower": 0.4,
@@ -67,8 +390,8 @@
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 3,
-              "forecast_mean": 0.5440090072160928,
+              "n": 4,
+              "forecast_mean": 0.5489539913131849,
               "observed_rate": 1.0
             },
             {
@@ -132,8 +455,8 @@
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 3,
-              "forecast_mean": 0.45599099278390715,
+              "n": 4,
+              "forecast_mean": 0.45104600868681505,
               "observed_rate": 0.0
             },
             {
@@ -146,16 +469,16 @@
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 1,
-              "forecast_mean": 0.60946818208927,
-              "observed_rate": 1.0
+              "n": 2,
+              "forecast_mean": 0.6087864845173923,
+              "observed_rate": 0.5
             },
             {
               "lower": 0.7,
               "upper": 0.8,
-              "n": 4,
-              "forecast_mean": 0.739073763511928,
-              "observed_rate": 0.5
+              "n": 5,
+              "forecast_mean": 0.732518479212257,
+              "observed_rate": 0.4
             },
             {
               "lower": 0.8,
@@ -176,10 +499,10 @@
       },
       "by_season": {
         "2026-27": {
-          "n": 18,
-          "brier": 0.21978548008304244,
-          "log_loss": 0.6323281947497962,
-          "accuracy": 0.7222222222222222,
+          "n": 21,
+          "brier": 0.23881267116466495,
+          "log_loss": 0.6722348093266436,
+          "accuracy": 0.6666666666666666,
           "reliability_bins": {
             "home": [
               {
@@ -199,16 +522,16 @@
               {
                 "lower": 0.2,
                 "upper": 0.3,
-                "n": 4,
-                "forecast_mean": 0.260926236488072,
-                "observed_rate": 0.5
+                "n": 5,
+                "forecast_mean": 0.267481520787743,
+                "observed_rate": 0.6
               },
               {
                 "lower": 0.3,
                 "upper": 0.4,
-                "n": 1,
-                "forecast_mean": 0.39053181791073005,
-                "observed_rate": 0.0
+                "n": 2,
+                "forecast_mean": 0.39121351548260774,
+                "observed_rate": 0.5
               },
               {
                 "lower": 0.4,
@@ -220,8 +543,8 @@
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "n": 3,
-                "forecast_mean": 0.5440090072160928,
+                "n": 4,
+                "forecast_mean": 0.5489539913131849,
                 "observed_rate": 1.0
               },
               {
@@ -285,8 +608,8 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "n": 3,
-                "forecast_mean": 0.45599099278390715,
+                "n": 4,
+                "forecast_mean": 0.45104600868681505,
                 "observed_rate": 0.0
               },
               {
@@ -299,16 +622,16 @@
               {
                 "lower": 0.6,
                 "upper": 0.7,
-                "n": 1,
-                "forecast_mean": 0.60946818208927,
-                "observed_rate": 1.0
+                "n": 2,
+                "forecast_mean": 0.6087864845173923,
+                "observed_rate": 0.5
               },
               {
                 "lower": 0.7,
                 "upper": 0.8,
-                "n": 4,
-                "forecast_mean": 0.739073763511928,
-                "observed_rate": 0.5
+                "n": 5,
+                "forecast_mean": 0.732518479212257,
+                "observed_rate": 0.4
               },
               {
                 "lower": 0.8,
@@ -329,15 +652,15 @@
         }
       },
       "lineage_coverage": {
-        "scored_forecasts": 18,
-        "with_model_code_revision": 18,
-        "with_model_code_sha256": 18,
-        "with_training_data_sha256": 18,
-        "with_training_cutoff_utc": 18,
+        "scored_forecasts": 21,
+        "with_model_code_revision": 21,
+        "with_model_code_sha256": 21,
+        "with_training_data_sha256": 21,
+        "with_training_cutoff_utc": 21,
         "with_predictor_input_sha256": 0,
         "with_predictor_input_as_of_utc": 0,
-        "with_any_data_cutoff": 18,
-        "with_any_data_fingerprint": 18
+        "with_any_data_cutoff": 21,
+        "with_any_data_fingerprint": 21
       }
     },
     {
@@ -346,10 +669,10 @@
       "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
       "stage": "update",
       "metrics": {
-        "n": 16,
-        "brier": 0.2090743237929367,
-        "log_loss": 0.5950108062644648,
-        "accuracy": 0.5625,
+        "n": 22,
+        "brier": 0.23618805861844575,
+        "log_loss": 0.6663932182420379,
+        "accuracy": 0.5454545454545454,
         "reliability_bins": {
           "home": [
             {
@@ -376,44 +699,44 @@
             {
               "lower": 0.3,
               "upper": 0.4,
-              "n": 3,
-              "forecast_mean": 0.3244348595034445,
+              "n": 4,
+              "forecast_mean": 0.3408023614333803,
               "observed_rate": 0.0
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 3,
-              "forecast_mean": 0.46142375787423145,
-              "observed_rate": 0.6666666666666666
+              "n": 4,
+              "forecast_mean": 0.45220743558262877,
+              "observed_rate": 0.5
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 2,
-              "forecast_mean": 0.5425361912451598,
+              "n": 3,
+              "forecast_mean": 0.5384423724801807,
               "observed_rate": 0.0
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 4,
-              "forecast_mean": 0.649329489077824,
-              "observed_rate": 0.5
+              "n": 5,
+              "forecast_mean": 0.6524673026568713,
+              "observed_rate": 0.4
             },
             {
               "lower": 0.7,
               "upper": 0.8,
-              "n": 1,
-              "forecast_mean": 0.7298843101369777,
-              "observed_rate": 0.0
+              "n": 2,
+              "forecast_mean": 0.7544331630634136,
+              "observed_rate": 0.5
             },
             {
               "lower": 0.8,
               "upper": 0.9,
-              "n": 3,
-              "forecast_mean": 0.8789672846930623,
-              "observed_rate": 1.0
+              "n": 4,
+              "forecast_mean": 0.8752121089072176,
+              "observed_rate": 0.75
             },
             {
               "lower": 0.9,
@@ -434,43 +757,43 @@
             {
               "lower": 0.1,
               "upper": 0.2,
-              "n": 3,
-              "forecast_mean": 0.12103271530693775,
-              "observed_rate": 0.0
+              "n": 4,
+              "forecast_mean": 0.12478789109278238,
+              "observed_rate": 0.25
             },
             {
               "lower": 0.2,
               "upper": 0.3,
-              "n": 1,
-              "forecast_mean": 0.27011568986302226,
-              "observed_rate": 1.0
+              "n": 2,
+              "forecast_mean": 0.24556683693658643,
+              "observed_rate": 0.5
             },
             {
               "lower": 0.3,
               "upper": 0.4,
-              "n": 4,
-              "forecast_mean": 0.35067051092217605,
-              "observed_rate": 0.5
+              "n": 5,
+              "forecast_mean": 0.34753269734312875,
+              "observed_rate": 0.6
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 2,
-              "forecast_mean": 0.4574638087548402,
+              "n": 3,
+              "forecast_mean": 0.4615576275198194,
               "observed_rate": 1.0
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 3,
-              "forecast_mean": 0.5385762421257686,
-              "observed_rate": 0.3333333333333333
+              "n": 4,
+              "forecast_mean": 0.5477925644173712,
+              "observed_rate": 0.5
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 3,
-              "forecast_mean": 0.6755651404965555,
+              "n": 4,
+              "forecast_mean": 0.6591976385666197,
               "observed_rate": 1.0
             },
             {
@@ -499,10 +822,10 @@
       },
       "by_season": {
         "2026-27": {
-          "n": 16,
-          "brier": 0.2090743237929367,
-          "log_loss": 0.5950108062644648,
-          "accuracy": 0.5625,
+          "n": 22,
+          "brier": 0.23618805861844575,
+          "log_loss": 0.6663932182420379,
+          "accuracy": 0.5454545454545454,
           "reliability_bins": {
             "home": [
               {
@@ -529,44 +852,44 @@
               {
                 "lower": 0.3,
                 "upper": 0.4,
-                "n": 3,
-                "forecast_mean": 0.3244348595034445,
+                "n": 4,
+                "forecast_mean": 0.3408023614333803,
                 "observed_rate": 0.0
               },
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "n": 3,
-                "forecast_mean": 0.46142375787423145,
-                "observed_rate": 0.6666666666666666
+                "n": 4,
+                "forecast_mean": 0.45220743558262877,
+                "observed_rate": 0.5
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "n": 2,
-                "forecast_mean": 0.5425361912451598,
+                "n": 3,
+                "forecast_mean": 0.5384423724801807,
                 "observed_rate": 0.0
               },
               {
                 "lower": 0.6,
                 "upper": 0.7,
-                "n": 4,
-                "forecast_mean": 0.649329489077824,
-                "observed_rate": 0.5
+                "n": 5,
+                "forecast_mean": 0.6524673026568713,
+                "observed_rate": 0.4
               },
               {
                 "lower": 0.7,
                 "upper": 0.8,
-                "n": 1,
-                "forecast_mean": 0.7298843101369777,
-                "observed_rate": 0.0
+                "n": 2,
+                "forecast_mean": 0.7544331630634136,
+                "observed_rate": 0.5
               },
               {
                 "lower": 0.8,
                 "upper": 0.9,
-                "n": 3,
-                "forecast_mean": 0.8789672846930623,
-                "observed_rate": 1.0
+                "n": 4,
+                "forecast_mean": 0.8752121089072176,
+                "observed_rate": 0.75
               },
               {
                 "lower": 0.9,
@@ -587,43 +910,43 @@
               {
                 "lower": 0.1,
                 "upper": 0.2,
-                "n": 3,
-                "forecast_mean": 0.12103271530693775,
-                "observed_rate": 0.0
+                "n": 4,
+                "forecast_mean": 0.12478789109278238,
+                "observed_rate": 0.25
               },
               {
                 "lower": 0.2,
                 "upper": 0.3,
-                "n": 1,
-                "forecast_mean": 0.27011568986302226,
-                "observed_rate": 1.0
+                "n": 2,
+                "forecast_mean": 0.24556683693658643,
+                "observed_rate": 0.5
               },
               {
                 "lower": 0.3,
                 "upper": 0.4,
-                "n": 4,
-                "forecast_mean": 0.35067051092217605,
-                "observed_rate": 0.5
+                "n": 5,
+                "forecast_mean": 0.34753269734312875,
+                "observed_rate": 0.6
               },
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "n": 2,
-                "forecast_mean": 0.4574638087548402,
+                "n": 3,
+                "forecast_mean": 0.4615576275198194,
                 "observed_rate": 1.0
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "n": 3,
-                "forecast_mean": 0.5385762421257686,
-                "observed_rate": 0.3333333333333333
+                "n": 4,
+                "forecast_mean": 0.5477925644173712,
+                "observed_rate": 0.5
               },
               {
                 "lower": 0.6,
                 "upper": 0.7,
-                "n": 3,
-                "forecast_mean": 0.6755651404965555,
+                "n": 4,
+                "forecast_mean": 0.6591976385666197,
                 "observed_rate": 1.0
               },
               {
@@ -652,15 +975,15 @@
         }
       },
       "lineage_coverage": {
-        "scored_forecasts": 16,
-        "with_model_code_revision": 16,
-        "with_model_code_sha256": 16,
-        "with_training_data_sha256": 16,
-        "with_training_cutoff_utc": 16,
+        "scored_forecasts": 22,
+        "with_model_code_revision": 22,
+        "with_model_code_sha256": 22,
+        "with_training_data_sha256": 22,
+        "with_training_cutoff_utc": 22,
         "with_predictor_input_sha256": 0,
         "with_predictor_input_as_of_utc": 0,
-        "with_any_data_cutoff": 16,
-        "with_any_data_fingerprint": 16
+        "with_any_data_cutoff": 22,
+        "with_any_data_fingerprint": 22
       }
     },
     {
@@ -7129,10 +7452,10 @@
       "model_code_sha256": "1c8badc850554d72d7739eaa0f2fd9c8bd6cd8fa1ab22ae7c31976cf73d84f5c",
       "stage": "final_pregame",
       "metrics": {
-        "n": 8,
-        "brier": 0.203619662554,
-        "log_loss": 0.5985452362397197,
-        "accuracy": 0.625,
+        "n": 9,
+        "brier": 0.20493466863033336,
+        "log_loss": 0.6013668987311875,
+        "accuracy": 0.6666666666666666,
         "reliability_bins": {
           "home": [
             {
@@ -7173,9 +7496,9 @@
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 3,
-              "forecast_mean": 0.5634786666666666,
-              "observed_rate": 0.6666666666666666
+              "n": 4,
+              "forecast_mean": 0.5565662499999999,
+              "observed_rate": 0.75
             },
             {
               "lower": 0.6,
@@ -7238,9 +7561,9 @@
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 3,
-              "forecast_mean": 0.4365213333333333,
-              "observed_rate": 0.3333333333333333
+              "n": 4,
+              "forecast_mean": 0.44343374999999996,
+              "observed_rate": 0.25
             },
             {
               "lower": 0.5,
@@ -7282,10 +7605,10 @@
       },
       "by_season": {
         "2026-27": {
-          "n": 8,
-          "brier": 0.203619662554,
-          "log_loss": 0.5985452362397197,
-          "accuracy": 0.625,
+          "n": 9,
+          "brier": 0.20493466863033336,
+          "log_loss": 0.6013668987311875,
+          "accuracy": 0.6666666666666666,
           "reliability_bins": {
             "home": [
               {
@@ -7326,9 +7649,9 @@
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "n": 3,
-                "forecast_mean": 0.5634786666666666,
-                "observed_rate": 0.6666666666666666
+                "n": 4,
+                "forecast_mean": 0.5565662499999999,
+                "observed_rate": 0.75
               },
               {
                 "lower": 0.6,
@@ -7391,9 +7714,9 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "n": 3,
-                "forecast_mean": 0.4365213333333333,
-                "observed_rate": 0.3333333333333333
+                "n": 4,
+                "forecast_mean": 0.44343374999999996,
+                "observed_rate": 0.25
               },
               {
                 "lower": 0.5,
@@ -7435,15 +7758,15 @@
         }
       },
       "lineage_coverage": {
-        "scored_forecasts": 8,
-        "with_model_code_revision": 8,
-        "with_model_code_sha256": 8,
+        "scored_forecasts": 9,
+        "with_model_code_revision": 9,
+        "with_model_code_sha256": 9,
         "with_training_data_sha256": 0,
         "with_training_cutoff_utc": 0,
-        "with_predictor_input_sha256": 8,
-        "with_predictor_input_as_of_utc": 8,
-        "with_any_data_cutoff": 8,
-        "with_any_data_fingerprint": 8
+        "with_predictor_input_sha256": 9,
+        "with_predictor_input_as_of_utc": 9,
+        "with_any_data_cutoff": 9,
+        "with_any_data_fingerprint": 9
       }
     },
     {
@@ -7452,10 +7775,10 @@
       "model_code_sha256": "1c8badc850554d72d7739eaa0f2fd9c8bd6cd8fa1ab22ae7c31976cf73d84f5c",
       "stage": "initial",
       "metrics": {
-        "n": 35,
-        "brier": 0.2256815243834,
-        "log_loss": 0.6435849886554297,
-        "accuracy": 0.6857142857142857,
+        "n": 38,
+        "brier": 0.22629277803881576,
+        "log_loss": 0.6448760367411626,
+        "accuracy": 0.6842105263157895,
         "reliability_bins": {
           "home": [
             {
@@ -7496,9 +7819,9 @@
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 18,
-              "forecast_mean": 0.5493330000000002,
-              "observed_rate": 0.5555555555555556
+              "n": 21,
+              "forecast_mean": 0.5459568571428572,
+              "observed_rate": 0.5714285714285714
             },
             {
               "lower": 0.6,
@@ -7561,9 +7884,9 @@
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 18,
-              "forecast_mean": 0.4506669999999999,
-              "observed_rate": 0.4444444444444444
+              "n": 21,
+              "forecast_mean": 0.45404314285714276,
+              "observed_rate": 0.42857142857142855
             },
             {
               "lower": 0.5,
@@ -7605,10 +7928,10 @@
       },
       "by_season": {
         "2026-27": {
-          "n": 35,
-          "brier": 0.2256815243834,
-          "log_loss": 0.6435849886554297,
-          "accuracy": 0.6857142857142857,
+          "n": 38,
+          "brier": 0.22629277803881576,
+          "log_loss": 0.6448760367411626,
+          "accuracy": 0.6842105263157895,
           "reliability_bins": {
             "home": [
               {
@@ -7649,9 +7972,9 @@
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "n": 18,
-                "forecast_mean": 0.5493330000000002,
-                "observed_rate": 0.5555555555555556
+                "n": 21,
+                "forecast_mean": 0.5459568571428572,
+                "observed_rate": 0.5714285714285714
               },
               {
                 "lower": 0.6,
@@ -7714,9 +8037,9 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "n": 18,
-                "forecast_mean": 0.4506669999999999,
-                "observed_rate": 0.4444444444444444
+                "n": 21,
+                "forecast_mean": 0.45404314285714276,
+                "observed_rate": 0.42857142857142855
               },
               {
                 "lower": 0.5,
@@ -7758,15 +8081,15 @@
         }
       },
       "lineage_coverage": {
-        "scored_forecasts": 35,
-        "with_model_code_revision": 35,
-        "with_model_code_sha256": 35,
+        "scored_forecasts": 38,
+        "with_model_code_revision": 38,
+        "with_model_code_sha256": 38,
         "with_training_data_sha256": 0,
         "with_training_cutoff_utc": 0,
-        "with_predictor_input_sha256": 35,
-        "with_predictor_input_as_of_utc": 35,
-        "with_any_data_cutoff": 35,
-        "with_any_data_fingerprint": 35
+        "with_predictor_input_sha256": 38,
+        "with_predictor_input_as_of_utc": 38,
+        "with_any_data_cutoff": 38,
+        "with_any_data_fingerprint": 38
       }
     },
     {
@@ -7775,10 +8098,10 @@
       "model_code_sha256": "1c8badc850554d72d7739eaa0f2fd9c8bd6cd8fa1ab22ae7c31976cf73d84f5c",
       "stage": "update",
       "metrics": {
-        "n": 67,
-        "brier": 0.24938161866488068,
-        "log_loss": 0.6924572770164932,
-        "accuracy": 0.5671641791044776,
+        "n": 70,
+        "brier": 0.24884441588035727,
+        "log_loss": 0.6913359818821672,
+        "accuracy": 0.5714285714285714,
         "reliability_bins": {
           "home": [
             {
@@ -7812,23 +8135,23 @@
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 20,
-              "forecast_mean": 0.46790180000000003,
-              "observed_rate": 0.4
+              "n": 21,
+              "forecast_mean": 0.4684000952380952,
+              "observed_rate": 0.38095238095238093
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 29,
-              "forecast_mean": 0.548848275862069,
-              "observed_rate": 0.5862068965517241
+              "n": 30,
+              "forecast_mean": 0.5495759666666667,
+              "observed_rate": 0.5666666666666667
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 16,
-              "forecast_mean": 0.6258692499999999,
-              "observed_rate": 0.5
+              "n": 17,
+              "forecast_mean": 0.6246411176470587,
+              "observed_rate": 0.5294117647058824
             },
             {
               "lower": 0.7,
@@ -7877,23 +8200,23 @@
             {
               "lower": 0.3,
               "upper": 0.4,
-              "n": 16,
-              "forecast_mean": 0.37413075,
-              "observed_rate": 0.5
+              "n": 17,
+              "forecast_mean": 0.3753588823529412,
+              "observed_rate": 0.47058823529411764
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 29,
-              "forecast_mean": 0.4511517241379311,
-              "observed_rate": 0.41379310344827586
+              "n": 30,
+              "forecast_mean": 0.4504240333333334,
+              "observed_rate": 0.43333333333333335
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 20,
-              "forecast_mean": 0.5320982000000001,
-              "observed_rate": 0.6
+              "n": 21,
+              "forecast_mean": 0.5315999047619047,
+              "observed_rate": 0.6190476190476191
             },
             {
               "lower": 0.6,
@@ -7928,10 +8251,10 @@
       },
       "by_season": {
         "2026-27": {
-          "n": 67,
-          "brier": 0.24938161866488068,
-          "log_loss": 0.6924572770164932,
-          "accuracy": 0.5671641791044776,
+          "n": 70,
+          "brier": 0.24884441588035727,
+          "log_loss": 0.6913359818821672,
+          "accuracy": 0.5714285714285714,
           "reliability_bins": {
             "home": [
               {
@@ -7965,23 +8288,23 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "n": 20,
-                "forecast_mean": 0.46790180000000003,
-                "observed_rate": 0.4
+                "n": 21,
+                "forecast_mean": 0.4684000952380952,
+                "observed_rate": 0.38095238095238093
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "n": 29,
-                "forecast_mean": 0.548848275862069,
-                "observed_rate": 0.5862068965517241
+                "n": 30,
+                "forecast_mean": 0.5495759666666667,
+                "observed_rate": 0.5666666666666667
               },
               {
                 "lower": 0.6,
                 "upper": 0.7,
-                "n": 16,
-                "forecast_mean": 0.6258692499999999,
-                "observed_rate": 0.5
+                "n": 17,
+                "forecast_mean": 0.6246411176470587,
+                "observed_rate": 0.5294117647058824
               },
               {
                 "lower": 0.7,
@@ -8030,23 +8353,23 @@
               {
                 "lower": 0.3,
                 "upper": 0.4,
-                "n": 16,
-                "forecast_mean": 0.37413075,
-                "observed_rate": 0.5
+                "n": 17,
+                "forecast_mean": 0.3753588823529412,
+                "observed_rate": 0.47058823529411764
               },
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "n": 29,
-                "forecast_mean": 0.4511517241379311,
-                "observed_rate": 0.41379310344827586
+                "n": 30,
+                "forecast_mean": 0.4504240333333334,
+                "observed_rate": 0.43333333333333335
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "n": 20,
-                "forecast_mean": 0.5320982000000001,
-                "observed_rate": 0.6
+                "n": 21,
+                "forecast_mean": 0.5315999047619047,
+                "observed_rate": 0.6190476190476191
               },
               {
                 "lower": 0.6,
@@ -8081,15 +8404,15 @@
         }
       },
       "lineage_coverage": {
-        "scored_forecasts": 67,
-        "with_model_code_revision": 67,
-        "with_model_code_sha256": 67,
+        "scored_forecasts": 70,
+        "with_model_code_revision": 70,
+        "with_model_code_sha256": 70,
         "with_training_data_sha256": 0,
         "with_training_cutoff_utc": 0,
-        "with_predictor_input_sha256": 67,
-        "with_predictor_input_as_of_utc": 67,
-        "with_any_data_cutoff": 67,
-        "with_any_data_fingerprint": 67
+        "with_predictor_input_sha256": 70,
+        "with_predictor_input_as_of_utc": 70,
+        "with_any_data_cutoff": 70,
+        "with_any_data_fingerprint": 70
       }
     },
     {
@@ -66368,20 +66691,26 @@
           "selected_for_scoring": true
         }
       ],
-      "evaluation_status": "pending",
-      "reason": "not_completed",
+      "evaluation_status": "scored",
+      "reason": null,
       "result": {
-        "status": "STATUS_IN_PROGRESS",
-        "completed": false,
-        "home_score": "11",
-        "away_score": "24",
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "121",
+        "away_score": "109",
+        "winner": "home",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401910133",
-        "source_record_sha256": "914456a83108240849076b774b15ca7e2a85052a6b7c9d3cbf3db17950d7cdb4"
+        "source_record_sha256": "3f73631130b36c6a25df70187dd4e1d392091c3b8568021d249ca251a0443908"
       },
-      "scoring": null
+      "scoring": {
+        "predicted_outcome": "away",
+        "correct": false,
+        "brier": 0.3697914319060496,
+        "log_loss": 0.9367607885628496
+      }
     },
     {
       "sport": "nba",
@@ -66421,20 +66750,26 @@
           "selected_for_scoring": true
         }
       ],
-      "evaluation_status": "pending",
-      "reason": "not_completed",
+      "evaluation_status": "scored",
+      "reason": null,
       "result": {
-        "status": "STATUS_IN_PROGRESS",
-        "completed": false,
-        "home_score": "23",
-        "away_score": "19",
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "108",
+        "away_score": "105",
+        "winner": "home",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401910135",
-        "source_record_sha256": "5c469e04bd16c89c9430d7f2be8f5e4337bef479ab9002dc2f02df1b74ee6454"
+        "source_record_sha256": "82d71ee6862f283f32bab7d6d80c2aaac9da838a129aac9e53ec5e82d63a86f3"
       },
-      "scoring": null
+      "scoring": {
+        "predicted_outcome": "away",
+        "correct": false,
+        "brier": 0.4988559353354381,
+        "log_loss": 1.2251873908136548
+      }
     },
     {
       "sport": "nba",
@@ -66474,20 +66809,26 @@
           "selected_for_scoring": true
         }
       ],
-      "evaluation_status": "pending",
-      "reason": "not_completed",
+      "evaluation_status": "scored",
+      "reason": null,
       "result": {
-        "status": "STATUS_IN_PROGRESS",
-        "completed": false,
-        "home_score": "20",
-        "away_score": "5",
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "115",
+        "away_score": "112",
+        "winner": "home",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401910139",
-        "source_record_sha256": "053c98f67d7682e008baacdd7b1533c51628b5f62f52a542653913364a13bf7d"
+        "source_record_sha256": "5075400332b9eef12e5e3db157d5c0d0d341d3d1f633a5c2a4e7fcdfa1363ff5"
       },
-      "scoring": null
+      "scoring": {
+        "predicted_outcome": "home",
+        "correct": true,
+        "brier": 0.19028008572171193,
+        "log_loss": 0.5730753109866777
+      }
     },
     {
       "sport": "nhl",
@@ -66530,20 +66871,26 @@
           "selected_for_scoring": true
         }
       ],
-      "evaluation_status": "pending",
-      "reason": "not_completed",
+      "evaluation_status": "scored",
+      "reason": null,
       "result": {
-        "status": "STATUS_IN_PROGRESS",
-        "completed": false,
-        "home_score": "0",
-        "away_score": "0",
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "1",
+        "away_score": "5",
+        "winner": "away",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401892955",
-        "source_record_sha256": "2669eeff5bf643b90213ceb3f3ec26a05049c3ae26ad59d6ff27bd58d46e935c"
+        "source_record_sha256": "9428cc1a22a5e403e6807d7727c0f17fbdc71911d6d1e0b4f50187b76e27f260"
       },
-      "scoring": null
+      "scoring": {
+        "predicted_outcome": "home",
+        "correct": false,
+        "brier": 0.26271160291599993,
+        "log_loss": 0.7185757639103686
+      }
     },
     {
       "sport": "nhl",
@@ -66586,20 +66933,26 @@
           "selected_for_scoring": true
         }
       ],
-      "evaluation_status": "pending",
-      "reason": "not_completed",
+      "evaluation_status": "scored",
+      "reason": null,
       "result": {
-        "status": "STATUS_IN_PROGRESS",
-        "completed": false,
-        "home_score": "0",
-        "away_score": "1",
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "5",
+        "away_score": "2",
+        "winner": "home",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401892956",
-        "source_record_sha256": "399c5da57a44de540a7ec5a21066cfb23432d380350ec1c79920a916b0092453"
+        "source_record_sha256": "ac11e06b91af7019eaae45a3c956fb987f92578c7533a5cd2867e2489ffb47cf"
       },
-      "scoring": null
+      "scoring": {
+        "predicted_outcome": "home",
+        "correct": true,
+        "brier": 0.215572632804,
+        "log_loss": 0.6241772426693001
+      }
     },
     {
       "sport": "nhl",
@@ -66642,20 +66995,26 @@
           "selected_for_scoring": true
         }
       ],
-      "evaluation_status": "pending",
-      "reason": "not_completed",
+      "evaluation_status": "scored",
+      "reason": null,
       "result": {
-        "status": "STATUS_IN_PROGRESS",
-        "completed": false,
-        "home_score": "1",
-        "away_score": "0",
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "5",
+        "away_score": "4",
+        "winner": "home",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401892957",
-        "source_record_sha256": "6df7033560a544f1f64926af9af071326f18c32c2e30a600a7472cd24b25facb"
+        "source_record_sha256": "afeb957e78ccbac965a07258a153e7fae1fe8528d80daf963786fae5c4f1ad7f"
       },
-      "scoring": null
+      "scoring": {
+        "predicted_outcome": "home",
+        "correct": true,
+        "brier": 0.221987976336,
+        "log_loss": 0.6370617866444681
+      }
     },
     {
       "sport": "nba",
@@ -66713,20 +67072,26 @@
           "selected_for_scoring": true
         }
       ],
-      "evaluation_status": "pending",
-      "reason": "not_completed",
+      "evaluation_status": "scored",
+      "reason": null,
       "result": {
-        "status": "STATUS_SCHEDULED",
-        "completed": false,
-        "home_score": "0",
-        "away_score": "0",
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "144",
+        "away_score": "129",
+        "winner": "home",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401910136",
-        "source_record_sha256": "a26133f25da583712cf1fb64cadf89288d88322a933616a147172159fd040860"
+        "source_record_sha256": "a1d1be2f6fca037882a21b8aa98d72a8492ed3fe764e3ce53a47020fb75c9302"
       },
-      "scoring": null
+      "scoring": {
+        "predicted_outcome": "home",
+        "correct": true,
+        "brier": 0.00993144839578503,
+        "log_loss": 0.10497909123330378
+      }
     },
     {
       "sport": "nba",
@@ -66784,20 +67149,26 @@
           "selected_for_scoring": true
         }
       ],
-      "evaluation_status": "pending",
-      "reason": "not_completed",
+      "evaluation_status": "scored",
+      "reason": null,
       "result": {
-        "status": "STATUS_SCHEDULED",
-        "completed": false,
-        "home_score": "0",
-        "away_score": "0",
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "97",
+        "away_score": "101",
+        "winner": "away",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401910137",
-        "source_record_sha256": "c47fe1530828720a749fc3693b9384cfece69a3cbd460be4b6c183c6e22f09fa"
+        "source_record_sha256": "66982bf0d06ff209f059433cddbfc344024b535e2db1eda26e232dd8dd610bc9"
       },
-      "scoring": null
+      "scoring": {
+        "predicted_outcome": "away",
+        "correct": true,
+        "brier": 0.13475307501122574,
+        "log_loss": 0.4574227577769708
+      }
     },
     {
       "sport": "nba",
@@ -66855,20 +67226,26 @@
           "selected_for_scoring": true
         }
       ],
-      "evaluation_status": "pending",
-      "reason": "not_completed",
+      "evaluation_status": "scored",
+      "reason": null,
       "result": {
-        "status": "STATUS_SCHEDULED",
-        "completed": false,
-        "home_score": "0",
-        "away_score": "0",
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "118",
+        "away_score": "109",
+        "winner": "home",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401910138",
-        "source_record_sha256": "f1bddde0c7ecbeec3bda297f1a7566d0ab043a9cb526ed1deb708b5c4ca2461d"
+        "source_record_sha256": "f7d2c0da9182154822798b875800fcdbd4db2db806ea90f7ccc21826221df9b8"
       },
-      "scoring": null
+      "scoring": {
+        "predicted_outcome": "home",
+        "correct": true,
+        "brier": 0.09500388670722523,
+        "log_loss": 0.36849741931450963
+      }
     },
     {
       "sport": "nhl",
@@ -66932,20 +67309,26 @@
           "selected_for_scoring": true
         }
       ],
-      "evaluation_status": "pending",
-      "reason": "not_completed",
+      "evaluation_status": "scored",
+      "reason": null,
       "result": {
-        "status": "STATUS_SCHEDULED",
-        "completed": false,
-        "home_score": "0",
-        "away_score": "0",
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "4",
+        "away_score": "3",
+        "winner": "home",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401892954",
-        "source_record_sha256": "81183cc3c967b389ad41cd9248a6aad9fcd1e72cbaaf3b549d1183b76b5abebb"
+        "source_record_sha256": "f9f0c97dcc4588aa5e31a4e24ab2dbb3b31f89d53e27877c86adb8b5076a0e44"
       },
-      "scoring": null
+      "scoring": {
+        "predicted_outcome": "home",
+        "correct": true,
+        "brier": 0.215454717241,
+        "log_loss": 0.6239401986629304
+      }
     },
     {
       "sport": "nba",
@@ -67003,20 +67386,26 @@
           "selected_for_scoring": true
         }
       ],
-      "evaluation_status": "pending",
-      "reason": "not_completed",
+      "evaluation_status": "scored",
+      "reason": null,
       "result": {
-        "status": "STATUS_SCHEDULED",
-        "completed": false,
-        "home_score": "0",
-        "away_score": "0",
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "117",
+        "away_score": "106",
+        "winner": "home",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401910134",
-        "source_record_sha256": "f18db8a2a8dbe10b8f8588990c214b901553f1088271c8c938da71c062afb982"
+        "source_record_sha256": "e1b2274dbad266c402a20b6d35453313bdafbb55fe0c7338ab47d33951486c6b"
       },
-      "scoring": null
+      "scoring": {
+        "predicted_outcome": "home",
+        "correct": true,
+        "brier": 0.04884894925591119,
+        "log_loss": 0.24976731939860755
+      }
     },
     {
       "sport": "nba",
@@ -67074,20 +67463,26 @@
           "selected_for_scoring": true
         }
       ],
-      "evaluation_status": "pending",
-      "reason": "not_completed",
+      "evaluation_status": "scored",
+      "reason": null,
       "result": {
-        "status": "STATUS_SCHEDULED",
-        "completed": false,
-        "home_score": "0",
-        "away_score": "0",
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "104",
+        "away_score": "131",
+        "winner": "away",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401910140",
-        "source_record_sha256": "e5ec22627e2ffec595b27ab13be1240785ec008c82ec008d778184e6e998a543"
+        "source_record_sha256": "d270b10b873ee060534a71aa57e8df01137642845384a7bee9301b26bb313c4b"
       },
-      "scoring": null
+      "scoring": {
+        "predicted_outcome": "away",
+        "correct": true,
+        "brier": 0.18024989335152947,
+        "log_loss": 0.5526176523460482
+      }
     },
     {
       "sport": "nba",
@@ -67145,20 +67540,26 @@
           "selected_for_scoring": true
         }
       ],
-      "evaluation_status": "pending",
-      "reason": "not_completed",
+      "evaluation_status": "scored",
+      "reason": null,
       "result": {
-        "status": "STATUS_SCHEDULED",
-        "completed": false,
-        "home_score": "0",
-        "away_score": "0",
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "113",
+        "away_score": "119",
+        "winner": "away",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401910141",
-        "source_record_sha256": "c8f11daab9ea7202dcf6c3fe869509488bd6c4d21fe6d53ea3e9d3ea87fcfa32"
+        "source_record_sha256": "4b0ae14d34c088e21b865a567e033b78989132073da2561925c8aacdebbde8d9"
       },
-      "scoring": null
+      "scoring": {
+        "predicted_outcome": "away",
+        "correct": true,
+        "brier": 0.15202580548433156,
+        "log_loss": 0.4941403786027313
+      }
     },
     {
       "sport": "nba",
@@ -67216,20 +67617,26 @@
           "selected_for_scoring": true
         }
       ],
-      "evaluation_status": "pending",
-      "reason": "not_completed",
+      "evaluation_status": "scored",
+      "reason": null,
       "result": {
-        "status": "STATUS_SCHEDULED",
-        "completed": false,
-        "home_score": "0",
-        "away_score": "0",
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "116",
+        "away_score": "131",
+        "winner": "away",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401910142",
-        "source_record_sha256": "1abf25189c7cd23f2083d1ac1606e3f9d56852ef564cff54b155aa4139e964a3"
+        "source_record_sha256": "ae9dae3ad83c2dceb709378890698e6c4ac0fc0d7443f66685e347d9ea082a06"
       },
-      "scoring": null
+      "scoring": {
+        "predicted_outcome": "home",
+        "correct": false,
+        "brier": 0.28117008393713055,
+        "log_loss": 0.7555647204630935
+      }
     },
     {
       "sport": "nba",
@@ -67287,20 +67694,26 @@
           "selected_for_scoring": true
         }
       ],
-      "evaluation_status": "pending",
-      "reason": "not_completed",
+      "evaluation_status": "scored",
+      "reason": null,
       "result": {
-        "status": "STATUS_SCHEDULED",
-        "completed": false,
-        "home_score": "0",
-        "away_score": "0",
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "112",
+        "away_score": "123",
+        "winner": "away",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401910143",
-        "source_record_sha256": "f54fc3c02b9b90b22cd92719ffe701ec2276ca68b0502d858196699e857fe344"
+        "source_record_sha256": "59ae7eac7dcbdfc7d313204f8fd205c4d404aba39ef6e2c5610b8af2961e8ea3"
       },
-      "scoring": null
+      "scoring": {
+        "predicted_outcome": "home",
+        "correct": false,
+        "brier": 0.4422496811185315,
+        "log_loss": 1.093680142640806
+      }
     },
     {
       "sport": "nba",
@@ -67358,20 +67771,26 @@
           "selected_for_scoring": true
         }
       ],
-      "evaluation_status": "pending",
-      "reason": "not_completed",
+      "evaluation_status": "scored",
+      "reason": null,
       "result": {
-        "status": "STATUS_SCHEDULED",
-        "completed": false,
-        "home_score": "0",
-        "away_score": "0",
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "107",
+        "away_score": "111",
+        "winner": "away",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401910144",
-        "source_record_sha256": "644f9809c5c81daa64c31fdc5c9da28a71f35eb7b5a06f9eb238e09d96a8294f"
+        "source_record_sha256": "c4d2f576b7351d884b89d9b892d9f36e46fedccb1a11c52a06286f93caa87229"
       },
-      "scoring": null
+      "scoring": {
+        "predicted_outcome": "home",
+        "correct": false,
+        "brier": 0.7464036957713843,
+        "log_loss": 1.9947076876421117
+      }
     },
     {
       "sport": "nhl",
@@ -67435,20 +67854,26 @@
           "selected_for_scoring": true
         }
       ],
-      "evaluation_status": "pending",
-      "reason": "not_completed",
+      "evaluation_status": "scored",
+      "reason": null,
       "result": {
-        "status": "STATUS_SCHEDULED",
-        "completed": false,
-        "home_score": "0",
-        "away_score": "0",
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "3",
+        "away_score": "2",
+        "winner": "home",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401892958",
-        "source_record_sha256": "a25be2d896cc020b987003563ab1ce29585258103f98f245894aff529b4b364a"
+        "source_record_sha256": "69287ea0c98eafb960e56e50fa7342ddf1745bc76d15617cef7444b3e2ab5a18"
       },
-      "scoring": null
+      "scoring": {
+        "predicted_outcome": "home",
+        "correct": true,
+        "brier": 0.15603211008100004,
+        "log_loss": 0.5025416970950028
+      }
     },
     {
       "sport": "nhl",
@@ -67512,20 +67937,26 @@
           "selected_for_scoring": true
         }
       ],
-      "evaluation_status": "pending",
-      "reason": "not_completed",
+      "evaluation_status": "scored",
+      "reason": null,
       "result": {
-        "status": "STATUS_SCHEDULED",
-        "completed": false,
-        "home_score": "0",
-        "away_score": "0",
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "3",
+        "away_score": "4",
+        "winner": "away",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401892959",
-        "source_record_sha256": "fee2ebb82884d129495ce492f9632ed7fa245c594504ad86c7cbbdd2d19db635"
+        "source_record_sha256": "d813a8beb74fa8dc2d06ea37290e259bf97de2e041febc170fba04f8d211aa81"
       },
-      "scoring": null
+      "scoring": {
+        "predicted_outcome": "away",
+        "correct": true,
+        "brier": 0.22883402995600005,
+        "log_loss": 0.650789086445002
+      }
     },
     {
       "sport": "nhl",
@@ -67582,6 +68013,946 @@
             "RotoWire names/statuses are source observations; they do not independently confirm a lineup or goalie.",
             "RotoWire player observations do not change the win probability in this revision.",
             "RotoWire pregame observado (sin efecto probabilístico): NYI: arquero observado Ilya Sorokin; PP1 5/5 IDs; PP2 5/5 IDs; 4 bajas observadas · VGK: arquero observado Carter Hart; PP1 5/5 IDs; PP2 5/5 IDs; 2 bajas observadas."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "scored",
+      "reason": null,
+      "result": {
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "2",
+        "away_score": "3",
+        "winner": "away",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401892960",
+        "source_record_sha256": "dbb2497683ab399855040cc3bb251a690de1838dc449eea14a9fa9b4267fc35e"
+      },
+      "scoring": {
+        "predicted_outcome": "home",
+        "correct": false,
+        "brier": 0.32567452104100003,
+        "log_loss": 0.8455503881066423
+      }
+    },
+    {
+      "sport": "soccer",
+      "event_id": "401879201",
+      "participants": [
+        "Leeds United",
+        "Fulham"
+      ],
+      "start_utc": "2026-12-19T15:00:00Z",
+      "prediction_as_of_utc": "2026-12-19T14:58:53.320802Z",
+      "emitted_at_utc": "2026-12-19T14:58:53.355548+00:00",
+      "snapshot_sha256": "123a8981005ba58b323793413c6550a4a02225e5be4adbeebac13e0a2a662bd9",
+      "model_version": "soccer-epl-poisson-expanding-v1",
+      "model_code_sha256": "85795b73d2e89900576304e71648d64d66b38acdec2bb4bb8b01bb40fdc7e196",
+      "stage": "final_pregame",
+      "probabilities": {
+        "home": 0.32671196882889325,
+        "draw": 0.2469417464495642,
+        "away": 0.42634628472154257
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "final_pregame",
+          "as_of_utc": "2026-12-19T14:58:53.320802Z",
+          "emitted_at_utc": "2026-12-19T14:58:53.355548+00:00",
+          "snapshot_sha256": "123a8981005ba58b323793413c6550a4a02225e5be4adbeebac13e0a2a662bd9",
+          "probabilities": {
+            "home": 0.32671196882889325,
+            "draw": 0.2469417464495642,
+            "away": 0.42634628472154257
+          },
+          "assumptions": [
+            "Premier League Poisson model with fixed validation-selected regularization and finalized results strictly before the target UK matchday.",
+            "No lineup, availability or odds adjustment."
+          ],
+          "unresolved_inputs": [
+            "Confirmed lineup and current availability"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401879201",
+        "source_record_sha256": "c80df9af53277e6b3b095a9dd271c73a9e00cebc1219e6d0b0bebd97db5a4544"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nhl",
+      "event_id": "2026020567",
+      "participants": [
+        "NJD",
+        "BOS"
+      ],
+      "start_utc": "2026-12-19T17:00:00Z",
+      "prediction_as_of_utc": "2026-12-19T14:58:53.101127Z",
+      "emitted_at_utc": "2026-12-19T14:58:53.125581+00:00",
+      "snapshot_sha256": "ebca66e0682fa25bd1a29606bc613dda42a35781bff1264e337555cf2c03eefc",
+      "model_version": "nhl-prior-day-standings",
+      "model_code_sha256": "1c8badc850554d72d7739eaa0f2fd9c8bd6cd8fa1ab22ae7c31976cf73d84f5c",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.60027,
+        "away": 0.39973000000000003
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-19T14:58:53.101127Z",
+          "emitted_at_utc": "2026-12-19T14:58:53.125581+00:00",
+          "snapshot_sha256": "ebca66e0682fa25bd1a29606bc613dda42a35781bff1264e337555cf2c03eefc",
+          "probabilities": {
+            "home": 0.60027,
+            "away": 0.39973000000000003
+          },
+          "assumptions": [
+            "Baseline NHL estimate uses prior-day standings only; it is exploratory and not calibrated.",
+            "RotoWire names/statuses are source observations; they do not independently confirm a lineup or goalie.",
+            "RotoWire player observations do not change the win probability in this revision.",
+            "RotoWire pregame observado (sin efecto probabilístico): BOS: arquero observado Michael DiPietro; PP1 5/5 IDs; PP2 5/5 IDs; 5 bajas observadas · NJD: arquero observado Connor Hellebuyck; PP1 5/5 IDs; PP2 5/5 IDs; 3 bajas observadas."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401892961",
+        "source_record_sha256": "9f6d7a8628bef0d63125f02651f6a8fd9505bca74dcecb1432618f499a64402d"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "soccer",
+      "event_id": "401879200",
+      "participants": [
+        "Liverpool",
+        "Tottenham Hotspur"
+      ],
+      "start_utc": "2026-12-19T17:30:00Z",
+      "prediction_as_of_utc": "2026-12-19T14:58:53.320802Z",
+      "emitted_at_utc": "2026-12-19T14:58:53.356668+00:00",
+      "snapshot_sha256": "8272b0e63f5981248af5ff60833104a57ce9b021ca86c7518a5da5b334d5f111",
+      "model_version": "soccer-epl-poisson-expanding-v1",
+      "model_code_sha256": "85795b73d2e89900576304e71648d64d66b38acdec2bb4bb8b01bb40fdc7e196",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.6307307410145622,
+        "draw": 0.18884251130188406,
+        "away": 0.1804267476835538
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-19T14:58:53.320802Z",
+          "emitted_at_utc": "2026-12-19T14:58:53.356668+00:00",
+          "snapshot_sha256": "8272b0e63f5981248af5ff60833104a57ce9b021ca86c7518a5da5b334d5f111",
+          "probabilities": {
+            "home": 0.6307307410145622,
+            "draw": 0.18884251130188406,
+            "away": 0.1804267476835538
+          },
+          "assumptions": [
+            "Premier League Poisson model with fixed validation-selected regularization and finalized results strictly before the target UK matchday.",
+            "No lineup, availability or odds adjustment."
+          ],
+          "unresolved_inputs": [
+            "Confirmed lineup and current availability"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401879200",
+        "source_record_sha256": "375f31ba53e8f4334c28c964525677a4b5fcde1799841f8a27e6457de742fbd7"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nhl",
+      "event_id": "2026020568",
+      "participants": [
+        "FLA",
+        "CGY"
+      ],
+      "start_utc": "2026-12-19T18:00:00Z",
+      "prediction_as_of_utc": "2026-12-19T14:58:53.101127Z",
+      "emitted_at_utc": "2026-12-19T14:58:53.136946+00:00",
+      "snapshot_sha256": "e54d50017ddfd7cc58ba15433b2cb6cf60ebc0c29787f6956c7db98d2a318c48",
+      "model_version": "nhl-prior-day-standings",
+      "model_code_sha256": "1c8badc850554d72d7739eaa0f2fd9c8bd6cd8fa1ab22ae7c31976cf73d84f5c",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.635994,
+        "away": 0.36400600000000005
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-19T14:58:53.101127Z",
+          "emitted_at_utc": "2026-12-19T14:58:53.136946+00:00",
+          "snapshot_sha256": "e54d50017ddfd7cc58ba15433b2cb6cf60ebc0c29787f6956c7db98d2a318c48",
+          "probabilities": {
+            "home": 0.635994,
+            "away": 0.36400600000000005
+          },
+          "assumptions": [
+            "Baseline NHL estimate uses prior-day standings only; it is exploratory and not calibrated.",
+            "RotoWire names/statuses are source observations; they do not independently confirm a lineup or goalie.",
+            "RotoWire player observations do not change the win probability in this revision.",
+            "RotoWire pregame observado (sin efecto probabilístico): CGY: arquero observado Dustin Wolf; PP1 5/5 IDs; PP2 5/5 IDs; 3 bajas observadas · FLA: arquero observado Jacob Markstrom; PP1 5/5 IDs; PP2 5/5 IDs; 2 bajas observadas."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401892962",
+        "source_record_sha256": "e40ef4020c1f66be31341137e6ed4783f61eda23480e888fccae20fe6b95b8d1"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nhl",
+      "event_id": "2026020569",
+      "participants": [
+        "EDM",
+        "UTA"
+      ],
+      "start_utc": "2026-12-19T20:30:00Z",
+      "prediction_as_of_utc": "2026-12-19T14:58:53.101127Z",
+      "emitted_at_utc": "2026-12-19T14:58:53.147802+00:00",
+      "snapshot_sha256": "d05b36f986c193fdad445fbae7fce4d296864cfa4fccc5fb6882cb3c9e15b9f6",
+      "model_version": "nhl-prior-day-standings",
+      "model_code_sha256": "1c8badc850554d72d7739eaa0f2fd9c8bd6cd8fa1ab22ae7c31976cf73d84f5c",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.603636,
+        "away": 0.39636400000000005
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-19T14:58:53.101127Z",
+          "emitted_at_utc": "2026-12-19T14:58:53.147802+00:00",
+          "snapshot_sha256": "d05b36f986c193fdad445fbae7fce4d296864cfa4fccc5fb6882cb3c9e15b9f6",
+          "probabilities": {
+            "home": 0.603636,
+            "away": 0.39636400000000005
+          },
+          "assumptions": [
+            "Baseline NHL estimate uses prior-day standings only; it is exploratory and not calibrated.",
+            "RotoWire names/statuses are source observations; they do not independently confirm a lineup or goalie.",
+            "RotoWire player observations do not change the win probability in this revision.",
+            "RotoWire pregame observado (sin efecto probabilístico): UTA: arquero observado Karel Vejmelka; PP1 5/5 IDs; PP2 5/5 IDs; 2 bajas observadas · EDM: arquero observado Tristan Jarry; PP1 5/5 IDs; PP2 5/5 IDs; 6 bajas observadas."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401892963",
+        "source_record_sha256": "3ca37d6b18dbd961d08d35e402d1a2a8aa146da82fced4f84eaac93d0f57bef6"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nfl",
+      "event_id": "401873125",
+      "participants": [
+        "PHI",
+        "SEA"
+      ],
+      "start_utc": "2026-12-19T22:00:00Z",
+      "prediction_as_of_utc": "2026-12-19T14:58:51.122398Z",
+      "emitted_at_utc": "2026-12-19T14:58:51.291735+00:00",
+      "snapshot_sha256": "1639503f2bfc66ec69c1d362dc30393268d1057fb247fa7796e7717bde030e2b",
+      "model_version": "nfl-historical-elo",
+      "model_code_sha256": "812913d702db5ccfec8bee55baa6aa21b5d52f3d4a13ff7d28337af0adab1657",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.439106,
+        "away": 0.560894
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-19T14:58:51.122398Z",
+          "emitted_at_utc": "2026-12-19T14:58:51.291735+00:00",
+          "snapshot_sha256": "1639503f2bfc66ec69c1d362dc30393268d1057fb247fa7796e7717bde030e2b",
+          "probabilities": {
+            "home": 0.439106,
+            "away": 0.560894
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401873125",
+        "source_record_sha256": "f58fd44ad8f9280806d1b31eaca3af53ecfc4c847151d96e8ab39928b513cd09"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nba",
+      "event_id": "401910145",
+      "participants": [
+        "CHA",
+        "POR"
+      ],
+      "start_utc": "2026-12-19T23:00:00Z",
+      "prediction_as_of_utc": "2026-12-19T14:58:27.865038Z",
+      "emitted_at_utc": "2026-12-19T14:58:28.253672+00:00",
+      "snapshot_sha256": "994cc1e661a17adb5e4ae50cdb27eace783bb86264da102e9fb695164a1cf19d",
+      "model_version": "nba-existing-baselines",
+      "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.47273142203073293,
+        "away": 0.5272685779692671
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-19T14:58:27.865038Z",
+          "emitted_at_utc": "2026-12-19T14:58:28.253672+00:00",
+          "snapshot_sha256": "994cc1e661a17adb5e4ae50cdb27eace783bb86264da102e9fb695164a1cf19d",
+          "probabilities": {
+            "home": 0.47273142203073293,
+            "away": 0.5272685779692671
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401910145",
+        "source_record_sha256": "774debdbac1e64948f4a24b73454d39d7816c1863ad09e483dd27f0b22b58305"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nba",
+      "event_id": "401910146",
+      "participants": [
+        "ATL",
+        "ORL"
+      ],
+      "start_utc": "2026-12-20T00:00:00Z",
+      "prediction_as_of_utc": "2026-12-19T14:58:27.865038Z",
+      "emitted_at_utc": "2026-12-19T14:58:28.254587+00:00",
+      "snapshot_sha256": "673b8490043748db382607261dd700834a004d06d3bab3d5a55b2afd266fb7d5",
+      "model_version": "nba-existing-baselines",
+      "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.6489321189895514,
+        "away": 0.3510678810104486
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-19T14:58:27.865038Z",
+          "emitted_at_utc": "2026-12-19T14:58:28.254587+00:00",
+          "snapshot_sha256": "673b8490043748db382607261dd700834a004d06d3bab3d5a55b2afd266fb7d5",
+          "probabilities": {
+            "home": 0.6489321189895514,
+            "away": 0.3510678810104486
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401910146",
+        "source_record_sha256": "e2d63a19bff33a1dac9e4a6593d1ef9db07bf4f0e7892bc813fac075d66b2f5c"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nhl",
+      "event_id": "2026020570",
+      "participants": [
+        "TOR",
+        "TBL"
+      ],
+      "start_utc": "2026-12-20T00:00:00Z",
+      "prediction_as_of_utc": "2026-12-19T14:58:53.101127Z",
+      "emitted_at_utc": "2026-12-19T14:58:53.159106+00:00",
+      "snapshot_sha256": "eea5f6d1859679729d1726103b2f4a201a98954ab37e63f2e54fe9d3fae4ba52",
+      "model_version": "nhl-prior-day-standings",
+      "model_code_sha256": "1c8badc850554d72d7739eaa0f2fd9c8bd6cd8fa1ab22ae7c31976cf73d84f5c",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.503513,
+        "away": 0.496487
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-19T14:58:53.101127Z",
+          "emitted_at_utc": "2026-12-19T14:58:53.159106+00:00",
+          "snapshot_sha256": "eea5f6d1859679729d1726103b2f4a201a98954ab37e63f2e54fe9d3fae4ba52",
+          "probabilities": {
+            "home": 0.503513,
+            "away": 0.496487
+          },
+          "assumptions": [
+            "Baseline NHL estimate uses prior-day standings only; it is exploratory and not calibrated.",
+            "RotoWire names/statuses are source observations; they do not independently confirm a lineup or goalie.",
+            "RotoWire player observations do not change the win probability in this revision.",
+            "RotoWire pregame observado (sin efecto probabilístico): TBL: arquero observado Andrei Vasilevskiy; PP1 5/5 IDs; PP2 5/5 IDs; 4 bajas observadas · TOR: arquero observado Anthony Stolarz; PP1 5/5 IDs; PP2 5/5 IDs; 3 bajas observadas."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401892964",
+        "source_record_sha256": "e9244dc6378668ce551a4105be92554f5de1ca233e1df73902c8e1f6fccc28ea"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nhl",
+      "event_id": "2026020571",
+      "participants": [
+        "WSH",
+        "STL"
+      ],
+      "start_utc": "2026-12-20T00:00:00Z",
+      "prediction_as_of_utc": "2026-12-19T14:58:53.101127Z",
+      "emitted_at_utc": "2026-12-19T14:58:53.170070+00:00",
+      "snapshot_sha256": "6bfb49972742ab7299546343114178d17fea028cf0cfbc3a2463305b79922814",
+      "model_version": "nhl-prior-day-standings",
+      "model_code_sha256": "1c8badc850554d72d7739eaa0f2fd9c8bd6cd8fa1ab22ae7c31976cf73d84f5c",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.560356,
+        "away": 0.43964400000000003
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-19T14:58:53.101127Z",
+          "emitted_at_utc": "2026-12-19T14:58:53.170070+00:00",
+          "snapshot_sha256": "6bfb49972742ab7299546343114178d17fea028cf0cfbc3a2463305b79922814",
+          "probabilities": {
+            "home": 0.560356,
+            "away": 0.43964400000000003
+          },
+          "assumptions": [
+            "Baseline NHL estimate uses prior-day standings only; it is exploratory and not calibrated.",
+            "RotoWire names/statuses are source observations; they do not independently confirm a lineup or goalie.",
+            "RotoWire player observations do not change the win probability in this revision.",
+            "RotoWire pregame observado (sin efecto probabilístico): STL: arquero observado Joel Hofer; PP1 5/5 IDs; PP2 5/5 IDs; 3 bajas observadas · WSH: arquero observado Logan Thompson; PP1 5/5 IDs; PP2 5/5 IDs; 2 bajas observadas."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401892965",
+        "source_record_sha256": "72ba74d22e7a15ec4335d642e01daa9bf7e8347fb32cfac2c54d7ad661df082c"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nhl",
+      "event_id": "2026020572",
+      "participants": [
+        "CBJ",
+        "LAK"
+      ],
+      "start_utc": "2026-12-20T00:00:00Z",
+      "prediction_as_of_utc": "2026-12-19T14:58:53.101127Z",
+      "emitted_at_utc": "2026-12-19T14:58:53.180701+00:00",
+      "snapshot_sha256": "6b068e0ff74c8451dde486b97352dc9f342ae1f94b6d175dbeb802f7c6d27689",
+      "model_version": "nhl-prior-day-standings",
+      "model_code_sha256": "1c8badc850554d72d7739eaa0f2fd9c8bd6cd8fa1ab22ae7c31976cf73d84f5c",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.520076,
+        "away": 0.479924
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-19T14:58:53.101127Z",
+          "emitted_at_utc": "2026-12-19T14:58:53.180701+00:00",
+          "snapshot_sha256": "6b068e0ff74c8451dde486b97352dc9f342ae1f94b6d175dbeb802f7c6d27689",
+          "probabilities": {
+            "home": 0.520076,
+            "away": 0.479924
+          },
+          "assumptions": [
+            "Baseline NHL estimate uses prior-day standings only; it is exploratory and not calibrated.",
+            "RotoWire names/statuses are source observations; they do not independently confirm a lineup or goalie.",
+            "RotoWire player observations do not change the win probability in this revision.",
+            "RotoWire pregame observado (sin efecto probabilístico): LAK: arquero observado Anton Forsberg; PP1 5/5 IDs; PP2 5/5 IDs; 1 bajas observadas · CBJ: arquero observado Cam Talbot; PP1 5/5 IDs; PP2 5/5 IDs; 1 bajas observadas."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401892966",
+        "source_record_sha256": "8f1be5c1466cac6a353cfc3e13389e364e34dc3cd2389b01890f8eb217e8e1e5"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nhl",
+      "event_id": "2026020573",
+      "participants": [
+        "MIN",
+        "MTL"
+      ],
+      "start_utc": "2026-12-20T00:00:00Z",
+      "prediction_as_of_utc": "2026-12-19T14:58:53.101127Z",
+      "emitted_at_utc": "2026-12-19T14:58:53.191445+00:00",
+      "snapshot_sha256": "2a39ff988d9ca46de783deffd984d31af0ff05138fd3184e0f38a8f80dd0002b",
+      "model_version": "nhl-prior-day-standings",
+      "model_code_sha256": "1c8badc850554d72d7739eaa0f2fd9c8bd6cd8fa1ab22ae7c31976cf73d84f5c",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.610894,
+        "away": 0.38910599999999995
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-19T14:58:53.101127Z",
+          "emitted_at_utc": "2026-12-19T14:58:53.191445+00:00",
+          "snapshot_sha256": "2a39ff988d9ca46de783deffd984d31af0ff05138fd3184e0f38a8f80dd0002b",
+          "probabilities": {
+            "home": 0.610894,
+            "away": 0.38910599999999995
+          },
+          "assumptions": [
+            "Baseline NHL estimate uses prior-day standings only; it is exploratory and not calibrated.",
+            "RotoWire names/statuses are source observations; they do not independently confirm a lineup or goalie.",
+            "RotoWire player observations do not change the win probability in this revision.",
+            "RotoWire pregame observado (sin efecto probabilístico): MTL: arquero observado Jacob Fowler; PP1 5/5 IDs; PP2 5/5 IDs; 3 bajas observadas · MIN: arquero observado Jesper Wallstedt; PP1 4/4 IDs; PP2 5/5 IDs; 2 bajas observadas."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401892967",
+        "source_record_sha256": "4fcd7d9ee1c19f027749857c13d8c74b2f3aeb99a43fd530289f1103c5891d64"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nhl",
+      "event_id": "2026020574",
+      "participants": [
+        "WPG",
+        "DAL"
+      ],
+      "start_utc": "2026-12-20T00:00:00Z",
+      "prediction_as_of_utc": "2026-12-19T14:58:53.101127Z",
+      "emitted_at_utc": "2026-12-19T14:58:53.202300+00:00",
+      "snapshot_sha256": "bb31b75503b49bd1145e9dd7925d84bcf10b744347c01a7dcf94579b054a69df",
+      "model_version": "nhl-prior-day-standings",
+      "model_code_sha256": "1c8badc850554d72d7739eaa0f2fd9c8bd6cd8fa1ab22ae7c31976cf73d84f5c",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.507839,
+        "away": 0.49216099999999996
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-19T14:58:53.101127Z",
+          "emitted_at_utc": "2026-12-19T14:58:53.202300+00:00",
+          "snapshot_sha256": "bb31b75503b49bd1145e9dd7925d84bcf10b744347c01a7dcf94579b054a69df",
+          "probabilities": {
+            "home": 0.507839,
+            "away": 0.49216099999999996
+          },
+          "assumptions": [
+            "Baseline NHL estimate uses prior-day standings only; it is exploratory and not calibrated.",
+            "RotoWire names/statuses are source observations; they do not independently confirm a lineup or goalie.",
+            "RotoWire player observations do not change the win probability in this revision.",
+            "RotoWire pregame observado (sin efecto probabilístico): DAL: arquero observado Jake Oettinger; PP1 5/5 IDs; PP2 5/5 IDs; 4 bajas observadas · WPG: arquero observado Stuart Skinner; PP1 5/5 IDs; PP2 5/5 IDs; 1 bajas observadas."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401892968",
+        "source_record_sha256": "9b0300f30a166b07f1994f87cf75a4db72d04a69be774ac2b9306097e221d6d8"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nba",
+      "event_id": "401910147",
+      "participants": [
+        "DAL",
+        "CHI"
+      ],
+      "start_utc": "2026-12-20T01:00:00Z",
+      "prediction_as_of_utc": "2026-12-19T14:58:27.865038Z",
+      "emitted_at_utc": "2026-12-19T14:58:28.255433+00:00",
+      "snapshot_sha256": "e51217a065a7c160b2cfd448215ac8ee2cb00a2734cbec4e831e9083576b6d0e",
+      "model_version": "nba-existing-baselines",
+      "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.6343161940984059,
+        "away": 0.3656838059015941
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-19T14:58:27.865038Z",
+          "emitted_at_utc": "2026-12-19T14:58:28.255433+00:00",
+          "snapshot_sha256": "e51217a065a7c160b2cfd448215ac8ee2cb00a2734cbec4e831e9083576b6d0e",
+          "probabilities": {
+            "home": 0.6343161940984059,
+            "away": 0.3656838059015941
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401910147",
+        "source_record_sha256": "52f398d8065857c0960b32a656603c26589fb1c9ea513a4805d11e5ff5c96c67"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nfl",
+      "event_id": "401873126",
+      "participants": [
+        "BUF",
+        "CHI"
+      ],
+      "start_utc": "2026-12-20T01:20:00Z",
+      "prediction_as_of_utc": "2026-12-19T14:58:51.122398Z",
+      "emitted_at_utc": "2026-12-19T14:58:51.292530+00:00",
+      "snapshot_sha256": "d8f48d0ac952b537412047e803c8c5dcd8933e445396969494914665aaeaaa19",
+      "model_version": "nfl-historical-elo",
+      "model_code_sha256": "812913d702db5ccfec8bee55baa6aa21b5d52f3d4a13ff7d28337af0adab1657",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.656644,
+        "away": 0.343356
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-19T14:58:51.122398Z",
+          "emitted_at_utc": "2026-12-19T14:58:51.292530+00:00",
+          "snapshot_sha256": "d8f48d0ac952b537412047e803c8c5dcd8933e445396969494914665aaeaaa19",
+          "probabilities": {
+            "home": 0.656644,
+            "away": 0.343356
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401873126",
+        "source_record_sha256": "72307266f1ee91968ba2e0095dbc4a11570931e5075871c97b89fde035bf5036"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nba",
+      "event_id": "401910148",
+      "participants": [
+        "DEN",
+        "LAL"
+      ],
+      "start_utc": "2026-12-20T02:00:00Z",
+      "prediction_as_of_utc": "2026-12-19T14:58:27.865038Z",
+      "emitted_at_utc": "2026-12-19T14:58:28.256281+00:00",
+      "snapshot_sha256": "a9aa63a180aa0e157ed8a34d64ae893af34377d188db3cf71cfb68c1b7c57227",
+      "model_version": "nba-existing-baselines",
+      "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.48058889839189084,
+        "away": 0.5194111016081091
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-19T14:58:27.865038Z",
+          "emitted_at_utc": "2026-12-19T14:58:28.256281+00:00",
+          "snapshot_sha256": "a9aa63a180aa0e157ed8a34d64ae893af34377d188db3cf71cfb68c1b7c57227",
+          "probabilities": {
+            "home": 0.48058889839189084,
+            "away": 0.5194111016081091
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401910148",
+        "source_record_sha256": "6bab29cedd3408f72992751e24c82133aa614db4d05eff213167ce7bbea0c59d"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nhl",
+      "event_id": "2026020575",
+      "participants": [
+        "VAN",
+        "SJS"
+      ],
+      "start_utc": "2026-12-20T03:00:00Z",
+      "prediction_as_of_utc": "2026-12-19T14:58:53.101127Z",
+      "emitted_at_utc": "2026-12-19T14:58:53.213366+00:00",
+      "snapshot_sha256": "46b05949f55eb4e28d26d7aa2c0f3c162fe21a37b369d5cf9f29fcff7bc9f7bc",
+      "model_version": "nhl-prior-day-standings",
+      "model_code_sha256": "1c8badc850554d72d7739eaa0f2fd9c8bd6cd8fa1ab22ae7c31976cf73d84f5c",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.480939,
+        "away": 0.519061
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-19T14:58:53.101127Z",
+          "emitted_at_utc": "2026-12-19T14:58:53.213366+00:00",
+          "snapshot_sha256": "46b05949f55eb4e28d26d7aa2c0f3c162fe21a37b369d5cf9f29fcff7bc9f7bc",
+          "probabilities": {
+            "home": 0.480939,
+            "away": 0.519061
+          },
+          "assumptions": [
+            "Baseline NHL estimate uses prior-day standings only; it is exploratory and not calibrated.",
+            "RotoWire names/statuses are source observations; they do not independently confirm a lineup or goalie.",
+            "RotoWire player observations do not change the win probability in this revision.",
+            "RotoWire pregame observado (sin efecto probabilístico): SJS: arquero observado Yaroslav Askarov; PP1 5/5 IDs; PP2 5/5 IDs; 1 bajas observadas · VAN: arquero observado Leevi Meriläinen; PP1 5/5 IDs; PP2 5/5 IDs; 6 bajas observadas."
           ],
           "unresolved_inputs": [
             "Current lineup and availability not verified by this adapter"
