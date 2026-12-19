@@ -93,7 +93,52 @@
    goalie_edge_effect:goalieEdgeEffect};
  }
  function selectDate(data,date){if(!validate(data)||!date||date!==data.date)return null;return data.games.filter(g=>dayOf(g.start_utc)===date);}
- if(typeof module==="object"&&module.exports)module.exports={validate,selectDate,dayOf,weighted,scenarioSelection,scenarioCoverage};
+ // Headline probabilities come exclusively from the integrated engine.
+ // Missing historical starter mass is not silently normalized, and a single
+ // unconfirmed pairing is still conditional (not a match-level forecast).
+ function integratedComparison(data,fixture){
+  if(!data||data.kind!=="nhl_joint_match_daily_runs_v322"||data.odds_used!==false||
+     data.official!==false||data.calibrated!==false||data.public_base_replaced!==false||
+     data.date!==fixture.date||!Array.isArray(data.games))return null;
+  const normalize=id=>String(id||"").replace(/^nhl[-_:]/,"");
+  const matches=data.games.filter(g=>normalize(g.game_id)===normalize(fixture.game_id)&&
+    g.home===fixture.home&&g.away===fixture.away&&(!fixture.start_utc||Date.parse(g.start_utc)===Date.parse(fixture.start_utc)));
+  if(matches.length!==1)return null;
+  const g=matches[0];
+  if(g.status!=="conditional_unvalidated_scenarios"||g.publishable!==false||
+     g.calibrated!==false||!(Date.parse(g.captured_at_utc)<Date.parse(g.start_utc))||
+     !Array.isArray(g.scenarios)||g.scenario_count!==g.scenarios.length)return null;
+  const selected=scenarioSelection(g);
+  const scenarios=selected.scenarios;
+  if(!scenarios.length||scenarios.some(s=>!sumToOne([s.markets?.illustrative_ml?.home,s.markets?.illustrative_ml?.away])))return null;
+  const providerNames={home:[...new Set(scenarios.map(s=>s.home_goalie?.name).filter(Boolean))],
+                       away:[...new Set(scenarios.map(s=>s.away_goalie?.name).filter(Boolean))]};
+  const proxy=scenarios.some(s=>!Number.isInteger(s.home_goalie?.id)||!Number.isInteger(s.away_goalie?.id));
+  const limited=proxy||g.forecast_basis!=="projected_skaters_and_goalie_scenarios"||Object.values(g.lineup_coverage||{}).some(c=>c.partial);
+  const summary=g.scenario_weighted_summary;
+  const weights=scenarios.map(s=>s.scenario_weight);
+  const massComplete=["home","away"].every(side=>{
+   const d=g.goalie_start_distribution?.[g[side]];
+   return d?.probabilities_sum_to_one===true&&["source_confirmed_provider","complete_empirical_share"].includes(d.status);
+  });
+  const full=summary?.status==="empirically_weighted_scenarios"&&summary.official===false&&summary.calibrated===false&&
+   massComplete&&sumToOne(weights)&&Math.abs(summary.scenario_weight_sum-1)<1e-5&&
+   sumToOne([summary.markets?.illustrative_ml?.home,summary.markets?.illustrative_ml?.away])&&
+   ["home","away"].every(side=>Math.abs(summary.markets.illustrative_ml[side]-
+     scenarios.reduce((sum,s,i)=>sum+weights[i]*s.markets.illustrative_ml[side],0))<1e-5);
+  const range={};
+  for(const side of ["home","away"]){
+   const values=scenarios.map(s=>s.markets.illustrative_ml[side]);
+   range[side]=[Math.min(...values),Math.max(...values)];
+  }
+  return {status:full?"weighted":"conditional",probabilities:full?summary.markets.illustrative_ml:null,
+   range,providerNames,confirmedSides:selected.confirmedSides,scenarioCount:scenarios.length,limited,
+   coverage:g.lineup_coverage,forecastBasis:g.forecast_basis,runId:data.run_id,modelVersion:g.model_version,
+   capturedAt:g.captured_at_utc};
+ }
+ const integratedApi={integratedComparison,validate};
+ scope.PulsoNhlIntegratedForecast=integratedApi;
+ if(typeof module==="object"&&module.exports)module.exports={validate,selectDate,dayOf,weighted,scenarioSelection,scenarioCoverage,integratedComparison};
  const doc=scope.document;if(!doc)return;
  const root=doc.getElementById("nhl-joint-model");if(!root||new URLSearchParams(scope.location.search).get("sport")!=="nhl")return;
  const make=(tag,text,cls)=>{const el=doc.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
@@ -455,5 +500,5 @@
  function render(){renderView();doc.dispatchEvent(new CustomEvent("pulso:nhl-joint-rendered"));}
  doc.addEventListener("pulso:date-change",render);if(dateInput)dateInput.addEventListener("change",render);render();
  fetch("./data/nhl-rotowire-pregame-latest.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(data=>{if(data&&data.kind==="nhl_rotowire_reconciled_pregame_v475"&&data.official===false&&data.probabilities_modified===false)rotowireFeed=data;render();}).catch(()=>{rotowireFeed=null;});
- fetch("./data/nhl-joint-model-latest.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(data=>{if(!validate(data))throw new Error("formato no válido");feed=data;error=null;render();}).catch(e=>{error=e.message;render();});
+ integratedApi.ready=fetch("./data/nhl-joint-model-latest.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(data=>{if(!validate(data))throw new Error("formato no válido");feed=data;error=null;render();return data;}).catch(e=>{error=e.message;render();return null;});
 })(typeof window!=="undefined"?window:globalThis);
