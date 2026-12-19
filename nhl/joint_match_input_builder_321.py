@@ -466,6 +466,24 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                             existing_out.add(player_row.get("player_id"))
                     if removed_from_projection:
                         unknown.append(code+" RotoWire explicit OUT/IR removed from projected skaters; unfilled minutes remain in team baseline: "+", ".join(item["name"] for item in removed_from_projection))
+                reserve_used=[]
+                if side.get("fallback_personnel"):
+                    used_ids={p["player_id"] for line in lines for p in line["players"]}
+                    unavailable_ids={p.get("player_id") for p in absent} | rw_out_ids
+                    for p in side.get("fallback_reserves", []):
+                        pid=p.get("player_id")
+                        if pid in used_ids or pid in unavailable_ids or not p.get("identity_resolved"):
+                            continue
+                        unit={"forward":"forwards","defense":"defense"}.get(p.get("position_group"))
+                        width=3 if unit=="forwards" else 2
+                        slot=next((line for line in lines if unit and line["unit"]==unit and len(line["players"])<width),None)
+                        if slot is None:
+                            continue
+                        record=safe_player_record(p,"experimental reserve")
+                        if record:
+                            slot["players"].append(record)
+                            used_ids.add(pid)
+                            reserve_used.append({"player_id":pid,"name":record["name"],"source":p.get("personnel_source")})
                 availability_audit=[]
                 out_statuses=("OUT","IR","IR-LT","IR-NR")
                 for report_row in (rw_injuries.get("players",[]) if isinstance(rw_injuries.get("players"),list) else []):
@@ -511,6 +529,33 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                     except (KeyError,TypeError,ValueError) as error:
                         fallback_reasons.append("Falta historial individual verificable de un portero.")
                         unknown.append(code+" goalie candidate omitted: "+str(error)[:120])
+                # Add provider-observed current roster candidates with dated
+                # same-club NHL season summary when the game-log path missed them.
+                # No forced normalization of historical starts or invented form.
+                existing_goalies={g.get("player_id") for g in glist}
+                for g in side.get("supplemental_goalie_candidates",[]):
+                    pid=g.get("player_id")
+                    if type(pid) is not int or pid in existing_goalies or str(pid) in injured_goalie_ids:
+                        continue
+                    try:
+                        rows=goalie_rows_by_identity.get((str(pid),code),[])
+                        if len(rows)!=1:
+                            continue
+                        row=rows[0]
+                        starts=number(row,"gamesStarted")
+                        shots=number(row,"shotsAgainst",True)
+                        saves=number(row,"saves")
+                        if not 0<=saves<=shots or not 0<=starts<=team_games:
+                            continue
+                        glist.append(dict(player_id=pid,name=g["name"],status="observed",
+                            candidate_status="experimental_current_personnel_official_summary",
+                            independently_confirmed_starter=False,provider_confirmed_starter=False,
+                            provider_status=None,provider_confirmation_source=None,
+                            games_started_before_cutoff=starts,team_games_played_before_cutoff=team_games,
+                            metrics={"last_5_games":None,"season_to_date":{"shots_against":shots,"saves":saves}}))
+                        existing_goalies.add(pid)
+                    except (KeyError,TypeError,ValueError):
+                        continue
                 if not glist:
                     shots_against=number(teamrow,"shotsAgainstPerGame",True)
                     goals_against=number(teamrow,"goalsAgainstPerGame")
@@ -599,7 +644,7 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                         "expected_skaters":projected_slots,
                         "captured_skaters":sum(item["captured"] for item in coverage_counts.values()),
                         "modeled_skaters":modeled_count,"ev_toi_derived_player_count":sum(item["ev_toi_derived"] for item in coverage_counts.values()),
-                        "excluded_names":unresolved_names,"by_unit":coverage_counts},
+                        "excluded_names":unresolved_names,"by_unit":coverage_counts,"experimental_reserves_used":reserve_used},
                     "lineup_changes":{"new_in_projection":incoming,"out_of_projection":outgoing},
                     "unavailable_players":absent,"availability_audit":{"provider":"RotoWire","capture_status":rw_side.get("capture_status"),"report_status":rw_injuries.get("status"),"source_captured_at_utc":(rg or {}).get("source",{}).get("captured_at_utc"),"players":availability_audit,"probabilities_modified":False},"goalie_candidates":glist,"goalie_start_distribution":goalie_start_distribution,
                     "team_summary":teamrow,"special_teams":{"source_status":sp.get("source_status","observed"),"games_played":sp["games_played"],"powerplay_goals":sp["powerplay_goals"],"powerplay_opportunities":sp["powerplay_opportunities"],"opponent_powerplay_goals":sp["opponent_powerplay_goals"],"times_shorthanded":sp["times_shorthanded"]},
