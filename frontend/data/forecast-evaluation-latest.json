@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "kind": "sealed_forecast_outcome_evaluation",
-  "generated_at_utc": "2026-12-18T15:45:31.205866+00:00",
+  "generated_at_utc": "2026-12-19T00:28:13.553508+00:00",
   "inputs": {
-    "forecast_snapshot_count": 1369,
-    "forecast_snapshot_manifest_sha256": "eca9755f40f8f97c85973d903be26029b0b9b9cbc6c80d7be221d027c1b68035",
+    "forecast_snapshot_count": 1382,
+    "forecast_snapshot_manifest_sha256": "1b58300b47673f4652c8aff891118c57d0e64afbee7ff3e5a4774f396907189e",
     "settled_history_row_count": 1069,
-    "settled_history_sha256": "9e94f6549787de62ebd4f3dfd4fffa605ec1af457b85aecf0b11e459fc9e4c0d"
+    "settled_history_sha256": "215d26d30cdea5ad0fbe16e25813a217986d89165d60cc3cd7892d26b1a03b43"
   },
   "coverage": {
     "verified_chains": 698,
     "latest_pregame_forecasts": 718,
     "forecasts_bound_to_history": 715,
-    "pending_forecasts": 19,
+    "pending_forecasts": 18,
     "scored_forecast_groups": 37,
     "legacy_source_output_digest_scope_unverified": 423
   },
@@ -7452,10 +7452,10 @@
       "model_code_sha256": "1c8badc850554d72d7739eaa0f2fd9c8bd6cd8fa1ab22ae7c31976cf73d84f5c",
       "stage": "initial",
       "metrics": {
-        "n": 34,
-        "brier": 0.21923695278405883,
-        "log_loss": 0.6301784999906208,
-        "accuracy": 0.7058823529411765,
+        "n": 35,
+        "brier": 0.2256815243834,
+        "log_loss": 0.6435849886554297,
+        "accuracy": 0.6857142857142857,
         "reliability_bins": {
           "home": [
             {
@@ -7503,9 +7503,9 @@
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 8,
-              "forecast_mean": 0.64329325,
-              "observed_rate": 0.875
+              "n": 9,
+              "forecast_mean": 0.6459196666666667,
+              "observed_rate": 0.7777777777777778
             },
             {
               "lower": 0.7,
@@ -7554,9 +7554,9 @@
             {
               "lower": 0.3,
               "upper": 0.4,
-              "n": 8,
-              "forecast_mean": 0.35670674999999996,
-              "observed_rate": 0.125
+              "n": 9,
+              "forecast_mean": 0.35408033333333333,
+              "observed_rate": 0.2222222222222222
             },
             {
               "lower": 0.4,
@@ -7605,10 +7605,10 @@
       },
       "by_season": {
         "2026-27": {
-          "n": 34,
-          "brier": 0.21923695278405883,
-          "log_loss": 0.6301784999906208,
-          "accuracy": 0.7058823529411765,
+          "n": 35,
+          "brier": 0.2256815243834,
+          "log_loss": 0.6435849886554297,
+          "accuracy": 0.6857142857142857,
           "reliability_bins": {
             "home": [
               {
@@ -7656,9 +7656,9 @@
               {
                 "lower": 0.6,
                 "upper": 0.7,
-                "n": 8,
-                "forecast_mean": 0.64329325,
-                "observed_rate": 0.875
+                "n": 9,
+                "forecast_mean": 0.6459196666666667,
+                "observed_rate": 0.7777777777777778
               },
               {
                 "lower": 0.7,
@@ -7707,9 +7707,9 @@
               {
                 "lower": 0.3,
                 "upper": 0.4,
-                "n": 8,
-                "forecast_mean": 0.35670674999999996,
-                "observed_rate": 0.125
+                "n": 9,
+                "forecast_mean": 0.35408033333333333,
+                "observed_rate": 0.2222222222222222
               },
               {
                 "lower": 0.4,
@@ -7758,15 +7758,15 @@
         }
       },
       "lineage_coverage": {
-        "scored_forecasts": 34,
-        "with_model_code_revision": 34,
-        "with_model_code_sha256": 34,
+        "scored_forecasts": 35,
+        "with_model_code_revision": 35,
+        "with_model_code_sha256": 35,
         "with_training_data_sha256": 0,
         "with_training_cutoff_utc": 0,
-        "with_predictor_input_sha256": 34,
-        "with_predictor_input_as_of_utc": 34,
-        "with_any_data_cutoff": 34,
-        "with_any_data_fingerprint": 34
+        "with_predictor_input_sha256": 35,
+        "with_predictor_input_as_of_utc": 35,
+        "with_any_data_cutoff": 35,
+        "with_any_data_fingerprint": 35
       }
     },
     {
@@ -66309,20 +66309,26 @@
           "selected_for_scoring": true
         }
       ],
-      "evaluation_status": "pending",
-      "reason": "not_completed",
+      "evaluation_status": "scored",
+      "reason": null,
       "result": {
-        "status": "STATUS_SCHEDULED",
-        "completed": false,
-        "home_score": "0",
-        "away_score": "0",
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "1",
+        "away_score": "5",
+        "winner": "away",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401891810",
-        "source_record_sha256": "deb278558035309327777ac58dfecb081650a68835fe72406d93036bdd44f2da"
+        "source_record_sha256": "bb5401b4bf6dea3e416fe94959c2cec4254332c1efe6a1554eeb3a7eee71036d"
       },
-      "scoring": null
+      "scoring": {
+        "predicted_outcome": "home",
+        "correct": false,
+        "brier": 0.44479695876100006,
+        "log_loss": 1.0994056032589345
+      }
     },
     {
       "sport": "nba",
@@ -66365,15 +66371,15 @@
       "evaluation_status": "pending",
       "reason": "not_completed",
       "result": {
-        "status": "STATUS_SCHEDULED",
+        "status": "STATUS_IN_PROGRESS",
         "completed": false,
-        "home_score": "0",
-        "away_score": "0",
+        "home_score": "11",
+        "away_score": "24",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401910133",
-        "source_record_sha256": "bd22c8a4329a3d1c2f69c4ea56476b34273ab6be88b6b2699cc6537a61bbb84a"
+        "source_record_sha256": "914456a83108240849076b774b15ca7e2a85052a6b7c9d3cbf3db17950d7cdb4"
       },
       "scoring": null
     },
@@ -66418,15 +66424,15 @@
       "evaluation_status": "pending",
       "reason": "not_completed",
       "result": {
-        "status": "STATUS_SCHEDULED",
+        "status": "STATUS_IN_PROGRESS",
         "completed": false,
-        "home_score": "0",
-        "away_score": "0",
+        "home_score": "23",
+        "away_score": "19",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401910135",
-        "source_record_sha256": "c70c3fc4ad26bd3924cce046f446af8ab570c54eb7c9985557d227c706c726ba"
+        "source_record_sha256": "5c469e04bd16c89c9430d7f2be8f5e4337bef479ab9002dc2f02df1b74ee6454"
       },
       "scoring": null
     },
@@ -66471,15 +66477,15 @@
       "evaluation_status": "pending",
       "reason": "not_completed",
       "result": {
-        "status": "STATUS_SCHEDULED",
+        "status": "STATUS_IN_PROGRESS",
         "completed": false,
-        "home_score": "0",
-        "away_score": "0",
+        "home_score": "20",
+        "away_score": "5",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401910139",
-        "source_record_sha256": "1257377b40f7337753eb189b3e708ed0afaf6eccbe95a467eb424ca641b9fc53"
+        "source_record_sha256": "053c98f67d7682e008baacdd7b1533c51628b5f62f52a542653913364a13bf7d"
       },
       "scoring": null
     },
@@ -66527,7 +66533,7 @@
       "evaluation_status": "pending",
       "reason": "not_completed",
       "result": {
-        "status": "STATUS_SCHEDULED",
+        "status": "STATUS_IN_PROGRESS",
         "completed": false,
         "home_score": "0",
         "away_score": "0",
@@ -66535,7 +66541,7 @@
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401892955",
-        "source_record_sha256": "aeecb2476e4319f908535eed7112b1c5bed7b730ebfb6ebbdf663dccf79cd09e"
+        "source_record_sha256": "2669eeff5bf643b90213ceb3f3ec26a05049c3ae26ad59d6ff27bd58d46e935c"
       },
       "scoring": null
     },
@@ -66583,15 +66589,15 @@
       "evaluation_status": "pending",
       "reason": "not_completed",
       "result": {
-        "status": "STATUS_SCHEDULED",
+        "status": "STATUS_IN_PROGRESS",
         "completed": false,
         "home_score": "0",
-        "away_score": "0",
+        "away_score": "1",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401892956",
-        "source_record_sha256": "2bb91df155389911cb63dc496b834a83228a84a64d23f397337c4555a9a3b6f7"
+        "source_record_sha256": "399c5da57a44de540a7ec5a21066cfb23432d380350ec1c79920a916b0092453"
       },
       "scoring": null
     },
@@ -66639,15 +66645,15 @@
       "evaluation_status": "pending",
       "reason": "not_completed",
       "result": {
-        "status": "STATUS_SCHEDULED",
+        "status": "STATUS_IN_PROGRESS",
         "completed": false,
-        "home_score": "0",
+        "home_score": "1",
         "away_score": "0",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
         "source_event_id": "401892957",
-        "source_record_sha256": "4cefe7e9ad197f7f6be55ce9878687ed62d6a8d37c8c34c3ec8985c83571aec0"
+        "source_record_sha256": "6df7033560a544f1f64926af9af071326f18c32c2e30a600a7472cd24b25facb"
       },
       "scoring": null
     },
@@ -66659,12 +66665,12 @@
         "UTAH"
       ],
       "start_utc": "2026-12-19T00:30:00Z",
-      "prediction_as_of_utc": "2026-12-18T15:44:59.839909Z",
-      "emitted_at_utc": "2026-12-18T15:45:00.676593+00:00",
-      "snapshot_sha256": "2bbd88749d676949c5e22f733cfd102afd8cf6745ea12b4fad70febc411c1dab",
+      "prediction_as_of_utc": "2026-12-19T00:27:44.126268Z",
+      "emitted_at_utc": "2026-12-19T00:27:44.625060+00:00",
+      "snapshot_sha256": "0d4c9f50177cc7115e9646b4410146d7c3db05379b1b9669fb4d1e7837c8ae58",
       "model_version": "nba-existing-baselines",
       "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
-      "stage": "initial",
+      "stage": "final_pregame",
       "probabilities": {
         "home": 0.900343347458461,
         "away": 0.09965665254153899
@@ -66676,6 +66682,24 @@
           "as_of_utc": "2026-12-18T15:44:59.839909Z",
           "emitted_at_utc": "2026-12-18T15:45:00.676593+00:00",
           "snapshot_sha256": "2bbd88749d676949c5e22f733cfd102afd8cf6745ea12b4fad70febc411c1dab",
+          "probabilities": {
+            "home": 0.900343347458461,
+            "away": 0.09965665254153899
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": false
+        },
+        {
+          "revision": 2,
+          "stage": "final_pregame",
+          "as_of_utc": "2026-12-19T00:27:44.126268Z",
+          "emitted_at_utc": "2026-12-19T00:27:44.625060+00:00",
+          "snapshot_sha256": "0d4c9f50177cc7115e9646b4410146d7c3db05379b1b9669fb4d1e7837c8ae58",
           "probabilities": {
             "home": 0.900343347458461,
             "away": 0.09965665254153899
@@ -66712,12 +66736,12 @@
         "ORL"
       ],
       "start_utc": "2026-12-19T00:30:00Z",
-      "prediction_as_of_utc": "2026-12-18T15:44:59.839909Z",
-      "emitted_at_utc": "2026-12-18T15:45:00.677469+00:00",
-      "snapshot_sha256": "11ba308ab29bb2762f2bbdede618af96cdc0f0484aed358be3a3912683316223",
+      "prediction_as_of_utc": "2026-12-19T00:27:44.126268Z",
+      "emitted_at_utc": "2026-12-19T00:27:44.625946+00:00",
+      "snapshot_sha256": "be10935f0d405958af49d1bad2fca93f29b1a2f6ff2bb6fb9486cdf27cf2eea6",
       "model_version": "nba-existing-baselines",
       "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
-      "stage": "initial",
+      "stage": "final_pregame",
       "probabilities": {
         "home": 0.36708728527589424,
         "away": 0.6329127147241058
@@ -66729,6 +66753,24 @@
           "as_of_utc": "2026-12-18T15:44:59.839909Z",
           "emitted_at_utc": "2026-12-18T15:45:00.677469+00:00",
           "snapshot_sha256": "11ba308ab29bb2762f2bbdede618af96cdc0f0484aed358be3a3912683316223",
+          "probabilities": {
+            "home": 0.36708728527589424,
+            "away": 0.6329127147241058
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": false
+        },
+        {
+          "revision": 2,
+          "stage": "final_pregame",
+          "as_of_utc": "2026-12-19T00:27:44.126268Z",
+          "emitted_at_utc": "2026-12-19T00:27:44.625946+00:00",
+          "snapshot_sha256": "be10935f0d405958af49d1bad2fca93f29b1a2f6ff2bb6fb9486cdf27cf2eea6",
           "probabilities": {
             "home": 0.36708728527589424,
             "away": 0.6329127147241058
@@ -66765,12 +66807,12 @@
         "CLE"
       ],
       "start_utc": "2026-12-19T00:30:00Z",
-      "prediction_as_of_utc": "2026-12-18T15:44:59.839909Z",
-      "emitted_at_utc": "2026-12-18T15:45:00.678364+00:00",
-      "snapshot_sha256": "a7e7b4397d814771ec9a19ce4239ca81a33a219756f5d7c45f22e0aa1221c728",
+      "prediction_as_of_utc": "2026-12-19T00:27:44.126268Z",
+      "emitted_at_utc": "2026-12-19T00:27:44.626826+00:00",
+      "snapshot_sha256": "273f37f9a4f82b08dc1c3c5c6429853a251f95faa0bf7c131db05be4634c5697",
       "model_version": "nba-existing-baselines",
       "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
-      "stage": "initial",
+      "stage": "final_pregame",
       "probabilities": {
         "home": 0.6917729948443433,
         "away": 0.3082270051556567
@@ -66782,6 +66824,24 @@
           "as_of_utc": "2026-12-18T15:44:59.839909Z",
           "emitted_at_utc": "2026-12-18T15:45:00.678364+00:00",
           "snapshot_sha256": "a7e7b4397d814771ec9a19ce4239ca81a33a219756f5d7c45f22e0aa1221c728",
+          "probabilities": {
+            "home": 0.6917729948443433,
+            "away": 0.3082270051556567
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": false
+        },
+        {
+          "revision": 2,
+          "stage": "final_pregame",
+          "as_of_utc": "2026-12-19T00:27:44.126268Z",
+          "emitted_at_utc": "2026-12-19T00:27:44.626826+00:00",
+          "snapshot_sha256": "273f37f9a4f82b08dc1c3c5c6429853a251f95faa0bf7c131db05be4634c5697",
           "probabilities": {
             "home": 0.6917729948443433,
             "away": 0.3082270051556567
@@ -66818,12 +66878,12 @@
         "MTL"
       ],
       "start_utc": "2026-12-19T00:30:00Z",
-      "prediction_as_of_utc": "2026-12-18T15:45:30.082261Z",
-      "emitted_at_utc": "2026-12-18T15:45:30.138280+00:00",
-      "snapshot_sha256": "c104c13b87f27ff118165b88fdf8ac47476e373fa22100461b19195e5ddfabd5",
+      "prediction_as_of_utc": "2026-12-19T00:28:12.669342Z",
+      "emitted_at_utc": "2026-12-19T00:28:12.679787+00:00",
+      "snapshot_sha256": "1bf7894f56818a06620533c3b1220893295af3e192b62c374bbf0c0cf1a3a8f5",
       "model_version": "nhl-prior-day-standings",
       "model_code_sha256": "1c8badc850554d72d7739eaa0f2fd9c8bd6cd8fa1ab22ae7c31976cf73d84f5c",
-      "stage": "initial",
+      "stage": "final_pregame",
       "probabilities": {
         "home": 0.535829,
         "away": 0.464171
@@ -66844,6 +66904,27 @@
             "RotoWire names/statuses are source observations; they do not independently confirm a lineup or goalie.",
             "RotoWire player observations do not change the win probability in this revision.",
             "RotoWire pregame observado (sin efecto probabilístico): MTL: arquero observado Jacob Fowler; PP1 5/5 IDs; PP2 5/5 IDs; 3 bajas observadas · BUF: arquero observado Colten Ellis; PP1 5/5 IDs; PP2 5/5 IDs; 3 bajas observadas."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": false
+        },
+        {
+          "revision": 2,
+          "stage": "final_pregame",
+          "as_of_utc": "2026-12-19T00:28:12.669342Z",
+          "emitted_at_utc": "2026-12-19T00:28:12.679787+00:00",
+          "snapshot_sha256": "1bf7894f56818a06620533c3b1220893295af3e192b62c374bbf0c0cf1a3a8f5",
+          "probabilities": {
+            "home": 0.535829,
+            "away": 0.464171
+          },
+          "assumptions": [
+            "Baseline NHL estimate uses prior-day standings only; it is exploratory and not calibrated.",
+            "RotoWire names/statuses are source observations; they do not independently confirm a lineup or goalie.",
+            "RotoWire player observations do not change the win probability in this revision.",
+            "RotoWire pregame observado (sin efecto probabilístico): MTL: arquero observado Jakub Dobes; PP1 5/5 IDs; PP2 5/5 IDs; 3 bajas observadas · BUF: arquero observado Colten Ellis; PP1 5/5 IDs; PP2 5/5 IDs; 3 bajas observadas."
           ],
           "unresolved_inputs": [
             "Current lineup and availability not verified by this adapter"
@@ -66874,12 +66955,12 @@
         "LAC"
       ],
       "start_utc": "2026-12-19T01:00:00Z",
-      "prediction_as_of_utc": "2026-12-18T15:44:59.839909Z",
-      "emitted_at_utc": "2026-12-18T15:45:00.674825+00:00",
-      "snapshot_sha256": "96232335da96913e107251e1e94949ae9f5cc6280ab386efaa7884f0a65fd90c",
+      "prediction_as_of_utc": "2026-12-19T00:27:44.126268Z",
+      "emitted_at_utc": "2026-12-19T00:27:44.624127+00:00",
+      "snapshot_sha256": "2862436ee46cfcfd217aad4b51e1d5b91aef6dc3ed6604ea4742b4d29ef9fe0a",
       "model_version": "nba-existing-baselines",
       "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
-      "stage": "initial",
+      "stage": "update",
       "probabilities": {
         "home": 0.7789820159898494,
         "away": 0.2210179840101506
@@ -66891,6 +66972,24 @@
           "as_of_utc": "2026-12-18T15:44:59.839909Z",
           "emitted_at_utc": "2026-12-18T15:45:00.674825+00:00",
           "snapshot_sha256": "96232335da96913e107251e1e94949ae9f5cc6280ab386efaa7884f0a65fd90c",
+          "probabilities": {
+            "home": 0.7789820159898494,
+            "away": 0.2210179840101506
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": false
+        },
+        {
+          "revision": 2,
+          "stage": "update",
+          "as_of_utc": "2026-12-19T00:27:44.126268Z",
+          "emitted_at_utc": "2026-12-19T00:27:44.624127+00:00",
+          "snapshot_sha256": "2862436ee46cfcfd217aad4b51e1d5b91aef6dc3ed6604ea4742b4d29ef9fe0a",
           "probabilities": {
             "home": 0.7789820159898494,
             "away": 0.2210179840101506
@@ -66927,12 +67026,12 @@
         "HOU"
       ],
       "start_utc": "2026-12-19T01:00:00Z",
-      "prediction_as_of_utc": "2026-12-18T15:44:59.839909Z",
-      "emitted_at_utc": "2026-12-18T15:45:00.680231+00:00",
-      "snapshot_sha256": "b6e212648985711d90ceaa533316d578705c5d86d950dcb695bb090a0a070486",
+      "prediction_as_of_utc": "2026-12-19T00:27:44.126268Z",
+      "emitted_at_utc": "2026-12-19T00:27:44.627728+00:00",
+      "snapshot_sha256": "aecb88ddb3805703efe54c2edd5cee17d20621a56b4efa4bcec72a7bc2149cd9",
       "model_version": "nba-existing-baselines",
       "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
-      "stage": "initial",
+      "stage": "update",
       "probabilities": {
         "home": 0.4245584687078206,
         "away": 0.5754415312921795
@@ -66944,6 +67043,24 @@
           "as_of_utc": "2026-12-18T15:44:59.839909Z",
           "emitted_at_utc": "2026-12-18T15:45:00.680231+00:00",
           "snapshot_sha256": "b6e212648985711d90ceaa533316d578705c5d86d950dcb695bb090a0a070486",
+          "probabilities": {
+            "home": 0.4245584687078206,
+            "away": 0.5754415312921795
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": false
+        },
+        {
+          "revision": 2,
+          "stage": "update",
+          "as_of_utc": "2026-12-19T00:27:44.126268Z",
+          "emitted_at_utc": "2026-12-19T00:27:44.627728+00:00",
+          "snapshot_sha256": "aecb88ddb3805703efe54c2edd5cee17d20621a56b4efa4bcec72a7bc2149cd9",
           "probabilities": {
             "home": 0.4245584687078206,
             "away": 0.5754415312921795
@@ -66980,12 +67097,12 @@
         "PHX"
       ],
       "start_utc": "2026-12-19T01:00:00Z",
-      "prediction_as_of_utc": "2026-12-18T15:44:59.839909Z",
-      "emitted_at_utc": "2026-12-18T15:45:00.681103+00:00",
-      "snapshot_sha256": "8dc1c12cdb4aaaa49ccb3e4573fdd1ced193406a22b6f72d28505f61ffbd63ee",
+      "prediction_as_of_utc": "2026-12-19T00:27:44.126268Z",
+      "emitted_at_utc": "2026-12-19T00:27:44.628602+00:00",
+      "snapshot_sha256": "a2251f2f26a9d0b7f062c135a0f1ca1ebbbc398138b9c7f00a63cfaa262a03f8",
       "model_version": "nba-existing-baselines",
       "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
-      "stage": "initial",
+      "stage": "update",
       "probabilities": {
         "home": 0.3899048672231876,
         "away": 0.6100951327768124
@@ -66997,6 +67114,24 @@
           "as_of_utc": "2026-12-18T15:44:59.839909Z",
           "emitted_at_utc": "2026-12-18T15:45:00.681103+00:00",
           "snapshot_sha256": "8dc1c12cdb4aaaa49ccb3e4573fdd1ced193406a22b6f72d28505f61ffbd63ee",
+          "probabilities": {
+            "home": 0.3899048672231876,
+            "away": 0.6100951327768124
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": false
+        },
+        {
+          "revision": 2,
+          "stage": "update",
+          "as_of_utc": "2026-12-19T00:27:44.126268Z",
+          "emitted_at_utc": "2026-12-19T00:27:44.628602+00:00",
+          "snapshot_sha256": "a2251f2f26a9d0b7f062c135a0f1ca1ebbbc398138b9c7f00a63cfaa262a03f8",
           "probabilities": {
             "home": 0.3899048672231876,
             "away": 0.6100951327768124
@@ -67033,12 +67168,12 @@
         "LAL"
       ],
       "start_utc": "2026-12-19T01:00:00Z",
-      "prediction_as_of_utc": "2026-12-18T15:44:59.839909Z",
-      "emitted_at_utc": "2026-12-18T15:45:00.681944+00:00",
-      "snapshot_sha256": "07c6f9990f5977d77e272ad87aae5ab43ba19a7c1657dbaa2f7e95b3026d6551",
+      "prediction_as_of_utc": "2026-12-19T00:27:44.126268Z",
+      "emitted_at_utc": "2026-12-19T00:27:44.629461+00:00",
+      "snapshot_sha256": "0ca4495921a235f7af7b82701e1686622e1eefd5c80db288c6d91867adb714b5",
       "model_version": "nba-existing-baselines",
       "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
-      "stage": "initial",
+      "stage": "update",
       "probabilities": {
         "home": 0.5302547349502224,
         "away": 0.46974526504977765
@@ -67050,6 +67185,24 @@
           "as_of_utc": "2026-12-18T15:44:59.839909Z",
           "emitted_at_utc": "2026-12-18T15:45:00.681944+00:00",
           "snapshot_sha256": "07c6f9990f5977d77e272ad87aae5ab43ba19a7c1657dbaa2f7e95b3026d6551",
+          "probabilities": {
+            "home": 0.5302547349502224,
+            "away": 0.46974526504977765
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": false
+        },
+        {
+          "revision": 2,
+          "stage": "update",
+          "as_of_utc": "2026-12-19T00:27:44.126268Z",
+          "emitted_at_utc": "2026-12-19T00:27:44.629461+00:00",
+          "snapshot_sha256": "0ca4495921a235f7af7b82701e1686622e1eefd5c80db288c6d91867adb714b5",
           "probabilities": {
             "home": 0.5302547349502224,
             "away": 0.46974526504977765
@@ -67086,12 +67239,12 @@
         "SAC"
       ],
       "start_utc": "2026-12-19T01:00:00Z",
-      "prediction_as_of_utc": "2026-12-18T15:44:59.839909Z",
-      "emitted_at_utc": "2026-12-18T15:45:00.682790+00:00",
-      "snapshot_sha256": "051969f95ba9e04923bc312ab0213c02d41e0abdd1b1882a071b2acbc41f4b92",
+      "prediction_as_of_utc": "2026-12-19T00:27:44.126268Z",
+      "emitted_at_utc": "2026-12-19T00:27:44.630316+00:00",
+      "snapshot_sha256": "d6fd93f84ec4f2235e23f7f7369cd08a97c521f7458559530a4fa0ffb3b18df0",
       "model_version": "nba-existing-baselines",
       "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
-      "stage": "initial",
+      "stage": "update",
       "probabilities": {
         "home": 0.6650185569730603,
         "away": 0.33498144302693966
@@ -67103,6 +67256,24 @@
           "as_of_utc": "2026-12-18T15:44:59.839909Z",
           "emitted_at_utc": "2026-12-18T15:45:00.682790+00:00",
           "snapshot_sha256": "051969f95ba9e04923bc312ab0213c02d41e0abdd1b1882a071b2acbc41f4b92",
+          "probabilities": {
+            "home": 0.6650185569730603,
+            "away": 0.33498144302693966
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": false
+        },
+        {
+          "revision": 2,
+          "stage": "update",
+          "as_of_utc": "2026-12-19T00:27:44.126268Z",
+          "emitted_at_utc": "2026-12-19T00:27:44.630316+00:00",
+          "snapshot_sha256": "d6fd93f84ec4f2235e23f7f7369cd08a97c521f7458559530a4fa0ffb3b18df0",
           "probabilities": {
             "home": 0.6650185569730603,
             "away": 0.33498144302693966
@@ -67139,12 +67310,12 @@
         "CHI"
       ],
       "start_utc": "2026-12-19T01:00:00Z",
-      "prediction_as_of_utc": "2026-12-18T15:44:59.839909Z",
-      "emitted_at_utc": "2026-12-18T15:45:00.683645+00:00",
-      "snapshot_sha256": "52af85c96eec6bbbaec74012b472e1638a3072744da47ea92041c2f4c51787f6",
+      "prediction_as_of_utc": "2026-12-19T00:27:44.126268Z",
+      "emitted_at_utc": "2026-12-19T00:27:44.631182+00:00",
+      "snapshot_sha256": "7acfb2b74da575d98c0be6de4400f658c7c91f99a7e67c4aa44435995a62b34f",
       "model_version": "nba-existing-baselines",
       "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
-      "stage": "initial",
+      "stage": "update",
       "probabilities": {
         "home": 0.8639465815496837,
         "away": 0.13605341845031627
@@ -67156,6 +67327,24 @@
           "as_of_utc": "2026-12-18T15:44:59.839909Z",
           "emitted_at_utc": "2026-12-18T15:45:00.683645+00:00",
           "snapshot_sha256": "52af85c96eec6bbbaec74012b472e1638a3072744da47ea92041c2f4c51787f6",
+          "probabilities": {
+            "home": 0.8639465815496837,
+            "away": 0.13605341845031627
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": false
+        },
+        {
+          "revision": 2,
+          "stage": "update",
+          "as_of_utc": "2026-12-19T00:27:44.126268Z",
+          "emitted_at_utc": "2026-12-19T00:27:44.631182+00:00",
+          "snapshot_sha256": "7acfb2b74da575d98c0be6de4400f658c7c91f99a7e67c4aa44435995a62b34f",
           "probabilities": {
             "home": 0.8639465815496837,
             "away": 0.13605341845031627
@@ -67192,12 +67381,12 @@
         "ANA"
       ],
       "start_utc": "2026-12-19T01:00:00Z",
-      "prediction_as_of_utc": "2026-12-18T15:45:30.082261Z",
-      "emitted_at_utc": "2026-12-18T15:45:30.147120+00:00",
-      "snapshot_sha256": "b1a79231d130955fa362ebbf637d379faa644a28f425990fa2c0c2e2bcaa69f1",
+      "prediction_as_of_utc": "2026-12-19T00:28:12.669342Z",
+      "emitted_at_utc": "2026-12-19T00:28:12.689417+00:00",
+      "snapshot_sha256": "e01257ad87661d0326fe320c43073638108437f0b96ce7ba519925e9464dbb99",
       "model_version": "nhl-prior-day-standings",
       "model_code_sha256": "1c8badc850554d72d7739eaa0f2fd9c8bd6cd8fa1ab22ae7c31976cf73d84f5c",
-      "stage": "initial",
+      "stage": "update",
       "probabilities": {
         "home": 0.604991,
         "away": 0.39500900000000005
@@ -67209,6 +67398,27 @@
           "as_of_utc": "2026-12-18T15:45:30.082261Z",
           "emitted_at_utc": "2026-12-18T15:45:30.147120+00:00",
           "snapshot_sha256": "b1a79231d130955fa362ebbf637d379faa644a28f425990fa2c0c2e2bcaa69f1",
+          "probabilities": {
+            "home": 0.604991,
+            "away": 0.39500900000000005
+          },
+          "assumptions": [
+            "Baseline NHL estimate uses prior-day standings only; it is exploratory and not calibrated.",
+            "RotoWire names/statuses are source observations; they do not independently confirm a lineup or goalie.",
+            "RotoWire player observations do not change the win probability in this revision.",
+            "RotoWire pregame observado (sin efecto probabilístico): ANA: arquero observado Ville Husso; PP1 5/5 IDs; PP2 5/5 IDs; 3 bajas observadas · MIN: arquero observado Filip Gustavsson; PP1 4/4 IDs; PP2 5/5 IDs; 2 bajas observadas."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": false
+        },
+        {
+          "revision": 2,
+          "stage": "update",
+          "as_of_utc": "2026-12-19T00:28:12.669342Z",
+          "emitted_at_utc": "2026-12-19T00:28:12.689417+00:00",
+          "snapshot_sha256": "e01257ad87661d0326fe320c43073638108437f0b96ce7ba519925e9464dbb99",
           "probabilities": {
             "home": 0.604991,
             "away": 0.39500900000000005
@@ -67248,12 +67458,12 @@
         "CAR"
       ],
       "start_utc": "2026-12-19T02:00:00Z",
-      "prediction_as_of_utc": "2026-12-18T15:45:30.082261Z",
-      "emitted_at_utc": "2026-12-18T15:45:30.155979+00:00",
-      "snapshot_sha256": "52f37ce08473ef5eb499879d1faa1701a7bf5e2b870fcce8c6ff1034153ddad0",
+      "prediction_as_of_utc": "2026-12-19T00:28:12.669342Z",
+      "emitted_at_utc": "2026-12-19T00:28:12.698976+00:00",
+      "snapshot_sha256": "9dd76979f812659bd5f57a675ced9ddfba90213e2ef71285ac0bb58a29f39268",
       "model_version": "nhl-prior-day-standings",
       "model_code_sha256": "1c8badc850554d72d7739eaa0f2fd9c8bd6cd8fa1ab22ae7c31976cf73d84f5c",
-      "stage": "initial",
+      "stage": "update",
       "probabilities": {
         "home": 0.478366,
         "away": 0.5216339999999999
@@ -67274,6 +67484,27 @@
             "RotoWire names/statuses are source observations; they do not independently confirm a lineup or goalie.",
             "RotoWire player observations do not change the win probability in this revision.",
             "RotoWire pregame observado (sin efecto probabilístico): CAR: arquero observado Brandon Bussi; PP1 5/5 IDs; PP2 5/5 IDs; 0 bajas observadas · COL: arquero observado Scott Wedgewood; PP1 5/5 IDs; PP2 5/5 IDs; 4 bajas observadas."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": false
+        },
+        {
+          "revision": 2,
+          "stage": "update",
+          "as_of_utc": "2026-12-19T00:28:12.669342Z",
+          "emitted_at_utc": "2026-12-19T00:28:12.698976+00:00",
+          "snapshot_sha256": "9dd76979f812659bd5f57a675ced9ddfba90213e2ef71285ac0bb58a29f39268",
+          "probabilities": {
+            "home": 0.478366,
+            "away": 0.5216339999999999
+          },
+          "assumptions": [
+            "Baseline NHL estimate uses prior-day standings only; it is exploratory and not calibrated.",
+            "RotoWire names/statuses are source observations; they do not independently confirm a lineup or goalie.",
+            "RotoWire player observations do not change the win probability in this revision.",
+            "RotoWire pregame observado (sin efecto probabilístico): CAR: arquero observado Pyotr Kochetkov; PP1 5/5 IDs; PP2 5/5 IDs; 0 bajas observadas · COL: arquero observado Scott Wedgewood; PP1 5/5 IDs; PP2 5/5 IDs; 4 bajas observadas."
           ],
           "unresolved_inputs": [
             "Current lineup and availability not verified by this adapter"
@@ -67304,12 +67535,12 @@
         "NYI"
       ],
       "start_utc": "2026-12-19T03:00:00Z",
-      "prediction_as_of_utc": "2026-12-18T15:45:30.082261Z",
-      "emitted_at_utc": "2026-12-18T15:45:30.164882+00:00",
-      "snapshot_sha256": "0756f017bc64bd0978a30488b7d5b9ccef831333a5066f143e37625520b9e92a",
+      "prediction_as_of_utc": "2026-12-19T00:28:12.669342Z",
+      "emitted_at_utc": "2026-12-19T00:28:12.708531+00:00",
+      "snapshot_sha256": "9c8a3dbd764d51bea02c67e2f5b17cceb54042a494bea14bbe978509beeead86",
       "model_version": "nhl-prior-day-standings",
       "model_code_sha256": "1c8badc850554d72d7739eaa0f2fd9c8bd6cd8fa1ab22ae7c31976cf73d84f5c",
-      "stage": "initial",
+      "stage": "update",
       "probabilities": {
         "home": 0.570679,
         "away": 0.42932099999999995
@@ -67321,6 +67552,27 @@
           "as_of_utc": "2026-12-18T15:45:30.082261Z",
           "emitted_at_utc": "2026-12-18T15:45:30.164882+00:00",
           "snapshot_sha256": "0756f017bc64bd0978a30488b7d5b9ccef831333a5066f143e37625520b9e92a",
+          "probabilities": {
+            "home": 0.570679,
+            "away": 0.42932099999999995
+          },
+          "assumptions": [
+            "Baseline NHL estimate uses prior-day standings only; it is exploratory and not calibrated.",
+            "RotoWire names/statuses are source observations; they do not independently confirm a lineup or goalie.",
+            "RotoWire player observations do not change the win probability in this revision.",
+            "RotoWire pregame observado (sin efecto probabilístico): NYI: arquero observado Ilya Sorokin; PP1 5/5 IDs; PP2 5/5 IDs; 4 bajas observadas · VGK: arquero observado Carter Hart; PP1 5/5 IDs; PP2 5/5 IDs; 2 bajas observadas."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": false
+        },
+        {
+          "revision": 2,
+          "stage": "update",
+          "as_of_utc": "2026-12-19T00:28:12.669342Z",
+          "emitted_at_utc": "2026-12-19T00:28:12.708531+00:00",
+          "snapshot_sha256": "9c8a3dbd764d51bea02c67e2f5b17cceb54042a494bea14bbe978509beeead86",
           "probabilities": {
             "home": 0.570679,
             "away": 0.42932099999999995
