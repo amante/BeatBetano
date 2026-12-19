@@ -21,6 +21,12 @@ def aggregate_fallback_required(lineup_missing, modeled_count, multi_team_player
     return bool(lineup_missing or modeled_count == 0 or (multi_team_player_count > 0 and not complete_projected_lineup))
 
 
+def reconcile_incoming_with_modeled_lines(incoming, lines):
+    """An OUT/IR or missing-stat removal cannot survive as an incoming skater."""
+    ids = {p["player_id"] for line in lines for p in line["players"]}
+    return [p for p in incoming if p["player_id"] in ids]
+
+
 def blocker_category(reason):
     """Report captured projections separately from unavailable lineup sources."""
     text = str(reason).lower()
@@ -484,6 +490,10 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                             slot["players"].append(record)
                             used_ids.add(pid)
                             reserve_used.append({"player_id":pid,"name":record["name"],"source":p.get("personnel_source")})
+                previous_incoming=incoming
+                incoming=reconcile_incoming_with_modeled_lines(incoming, lines)
+                if len(previous_incoming)!=len(incoming):
+                    unknown.append(code+" incoming lineup adjustment omitted for players absent from final modeled personnel")
                 availability_audit=[]
                 out_statuses=("OUT","IR","IR-LT","IR-NR")
                 for report_row in (rw_injuries.get("players",[]) if isinstance(rw_injuries.get("players"),list) else []):
