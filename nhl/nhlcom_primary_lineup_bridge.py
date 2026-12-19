@@ -1,4 +1,4 @@
-"""Use NHL.com projected lines as primary and RotoWire only as a supplement.
+"""Use NHL.com projected lines as primary and RotoWire and previous participation as explicit experimental fallbacks.
 
 The editorial projection remains a projection, not a confirmed lineup. Names are
 resolved against point-in-time official rosters; unresolved identities remain
@@ -306,6 +306,8 @@ def summarize_coverage(result):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--depth-chart")
+    parser.add_argument("--prior-lineup")
     for arg in ("report", "editorial", "editorial-raw", "rosters", "rotowire", "output"):
         parser.add_argument("--" + arg, required=True)
     args = parser.parse_args()
@@ -313,9 +315,16 @@ def main():
         return json.loads(Path(path).read_text())
     result = build(read(args.report), read(args.editorial), read(args.rosters),
                    Path(args.editorial_raw).read_bytes(), read(args.rotowire))
+    from nhl.lineup_fallback_653 import apply
+    result = apply(result, read(args.rosters), read(args.rotowire),
+                   read(args.depth_chart) if args.depth_chart else None,
+                   read(args.prior_lineup) if args.prior_lineup else None)
+    result["limitations"].append("Fallback selections are experimental personnel estimates; numbered slots are not observed even-strength combinations.")
+    if any(side.get("fallback_personnel") for game in result["games"] for side in game["teams"].values()):
+        result["certainty"] = "mixed_projected_and_experimental_personnel"
     if not result["publication_date_matches"]:
         print(f"::warning::Excluded NHL.com lines published {result['source']['publication_date']} "
-              f"for schedule {result['schedule_date']}. Individual lineup effects unavailable.")
+              f"for schedule {result['schedule_date']}. Using only independently validated fallback personnel where available.")
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
