@@ -312,6 +312,8 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                 lineup_conflict=bool(side.get("availability_conflict"))
                 lineup_missing=lineup_conflict or not (groups.get("forwards") or groups.get("defense"))
                 fallback_reasons=list(game_fallback_reasons)
+                if side.get("fallback_personnel"):
+                    fallback_reasons.append("Personal estimado experimentalmente; no son tríos ni parejas confirmados.")
                 if lineup_conflict: fallback_reasons.append("La proyección de líneas contradice el reporte de disponibilidad.")
                 if lineup_missing: fallback_reasons.append("No hay alineación proyectada identificable.")
                 coverage=side.get("projected_skaters_identity_coverage",{})
@@ -584,7 +586,7 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                 team_pim_total=number(penaltyrow,"penaltyMinutes")
                 modeled_count=sum(len(line["players"]) for line in lines)
                 projected_slots=sum(item["expected"] for item in coverage_counts.values())
-                complete_projected_lineup=(not lineup_missing and not unresolved_names and modeled_count==projected_slots)
+                complete_projected_lineup=(not side.get("fallback_personnel") and not lineup_missing and not unresolved_names and modeled_count==projected_slots)
                 # Historical transfers elsewhere in the season do not invalidate
                 # a complete, individually resolved projected lineup. Partial
                 # lineups still use team aggregates when their residual baseline
@@ -592,7 +594,7 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                 aggregate_only=aggregate_fallback_required(lineup_missing, modeled_count, len(unresolved),
                                                            complete_projected_lineup=complete_projected_lineup)
                 sides[code]={"projected_lines":lines,"lineup_source":side.get("lineup_source"),
-                    "lineup_coverage":{"partial":aggregate_only or modeled_count<projected_slots,"mode":"team_aggregate_fallback" if aggregate_only else ("identified_partial_lineup" if modeled_count<projected_slots else "projected_lineup"),
+                    "lineup_coverage":{"partial":aggregate_only or modeled_count<projected_slots,"mode":"team_aggregate_fallback" if aggregate_only else ("experimental_personnel_estimate" if side.get("fallback_personnel") else ("identified_partial_lineup" if modeled_count<projected_slots else "projected_lineup")),
                         "fallback_reasons":list(dict.fromkeys(fallback_reasons)),
                         "expected_skaters":projected_slots,
                         "captured_skaters":sum(item["captured"] for item in coverage_counts.values()),
@@ -651,9 +653,15 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                         if retrieved<start:
                             manifest.append({"url":source["url"],"sha256":source.get("sha256"),
                                              "retrieved_at_utc":retrieved.isoformat()})
+            for code in (f["home"], f["away"]):
+                for source in cg["teams"].get(code, {}).get("fallback_sources", []):
+                    stamp=utc(source.get("captured_at_utc") or source.get("retrieved_at"))
+                    if stamp>=start: raise ValueError("late fallback lineup evidence")
+                    manifest.append({"url":source["url"], "sha256":source["sha256"],
+                                     "retrieved_at_utc":stamp.isoformat(), "source_role":"experimental_personnel_fallback"})
             editor=cg.get("editorial_source")
             if editor and editor.get("sha256") and editor.get("url") and cg.get("feature_as_of_utc"):
-                editorial_at=utc(cg["feature_as_of_utc"])
+                editorial_at=utc(editor.get("captured_at_utc") or cg["feature_as_of_utc"])
                 if editorial_at>=start: raise ValueError("late editorial lineup capture")
                 manifest.append({"url":editor["url"],"sha256":editor["sha256"],"retrieved_at_utc":editorial_at.isoformat()})
             for source in special.get("sources",[])+([special["cutoff_check_source"]] if special.get("cutoff_check_source") else []):
