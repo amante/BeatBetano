@@ -110,6 +110,23 @@ def toi(value, *, allow_missing=False, label="TOI", seconds=False):
             return numeric/60 if seconds or numeric>100 else float(numeric)
     raise ValueError("Invalid NHL time-on-ice value for " + label + ": " + repr(value))
 
+def projected_unresolved_names(groups):
+    """Only projected forward/defense slots count against lineup identity."""
+    return [person.get("name") or str(person.get("player_id") or "unknown")
+            for field in ("forwards", "defense")
+            for line in (groups.get(field) or [])
+            for person in line
+            if not person.get("identity_resolved") or person.get("player_id") is None]
+
+
+def is_known_goalie(person, code, goalie_candidates, goalie_index):
+    pid = person.get("player_id")
+    position = str(person.get("position") or person.get("position_code") or "").strip().upper()
+    return position in ("G", "GOALIE") or (pid is not None and (
+        str(pid) in {str(g.get("player_id")) for g in goalie_candidates}
+        or (str(pid), code) in goalie_index))
+
+
 def build(report, context, changes, goalies, special, cutoff, division_history=None, division_history_source=None, return_to_play=None, rotowire=None, schedule_context=None, goalie_edge=None):
     fixtures={str(g["game_id"]):g for g in report.get("games",[])}
     if len(fixtures)!=len(report.get("games",[])): raise ValueError("Duplicate schedule fixture")
@@ -298,9 +315,9 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                 if lineup_conflict: fallback_reasons.append("La proyección de líneas contradice el reporte de disponibilidad.")
                 if lineup_missing: fallback_reasons.append("No hay alineación proyectada identificable.")
                 coverage=side.get("projected_skaters_identity_coverage",{})
-                projected_partial=(lineup_missing or not bool(side.get("projected_skaters_identity_complete"))
+                projected_partial=(lineup_missing or bool(projected_unresolved_names(groups))
                                    or not groups.get("forwards") or not groups.get("defense"))
-                unresolved_names=list(coverage.get("unresolved_names",[]))
+                unresolved_names=projected_unresolved_names(groups)
                 if lineup_missing:
                     unknown.append(code+" projected lineup missing or contradictory; team aggregate fallback; player props and lineup effects omitted")
                     diff={"new_in_projection":[],"out_of_projection":[]}
@@ -388,10 +405,10 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                             fallback_reasons.append("Hay una baja o ausencia sin identidad verificable.")
                             unknown.append(code+" unresolved "+field+": "+str(person.get("name"))); continue
                         pid=person.get("player_id")
-                        is_goalie=str(person.get("position") or person.get("position_code") or "").strip().upper() in ("G","GOALIE")
-                        if field=="injuries" and pid is not None and (is_goalie or str(pid) in {str(g.get("player_id")) for g in gg.get("teams",{}).get(code,[])} or (str(pid),code) in goalie_rows_by_identity):
-                            injured_goalie_ids.add(str(pid))
-                            unknown.append(code+" goalie injury excluded from skater availability: "+str(person.get("name")))
+                        if is_known_goalie(person,code,gg.get("teams",{}).get(code,[]),goalie_rows_by_identity):
+                            if field=="injuries" and pid is not None:
+                                injured_goalie_ids.add(str(pid))
+                            unknown.append(code+" goalie availability excluded from skater availability: "+str(person.get("name")))
                             fallback_reasons.append("Se detectó una baja de portero; no se atribuye como baja de patinador.")
                             continue
                         p=safe_player_record(person,field+" player history")

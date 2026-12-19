@@ -62,6 +62,21 @@ class LineupDateTests(unittest.TestCase):
 
 
 class BuilderTests(unittest.TestCase):
+    def test_projected_identity_excludes_availability_names(self):
+        groups = {"forwards": [[{"name": "Active", "identity_resolved": True, "player_id": 1},
+                                {"name": "Unknown", "identity_resolved": False}]],
+                  "defense": [[{"name": "Missing ID", "identity_resolved": True}]],
+                  "injuries": [{"name": "Injured"}], "scratches": [{"name": "Scratch"}]}
+        self.assertEqual(builder.projected_unresolved_names(groups), ["Unknown", "Missing ID"])
+        self.assertEqual(builder.projected_unresolved_names({"injuries": groups["injuries"]}), [])
+
+    def test_goalie_identity_uses_position_or_attested_club(self):
+        self.assertTrue(builder.is_known_goalie({"position": "G"}, "BOS", [], {}))
+        self.assertTrue(builder.is_known_goalie({"player_id": 7}, "BOS", [{"player_id": 7}], {}))
+        self.assertTrue(builder.is_known_goalie({"player_id": 7}, "BOS", [], {("7", "BOS"): []}))
+        self.assertFalse(builder.is_known_goalie({"player_id": 7}, "BOS", [], {("7", "NYR"): []}))
+        self.assertFalse(builder.is_known_goalie({"position": "D"}, "BOS", [], {}))
+
     def test_expected_missing_lineups_are_labeled_separately_from_other_gaps(self):
         self.assertEqual(builder.blocker_category('BOS lineup evidence incomplete'),'lineup_not_confirmed')
         self.assertEqual(builder.blocker_category('BOS projected lines projections incomplete'),'lineup_not_confirmed')
