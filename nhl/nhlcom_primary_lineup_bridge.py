@@ -10,7 +10,7 @@ import hashlib
 import json
 import re
 import unicodedata
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timezone, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -70,6 +70,75 @@ def article_date(raw_html):
         return datetime.strptime(match.group(1), "%B %d, %Y").date().isoformat()
     except ValueError:
         return None
+
+WEEKDAYS = ("MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY","SUNDAY")
+MATCH = re.compile(r"^(.+?)\s+\([0-9-]+\)\s+at\s+(.+?)\s+\([0-9-]+\)$", re.I)
+KICKOFF = re.compile(r"^(\d{1,2})(?::(\d{2}))?\s*([ap])\.m\.\s*ET(?:[;,]|$)", re.I)
+
+def fixture_blocks(raw, published, fixture):
+    """Read the day, away/home and ET start in the raw editorial game section.
+
+    An article posted Friday can explicitly preview Saturday; the article's
+    date alone never licenses reusing a lineup from another fixture.
+    """
+    parser = VisibleText()
+    parser.feed(raw.decode("utf-8", "replace"))
+    days = date.fromisoformat(published)
+    match_day = days
+    start = parse_utc(fixture["start_utc"]).astimezone(ZoneInfo("America/New_York"))
+    current = None
+    blocks = []
+    matches = []
+    saw_match = False
+    active = None
+    def close_game():
+        if current and current["day"] == start.date() and current["teams"] == (fixture["away"], fixture["home"]) and current["clock"] == (start.hour,start.minute):
+            if len(blocks) == 2 and {b["team"] for b in blocks} == set(current["teams"]):
+                matches.append({b["team"]:b for b in blocks})
+    for raw_line in "".join(parser.parts).splitlines():
+        line = " ".join(raw_line.split())
+        if not line:
+            continue
+        if line in WEEKDAYS:
+            close_game()
+            offset = (WEEKDAYS.index(line) - days.weekday()) % 7
+            match_day = days + timedelta(days=offset) if offset <= 1 else None
+            current, blocks, active = None, [], None
+            continue
+        heading = MATCH.fullmatch(line)
+        if heading:
+            close_game()
+            saw_match = True
+            current = dict(day=match_day, teams=tuple(TEAM_CODES.get(norm(x)) for x in heading.groups()),clock=None)
+            blocks, active = [], None
+            continue
+        if current is None:
+            continue
+        clock = KICKOFF.match(line)
+        if clock and not blocks:
+            hour, minute, ampm = clock.groups()
+            if 1<=int(hour)<=12 and int(minute or 0)<60:
+                current["clock"]=(int(hour)%12+(12 if ampm.lower()=="p" else 0),int(minute or 0))
+            continue
+        if line.lower().endswith(" projected lineup"):
+            name = line[:-len(" projected lineup")]
+            team=TEAM_CODES.get(norm(name))
+            active = dict(team=team,reported_team_name=name,lines=[],injured=[],scratched=[])
+            blocks.append(active)
+            continue
+        if line=="Status report":
+            active=None
+        if active is None:
+            continue
+        if line.startswith(("Injured:","Scratched:")):
+            key="injured" if line.startswith("Injured:") else "scratched"
+            # Split only outside parentheses; descriptions are not player names.
+            names=re.split(r",\s*(?![^()]*\))",line.split(":",1)[1])
+            active[key]=[re.sub(r"\s*\([^)]*\)","",n).strip() for n in names if n.strip().lower() not in ("","none")]
+        elif not active["injured"] and not active["scratched"] and len(active["lines"])<12:
+            active["lines"].append(line)
+    close_game()
+    return (matches[0] if len(matches)==1 else None), saw_match
 
 def resolve_name(name, roster_players, role):
     key = norm(name)
@@ -138,7 +207,7 @@ def build(report, editorial_capture, rosters_capture, editorial_raw, rotowire):
     source = {"provider": "NHL.com", "url": url, "sha256": digest,
               "captured_at_utc": captured, "publication_date": published}
     # Keep the capture for audit, but never cite another day's lines as game evidence.
-    projection = dict(source, certainty="projected", official=False) if date_matches else None
+    # Projection provenance is assigned per fixture after explicit section matching.
     if not editorial_capture.get("fixture_attested") is False:
         raise ValueError("Unexpected editorial capture attestation state")
     roster_rows = rosters_capture.get("rosters")
@@ -166,10 +235,16 @@ def build(report, editorial_capture, rosters_capture, editorial_raw, rotowire):
             continue
         if start.astimezone(ZoneInfo("America/New_York")).date() != report_day:
             continue
+        matched, saw_match = fixture_blocks(editorial_raw, published, game)
+        # Same-day legacy captures without fixture headings remain compatible;
+        # next-day projections always require an explicit section + matchup + clock.
+        primary_blocks = matched if matched is not None else (block_by_team if date_matches and not saw_match else {})
+        projection = dict(source, certainty="projected", official=False,
+                          fixture_date=report["date"], fixture_attested=matched is not None) if (matched is not None or (date_matches and not saw_match)) else None
         sides = {}
         for code in (game["home"], game["away"]):
             roster = rosters.get(code)
-            block = block_by_team.get(code)
+            block = primary_blocks.get(code)
             side = {
                 "status": "unavailable",
                 "projected_skaters_identity_complete": False,
@@ -181,8 +256,8 @@ def build(report, editorial_capture, rosters_capture, editorial_raw, rotowire):
                                         "goalie_and_status_data_used_by_separate_path": True},
                 "availability_conflict": False,
             }
-            if not date_matches:
-                side["reason"] = "NHL.com publication date differs from schedule day"
+            if projection is None:
+                side["reason"] = "NHL.com game date / matchup / start time not attested"
                 side["projected"] = {key: [] for key in side["projected"]}
                 sides[code] = side
                 continue
@@ -194,6 +269,14 @@ def build(report, editorial_capture, rosters_capture, editorial_raw, rotowire):
             if roster_as_of > captured_at:
                 raise ValueError("Official roster snapshot is newer than NHL.com article capture")
             raw_forwards, raw_defense = parse_units(block)
+            goalie_names = []
+            for line in block.get("lines", []):
+                if "--" in line or "—" in line or "–" in line:
+                    continue
+                g, identity = resolve_name(line, roster["players"], "goalie")
+                if g and type(g.get("player_id")) is int:
+                    goalie_names.append(dict(player_id=g["player_id"], name=g["full_name"], personnel_source="NHL.com projected report"))
+            side["supplemental_goalie_candidates"] = goalie_names
             unresolved = []
             seen = set()
             def resolved_groups(raw_groups, role):
@@ -276,7 +359,7 @@ def build(report, editorial_capture, rosters_capture, editorial_raw, rotowire):
         "source": source, "schedule_date": report["date"], "publication_date_matches": date_matches,
         "supplemental_source": {"provider": "RotoWire", "source": rw_source,
         "role": "availability, goalie assertions and supplementary player statuses"},
-        "certainty": "projected" if date_matches else "unavailable",
+        "certainty": "projected" if any(g["editorial_source"] for g in source_out) else "unavailable",
         "probabilities_modified": False, "official": False,
         "limitations": ["NHL.com is primary for projected forward lines and defense pairs.",
          "RotoWire supplements provider player statuses; its lines do not replace NHL.com projections.",
@@ -308,6 +391,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--depth-chart")
     parser.add_argument("--prior-lineup")
+    parser.add_argument("--alternate-sources")
     for arg in ("report", "editorial", "editorial-raw", "rosters", "rotowire", "output"):
         parser.add_argument("--" + arg, required=True)
     args = parser.parse_args()
@@ -318,13 +402,14 @@ def main():
     from nhl.lineup_fallback_653 import apply
     result = apply(result, read(args.rosters), read(args.rotowire),
                    read(args.depth_chart) if args.depth_chart else None,
-                   read(args.prior_lineup) if args.prior_lineup else None)
+                   read(args.prior_lineup) if args.prior_lineup else None,
+                   read(args.alternate_sources) if args.alternate_sources else None)
     result["limitations"].append("Fallback selections are experimental personnel estimates; numbered slots are not observed even-strength combinations.")
     if any(side.get("fallback_personnel") for game in result["games"] for side in game["teams"].values()):
         result["certainty"] = "mixed_projected_and_experimental_personnel"
     if not result["publication_date_matches"]:
-        print(f"::warning::Excluded NHL.com lines published {result['source']['publication_date']} "
-              f"for schedule {result['schedule_date']}. Using only independently validated fallback personnel where available.")
+        print(f"NHL.com publication {result['source']['publication_date']}; "+
+              f"fixture-attested projections: {sum(bool(g.get('editorial_source')) for g in result['games'])}/{len(result['games'])}.")
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
