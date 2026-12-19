@@ -62,6 +62,11 @@ class LineupDateTests(unittest.TestCase):
 
 
 class BuilderTests(unittest.TestCase):
+    def test_out_player_is_removed_from_incoming_lineup_adjustment(self):
+        incoming=[{"player_id":1},{"player_id":2}]
+        final_lines=[{"unit":"forwards","players":[{"player_id":2},{"player_id":3}]}]
+        self.assertEqual(builder.reconcile_incoming_with_modeled_lines(incoming, final_lines),[{"player_id":2}])
+
     def test_projected_identity_excludes_availability_names(self):
         groups = {"forwards": [[{"name": "Active", "identity_resolved": True, "player_id": 1},
                                 {"name": "Unknown", "identity_resolved": False}]],

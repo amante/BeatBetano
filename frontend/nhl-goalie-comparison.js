@@ -91,80 +91,13 @@
  const api={select,reasons,pairings,displayPairing,mainLines};
  if(typeof module!=='undefined')module.exports=api;
  if(typeof document==='undefined')return;
- let data=null,teamExperimentalData=null;
- api.ready=fetch('./data/nhl-goalie-comparison-latest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(value=>{data=value;renderMainGoalieLines();}).catch(()=>{});
- fetch('./data/nhl-shadow/latest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(value=>{if(value?.kind==='prospective_challenger_shadow'&&Array.isArray(value.games))teamExperimentalData=value;renderMainGoalieLines();}).catch(()=>{});
+ // The standalone goalie challenger is retained only in the research detail.
+ // The headline Base/Experimental is owned by nhl-calendar-probabilities.js.
+ let data=null;
+ api.ready=fetch('./data/nhl-goalie-comparison-latest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(value=>{data=value;}).catch(()=>{});
  const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
  const pct=x=>(100*x).toFixed(1).replace('.',',')+'%';
  const pp=x=>(x>0?'+':'')+x.toFixed(2).replace('.',',')+' pp';
- function renderMainGoalieLines(){
-  if(typeof document.getElementById!=='function'||!data)return;
-  const selected=document.getElementById('daily-date')?.value,root=document.getElementById('daily-results');
-  if(!selected||!root?.querySelectorAll)return;
-  for(const rowElement of root.querySelectorAll('.daily-match[data-nhl-id]')){
-   const id=String(rowElement.dataset.nhlId||'').replace(/^nhl[-_:]/,'');
-   const game=data.date===selected?data.games?.find(item=>String(item.game_id||'').replace(/^nhl[-_:]/,'')===id):null;
-   const lines=game?mainLines(game):[];
-   const teamForecast=game&&teamExperimentalData?.kind==='prospective_challenger_shadow'?teamExperimentalData.games.find(candidate=>String(candidate.game_id||'').replace(/^nhl[-_:]/,'')===id&&candidate.home===game.home&&candidate.away===game.away&&candidate.start_utc===game.start_utc&&candidate.status==='shadow_prediction'):null;
-   if(lines.length!==2){
-    rowElement.querySelector(':scope > .nhl-goalie-main-pair')?.remove();
-    rowElement.classList.remove('has-nhl-goalie-main-probabilities');
-    rowElement.dataset.nhlGoaliePairLine='';
-    continue;
-   }
-   const signature=lines.map(line=>[line.side,line.goalie.player_id,line.goalie.name,goalieStatusLabel(line.goalie),line.probability,line.baseProbability].join(':')).join('|')+'|teams:'+String(teamForecast?.p_home_ml??'')+':'+String(teamForecast?.p_away_ml??'')+':'+String(teamForecast?.model_version??'');
-   rowElement.classList.add('has-nhl-goalie-main-probabilities');
-   if(rowElement.dataset.nhlGoaliePairLine===signature&&rowElement.querySelector(':scope > .nhl-goalie-main-pair'))continue;
-   rowElement.querySelector(':scope > .nhl-goalie-main-pair')?.remove();
-   rowElement.dataset.nhlGoaliePairLine=signature;
-   const group=make('div',undefined,'nhl-goalie-main-pair');
-   const addRow=(label,field,kind)=>{
-    const row=make('div',undefined,'nhl-goalie-probability-row is-'+kind);
-    row.append(make('strong',label,'nhl-goalie-probability-row__label'));
-    for(const [index,line] of lines.entries()){
-     if(index)row.append(make('span','|','nhl-goalie-main-pair__divider'));
-     const item=make('span',undefined,'nhl-goalie-probability-item');
-     const value=line[field];
-     item.append(make('strong',pct(value)),make('span',line.team+' — '+line.goalie.name+(kind==='experimental'?' · '+goalieStatusLabel(line.goalie):'')));
-     item.setAttribute('aria-label',label+' '+line.team+' '+pct(value)+' con '+line.goalie.name);
-     if(kind==='base')item.title='Probabilidad Base; no está condicionada por el arquero. El nombre solo identifica al arquero del escenario.';
-     else item.title='Probabilidad experimental condicional a la pareja '+line.goalie.name+' y '+line.opponentGoalie.name+'.';
-     row.append(item);
-    }
-    group.append(row);
-   };
-   addRow('BASE','baseProbability','base');
-   const teamRow=make('div',undefined,'nhl-goalie-probability-row is-teams');
-   const teamEvidence=Array.isArray(teamForecast?.evidence)?teamForecast.evidence:[];
-   const historyAge=teamEvidence.reduce((age,item)=>Number.isFinite(item?.age_days)?Math.max(age,item.age_days):age,0);
-   teamRow.append(make('strong','EXP. EQUIPOS'+(historyAge>14?' · '+historyAge+' d':''),'nhl-goalie-probability-row__label'));
-   if(teamForecast){
-    for(const [index,line] of lines.entries()){
-     if(index)teamRow.append(make('span','|','nhl-goalie-main-pair__divider'));
-     const value=line.side==='home'?teamForecast.p_home_ml:teamForecast.p_away_ml;
-     const item=make('span',undefined,'nhl-goalie-probability-item');
-     item.append(make('strong',finite(value)?pct(value):'—'),make('span',line.team));
-     const version=teamForecast.model_version||'challenger de equipos';
-     const evidence=teamEvidence.find(entry=>entry.team===(line.side==='home'?teamForecast.home:teamForecast.away));
-     item.title=version+(evidence?.history_last_date?' · historial hasta '+evidence.history_last_date+(Number.isFinite(evidence.age_days)?' · '+evidence.age_days+' días de antigüedad':''):'');
-     teamRow.append(item);
-    }
-   }else{
-    const missing=make('span','Sin pronóstico experimental de equipos en esta corrida.','nhl-goalie-probability-unavailable');
-    teamRow.append(missing);
-   }
-   group.append(teamRow);
-   addRow('EXP. ARQUEROS','probability','experimental');
-   group.append(make('p','Exp. equipos y Exp. arqueros son modelos independientes; no se promedian y pueden diferir.','nhl-goalie-probability-note'));
-   rowElement.append(group);
-  }
- }
- document.addEventListener?.('pulso:date-change',renderMainGoalieLines);
- document.getElementById?.('daily-date')?.addEventListener?.('change',renderMainGoalieLines);
- const calendarRoot=document.getElementById?.('daily-results');
- if(calendarRoot&&typeof MutationObserver!=='undefined'&&calendarRoot.querySelectorAll){
-  new MutationObserver(renderMainGoalieLines).observe(calendarRoot,{childList:true,subtree:true});
- }
  const goalieQuality=(pair,goalie)=>{
   const row=(pair.goalie_quality||[]).find(x=>x.player_id===goalie.player_id);
   return row&&finite(row.season_save_pct)?'SV% temporada '+pct(row.season_save_pct)+' · '+row.games+' PJ · '+row.shots_against+' tiros':'Historial de rendimiento no disponible';
@@ -232,7 +165,8 @@
  }
  api.create=(slate,game)=>{
   const row=select(data,slate,game),root=make('section',undefined,'nhl-goalie-comparison');
-  root.append(make('h5','Comparación con arquero · ganador ML'));
+  root.append(make('h5','Auditoría: challenger aislado de arqueros · ganador ML'));
+  root.append(make('p','Experimento histórico separado; no es el pronóstico Experimental integrado del calendario.','daily-source'));
   if(row?.status==='experimental_goalie_scenarios_executed'){
    if(!appendSelectedComparison(root,row,game)){
     root.append(make('p','Escenarios condicionales con arqueros · experimentales','nhl-goalie-state'));

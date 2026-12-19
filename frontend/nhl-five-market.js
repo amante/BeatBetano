@@ -120,7 +120,8 @@
    right.querySelector(".nhl-inline-joint")?.remove();
    if(jointGame){
     const joint=make("details",undefined,"nhl-inline-joint");
-    joint.append(make("summary","Escenarios integrados por porteros · experimental"));
+    joint.append(make("summary","Experimental integrado · equipos, patinadores y arqueros"));
+    joint.open=true;
     joint.append(jointGame);
     right.append(joint);
    }
@@ -145,7 +146,7 @@
  const source=make("p","Cargando captura…","daily-source");
  const meta=make("div",undefined,"nhl-market-meta");
  meta.append(make("span","Base vigente · sin certificar","nhl-experimental-badge"),source);root.append(meta);
- const note=make("p","Este es el modelo base vigente de NHL y todavía no cuenta con certificación predictiva. El challenger experimental se identifica por separado junto a cada partido; los escenarios de disponibilidad también se muestran aparte.","nhl-probability-note");
+ const note=make("p","Este es el modelo base vigente de NHL y todavía no cuenta con certificación predictiva. El Experimental integrado de equipos, patinadores y arqueros se identifica junto a cada partido. Los modelos aislados se conservan como auditoría.","nhl-probability-note");
  root.append(note);
  const date=document.getElementById("daily-date").value;
  if(!published){source.textContent=loadError?"No se pudo cargar la publicación: "+loadError:"Cargando captura…";return;}
@@ -183,7 +184,12 @@
    card.append(probabilities);
    addMarketOdds(card,marketOdds,g);
    card.append(window.PulsoNhlMinuteML.create(g));
-   card.append(window.PulsoNhlGoalieComparison.create(data,g));
+   const goalieAudit=make("details",undefined,"nhl-goalie-comparison");
+   goalieAudit.append(make("summary","Auditoría · modelo aislado de arqueros"));
+   const goalieDetail=window.PulsoNhlGoalieComparison.create(data,g);
+   goalieDetail.classList.remove("nhl-goalie-comparison");
+   goalieAudit.append(goalieDetail);
+   card.append(goalieAudit);
    card.append(window.PulsoNhlContext.create(g));
    card.append(window.PulsoNhlAbsenceExposure.create(g));
    if(window.PulsoNhlInputs)card.append(window.PulsoNhlInputs.create(g));
