@@ -1,0 +1,64 @@
+{
+  "sha256": "fb422eda72f2bd960422adac7950a8a30299ec24f0010ed7625e4b4b7adcd6a8",
+  "payload": {
+    "run_id": "50566073262",
+    "source_report": {
+      "generated_at_utc": "2026-12-20T01:40:05.557803+00:00",
+      "date": "2026-12-19",
+      "data_kind": "source_readiness_only",
+      "game_count": 1,
+      "games": [
+        {
+          "sport": "nhl",
+          "game_id": "2026020575",
+          "home": "VAN",
+          "away": "SJS",
+          "start_utc": "2026-12-20T03:00:00Z",
+          "status": "unavailable",
+          "probabilities": null,
+          "readiness_issues": [
+            "roster_snapshot_not_connected",
+            "goalie_identity_and_confirmation_not_verified",
+            "team_rate_model_not_calibrated"
+          ],
+          "goalie_provider_observations": {
+            "VAN": {
+              "status": "confirmed",
+              "source_count": 1,
+              "provider_goalie_name": "Leevi Merilainen",
+              "confirmed_as_official": false
+            },
+            "SJS": {
+              "status": "unknown",
+              "source_count": 0
+            }
+          },
+          "odds_used_in_model": false,
+          "official": false
+        }
+      ],
+      "official_predictions": 0,
+      "goalie_identity_audit": {
+        "observations": 18,
+        "source_confirmed": 18,
+        "error_roster_missing": 16,
+        "error_source_after_start": 16,
+        "error_goalie_name_missing": 16,
+        "identity_linked": 2,
+        "fixture_linked": 2,
+        "pregame_identity_usable": 2
+      },
+      "official_roster_teams_captured": 2,
+      "roster_capture_errors": {},
+      "nhlcom_editorial_lineup_blocks": 18,
+      "nhlcom_editorial_source_error": null,
+      "limitations": [
+        "NHL official schedule is not a player lineup or goalie confirmation.",
+        "ESPN assertions are provider observations, not independently verified starting-goalie declarations.",
+        "No trained team goal rate is used; all game probabilities remain unavailable."
+      ]
+    }
+  },
+  "immutable_by_policy": true,
+  "storage": "git append-only filename; protected branch permissions required"
+}
