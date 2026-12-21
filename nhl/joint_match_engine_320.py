@@ -15,6 +15,7 @@ from pathlib import Path
 from nhl.goal_process import calculate
 from nhl.joint_validation import check, form_split, audit_scenario
 from nhl.goalie_edge_experimental_638 import goalie_factor as goalie_edge_factor
+from nhl.goalie_strength_state_657 import special_team_shadow
 
 
 VERSION = "nhl-joint-match-320-v12"
@@ -963,7 +964,8 @@ def _goalie_scenarios(team):
                            "confirmation_source": goalie.get("provider_confirmation_source"),
                            "independently_confirmed": bool(goalie.get("independently_confirmed_starter")),
                            "starter_probability": probability,
-                           "edge_goalie_metrics": goalie.get("edge_goalie_metrics")})
+                           "edge_goalie_metrics": goalie.get("edge_goalie_metrics"),
+                           "strength_state": goalie.get("strength_state")})
     if not candidates:
         raise ValueError("No observed goalie rates")
     return candidates
@@ -1285,6 +1287,29 @@ def run(inputs):
         for ag in away_goalies:
             h = scoring_rate(home, away, ag)
             a = scoring_rate(away, home, hg)
+            # Freeze an additive research comparison before rivalry/rest
+            # adjustments; never mutate the established v12 forecast.
+            strength_shadow = {"status":"unavailable", "official":False, "calibrated":False,
+                               "public_probability_replaced":False}
+            try:
+                hs = special_team_shadow(h, ag)
+                aws = special_team_shadow(a, hg)
+                if hs is not None or aws is not None:
+                    from copy import deepcopy
+                    sh = hs if hs is not None else deepcopy(h)
+                    sa = aws if aws is not None else deepcopy(a)
+                    _apply_division_rivalry(sh, sa, inputs.get("division_rivalry"))
+                    smarkets = calculate(sh["expected_goals"], sa["expected_goals"])
+                    _apply_schedule_rest_to_ml(smarkets, inputs, home_code, away_code, start, captured)
+                    check(smarkets)
+                    strength_shadow = {"status":"experimental_conditional", "official":False, "calibrated":False,
+                        "public_probability_replaced":False,
+                        "expected_goals":{"home":sh["expected_goals"],"away":sa["expected_goals"]},
+                        "home_components":sh.get("strength_factors"), "away_components":sa.get("strength_factors"),
+                        "expected_goals_by_strength":{home_code:sh["expected_goals_by_strength"],away_code:sa["expected_goals_by_strength"]},
+                        "markets":smarkets}
+            except (ValueError, KeyError, TypeError, ArithmeticError):
+                strength_shadow["reason"] = "strength_counterfactual_invalid"
             pre_rivalry = (h["expected_goals"], a["expected_goals"])
             division_rivalry = _apply_division_rivalry(h, a, inputs.get("division_rivalry"))
             markets = calculate(h["expected_goals"], a["expected_goals"])
@@ -1388,6 +1413,7 @@ def run(inputs):
                               "division_rivalry": division_rivalry,
                               "schedule_rest_effect": schedule_rest_effect,
                               "goalie_edge_effect": goalie_edge_effect,
+                              "goalie_strength_state_shadow": strength_shadow,
                               "home_components": h["components"], "away_components": a["components"],
                               "player_probabilities": {home_code: home_player_probabilities,
                                                        away_code: away_player_probabilities},
@@ -1537,3 +1563,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

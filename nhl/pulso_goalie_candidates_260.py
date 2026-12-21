@@ -9,8 +9,9 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from nhl.pulso_goalie_history_251 import fetch, metrics, season_for
 from nhl.pulso_pregame_v7 import parse_utc
+from nhl.goalie_strength_state_657 import prior_records, fetch_batch, profiles, fetch as fetch_strength
 
-def collect(scenarios, report, fetcher=fetch):
+def collect(scenarios, report, fetcher=fetch, strength_fetcher=None):
     if scenarios.get("kind") != "nhl_goalie_conditional_scenarios_258":
         raise ValueError("Wrong scenario evidence")
     if report.get("data_kind") != "source_readiness_only":
@@ -47,6 +48,16 @@ def collect(scenarios, report, fetcher=fetch):
         for task in as_completed([pool.submit(retrieve, pid) for pid in sorted(requests)]):
             pid, response, error = task.result()
             fetched[pid] = (response, error)
+    records = {}
+    if strength_fetcher is not None:
+        for pid, (response, error) in fetched.items():
+            if error or response is None:
+                continue
+            try:
+                records[pid] = prior_records(response[0], asof.date().isoformat())
+            except (ValueError, KeyError, TypeError, AttributeError, IndexError):
+                records[pid] = []
+    batch = fetch_batch(records, asof.date().isoformat(), strength_fetcher) if records else {}
     games = []
     observed = 0
     for game in scenarios["games"]:
@@ -80,6 +91,15 @@ def collect(scenarios, report, fetcher=fetch):
                     except (KeyError, TypeError, ValueError) as exc:
                         entry.update(status="blocked", reason="malformed_history_" + type(exc).__name__)
                 candidates.append(entry)
+            if strength_fetcher is not None:
+                observed_ids = [c["player_id"] for c in candidates if c["status"] == "observed"]
+                try:
+                    by_id = profiles(team, observed_ids, records, batch, asof, start)
+                except (ValueError, KeyError, TypeError, AttributeError, IndexError) as exc:
+                    by_id = {pid: {"status": "unavailable", "reason": "malformed_strength_" + type(exc).__name__} for pid in observed_ids}
+                for candidate in candidates:
+                    candidate["strength_state"] = by_id.get(candidate["player_id"], {
+                        "status": "unavailable", "reason": "no_reconciled_prior_goalie_history"})
             teams[team] = candidates
         games.append({"game_id": gid, "home": game["home"], "away": game["away"], "teams": teams})
     if len(games) != len(fixture_index):
@@ -89,6 +109,9 @@ def collect(scenarios, report, fetcher=fetch):
             "candidate_fixture_sides": sum(len(v) for g in games for v in g["teams"].values()),
             "observed_candidates": observed, "official_predictions": 0,
             "odds_used": False, "calibrated": False,
+            "strength_capture": {"requested_unique_games": len(batch),
+                                 "parsed_unique_games": sum("data" in item for item in batch.values()),
+                                 "blocked_games": [{"game_id": gid, "reason": item["reason"]} for gid, item in batch.items() if "reason" in item]},
             "note": "Every scenario candidate gets a dated observation or an explicit blocker; not starter confirmation or fitted probabilities."}
 
 def main():
@@ -97,7 +120,7 @@ def main():
         parser.add_argument("--" + key, required=True)
     args = parser.parse_args()
     result = collect(json.loads(Path(args.scenarios).read_text()),
-                     json.loads(Path(args.report).read_text()))
+                     json.loads(Path(args.report).read_text()), strength_fetcher=fetch_strength)
     target = Path(args.out)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(result, indent=2))
@@ -105,3 +128,4 @@ def main():
                                            "observed_candidates", "official_predictions")}))
 if __name__ == "__main__":
     main()
+
