@@ -135,7 +135,7 @@ def season_5v5_metrics(fields):
     }
 
 
-def _canonical_metrics(flat):
+def _canonical_metrics(flat, *, season_fields=None):
     rows = [(_key(name), value) for name, value in flat.items()]
 
     def first(predicate):
@@ -155,8 +155,12 @@ def _canonical_metrics(flat):
     def is_rate(key):
         return "pct" in key or "pctg" in key or "percentage" in key
 
-    prefix = "five_on_five."
-    season_fields = {k[len(prefix):]: v for k, v in flat.items() if k.startswith(prefix)}
+    # Direct callers supply unprefixed numeric leaves from one payload.
+    # Profile callers pass only the five_on_five endpoint explicitly.
+    if season_fields is None:
+        prefix = "five_on_five."
+        season_fields = ({k[len(prefix):]: v for k, v in flat.items() if k.startswith(prefix)}
+                         if any(k.startswith(prefix) for k in flat) else flat)
     return {
         **season_5v5_metrics(season_fields),
         "save_pct_high_danger": rate(first(lambda k: ("highdanger" in k or "shotlocationsummaryhigh" in k or "shotlocationtotalshigh" in k) and "save" in k and is_rate(k))),
@@ -176,7 +180,8 @@ def _profile_metrics(endpoints):
     for label, result in endpoints.items():
         for field, value in result.get("numeric_fields", {}).items():
             flat[label + "." + field] = value
-    return _canonical_metrics(flat), flat
+    season_fields = (endpoints.get("five_on_five") or {}).get("numeric_fields") or {}
+    return _canonical_metrics(flat, season_fields=season_fields), flat
 
 
 def capture(report, scenarios, fetcher=fetch_json):
