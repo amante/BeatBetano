@@ -16,7 +16,7 @@ VARIANTS = {"v12": "markets", "raw_657": "goalie_strength_state_shadow",
             "shrink_658": "goalie_strength_reliability_658"}
 
 
-def probabilities(game):
+def probabilities(game, include_659=False):
     scenarios = game["scenarios"]
     if not scenarios or any(type(s.get("scenario_weight")) not in (int,float)
                             or not 0 <= s["scenario_weight"] <= 1 for s in scenarios):
@@ -24,7 +24,7 @@ def probabilities(game):
     if not math.isclose(sum(s["scenario_weight"] for s in scenarios),1,abs_tol=1e-8):
         return None
     result = {}
-    for variant, key in VARIANTS.items():
+    for variant, key in {**VARIANTS, **({"integrity_659":"goalie_integrity_659"} if include_659 else {})}.items():
         ml = 0.
         rt = dict.fromkeys(("home","draw","away"),0.)
         for s in scenarios:
@@ -51,7 +51,7 @@ def probabilities(game):
     return result
 
 
-def score(batches, box_directory):
+def score(batches, box_directory, include_659=False):
     frozen = {}
     counts = Counter()
     for batch in batches:
@@ -92,7 +92,7 @@ def score(batches, box_directory):
             counts["outcome_unavailable"] += 1
             continue
         try:
-            prediction = probabilities(game)
+            prediction = probabilities(game, include_659=include_659)
         except (KeyError, TypeError, ValueError, ArithmeticError):
             prediction = None
         if not prediction:
@@ -128,5 +128,6 @@ if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("box_directory",type=Path)
     parser.add_argument("runs",type=Path,nargs="+")
+    parser.add_argument("--include-659",action="store_true",help="Require paired #659 probabilities too")
     args=parser.parse_args()
-    print(json.dumps(score([json.loads(p.read_text()) for p in args.runs],args.box_directory),indent=2))
+    print(json.dumps(score([json.loads(p.read_text()) for p in args.runs],args.box_directory,include_659=args.include_659),indent=2))
