@@ -804,7 +804,9 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                                       "Proyección de alineación incompleta" if category=="lineup_not_confirmed" else
                                       "Escenario integrado pendiente"),
                             "reason":reason})
-    return {"kind":"nhl_joint_match_input_batch_v321","date":cutoff,"season":season,"generated_at_utc":datetime.now(timezone.utc).isoformat(),"games":output,"blocked_games":blocked,"official":False,"calibrated":False,"odds_used":False}
+    return {"kind":"nhl_joint_match_input_batch_v321","date":cutoff,"season":season,"generated_at_utc":datetime.now(timezone.utc).isoformat(),"games":output,"blocked_games":blocked,"official":False,"calibrated":False,"odds_used":False,
+            "shot_quality_history_661":{"status":(rivalry_source or {}).get("refresh_status","unavailable"),"source":rivalry_source,
+                                        "rows":rivalry_history if refresh_rivalry_history and (rivalry_source or {}).get("refresh_status")=="complete" else []}}
 
 def main():
     p=argparse.ArgumentParser()
