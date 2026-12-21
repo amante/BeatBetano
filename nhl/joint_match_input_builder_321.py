@@ -14,6 +14,7 @@ from nhl.division_rivalry import estimate as estimate_division_rivalry, load_his
 from nhl.goalie_starter_shadow import candidate_distribution
 from nhl.goalie_edge_experimental_638 import index_capture as index_goalie_edge_capture
 from nhl.goalie_strength_state_657 import eligible as strength_eligible
+from nhl.goalie_integrity_659 import fixture_evidence
 
 API = "https://api.nhle.com/stats/rest/en"
 
@@ -134,7 +135,7 @@ def is_known_goalie(person, code, goalie_candidates, goalie_index):
         or (str(pid), code) in goalie_index))
 
 
-def build(report, context, changes, goalies, special, cutoff, division_history=None, division_history_source=None, return_to_play=None, rotowire=None, schedule_context=None, goalie_edge=None):
+def build(report, context, changes, goalies, special, cutoff, division_history=None, division_history_source=None, return_to_play=None, rotowire=None, schedule_context=None, goalie_edge=None, goalie_research=None):
     fixtures={str(g["game_id"]):g for g in report.get("games",[])}
     if len(fixtures)!=len(report.get("games",[])): raise ValueError("Duplicate schedule fixture")
     edge_index=index_goalie_edge_capture(report,goalie_edge) if goalie_edge is not None else {}
@@ -607,8 +608,14 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                         g["starter_probability"]=g["games_started_before_cutoff"]/team_games if complete_start_coverage else None
                     goalie_start_distribution={"status":"complete_empirical_share" if complete_start_coverage else "incomplete_candidate_coverage","method":"candidate_games_started_divided_by_team_games_played","team_games_played":team_games,"candidate_starts":candidate_starts,"probabilities_sum_to_one":complete_start_coverage,"provider_confirmed":False,"independently_confirmed":False}
                 goalie_start_distribution["shadow_candidate_distribution"]=candidate_distribution(glist, team_games, rw_goalie_id if rw_confirmed and matched_provider_goalie else None)
+                try:
+                    integrity=fixture_evidence(report,[goalies,(goalie_research or {}).get("history")],
+                        [goalie_edge,(goalie_research or {}).get("edge")],f)
+                except (KeyError,ValueError,TypeError,ArithmeticError):
+                    integrity={}
                 for goalie in glist:
                     goalie_id=goalie.get("player_id")
+                    goalie["goalie_integrity_659"]=integrity.get((code,goalie_id))
                     goalie["edge_goalie_metrics"]=edge_index.get((gid,code,goalie_id),{
                         "status":"unavailable","provider":"NHL EDGE","player_id":goalie_id,
                         "save_pct_5v5":None,"save_pct_high_danger":None,"goals_against_average":None,
@@ -707,6 +714,11 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
             for code in (f["home"],f["away"]):
                 for goalie in sides[code]["goalie_candidates"]:
                     strength_sources={source["game_id"]:source for key in ("strength_state", "strength_season_658") for source in (goalie.get(key) or {}).get("sources", [])}
+                    integrity=goalie.get("goalie_integrity_659") or {}
+                    strength_sources.update({source["game_id"]:source for source in integrity.get("sources",[])})
+                    prior=(integrity.get("prior_edge") or {}).get("source")
+                    if prior:
+                        manifest.append({"url":prior["url"],"sha256":prior["sha256"],"retrieved_at_utc":prior["retrieved_at_utc"],"source_role":"experimental_goalie_prior_season_659"})
                     for source in strength_sources.values():
                         manifest.append({"url":source["url"],"sha256":source["sha256"],
                                          "retrieved_at_utc":source["retrieved_at_utc"],
@@ -782,14 +794,14 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
 def main():
     p=argparse.ArgumentParser()
     for key in ("report","context","changes","goalies","special-teams","output"):p.add_argument("--"+key,required=True)
-    p.add_argument("--cutoff",required=True);p.add_argument("--return-to-play");p.add_argument("--rotowire");p.add_argument("--schedule-context");p.add_argument("--goalie-edge");a=p.parse_args()
+    p.add_argument("--cutoff",required=True);p.add_argument("--return-to-play");p.add_argument("--rotowire");p.add_argument("--schedule-context");p.add_argument("--goalie-edge");p.add_argument("--goalie-research");a=p.parse_args()
     def read(path):return json.loads(Path(path).read_text())
     return_data=read(a.return_to_play) if a.return_to_play else None
     rotowire_data=read(a.rotowire) if a.rotowire else None
     schedule_data=read(a.schedule_context) if a.schedule_context else None
     edge_data=read(a.goalie_edge) if a.goalie_edge else None
     result=build(read(a.report),read(a.context),read(a.changes),read(a.goalies),read(a.special_teams),a.cutoff,
-                 return_to_play=return_data,rotowire=rotowire_data,schedule_context=schedule_data,goalie_edge=edge_data)
+                 return_to_play=return_data,rotowire=rotowire_data,schedule_context=schedule_data,goalie_edge=edge_data,goalie_research=read(a.goalie_research) if a.goalie_research and Path(a.goalie_research).exists() else None)
     out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps({"inputs":len(result["games"]),"blocked":len(result["blocked_games"]),"calibrated":False}))
 if __name__=="__main__":main()
