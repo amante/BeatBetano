@@ -17,7 +17,7 @@ from nhl.joint_validation import check, form_split, audit_scenario
 from nhl.goalie_edge_experimental_638 import goalie_factor as goalie_edge_factor
 
 
-VERSION = "nhl-joint-match-320-v11"
+VERSION = "nhl-joint-match-320-v12"
 
 
 
