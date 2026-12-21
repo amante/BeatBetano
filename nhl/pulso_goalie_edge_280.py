@@ -7,6 +7,7 @@ chronological, out-of-sample validation.
 import argparse
 import hashlib
 import json
+import math
 import re
 import threading
 import time
@@ -106,7 +107,35 @@ def _key(value):
     return re.sub(r"[^a-z0-9]", "", value.lower())
 
 
-def _canonical_metrics(flat):
+# The season aggregates and the last-ten-game array coexist in this
+# endpoint. Never infer an aggregate from a substring match or array order.
+SEASON_5V5_PATH = "savePctg5v5Details.savePctg"
+SEASON_5V5_CLOSE_PATH = "savePctg5v5Details.savePctgClose"
+SEASON_5V5_SHOTS_PATH = "savePctg5v5Details.shots"
+
+
+def _exact_number(fields, path):
+    values = [fields[key] for key in (path, path + ".value") if key in fields]
+    if not values or any(type(v) not in (int, float) or not math.isfinite(v) for v in values):
+        return None
+    return values[0] if all(v == values[0] for v in values) else None
+
+
+def season_5v5_metrics(fields):
+    """Read only season detail fields from the attested five_on_five endpoint."""
+    def fraction(path):
+        value = _exact_number(fields, path)
+        return float(value) if value is not None and 0 <= value <= 1 else None
+
+    shots = _exact_number(fields, SEASON_5V5_SHOTS_PATH)
+    return {
+        "save_pct_5v5": fraction(SEASON_5V5_PATH),
+        "save_pct_5v5_close": fraction(SEASON_5V5_CLOSE_PATH),
+        "shots_5v5": int(shots) if shots is not None and shots > 0 and shots == int(shots) else None,
+    }
+
+
+def _canonical_metrics(flat, *, season_fields=None):
     rows = [(_key(name), value) for name, value in flat.items()]
 
     def first(predicate):
@@ -126,9 +155,14 @@ def _canonical_metrics(flat):
     def is_rate(key):
         return "pct" in key or "pctg" in key or "percentage" in key
 
+    # Direct callers supply unprefixed numeric leaves from one payload.
+    # Profile callers pass only the five_on_five endpoint explicitly.
+    if season_fields is None:
+        prefix = "five_on_five."
+        season_fields = ({k[len(prefix):]: v for k, v in flat.items() if k.startswith(prefix)}
+                         if any(k.startswith(prefix) for k in flat) else flat)
     return {
-        "save_pct_5v5": rate(first(lambda k: "5v5" in k and "save" in k and is_rate(k))),
-        "save_pct_5v5_close": rate(first(lambda k: "5v5" in k and "close" in k and "save" in k and is_rate(k))),
+        **season_5v5_metrics(season_fields),
         "save_pct_high_danger": rate(first(lambda k: ("highdanger" in k or "shotlocationsummaryhigh" in k or "shotlocationtotalshigh" in k) and "save" in k and is_rate(k))),
         "save_pct_mid_range": rate(first(lambda k: ("midrange" in k or "midrang" in k) and "save" in k and is_rate(k))),
         "save_pct_long_range": rate(first(lambda k: "longrange" in k and "save" in k and is_rate(k))),
@@ -146,7 +180,8 @@ def _profile_metrics(endpoints):
     for label, result in endpoints.items():
         for field, value in result.get("numeric_fields", {}).items():
             flat[label + "." + field] = value
-    return _canonical_metrics(flat), flat
+    season_fields = (endpoints.get("five_on_five") or {}).get("numeric_fields") or {}
+    return _canonical_metrics(flat, season_fields=season_fields), flat
 
 
 def capture(report, scenarios, fetcher=fetch_json):
@@ -281,3 +316,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
