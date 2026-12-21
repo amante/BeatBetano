@@ -5,11 +5,13 @@ descriptive; this module neither fits probabilities nor substitutes GSAx.
 """
 import argparse
 import json
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from nhl.pulso_goalie_history_251 import fetch, metrics, season_for
 from nhl.pulso_pregame_v7 import parse_utc
-from nhl.goalie_strength_state_657 import prior_records, fetch_batch, profiles, fetch as fetch_strength
+from nhl.goalie_strength_state_657 import MAX_GAMES, prior_records, fetch_batch, profiles, fetch as fetch_strength
+from nhl.goalie_strength_reliability_658 import walk_forward
 
 def collect(scenarios, report, fetcher=fetch, strength_fetcher=None):
     if scenarios.get("kind") != "nhl_goalie_conditional_scenarios_258":
@@ -54,10 +56,16 @@ def collect(scenarios, report, fetcher=fetch, strength_fetcher=None):
             if error or response is None:
                 continue
             try:
-                records[pid] = prior_records(response[0], asof.date().isoformat())
+                records[pid] = prior_records(response[0], asof.date().isoformat(), limit=None)
             except (ValueError, KeyError, TypeError, AttributeError, IndexError):
                 records[pid] = []
-    batch = fetch_batch(records, asof.date().isoformat(), strength_fetcher) if records else {}
+    recent = {pid: rows[-MAX_GAMES:] for pid, rows in records.items()}
+    batch = fetch_batch(recent, asof.date().isoformat(), strength_fetcher) if records else {}
+    older = {pid: [row for row in rows if row["game_id"] not in batch] for pid, rows in records.items()}
+    if any(older.values()):
+        batch.update(fetch_batch(older, asof.date().isoformat(), strength_fetcher,
+                                 deadline_monotonic=time.monotonic()+120))
+    replay_rows = []
     games = []
     observed = 0
     for game in scenarios["games"]:
@@ -94,21 +102,42 @@ def collect(scenarios, report, fetcher=fetch, strength_fetcher=None):
             if strength_fetcher is not None:
                 observed_ids = [c["player_id"] for c in candidates if c["status"] == "observed"]
                 try:
-                    by_id = profiles(team, observed_ids, records, batch, asof, start)
+                    by_id = profiles(team, observed_ids, recent, batch, asof, start)
                 except (ValueError, KeyError, TypeError, AttributeError, IndexError) as exc:
                     by_id = {pid: {"status": "unavailable", "reason": "malformed_strength_" + type(exc).__name__} for pid in observed_ids}
                 for candidate in candidates:
                     candidate["strength_state"] = by_id.get(candidate["player_id"], {
                         "status": "unavailable", "reason": "no_reconciled_prior_goalie_history"})
+                try:
+                    season_profiles = profiles(team, observed_ids, records, batch, asof, start, sample_limit=None)
+                    for candidate in candidates:
+                        pid = candidate["player_id"]
+                        season_profile = season_profiles.get(pid)
+                        if not season_profile or season_profile["status"] != "observed":
+                            continue
+                        candidate["strength_season_658"] = season_profile
+                        for game_id in season_profile["game_ids"]:
+                            parsed = batch[game_id]["data"]
+                            replay_rows.append({"player_id": pid, "game_id": game_id,
+                                                "date": parsed["date"], "season": season,
+                                                "team": parsed["goalie_teams"][pid], "states": parsed["goalies"][pid]})
+                except (ValueError, KeyError, TypeError, AttributeError, IndexError):
+                    pass  # only the optional season comparison is unavailable
             teams[team] = candidates
         games.append({"game_id": gid, "home": game["home"], "away": game["away"], "teams": teams})
     if len(games) != len(fixture_index):
         raise ValueError("Incomplete fixture coverage")
+    try:
+        reliability_diagnostic = walk_forward(replay_rows)
+    except (ValueError, KeyError, TypeError, ArithmeticError):
+        reliability_diagnostic = {"status": "unavailable", "reason": "invalid_replay_evidence"}
     return {"kind": "nhl_all_goalie_candidates_history_260", "as_of_utc": report["generated_at_utc"],
             "season": season, "games": games, "distinct_candidate_ids": len(requests),
             "candidate_fixture_sides": sum(len(v) for g in games for v in g["teams"].values()),
             "observed_candidates": observed, "official_predictions": 0,
             "odds_used": False, "calibrated": False,
+            "strength_reliability_walkforward": reliability_diagnostic,
+            "strength_reliability_replay_rows": replay_rows,
             "strength_capture": {"requested_unique_games": len(batch),
                                  "parsed_unique_games": sum("data" in item for item in batch.values()),
                                  "blocked_games": [{"game_id": gid, "reason": item["reason"]} for gid, item in batch.items() if "reason" in item]},
@@ -126,6 +155,10 @@ def main():
     target.write_text(json.dumps(result, indent=2))
     print(json.dumps({k: result[k] for k in ("distinct_candidate_ids", "candidate_fixture_sides",
                                            "observed_candidates", "official_predictions")}))
+    print(json.dumps({"strength_capture": {k:v for k,v in result["strength_capture"].items() if k != "blocked_games"},
+                      "strength_games_blocked": len(result["strength_capture"]["blocked_games"]),
+                      "strength_walkforward_status": result["strength_reliability_walkforward"]["status"],
+                      "strength_walkforward_scored_dates": result["strength_reliability_walkforward"].get("scored_dates", 0)}))
 if __name__ == "__main__":
     main()
 

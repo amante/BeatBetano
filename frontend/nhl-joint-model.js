@@ -456,6 +456,23 @@
    details.append(make("small","Muestra reciente de eventos oficiales. No calibrado; no sustituye la Base ni el integrado v12."));
    card.append(details);
   }
+  const reliable=scenario.goalie_strength_reliability_658;
+  if(reliable?.status==="experimental_conditional"&&reliable.official===false&&reliable.calibrated===false&&inRange(reliable.markets?.illustrative_ml?.home)){
+   const details=make("details",undefined,"nhl-joint-goal-audit");
+   details.append(make("summary","Arqueros por situación · ajuste de fiabilidad #658"));
+   details.append(make("p","ML local ajustado: "+pct(reliable.markets.illustrative_ml.home)+" · v12: "+pct(scenario.markets.illustrative_ml.home)+(inRange(shadow?.markets?.illustrative_ml?.home)?" · sin regularizar: "+pct(shadow.markets.illustrative_ml.home):"")));
+   for(const [goalie,component] of [[scenario.home_goalie,reliable.away_components],[scenario.away_goalie,reliable.home_components]]){
+    if(!component)continue;
+    details.append(make("p",goalie.name+" · "+(goalie.strength_season_658?.reconciled_games??"—")+" partidos de temporada reconciliados"));
+    for(const phase of ["PP","SH"]){
+     for(const row of component[phase]?.states||[]){
+      details.append(make("small",row.state+" · "+row.recent_shots+" tiros recientes + "+row.older_shots+" anteriores · SV% ajustado "+pct(row.candidate_save_pct)+" · peso de los datos "+pct(row.data_weight)));
+     }
+    }
+   }
+   details.append(make("small","Prior de 40 tiros; exposición anterior ponderada al 50%. Parámetros experimentales, no calibrados. Base y v12 sin cambios."));
+   card.append(details);
+  }
   const m=scenario.markets,none=Math.max(0,1-m.first_to_three_goal_lead.home-m.first_to_three_goal_lead.away),grid=make("div",undefined,"nhl-joint-market-grid");
   const rows=[["Ganador ilustrativo",game.home+" "+pct(m.illustrative_ml.home),game.away+" "+pct(m.illustrative_ml.away)],["Tiempo regular",game.home+" "+pct(m.regulation.home),"Empate "+pct(m.regulation.draw)+" · "+game.away+" "+pct(m.regulation.away)],["Alcanza ventaja de +3",game.home+" "+pct(m.three_goal_lead.home),game.away+" "+pct(m.three_goal_lead.away)],["Primero en +3",game.home+" "+pct(m.first_to_three_goal_lead.home),game.away+" "+pct(m.first_to_three_goal_lead.away)+" · Ninguno "+pct(none)]];
   if(m.strong_win_regulation)rows.push(["FUERTE · gana por 2+ (60 min)",game.home+" "+pct(m.strong_win_regulation.home),game.away+" "+pct(m.strong_win_regulation.away)]);
