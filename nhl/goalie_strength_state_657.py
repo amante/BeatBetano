@@ -33,7 +33,7 @@ def fetch(game_id):
                             "retrieved_at_utc": datetime.now(timezone.utc).isoformat()}
 
 
-def prior_records(payload, cutoff):
+def prior_records(payload, cutoff, limit=MAX_GAMES):
     """No target-day games, invalid totals, duplicate IDs or non-regular games."""
     result = {}
     for row in payload.get("gameLog", []):
@@ -47,7 +47,8 @@ def prior_records(payload, cutoff):
             result[gid] = {"game_id": gid, "date": row["gameDate"],
                            "shots": summary["shots_against"],
                            "goals": summary["shots_against"] - summary["saves"]}
-    return sorted(result.values(), key=lambda r: (r["date"], r["game_id"]))[-MAX_GAMES:]
+    rows = sorted(result.values(), key=lambda r: (r["date"], r["game_id"]))
+    return rows if limit is None else rows[-limit:]
 
 
 def empty():
@@ -115,7 +116,7 @@ def parse_game(payload, gid, cutoff):
             "goalie_teams": {pid: ids[tid] for pid, tid in roster.items() if tid in ids}}
 
 
-def fetch_batch(records, cutoff, fetcher=fetch):
+def fetch_batch(records, cutoff, fetcher=fetch, deadline_monotonic=None):
     """Fetch each prior game once; preserve a reason on all failures."""
     gids = sorted({r["game_id"] for rows in records.values() for r in rows})
     lock = threading.Lock()
@@ -123,6 +124,8 @@ def fetch_batch(records, cutoff, fetcher=fetch):
     def one(gid):
         try:
             with lock:
+                if deadline_monotonic is not None and time.monotonic() >= deadline_monotonic:
+                    return gid, {"reason": "older_history_time_budget_exhausted"}
                 delay = .20 - (time.monotonic() - last[0])
                 if delay > 0:
                     time.sleep(delay)
@@ -139,7 +142,7 @@ def fetch_batch(records, cutoff, fetcher=fetch):
         return dict(pool.map(one, gids))
 
 
-def profiles(team, player_ids, records, batch, asof, start):
+def profiles(team, player_ids, records, batch, asof, start, sample_limit=MAX_GAMES):
     """One same-club team reference over deduplicated, reconciled prior games."""
     valid = {}
     included_team_games = set()
@@ -174,13 +177,13 @@ def profiles(team, player_ids, records, batch, asof, start):
             "kind": "nhl_goalie_strength_state_657", "official": False, "calibrated": False,
             "status": "observed" if valid[pid] else "unavailable",
             "player_id": pid, "team": team, "cutoff_exclusive": asof.date().isoformat(),
-            "sample_limit_games_per_candidate": MAX_GAMES,
+            "sample_limit_games_per_candidate": sample_limit,
             "requested_games": len(records.get(pid, [])), "reconciled_games": len(valid[pid]),
             "team_reference_games": len(included_team_games),
             "states": states, "team_reference_states": reference,
             "game_ids": valid[pid], "team_reference_game_ids": sorted(included_team_games),
             "sources": [{"game_id": gid, **batch[gid]["source"]} for gid in gids],
-            "limitations": "Recent bounded sample; same-club reference is union of reconciled candidate games, not full team season. No xG/GSAx imputation."
+            "limitations": "Same-club reference is union of reconciled candidate games, not necessarily full team season. No xG/GSAx imputation."
         }
     return output
 
