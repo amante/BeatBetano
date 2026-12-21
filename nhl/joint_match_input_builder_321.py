@@ -15,6 +15,8 @@ from nhl.goalie_starter_shadow import candidate_distribution
 from nhl.goalie_edge_experimental_638 import index_capture as index_goalie_edge_capture
 from nhl.goalie_strength_state_657 import eligible as strength_eligible
 from nhl.goalie_integrity_659 import fixture_evidence
+from nhl.personnel_integrity_660 import availability_ledger
+from nhl.rivalry_history_660 import refresh as refresh_rivalry
 
 API = "https://api.nhle.com/stats/rest/en"
 
@@ -135,7 +137,7 @@ def is_known_goalie(person, code, goalie_candidates, goalie_index):
         or (str(pid), code) in goalie_index))
 
 
-def build(report, context, changes, goalies, special, cutoff, division_history=None, division_history_source=None, return_to_play=None, rotowire=None, schedule_context=None, goalie_edge=None, goalie_research=None):
+def build(report, context, changes, goalies, special, cutoff, division_history=None, division_history_source=None, return_to_play=None, rotowire=None, schedule_context=None, goalie_edge=None, goalie_research=None, refresh_rivalry_history=False):
     fixtures={str(g["game_id"]):g for g in report.get("games",[])}
     if len(fixtures)!=len(report.get("games",[])): raise ValueError("Duplicate schedule fixture")
     edge_index=index_goalie_edge_capture(report,goalie_edge) if goalie_edge is not None else {}
@@ -202,6 +204,9 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
             division_history,division_history_source=load_division_history(history_path)
         else:
             division_history,division_history_source=[],None
+    rivalry_history,rivalry_source=division_history,division_history_source
+    if refresh_rivalry_history:
+        rivalry_history,rivalry_source=refresh_rivalry(division_history,division_history_source,cutoff,get_json)
     skaters,s1=stat_rows("skater/summary",season,cutoff)
     toi_rows,s2=stat_rows("skater/timeonice",season,cutoff)
     teams,s3=stat_rows("team/summary",season,cutoff,"teamId:ASC")
@@ -405,6 +410,7 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                     if p: p["position"]="D" if x.get("position_group")=="defense" else "F";outgoing.append(p)
                 absent=[]
                 injured_goalie_ids=set()
+                editorial_unavailable_ids=set()
                 for field in ("injuries","scratches"):
                     names=groups.get(field)
                     if names is None:
@@ -421,6 +427,7 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                             unknown.append(code+" goalie availability excluded from skater availability: "+str(person.get("name")))
                             fallback_reasons.append("Se detectó una baja de portero; no se atribuye como baja de patinador.")
                             continue
+                        if type(pid) is int: editorial_unavailable_ids.add(pid)
                         p=safe_player_record(person,field+" player history")
                         if p: p["availability"]="injury" if field=="injuries" else "scratch";absent.append(p)
                 # Add only explicit RotoWire OUT/IR statuses after identity and team-history reconciliation.
@@ -447,21 +454,22 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                             injured_goalie_ids.add(str(pid))
                             unknown.append(code+" RotoWire goalie injury tracked in goalie scenarios, not skater availability: "+str(report_name))
                             continue
+                        rw_out_ids.add(pid)
                         record=safe_player_record({"player_id":pid,"name":report_name},"RotoWire unavailable player")
                         if not record:
                             continue
                         record["availability"]="injury"
                         record["availability_source"]="RotoWire explicit "+reported
                         record["reported_status"]=reported
-                        rw_out_ids.add(pid)
                         if not any(item.get("player_id")==pid for item in absent):
                             absent.append(record)
                 removed_from_projection=[]
-                if rw_out_ids:
+                unavailable_ids_from_sources=rw_out_ids | editorial_unavailable_ids
+                if unavailable_ids_from_sources:
                     for line in lines:
                         retained=[]
                         for player_row in line["players"]:
-                            if player_row["player_id"] in rw_out_ids:
+                            if player_row["player_id"] in unavailable_ids_from_sources:
                                 removed_from_projection.append(player_row)
                             else:
                                 retained.append(player_row)
@@ -473,11 +481,11 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                             outgoing.append(player_row)
                             existing_out.add(player_row.get("player_id"))
                     if removed_from_projection:
-                        unknown.append(code+" RotoWire explicit OUT/IR removed from projected skaters; unfilled minutes remain in team baseline: "+", ".join(item["name"] for item in removed_from_projection))
+                        unknown.append(code+" Source-reported unavailable players removed from projected skaters; unfilled minutes remain in team baseline: "+", ".join(item["name"] for item in removed_from_projection))
                 reserve_used=[]
                 if side.get("fallback_personnel"):
                     used_ids={p["player_id"] for line in lines for p in line["players"]}
-                    unavailable_ids={p.get("player_id") for p in absent} | rw_out_ids
+                    unavailable_ids={p.get("player_id") for p in absent} | unavailable_ids_from_sources
                     for p in side.get("fallback_reserves", []):
                         pid=p.get("player_id")
                         if pid in used_ids or pid in unavailable_ids or not p.get("identity_resolved"):
@@ -513,7 +521,7 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                     elif is_goalie:
                         decision="goalie_status_routed_to_goalie_context"
                     elif pid not in rw_out_ids:
-                        decision="out_status_not_eligible_history_or_identity_gate"
+                        decision="out_status_not_eligible_identity_gate"
                     elif any(player_row.get("player_id")==pid for player_row in removed_from_projection):
                         decision="out_status_removed_from_projected_skaters"
                     else:
@@ -673,7 +681,7 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                         "modeled_skaters":modeled_count,"ev_toi_derived_player_count":sum(item["ev_toi_derived"] for item in coverage_counts.values()),
                         "excluded_names":unresolved_names,"by_unit":coverage_counts,"experimental_reserves_used":reserve_used},
                     "lineup_changes":{"new_in_projection":incoming,"out_of_projection":outgoing},
-                    "unavailable_players":absent,"availability_audit":{"provider":"RotoWire","capture_status":rw_side.get("capture_status"),"report_status":rw_injuries.get("status"),"source_captured_at_utc":(rg or {}).get("source",{}).get("captured_at_utc"),"players":availability_audit,"probabilities_modified":False},"goalie_candidates":glist,"goalie_start_distribution":goalie_start_distribution,
+                    "unavailable_players":absent,"personnel_integrity_660":availability_ledger(groups,rw_side,candidates,lines,glist,absent,{"lineup":editorial_source,"rotowire":(rg or {}).get("source")},season_stats=player,team=code),"availability_audit":{"provider":"RotoWire","capture_status":rw_side.get("capture_status"),"report_status":rw_injuries.get("status"),"source_captured_at_utc":(rg or {}).get("source",{}).get("captured_at_utc"),"players":availability_audit,"probabilities_modified":False},"goalie_candidates":glist,"goalie_start_distribution":goalie_start_distribution,
                     "team_summary":teamrow,"special_teams":{"source_status":sp.get("source_status","observed"),"games_played":sp["games_played"],"powerplay_goals":sp["powerplay_goals"],"powerplay_opportunities":sp["powerplay_opportunities"],"opponent_powerplay_goals":sp["opponent_powerplay_goals"],"times_shorthanded":sp["times_shorthanded"]},
                     "team_roster_penalty_minutes":{"total":team_pim_total,"games_played":gp,"unattributed_multi_team_players":0,"source":"official_team_penalties_report"},
                     "team_roster_production":{"player_rows":len(exact)+len(recovered),"club_splits":len(recovered),"games_played":gp,"totals":totals,"unattributed_multi_team_players":len(unresolved)},"team_roster_skaters":team_roster_skaters,
@@ -775,7 +783,14 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                                          "retrieved_at_utc":edge["retrieved_at_utc"],
                                          "provider":"NHL EDGE","source_role":"goalie_5v5_save_percentage"})
             if any(utc(x["retrieved_at_utc"])>=start for x in manifest): raise ValueError("Post-start source")
-            division_rivalry=estimate_division_rivalry(f["home"],f["away"],cutoff_for_engine,division_history,division_history_source)
+            # Keep supplemental outcomes out of the separately validated OT history.
+            if refresh_rivalry_history and (rivalry_source.get("refresh_status")!="complete" or any(utc(x["retrieved_at_utc"])>=start for x in rivalry_source.get("refresh_sources",[]))):
+                division_rivalry=estimate_division_rivalry(f["home"],f["away"],cutoff_for_engine,[],rivalry_source)
+                division_rivalry["reason"]="rivalry_refresh_incomplete_or_late"
+            else:
+                if refresh_rivalry_history:
+                    manifest.extend(dict(x,provider="NHL",source_role="prior_regular_season_rivalry") for x in rivalry_source.get("refresh_sources",[]))
+                division_rivalry=estimate_division_rivalry(f["home"],f["away"],cutoff_for_engine,rivalry_history,rivalry_source)
             ot = overtime(division_history, min(cutoff_for_engine, captured.date().isoformat()))
             ot["source_sha256"] = (division_history_source or {}).get("sha256")
             output.append({"ot_history":ot,"kind":"nhl_joint_match_inputs_v1","game_id":gid,"home":f["home"],"away":f["away"],"start_utc":f["start_utc"],"cutoff_exclusive":cutoff_for_engine,"captured_at_utc":captured.isoformat(),"poststart_reconstruction":False,"league_context":{"powerplay_goals_allowed_per_opportunity":league_pk_rate},"division_rivalry":division_rivalry,"teams":sides,"unknowns":unknown,"source_manifest":manifest})
@@ -794,14 +809,14 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
 def main():
     p=argparse.ArgumentParser()
     for key in ("report","context","changes","goalies","special-teams","output"):p.add_argument("--"+key,required=True)
-    p.add_argument("--cutoff",required=True);p.add_argument("--return-to-play");p.add_argument("--rotowire");p.add_argument("--schedule-context");p.add_argument("--goalie-edge");p.add_argument("--goalie-research");a=p.parse_args()
+    p.add_argument("--refresh-rivalry-history",action="store_true");p.add_argument("--cutoff",required=True);p.add_argument("--return-to-play");p.add_argument("--rotowire");p.add_argument("--schedule-context");p.add_argument("--goalie-edge");p.add_argument("--goalie-research");a=p.parse_args()
     def read(path):return json.loads(Path(path).read_text())
     return_data=read(a.return_to_play) if a.return_to_play else None
     rotowire_data=read(a.rotowire) if a.rotowire else None
     schedule_data=read(a.schedule_context) if a.schedule_context else None
     edge_data=read(a.goalie_edge) if a.goalie_edge else None
     result=build(read(a.report),read(a.context),read(a.changes),read(a.goalies),read(a.special_teams),a.cutoff,
-                 return_to_play=return_data,rotowire=rotowire_data,schedule_context=schedule_data,goalie_edge=edge_data,goalie_research=read(a.goalie_research) if a.goalie_research and Path(a.goalie_research).exists() else None)
+                 return_to_play=return_data,rotowire=rotowire_data,schedule_context=schedule_data,goalie_edge=edge_data,goalie_research=read(a.goalie_research) if a.goalie_research and Path(a.goalie_research).exists() else None,refresh_rivalry_history=a.refresh_rivalry_history)
     out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps({"inputs":len(result["games"]),"blocked":len(result["blocked_games"]),"calibrated":False}))
 if __name__=="__main__":main()
