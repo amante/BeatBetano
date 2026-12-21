@@ -439,6 +439,23 @@
    card.append(make("p",restText,"nhl-joint-footnote"));
   }
   const splitText=goalStrengthText(game,scenario.expected_goals_by_strength);if(splitText)card.append(make("p",splitText,"nhl-joint-footnote"));const ppText=ppImpactText(scenario.rotowire_pp_impact,game);if(ppText)card.append(make("p",ppText,"nhl-joint-footnote"));
+  const shadow=scenario.goalie_strength_state_shadow;
+  if(shadow?.status==="experimental_conditional"&&shadow.official===false&&shadow.calibrated===false&&inRange(shadow.markets?.illustrative_ml?.home)){
+   const details=make("details",undefined,"nhl-joint-goal-audit");
+   details.append(make("summary","Arqueros por situación · comparación experimental"));
+   details.append(make("p","ML local con 5v5 + estados especiales: "+pct(shadow.markets.illustrative_ml.home)+" · v12: "+pct(scenario.markets.illustrative_ml.home)));
+   for(const goalie of [scenario.home_goalie,scenario.away_goalie]){
+    const profile=goalie.strength_state;
+    if(profile?.status!=="observed"||!profile.states)continue;
+    details.append(make("p",goalie.name+" · "+profile.reconciled_games+"/"+profile.requested_games+" partidos reconciliados"));
+    for(const state of ["5v5","4v5","3v5","5v4","5v3"]){
+     const row=profile.states[state];if(!row||!finite(row.shots)||!finite(row.goals))continue;
+     details.append(make("small",state+" · "+row.shots+" tiros · "+(row.shots>0?pct(1-row.goals/row.shots):"sin muestra")+" SV%"));
+    }
+   }
+   details.append(make("small","Muestra reciente de eventos oficiales. No calibrado; no sustituye la Base ni el integrado v12."));
+   card.append(details);
+  }
   const m=scenario.markets,none=Math.max(0,1-m.first_to_three_goal_lead.home-m.first_to_three_goal_lead.away),grid=make("div",undefined,"nhl-joint-market-grid");
   const rows=[["Ganador ilustrativo",game.home+" "+pct(m.illustrative_ml.home),game.away+" "+pct(m.illustrative_ml.away)],["Tiempo regular",game.home+" "+pct(m.regulation.home),"Empate "+pct(m.regulation.draw)+" · "+game.away+" "+pct(m.regulation.away)],["Alcanza ventaja de +3",game.home+" "+pct(m.three_goal_lead.home),game.away+" "+pct(m.three_goal_lead.away)],["Primero en +3",game.home+" "+pct(m.first_to_three_goal_lead.home),game.away+" "+pct(m.first_to_three_goal_lead.away)+" · Ninguno "+pct(none)]];
   if(m.strong_win_regulation)rows.push(["FUERTE · gana por 2+ (60 min)",game.home+" "+pct(m.strong_win_regulation.home),game.away+" "+pct(m.strong_win_regulation.away)]);
@@ -502,3 +519,4 @@
  fetch("./data/nhl-rotowire-pregame-latest.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(data=>{if(data&&data.kind==="nhl_rotowire_reconciled_pregame_v475"&&data.official===false&&data.probabilities_modified===false)rotowireFeed=data;render();}).catch(()=>{rotowireFeed=null;});
  integratedApi.ready=fetch("./data/nhl-joint-model-latest.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(data=>{if(!validate(data))throw new Error("formato no válido");feed=data;error=null;render();return data;}).catch(e=>{error=e.message;render();return null;});
 })(typeof window!=="undefined"?window:globalThis);
+
