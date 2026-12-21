@@ -24,6 +24,8 @@ on:
       - 'nhl/joint_validation.py'
       - 'nhl/tests/test_joint_validation.py'
       - 'nhl/goalie_strength_match_validation_658.py'
+      - 'nhl/goalie_integrity_659.py'
+      - 'nhl/tests/test_goalie_integrity_659.py'
       - 'nhl/goalie_strength_reliability_658.py'
       - 'nhl/tests/test_goalie_strength_reliability_658.py'
       - 'nhl/goalie_strength_state_657.py'
@@ -157,7 +159,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - run: python -m unittest nhl.tests.test_pulso_fixture_identity_248 nhl.tests.test_pulso_goalie_history_251 nhl.tests.test_pulso_goalie_daily_253 nhl.tests.test_pulso_source_coverage_249 nhl.tests.test_pulso_individual_evidence_247 nhl.tests.test_joint_match_input_builder_321 nhl.tests.test_lineup_fallback_653 nhl.tests.test_lineup_sources_654 nhl.tests.test_projected_unit_history_556 nhl.tests.test_freeze_lineup_dataset nhl.tests.test_lineup_features nhl.tests.test_lineup_changes nhl.tests.test_prior_lineup_reference nhl.tests.test_skater_history nhl.tests.test_pulso_live_sporting_246 nhl.tests.test_pulso_sporting_core_245 nhl.tests.test_schedule_context nhl.tests.test_special_teams_capture nhl.tests.test_sporting_connections nhl.tests.test_all_goalie_pairings nhl.tests.test_goalie_ml_inference nhl.tests.test_player_evidence nhl.tests.test_match_context nhl.tests.test_pulso_prospective_capture nhl.tests.test_rotowire_pregame_capture_454 nhl.tests.test_pulso_209 nhl.tests.test_pulso_outcome_forecast_218 nhl.tests.test_pulso_goalie_integration_254 nhl.tests.test_pulso_goalie_states_255 nhl.tests.test_pulso_goalie_multisource_257 nhl.tests.test_pulso_goalie_scenarios_258 nhl.tests.test_pulso_goalie_conditioned_259 nhl.tests.test_pulso_goalie_candidates_260 nhl.tests.test_pulso_goalie_training_263 nhl.tests.test_pulso_historical_goalie_join_264 nhl.tests.test_pulso_historical_boxscores_265 nhl.tests.test_pulso_boxscore_schema_audit_266 nhl.tests.test_pulso_historical_features_267 nhl.tests.test_pulso_historical_sequential_268 nhl.tests.test_pulso_goalie_model_269 nhl.tests.test_pulso_goalie_ablation_270 nhl.tests.test_pulso_ml_decision_271 nhl.tests.test_pulso_ml_strong_baseline_272 nhl.tests.test_pulso_pregame_publication_273 nhl.tests.test_pulso_daily_slate_274 nhl.tests.test_prospective_capture_window nhl.tests.test_pulso_research_presentation_275 nhl.tests.test_pulso_prospective_monitor_276 nhl.tests.test_goalie_edge_experimental_638 nhl.tests.test_goalie_strength_state_657 nhl.tests.test_goalie_strength_reliability_658 nhl.tests.test_joint_validation -v
+      - run: python -m unittest nhl.tests.test_pulso_fixture_identity_248 nhl.tests.test_pulso_goalie_history_251 nhl.tests.test_pulso_goalie_daily_253 nhl.tests.test_pulso_source_coverage_249 nhl.tests.test_pulso_individual_evidence_247 nhl.tests.test_joint_match_input_builder_321 nhl.tests.test_lineup_fallback_653 nhl.tests.test_lineup_sources_654 nhl.tests.test_projected_unit_history_556 nhl.tests.test_freeze_lineup_dataset nhl.tests.test_lineup_features nhl.tests.test_lineup_changes nhl.tests.test_prior_lineup_reference nhl.tests.test_skater_history nhl.tests.test_pulso_live_sporting_246 nhl.tests.test_pulso_sporting_core_245 nhl.tests.test_schedule_context nhl.tests.test_special_teams_capture nhl.tests.test_sporting_connections nhl.tests.test_all_goalie_pairings nhl.tests.test_goalie_ml_inference nhl.tests.test_player_evidence nhl.tests.test_match_context nhl.tests.test_pulso_prospective_capture nhl.tests.test_rotowire_pregame_capture_454 nhl.tests.test_pulso_209 nhl.tests.test_pulso_outcome_forecast_218 nhl.tests.test_pulso_goalie_integration_254 nhl.tests.test_pulso_goalie_states_255 nhl.tests.test_pulso_goalie_multisource_257 nhl.tests.test_pulso_goalie_scenarios_258 nhl.tests.test_pulso_goalie_conditioned_259 nhl.tests.test_pulso_goalie_candidates_260 nhl.tests.test_pulso_goalie_training_263 nhl.tests.test_pulso_historical_goalie_join_264 nhl.tests.test_pulso_historical_boxscores_265 nhl.tests.test_pulso_boxscore_schema_audit_266 nhl.tests.test_pulso_historical_features_267 nhl.tests.test_pulso_historical_sequential_268 nhl.tests.test_pulso_goalie_model_269 nhl.tests.test_pulso_goalie_ablation_270 nhl.tests.test_pulso_ml_decision_271 nhl.tests.test_pulso_ml_strong_baseline_272 nhl.tests.test_pulso_pregame_publication_273 nhl.tests.test_pulso_daily_slate_274 nhl.tests.test_prospective_capture_window nhl.tests.test_pulso_research_presentation_275 nhl.tests.test_pulso_prospective_monitor_276 nhl.tests.test_goalie_edge_experimental_638 nhl.tests.test_goalie_strength_state_657 nhl.tests.test_goalie_strength_reliability_658 nhl.tests.test_goalie_integrity_659 nhl.tests.test_joint_validation -v
       - run: python -m unittest nhl.tests.test_edge_capture_cli -v
       - run: node --test frontend/tests/test_nhl_integrated_655.js
   capture:
@@ -453,6 +455,11 @@ jobs:
             --alternate-sources "results/pulso/nhl/$DAY/alternate_lineup_sources_654.json" \
             --output "results/pulso/nhl/$DAY/rotowire_lineup_evidence.json"
           cp "results/pulso/nhl/$DAY/rotowire_lineup_evidence.json" frontend/data/nhl-projected-lineups-latest.json
+      - name: Capture advanced evidence for complementary goalie candidates
+        run: |
+          DAY="${{ inputs.day || needs.schedule-window.outputs.day }}"
+          DAY="${DAY:-$(date -u +%F)}"
+          python -m nhl.goalie_integrity_659 --report "results/pulso/nhl/$DAY/report.json" --scenarios "results/pulso/nhl/$DAY/goalie_scenarios_258.json" --context "results/pulso/nhl/$DAY/rotowire_lineup_evidence.json" --out "results/pulso/nhl/$DAY/goalie_integrity_659.json" || echo "Supplemental research capture unavailable; original forecasts preserved"
       - name: Compare RotoWire projected skaters against previous-game participation
         run: |
           DAY="${{ inputs.day || needs.schedule-window.outputs.day }}"
@@ -767,6 +774,7 @@ jobs:
             --changes "results/pulso/nhl/$DAY/lineup_changes.json" \
             --goalies "results/pulso/nhl/$DAY/all_goalie_candidates_260.json" \
             --goalie-edge "results/pulso/nhl/$DAY/goalie_edge_280.json" \
+            --goalie-research "results/pulso/nhl/$DAY/goalie_integrity_659.json" \
             --special-teams "results/pulso/nhl/$DAY/special_teams_counts.json" \
             --schedule-context "results/pulso/nhl/$DAY/schedule_context.json" \
             --cutoff "$DAY" \
@@ -810,6 +818,13 @@ jobs:
           result["forecast_completed_at_utc"] = datetime.now(timezone.utc).isoformat()
           goalie_capture = json.loads((directory / "all_goalie_candidates_260.json").read_text())
           result["goalie_strength_reliability_walkforward_658"] = goalie_capture.get("strength_reliability_walkforward")
+          from nhl.goalie_integrity_659 import walk_forward
+          extra = directory / "goalie_integrity_659.json"
+          supplemental = json.loads(extra.read_text()).get("history", {}) if extra.exists() else {}
+          try:
+              result["goalie_integrity_walkforward_659"] = walk_forward(goalie_capture.get("strength_reliability_replay_rows", []) + supplemental.get("strength_reliability_replay_rows", []))
+          except (KeyError, ValueError, TypeError, ArithmeticError):
+              result["goalie_integrity_walkforward_659"] = {"status": "unavailable", "reason": "invalid_replay_evidence"}
           (directory / "joint_match_runs_322.json").write_text(json.dumps(result, indent=2) + "\n")
           print(json.dumps({"executed":len(executed), "blocked":len(blocked),
             "official":False, "calibrated":False}))
