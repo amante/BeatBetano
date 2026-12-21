@@ -9,6 +9,7 @@ import re
 
 from nhl.pulso_pregame_v7 import parse_utc
 from nhl.pulso_goalie_history_251 import season_for
+from nhl.pulso_goalie_edge_280 import season_5v5_metrics, SEASON_5V5_PATH
 
 KIND = "nhl_edge_goalie_observations_280"
 SOURCE_ROOT = "https://api-web.nhle.com/v1/edge/"
@@ -66,6 +67,8 @@ def index_capture(report, capture):
                     "player_id": player_id,
                     "season": candidate.get("season") or (profile or {}).get("season"),
                     "save_pct_5v5": None,
+                    "shots_5v5": None,
+                    "save_pct_5v5_source_field": None,
                     "save_pct_high_danger": None,
                     "goals_against_average": None,
                     "source_url": None,
@@ -76,9 +79,14 @@ def index_capture(report, capture):
                 }
                 if profile and candidate.get("profile_status") == "observed":
                     endpoints = profile.get("endpoints", {}).get("current_season", {})
-                    source = (endpoints.get("five_on_five") or {}).get("metadata") or {}
+                    endpoint = endpoints.get("five_on_five") or {}
+                    source = endpoint.get("metadata") or {}
                     metrics = profile.get("metrics") or {}
-                    metric = metrics.get("save_pct_5v5")
+                    # Re-derive from the attested source fields, not the cached
+                    # canonical metric (older captures used last10[0]).
+                    season_metrics = season_5v5_metrics(endpoint.get("numeric_fields") or {})
+                    metric = season_metrics["save_pct_5v5"]
+                    shots = season_metrics["shots_5v5"]
                     retrieved_value = source.get("retrieved_at_utc")
                     url = source.get("url")
                     digest = source.get("sha256")
@@ -90,6 +98,7 @@ def index_capture(report, capture):
                         retrieved = None
                     valid = (
                         type(metric) in (int, float) and math.isfinite(metric) and .70 <= metric < 1.0
+                        and shots is not None
                         and str(profile.get("season")) == season
                         and str(candidate.get("season", season)) == season
                         and str(capture.get("season", season)) == season
@@ -101,6 +110,8 @@ def index_capture(report, capture):
                         output.update({
                             "status": "observed",
                             "save_pct_5v5": float(metric),
+                            "shots_5v5": shots,
+                            "save_pct_5v5_source_field": SEASON_5V5_PATH,
                             "save_pct_high_danger": metrics.get("save_pct_high_danger"),
                             "goals_against_average": metrics.get("goals_against_average"),
                             "source_url": url,
@@ -134,6 +145,8 @@ def goalie_factor(goalie, opponent_goal_per_shot):
         "reason": None if applied else (edge.get("reason") or "valid_nhl_edge_5v5_metric_unavailable"),
         "provider": "NHL EDGE" if applied else None,
         "save_pct_5v5": edge_sv if applied else None,
+        "shots_5v5": edge.get("shots_5v5") if applied else None,
+        "save_pct_5v5_source_field": edge.get("save_pct_5v5_source_field") if applied else None,
         "save_pct_all_situations": save_pct,
         "source_url": edge.get("source_url") if applied else None,
         "source_sha256": edge.get("source_sha256") if applied else None,
@@ -145,3 +158,4 @@ def goalie_factor(goalie, opponent_goal_per_shot):
         "calibrated": False,
     }
     return overall, ev, audit
+
