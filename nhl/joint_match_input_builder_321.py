@@ -13,6 +13,7 @@ from nhl.joint_validation import overtime
 from nhl.division_rivalry import estimate as estimate_division_rivalry, load_history as load_division_history
 from nhl.goalie_starter_shadow import candidate_distribution
 from nhl.goalie_edge_experimental_638 import index_capture as index_goalie_edge_capture
+from nhl.goalie_strength_state_657 import eligible as strength_eligible
 
 API = "https://api.nhle.com/stats/rest/en"
 
@@ -539,6 +540,12 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                     except (KeyError,TypeError,ValueError) as error:
                         fallback_reasons.append("Falta historial individual verificable de un portero.")
                         unknown.append(code+" goalie candidate omitted: "+str(error)[:120])
+                # New exact-manpower research evidence is optional; never block v12.
+                for goalie in glist:
+                    raw_candidate=next((g for g in candidates if g.get("player_id")==goalie["player_id"]), {})
+                    strength=raw_candidate.get("strength_state")
+                    if strength_eligible(strength, goalie["player_id"], code, utc(report["generated_at_utc"]), start):
+                        goalie["strength_state"]=strength
                 # Add provider-observed current roster candidates with dated
                 # same-club NHL season summary when the game-log path missed them.
                 # No forced normalization of historical starts or invented form.
@@ -695,6 +702,11 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                 if stamp>=start: raise ValueError("late RotoWire source")
                 manifest.append({"url":rg["source"]["url"],"sha256":rg["source"]["page_sha256"],"retrieved_at_utc":stamp.isoformat(),"provider":"RotoWire","source_role":"primary_pregame_observation"})
             for code in (f["home"],f["away"]):
+                for goalie in sides[code]["goalie_candidates"]:
+                    for source in (goalie.get("strength_state") or {}).get("sources", []):
+                        manifest.append({"url":source["url"],"sha256":source["sha256"],
+                                         "retrieved_at_utc":source["retrieved_at_utc"],
+                                         "source_role":"experimental_goalie_strength_state"})
                 schedule_source=sides[code].get("schedule",{}).get("source") or {}
                 if schedule_source.get("url") and schedule_source.get("sha256"):
                     stamp=utc(schedule_source.get("retrieved_at"))
@@ -777,3 +789,4 @@ def main():
     out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps({"inputs":len(result["games"]),"blocked":len(result["blocked_games"]),"calibrated":False}))
 if __name__=="__main__":main()
+
