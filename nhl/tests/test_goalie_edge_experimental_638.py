@@ -1,7 +1,7 @@
 import unittest
 from copy import deepcopy
 from nhl.goalie_edge_experimental_638 import goalie_factor, index_capture
-from nhl.pulso_goalie_edge_280 import _profile_metrics, _walk, season_5v5_metrics
+from nhl.pulso_goalie_edge_280 import _canonical_metrics, _profile_metrics, _walk, season_5v5_metrics
 
 ASOF = "2026-12-16T17:00:00Z"
 START = "2026-12-16T23:00:00Z"
@@ -85,6 +85,21 @@ class GoalieEdgeExperimental638Tests(unittest.TestCase):
         self.assertEqual(joined["save_pct_5v5"], .8729)
         self.assertEqual(joined["shots_5v5"], 236)
         self.assertEqual(joined["save_pct_5v5_source_field"], "savePctg5v5Details.savePctg")
+
+    def test_direct_historical_payload_and_endpoint_isolation(self):
+        raw = {
+            "savePctg5v5Last10": [{"savePctg": .75}],
+            "savePctg5v5Details": {
+                "savePctg": {"value": .9274, "leagueAvg": .914319},
+                "shots": {"value": 300},
+            },
+        }
+        fields = _walk(raw)
+        self.assertEqual(_canonical_metrics(fields)["save_pct_5v5"], .9274)
+        self.assertEqual(_canonical_metrics(fields)["shots_5v5"], 300)
+        metrics, _ = _profile_metrics({"goalie_detail": {"numeric_fields": fields}})
+        self.assertIsNone(metrics["save_pct_5v5"])
+        self.assertIsNone(metrics["shots_5v5"])
 
     def test_no_fallback_to_last_game_or_league_average(self):
         fields = {"savePctg5v5Last10[0].savePctg": .95,
