@@ -1,6 +1,7 @@
 import unittest
 from copy import deepcopy
 from nhl.goalie_edge_experimental_638 import goalie_factor, index_capture
+from nhl.pulso_goalie_edge_280 import _profile_metrics, _walk, season_5v5_metrics
 
 ASOF = "2026-12-16T17:00:00Z"
 START = "2026-12-16T23:00:00Z"
@@ -36,12 +37,12 @@ def evidence():
             {
                 "player_id": 8479999, "season": "20262027",
                 "metrics": {"save_pct_5v5": .914, "save_pct_high_danger": .865, "goals_against_average": 2.4},
-                "endpoints": {"current_season": {"five_on_five": {"metadata": meta}}},
+                "endpoints": {"current_season": {"five_on_five": {"metadata": meta, "numeric_fields": {"savePctg5v5Details.savePctg.value": .914, "savePctg5v5Details.shots.value": 500}}}},
             },
             {
                 "player_id": 8480000, "season": "20262027",
                 "metrics": {"save_pct_5v5": .897, "save_pct_high_danger": .830, "goals_against_average": 3.1},
-                "endpoints": {"current_season": {"five_on_five": {"metadata": {**meta, "url": meta["url"].replace("8479999", "8480000"), "sha256": "b" * 64}}}},
+                "endpoints": {"current_season": {"five_on_five": {"metadata": {**meta, "url": meta["url"].replace("8479999", "8480000"), "sha256": "b" * 64}, "numeric_fields": {"savePctg5v5Details.savePctg.value": .897, "savePctg5v5Details.shots.value": 400}}}},
             },
         ],
     }
@@ -59,6 +60,53 @@ class GoalieEdgeExperimental638Tests(unittest.TestCase):
         self.assertEqual(first["goals_against_average"], 2.4)
         self.assertEqual(first["provider"], "NHL EDGE")
         self.assertFalse(first["applied_to_experimental_probability"])
+
+    def test_real_schema_ignores_single_game_and_close_rate(self):
+        # Shape and values observed in run 50878800848 (Binnington).
+        raw = {
+            "savePctg5v5Last10": [{"savePctg": .9565}, {"savePctg": 1.0}],
+            "savePctg5v5Details": {
+                "savePctgClose": {"value": .8667},
+                "savePctg": {"value": .8729, "leagueAvg": .902645, "percentile": .0833},
+                "shots": {"value": 236},
+            },
+        }
+        for payload in (raw, dict(reversed(list(raw.items())))):
+            fields = _walk(payload)
+            metrics, _ = _profile_metrics({"five_on_five": {"numeric_fields": fields}})
+            self.assertEqual(metrics["save_pct_5v5"], .8729)
+            self.assertEqual(metrics["save_pct_5v5_close"], .8667)
+            self.assertEqual(metrics["shots_5v5"], 236)
+        report, capt = evidence()
+        profile = capt["profiles"][0]
+        profile["metrics"]["save_pct_5v5"] = .9565  # legacy stale extraction
+        profile["endpoints"]["current_season"]["five_on_five"]["numeric_fields"] = _walk(raw)
+        joined = index_capture(report, capt)[("2026020001", "BOS", 8479999)]
+        self.assertEqual(joined["save_pct_5v5"], .8729)
+        self.assertEqual(joined["shots_5v5"], 236)
+        self.assertEqual(joined["save_pct_5v5_source_field"], "savePctg5v5Details.savePctg")
+
+    def test_no_fallback_to_last_game_or_league_average(self):
+        fields = {"savePctg5v5Last10[0].savePctg": .95,
+                  "savePctg5v5Details.savePctg.leagueAvg": .90,
+                  "savePctg5v5Details.savePctgClose.value": .93,
+                  "savePctg5v5Details.shots.value": 200}
+        self.assertIsNone(season_5v5_metrics(fields)["save_pct_5v5"])
+        report, capt = evidence()
+        capt["profiles"][0]["endpoints"]["current_season"]["five_on_five"]["numeric_fields"] = fields
+        joined = index_capture(report, capt)[("2026020001", "BOS", 8479999)]
+        self.assertEqual(joined["status"], "unavailable")
+
+    def test_missing_or_conflicting_exposure_does_not_apply(self):
+        for fields in ({"savePctg5v5Details.savePctg.value": .91},
+                       {"savePctg5v5Details.savePctg.value": .91,
+                        "savePctg5v5Details.savePctg": .95,
+                        "savePctg5v5Details.shots.value": 200},
+                       {"savePctg5v5Details.savePctg.value": .91,
+                        "savePctg5v5Details.shots.value": 0}):
+            report, capt = evidence()
+            capt["profiles"][0]["endpoints"]["current_season"]["five_on_five"]["numeric_fields"] = fields
+            self.assertEqual(index_capture(report, capt)[("2026020001", "BOS", 8479999)]["status"], "unavailable")
 
     def test_wrong_source_identity_or_season(self):
         for bad in ("8480000/20262027/2", "8479999/20252026/2"):
@@ -110,3 +158,4 @@ class GoalieEdgeExperimental638Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
