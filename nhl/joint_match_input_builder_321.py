@@ -546,6 +546,9 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                     strength=raw_candidate.get("strength_state")
                     if strength_eligible(strength, goalie["player_id"], code, utc(report["generated_at_utc"]), start):
                         goalie["strength_state"]=strength
+                        season_strength=raw_candidate.get("strength_season_658")
+                        if strength_eligible(season_strength, goalie["player_id"], code, utc(report["generated_at_utc"]), start):
+                            goalie["strength_season_658"]=season_strength
                 # Add provider-observed current roster candidates with dated
                 # same-club NHL season summary when the game-log path missed them.
                 # No forced normalization of historical starts or invented form.
@@ -703,7 +706,8 @@ def build(report, context, changes, goalies, special, cutoff, division_history=N
                 manifest.append({"url":rg["source"]["url"],"sha256":rg["source"]["page_sha256"],"retrieved_at_utc":stamp.isoformat(),"provider":"RotoWire","source_role":"primary_pregame_observation"})
             for code in (f["home"],f["away"]):
                 for goalie in sides[code]["goalie_candidates"]:
-                    for source in (goalie.get("strength_state") or {}).get("sources", []):
+                    strength_sources={source["game_id"]:source for key in ("strength_state", "strength_season_658") for source in (goalie.get(key) or {}).get("sources", [])}
+                    for source in strength_sources.values():
                         manifest.append({"url":source["url"],"sha256":source["sha256"],
                                          "retrieved_at_utc":source["retrieved_at_utc"],
                                          "source_role":"experimental_goalie_strength_state"})
