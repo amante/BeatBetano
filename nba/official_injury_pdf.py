@@ -14,7 +14,33 @@ from official_injury_table import extract as extract_official_rows
 from official_injury_table import extract_team_submissions
 
 INDEX="https://official.nba.com/nba-injury-report-2026-27-season/"
+CURRENT_INDEX="https://www.nba.com/players/injury-report"
 REPORT_RELEASE_UTC=(10,30)
+
+def official_pdf(url):
+    parsed=urlparse(url)
+    return (parsed.scheme=="https" and parsed.netloc.lower() in
+            {"ak-static.cms.nba.com","official.nba.com"}
+            and parsed.path.lower().endswith(".pdf")
+            and "injury" in parsed.path.lower())
+
+def index_reports(session, cutoff):
+    failures=[]
+    for index in (CURRENT_INDEX, INDEX):
+        try:
+            response=session.get(index,timeout=(10,20))
+            response.raise_for_status()
+            entries=discover(response.text, index)
+            if not eligible_reports(entries, cutoff):
+                raise ValueError("No eligible dated report")
+            return index, entries, failures
+        except (requests.RequestException, ValueError) as exc:
+            failures.append({"index":index,"error":str(exc)[:300]})
+            if index==INDEX:
+                if isinstance(exc, requests.HTTPError):
+                    raise
+                raise ValueError("NBA injury indexes unavailable: "+json.dumps(failures)) from exc
+
 
 def report_source_state(observed_at):
     at=observed_at.astimezone(timezone.utc)
@@ -41,15 +67,14 @@ class AnchorReader(HTMLParser):
             self.href=None
             self.label=[]
 
-def discover(html):
+def discover(html, base=INDEX):
     parsed=AnchorReader()
     parsed.feed(html)
     candidates=[]
     for href,label in parsed.links:
-        url=urljoin(INDEX,href)
-        host=urlparse(url).hostname or ""
-        if not (host=="ak-static.cms.nba.com" and urlparse(url).path.lower().endswith(".pdf")):continue
-        if "injury" not in url.lower():continue
+        url=urljoin(base,href)
+        if not official_pdf(url):continue
+        if any(item["url"]==url for item in candidates):continue
         candidates.append({"url":url,"label":label})
     if not candidates:raise ValueError("No NBA official injury report PDF references found")
     return candidates
@@ -83,15 +108,14 @@ def eligible_reports(entries, cutoff):
 def retrieve(snapshot,session=None,report_url=None):
     s=session or requests.Session()
     now=datetime.now(timezone.utc)
+    index=None
+    index_failures=[]
     if report_url:
-        parsed=urlparse(report_url)
-        if (parsed.scheme!="https" or parsed.hostname!="ak-static.cms.nba.com"
-                or not parsed.path.lower().endswith(".pdf")):
-            raise ValueError("Direct report must be an NBA-hosted HTTPS PDF")
+        if not official_pdf(report_url):
+            raise ValueError("Direct report must be an NBA-hosted HTTPS injury PDF")
         entries=[{"url":report_url,"label":"NBA official PDF provided to workflow"}]
     else:
-        r=s.get(INDEX,timeout=(10,20));r.raise_for_status()
-        entries=discover(r.text)
+        index,entries,index_failures=index_reports(s,now)
     freeze=datetime.fromisoformat(snapshot['created_at_utc'].replace('Z','+00:00'))
     if freeze.tzinfo is None:raise ValueError('UTC pregame snapshot required')
     # Evidence is collected after the snapshot: select what exists NOW, never backdate it.
@@ -101,7 +125,7 @@ def retrieve(snapshot,session=None,report_url=None):
     chosen=None
     for choice in choices[:3]:
         try:
-            pdf=s.get(choice["url"],timeout=(10,20))
+            pdf=s.get(choice["url"],timeout=(10,20),allow_redirects=False)
             pdf.raise_for_status()
             if not pdf.content.startswith(b"%PDF-"):
                 raise ValueError("Official link did not return PDF bytes")
@@ -144,7 +168,7 @@ def retrieve(snapshot,session=None,report_url=None):
         raise ValueError("Could not extract injury text from official PDF: "+json.dumps(extraction_attempts))
     extracted,structured,parse_mode,text_mode=best
     submissions=extract_team_submissions(extracted)
-    return {"source_index":INDEX,"report_url":chosen["url"],
+    return {"source_index":index,"index_failures":index_failures,"pdf_failures":failures,"report_url":chosen["url"],
       "link_label":chosen["label"],"downloaded_at_utc":datetime.now(timezone.utc).isoformat(),"retrieval_status":"available",
       "pdf_sha256":hashlib.sha256(pdf.content).hexdigest(),
       "pages":len(pages),"raw_page_text":extracted,
@@ -176,7 +200,7 @@ def main():
                 "structured_player_rows":[],"team_report_statuses":[],
                 "source_report_as_of_utc":None,
                 "retrieval_attempted_at_utc":attempted.isoformat(),
-                "retrieval_status":report_source_state(attempted),
+                "retrieval_status":"failed" if isinstance(exc,requests.RequestException) else report_source_state(attempted),
                 "retrieval_error_type":type(exc).__name__,
                 "retrieval_error_detail":str(exc)[:2000],
                 "retrieval_http_status":getattr(getattr(exc,"response",None),"status_code",None),
