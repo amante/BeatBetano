@@ -47,3 +47,17 @@ test("a partial lineup is explicitly marked rather than promoted",()=>{
  const d=data();d.games[0].lineup_coverage={NJD:{partial:true},BOS:{partial:false}};
  assert.equal(integratedComparison(d,fixture).limited,true);
 });
+test("new contract reads challenger not legacy; missing inputs never substitute legacy",()=>{
+ const d=data(),g=d.games[0],version="nhl-challenger-2026-27.1-v1";
+ d.challenger_664={model_version:version,official:false,calibrated:false,odds_used:false};
+ const candidate=p=>({status:"experimental_conditional",model_version:version,
+  captured_at_utc:"2026-12-19T15:30:00Z",official:false,calibrated:false,odds_used:false,
+  markets:{illustrative_ml:{home:p,away:1-p},regulation:{home:p-.1,draw:.2,away:.9-p}}});
+ g.scenarios[0].challenger_664=candidate(.7);g.scenarios[1].challenger_664=candidate(.5);
+ const result=integratedComparison(d,fixture);
+ assert.equal(result.modelVersion,version);assert.ok(Math.abs(result.probabilities.home-.55)<1e-12);
+ delete g.scenarios[1].challenger_664;
+ assert.equal(integratedComparison(d,fixture).probabilities,null);
+ delete g.scenarios[0].challenger_664;
+ assert.equal(integratedComparison(d,fixture),null);
+});

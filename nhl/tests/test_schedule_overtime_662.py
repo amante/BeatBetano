@@ -3,7 +3,7 @@ import csv
 import unittest
 from pathlib import Path
 from datetime import date,datetime,timezone
-from nhl.schedule_overtime_662 import labels,side,vector,chronological,research,adjust,scenario_result,ot_prior,fixture_features
+from nhl.schedule_overtime_662 import labels,side,vector,chronological,research,adjust,scenario_result,ot_prior,fixture_features,combined_candidate,CHALLENGER_VERSION
 from nhl.rivalry_history_660 import _label
 
 def label(gid,day,h="BOS",a="BUF",hg=3,ag=2,winner="home",so=False):
@@ -53,6 +53,22 @@ class Tests(unittest.TestCase):
         self.assertIsNotNone(fixture_features(f,rows,"2026-10-02",now))
         f["teams"]["BUF"]["schedule"]["previous_game_id"]="wrong"
         self.assertIsNone(fixture_features(f,rows,"2026-10-02",now))
+    def test_combined_candidate_once_and_fail_closed(self):
+        captured=datetime(2026,10,2,15,tzinfo=timezone.utc)
+        flags={"status":"experimental_conditional","official":False,"calibrated":False}
+        scenario={"goalie_integrity_659":{**flags,"expected_goals":{"home":4,"away":2}},
+                  "shot_quality_661":{**flags,"captured_at_utc":captured.isoformat(),
+                   "with_goalie":{"expected_goals":{"home":2,"away":4}}}}
+        original=copy.deepcopy(scenario)
+        v,beta,ot=[1,0,0,0,0],[.2,0,0,0,0],{"home_given_tie":.55}
+        c=combined_candidate(scenario,v,beta,ot,captured)
+        self.assertEqual(c["model_version"],CHALLENGER_VERSION)
+        self.assertEqual(c["goal_rates_before_schedule"],{"home":3,"away":3})
+        self.assertEqual(c["markets"],scenario_result(3,3,v,beta,ot)["markets"])
+        self.assertEqual(scenario,original)
+        scenario.pop("shot_quality_661")
+        self.assertEqual(combined_candidate(scenario,v,beta,ot,captured)["status"],"unavailable")
+
     def test_real_chronological_holdout(self):
         path=Path(__file__).resolve().parents[2]/"reports/nhl/goalie-candidate-2026-11-02/evidence/labels.csv"
         if not path.exists():self.skipTest("repository historical evidence unavailable")

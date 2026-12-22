@@ -20,6 +20,7 @@ GOAL_DIFF_CAP=.6
 TEAM_PRIOR=12
 OT_PRIOR=25
 MIN_FIT=400
+CHALLENGER_VERSION="nhl-challenger-2026-27.1-v1"
 
 
 def utc(s):
@@ -271,7 +272,39 @@ def scenario_result(x,y,v,beta,ot,*,even_ot=False):
             "markets":m,"home_given_regulation_draw":q}
 
 
+def combined_candidate(scenario, v, full, ot, captured):
+    """Preregistered equal rate blend; replace, never stack, goalie/rest effects."""
+    out={"status":"unavailable","model_version":CHALLENGER_VERSION,
+         "official":False,"calibrated":False,"odds_used":False}
+    integrity=scenario.get("goalie_integrity_659") or {}
+    quality=scenario.get("shot_quality_661") or {}
+    try:
+        if any(b.get("status")!="experimental_conditional" or b.get("official") is not False
+               or b.get("calibrated") is not False for b in (integrity,quality)):
+            raise ValueError("incomplete_integrity_or_xg")
+        if utc(quality["captured_at_utc"])>captured:
+            raise ValueError("late_xg")
+        a=integrity["expected_goals"]
+        b=quality["with_goalie"]["expected_goals"]
+        if any(type(x) not in (int,float) or not math.isfinite(x) or x<=0
+               for x in (a["home"],a["away"],b["home"],b["away"])):
+            raise ValueError("invalid_goal_rates")
+        # Each branch already includes rivalry, and each has its own goalie treatment.
+        # Blend goal intensities, not multiply residuals or blend already rest-adjusted ML.
+        blended={side:(a[side]+b[side])/2 for side in ("home","away")}
+        out.update(scenario_result(blended["home"],blended["away"],v,full,ot),
+                   status="experimental_conditional",captured_at_utc=captured.isoformat(),
+                   blend_weights={"personnel_goalie_659":0.5,"shot_quality_goalie_661":0.5},
+                   goal_rates_before_schedule=blended,goalie_coverage=integrity.get("coverage"),
+                   policy="equal_rate_blend_then_once_full_schedule_and_stage_ot")
+    except (KeyError,TypeError,ValueError,ArithmeticError) as exc:
+        out["reason"]=str(exc)[:180]
+    return out
+
+
 def attach(batch,result,now=lambda:datetime.now(timezone.utc)):
+    result["challenger_664"]={"model_version":CHALLENGER_VERSION,"official":False,"calibrated":False,"odds_used":False,
+                              "policy":"equal_rate_blend_then_once_full_schedule_and_stage_ot"}
     history=batch.get("shot_quality_history_661") or {}
     captured=now();cutoff=batch["date"]
     if result.get("date")!=cutoff:raise ValueError("date mismatch")
@@ -316,9 +349,12 @@ def attach(batch,result,now=lambda:datetime.now(timezone.utc)):
                 out["shot_quality_with_travel_and_stage_ot_ablation"]=scenario_result(q["home"],q["away"],v,full,ot)
                 out["shot_quality_stage_ot_only_ablation"]=scenario_result(q["home"],q["away"],v,beta,ot)
             s["schedule_overtime_662"]=out
+            s["challenger_664"]=combined_candidate(s,v,full,ot,captured)
         if now()>=utc(f["start_utc"]):
             g["schedule_overtime_662"]={"status":"unavailable","reason":"candidate_completed_after_puck_drop"}
-            for s in g["scenarios"]:s.pop("schedule_overtime_662",None)
+            for s in g["scenarios"]:
+                s.pop("schedule_overtime_662",None)
+                s.pop("challenger_664",None)
             continue
         weights=[s.get("scenario_weight") for s in g["scenarios"]]
         if weights and all(type(w) in (int,float) and 0<=w<=1 for w in weights) and math.isclose(sum(weights),1.,abs_tol=1e-8):

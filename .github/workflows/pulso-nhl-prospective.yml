@@ -48,6 +48,7 @@ on:
       - 'nhl/joint_match_engine_320.py'
       - 'nhl/division_rivalry.py'
       - 'frontend/nhl-joint-model.js'
+      - 'frontend/dashboard.html'
       - 'frontend/tests/test_nhl_integrated_655.js'
       - 'frontend/nhl-calendar-probabilities.js'
       - 'frontend/nhl-goalie-comparison.js'
@@ -106,6 +107,7 @@ jobs:
     outputs:
       active: ${{ steps.window.outputs.active }}
       day: ${{ steps.window.outputs.day }}
+      settle_due: ${{ steps.window.outputs.settle_due }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -158,6 +160,8 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write(f"active={str(active).lower()}\n")
               output.write(f"day={day}\n")
+              settle_due = event == "schedule" and 8 <= now.astimezone(ZoneInfo("America/Santiago")).hour <= 11
+              output.write(f"settle_due={str(settle_due).lower()}\n")
           PY
   test:
     needs: schedule-window
@@ -985,3 +989,37 @@ jobs:
             git push origin HEAD:main
           fi
 
+
+
+  daily-challenger-settlement:
+    needs: schedule-window
+    if: github.event_name == 'schedule' && needs.schedule-window.outputs.settle_due == 'true' && needs.schedule-window.outputs.active != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          token: ${{ github.token }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Settle prior NHL outcomes without freezing new forecasts
+        env:
+          NHL_DAY: ${{ needs.schedule-window.outputs.day }}
+        run: |
+          ARCHIVE=nhl/learning/integrated-validation-663
+          REPORT=frontend/data/nhl-integrated-validation-latest.json
+          python -m nhl.integrated_validation_663 --settle-only "$NHL_DAY" --archive "$ARCHIVE" --report "$REPORT"
+          if test -d "$ARCHIVE" && test -f "$REPORT"; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -f "$ARCHIVE" "$REPORT"
+            if ! git diff --cached --quiet; then
+              git commit -m "data: settle daily NHL champion/challenger cohort"
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
