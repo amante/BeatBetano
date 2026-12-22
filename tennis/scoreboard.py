@@ -20,6 +20,39 @@ def event_key(row):
     return (row.get("sport"), str(row.get("id")))
 
 
+def draw_tour(draw):
+    """Determine circuit from the ESPN draw, never from the endpoint alone."""
+    slug = str(draw.get("slug") or "").strip().lower()
+    label = str(draw.get("displayName") or draw.get("text") or "").strip().lower()
+    if "double" in slug or "double" in label:
+        return "doubles"
+    if slug == "mens-singles" or label == "men's singles":
+        return "ATP"
+    if slug == "womens-singles" or label == "women's singles":
+        return "WTA"
+    return None
+
+
+def athlete_id(player):
+    """ESPN tennis identifies the athlete at competitor.id; older layouts nest it."""
+    athlete = player.get("athlete") or {}
+    if not athlete or player.get("type") not in (None, "athlete"):
+        raise ValueError("competitor is not an individual athlete")
+    direct = str(player.get("id") or "")
+    nested = str(athlete.get("id") or "")
+    uid = str(player.get("uid") or "")
+    if direct and nested and direct != nested:
+        raise ValueError("conflicting athlete IDs")
+    identity = direct or nested
+    if not identity or identity in ("0", "-1"):
+        raise ValueError("missing athlete ID")
+    if uid:
+        match = re.search(r"(?:^|~)a:([^~]+)$", uid)
+        if not match or match.group(1) != identity:
+            raise ValueError("athlete UID does not match ID")
+    return identity
+
+
 def parse_scoreboard(payload, tour, observed_at):
     """Return rows and diagnostics. Unknown structures are visible as partial feeds."""
     moment(observed_at)
@@ -34,10 +67,12 @@ def parse_scoreboard(payload, tour, observed_at):
             errors.append("missing tournament draws: " + str(event.get("id")))
             continue
         for group in groups:
-            label = str((group.get("grouping") or {}).get("displayName") or "").lower()
-            if "double" in label:
+            descriptor = group.get("grouping") or {}
+            label = str(descriptor.get("displayName") or "").lower()
+            circuit = draw_tour(descriptor)
+            if circuit in ("ATP", "WTA", "doubles") and circuit != tour:
                 continue
-            if "single" not in label and label:
+            if descriptor and circuit is None:
                 errors.append("unknown draw: " + label)
                 continue
             competitions = group.get("competitions")
@@ -46,12 +81,19 @@ def parse_scoreboard(payload, tour, observed_at):
                 continue
             for match in competitions:
                 try:
+                    match_draw = draw_tour(match.get("type") or {})
+                    if match_draw in ("ATP", "WTA", "doubles") and match_draw != tour:
+                        continue
+                    if circuit is None and match_draw is None:
+                        raise ValueError("unknown match singles circuit")
+                    if match_draw and circuit and match_draw != circuit:
+                        raise ValueError("conflicting match and group circuits")
                     players = match.get("competitors") or []
                     if any(p.get("roster") or p.get("team") for p in players):
                         continue
                     if len(players) != 2:
                         raise ValueError("participants pending or invalid")
-                    ids = [str((p.get("athlete") or {}).get("id") or "") for p in players]
+                    ids = [athlete_id(p) for p in players]
                     if not all(ids) or ids[0] == ids[1]:
                         raise ValueError("missing distinct athlete IDs")
                     names = [(p.get("athlete") or {}).get("displayName") for p in players]
