@@ -133,6 +133,40 @@
                        away:[...new Set(scenarios.map(s=>s.away_goalie?.name).filter(Boolean))]};
   const proxy=scenarios.some(s=>!Number.isInteger(s.home_goalie?.id)||!Number.isInteger(s.away_goalie?.id));
   const limited=proxy||g.forecast_basis!=="projected_skaters_and_goalie_scenarios"||Object.values(g.lineup_coverage||{}).some(c=>c.partial);
+  // Once the challenger contract is published, do not silently use legacy
+  // scenario markets as the headline experimental probability.
+  if(data.challenger_664?.model_version==="nhl-challenger-2026-27.1-v1"){
+   const candidate=s=>s.challenger_664;
+   const valid=s=>{
+    const c=candidate(s),ml=c?.markets?.illustrative_ml,rt=c?.markets?.regulation;
+    return c?.status==="experimental_conditional"&&c.model_version===data.challenger_664.model_version&&
+     c.official===false&&c.calibrated===false&&c.odds_used===false&&
+     Date.parse(c.captured_at_utc)<Date.parse(g.start_utc)&&
+     sumToOne([ml?.home,ml?.away])&&sumToOne([rt?.home,rt?.draw,rt?.away])&&
+     ml.home>=rt.home-2e-5&&ml.home<=rt.home+rt.draw+2e-5;
+   };
+   const markets=scenarios.filter(valid);
+   const range={};
+   for(const side of ["home","away"])if(markets.length){
+    const values=markets.map(s=>candidate(s).markets.illustrative_ml[side]);
+    range[side]=[Math.min(...values),Math.max(...values)];
+   }
+   const ws=g.scenarios.map(s=>s.scenario_weight);
+   const mass=["home","away"].every(side=>{
+    const d=g.goalie_start_distribution?.[g[side]];
+    return d?.probabilities_sum_to_one===true&&["source_confirmed_provider","complete_empirical_share"].includes(d.status);
+   });
+   const full=mass&&sumToOne(ws)&&g.scenarios.every((s,i)=>ws[i]===0||valid(s));
+   const probabilities=full?Object.fromEntries(["home","away"].map(side=>[side,
+    g.scenarios.reduce((sum,s,i)=>sum+(ws[i]?ws[i]*candidate(s).markets.illustrative_ml[side]:0),0)])):null;
+   // Consumers assume a conditional range exists. If the candidate is entirely
+   // unavailable, return null (not a legacy probability).
+   if(!full&&!markets.length)return null;
+   return {status:full?"weighted":"conditional",probabilities,range,providerNames,
+    confirmedSides:selected.confirmedSides,scenarioCount:scenarios.length,limited,
+    coverage:g.lineup_coverage,forecastBasis:g.forecast_basis,runId:data.run_id,
+    modelVersion:data.challenger_664.model_version,capturedAt:g.captured_at_utc};
+  }
   const summary=g.scenario_weighted_summary;
   const weights=scenarios.map(s=>s.scenario_weight);
   const massComplete=["home","away"].every(side=>{
@@ -522,9 +556,51 @@
   addPlayerProbabilities(card,game.away,props[game.away]);
   return card;
  }
+ const compareRoot=make("section",undefined,"panel nhl-joint-panel");
+ compareRoot.id="nhl-champion-challenger";
+ compareRoot.setAttribute("aria-label","Seguimiento de modelo base versus experimental");
+ root.before(compareRoot);
+ let comparisonFeed=null,comparisonError=null;
+ function renderComparison(){
+  compareRoot.replaceChildren(make("h3","Base vs experimental · seguimiento diario"));
+  const c=comparisonFeed?.champion_challenger;
+  if(!c||c.model_version!=="nhl-challenger-2026-27.1-v1"||c.odds_used!==false||c.official!==false){
+   compareRoot.append(make("p",comparisonError?"No se pudo cargar el seguimiento: "+comparisonError:"Pendiente de la primera captura del challenger 2026–27.1.","daily-source"));return;
+  }
+  const selected=dateInput?.value||comparisonFeed.current_capture?.date;
+  const daily=c.daily?.[selected],all=c.comparison;
+  const fmt=v=>finite(v)?v.toFixed(4).replace(".",","):"—";
+  compareRoot.append(make("p","Base #206 · Challenger 2026–27.1 · no calibrado · primera captura pregame por partido, sin cuotas.","nhl-joint-note"));
+  compareRoot.append(make("p","Acumulado: "+c.frozen+" partidos congelados · "+c.settled+" resueltos · "+all.n+" comparables · "+(c.coverage?.challenger_664||0)+" con challenger.","daily-source"));
+  const summary=make("article",undefined,"nhl-joint-scenario");
+  for(const [market,label] of [["ml","ML"],["rt","RT"]]){
+   const m=all.metrics?.[market];
+   summary.append(make("p",label+" acumulado · Brier base "+fmt(m?.baseline?.brier)+" / experimental "+fmt(m?.candidate?.brier)+" · Log Loss base "+fmt(m?.baseline?.log_loss)+" / experimental "+fmt(m?.candidate?.log_loss)));
+  }
+  summary.append(make("small",all.verdict==="eligible_for_manual_review"?"Elegible para revisión manual; sin promoción automática.":all.verdict==="do_not_promote"?"No promover: el gate no se superó.":"Evidencia todavía insuficiente; ambos modelos siguen separados."));
+  compareRoot.append(summary);
+  if(!daily){compareRoot.append(make("p","Sin primera captura congelada para "+(selected||"esta fecha")+".","daily-empty"));return;}
+  compareRoot.append(make("p",selected+" · "+daily.baseline_available+"/"+daily.frozen+" base · "+daily.challenger_available+"/"+daily.frozen+" experimental · "+daily.paired_settled+" comparables con resultado.","daily-source"));
+  for(const [market,label] of [["ml","ML"],["rt","RT"]]){
+   const b=daily.paired_base?.[market],x=daily.paired_challenger?.[market];
+   compareRoot.append(make("p",label+" del día · Brier "+fmt(b?.brier)+" / "+fmt(x?.brier)+" · Log Loss "+fmt(b?.log_loss)+" / "+fmt(x?.log_loss),"nhl-joint-footnote"));
+  }
+  for(const g of c.recent_games?.[selected]||[]){
+   const card=make("article",undefined,"nhl-joint-scenario");
+   card.append(make("h5",g.away+" @ "+g.home));
+   for(const [key,label] of [["baseline","Base #206"],["challenger","Experimental 2026–27.1"]]){
+    const p=g[key];
+    card.append(make("p",p?label+" · ML "+g.home+" "+pct(p.ml.home)+" / "+g.away+" "+pct(p.ml.away)+" · RT "+pct(p.rt.home)+" / empate "+pct(p.rt.draw)+" / "+pct(p.rt.away):label+" · no disponible","nhl-joint-footnote"));
+   }
+   if(g.challenger_missing)card.append(make("small",g.challenger_missing==="unknown_or_invalid_scenario_weights"?"Sin pesos completos de arqueros; no se imputan.":"Faltan componentes requeridos para el challenger."));
+   card.append(make("p",g.result?"Final: "+g.home+" "+g.result.home_score+" – "+g.result.away_score+" "+g.away+" ("+g.result.stage+")":"Resultado oficial pendiente","nhl-joint-footnote"));
+   compareRoot.append(card);
+  }
+ }
+ fetch("./data/nhl-integrated-validation-latest.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(data=>{comparisonFeed=data;renderComparison();}).catch(e=>{comparisonError=e.message;renderComparison();});
  function renderView(){
   root.hidden=false;root.style.display="";
-  root.replaceChildren(make("h3","Modelo integrado NHL · escenarios"));root.dataset.publishedDate=feed?.date||"";const meta=make("div",undefined,"nhl-joint-meta");meta.append(make("span","Experimental · no calibrado","nhl-experimental-badge"));root.append(meta);
+  root.replaceChildren(make("h3","Modelo integrado NHL · escenarios y controles de ablación"));root.dataset.publishedDate=feed?.date||"";const meta=make("div",undefined,"nhl-joint-meta");meta.append(make("span","Experimental · no calibrado","nhl-experimental-badge"));root.append(meta);
   root.append(make("p","Los goles proyectados por jugador alimentan los goles esperados y las probabilidades del partido. Las asistencias completan G+A=Puntos y generan probabilidades individuales de gol, asistencia y puntos por escenario de arquero. Es experimental, no calibrado ni reemplaza el baseline oficial de PULSO.","nhl-joint-note"));
   const status=make("p","Consultando última ejecución…","daily-source");root.append(status);
   if(!feed){status.textContent=error?"No se pudo cargar el modelo integrado: "+error:"El primer escenario aparecerá después de la próxima ejecución diaria.";return;}
@@ -549,7 +625,7 @@
   }
   root.append(make("p","La estimación combinada usa la proporción de partidos iniciados por cada candidato en la temporada actual. Solo aparece si el historial de candidatos cubre todos los partidos previos del equipo. Es una frecuencia descriptiva sin calibración; el modelo sigue siendo experimental y no oficial.","nhl-joint-footnote"));
  }
- function render(){renderView();doc.dispatchEvent(new CustomEvent("pulso:nhl-joint-rendered"));}
+ function render(){renderView();renderComparison();doc.dispatchEvent(new CustomEvent("pulso:nhl-joint-rendered"));}
  doc.addEventListener("pulso:date-change",render);if(dateInput)dateInput.addEventListener("change",render);render();
  fetch("./data/nhl-rotowire-pregame-latest.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(data=>{if(data&&data.kind==="nhl_rotowire_reconciled_pregame_v475"&&data.official===false&&data.probabilities_modified===false)rotowireFeed=data;render();}).catch(()=>{rotowireFeed=null;});
  integratedApi.ready=fetch("./data/nhl-joint-model-latest.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(data=>{if(!validate(data))throw new Error("formato no válido");feed=data;error=null;render();return data;}).catch(e=>{error=e.message;render();return null;});
