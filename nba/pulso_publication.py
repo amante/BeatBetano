@@ -254,11 +254,20 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
    copy['model_probability_calibrated']=False
   if player_stat_projections:copy['player_stat_projections']=player_stat_games[gid]
   if gid in market_games:copy['market_context']=market_games[gid]
-  if score_audit:
+  if gid in score_games:
    score=score_games[gid];home_points=score.get('projected_home_points');away_points=score.get('projected_away_points')
    if type(home_points) in (int,float) and type(away_points) in (int,float) and math.isfinite(home_points) and math.isfinite(away_points):
     copy['point_projection']={'home_points':home_points,'away_points':away_points,'source':'probability_score_audit_exploratory_matchup_heuristic','created_at_utc':snapshot['created_at_utc'],'experimental':True,'calibrated':False,'model_probability_input':False}
   if module_context:
+   joint=modules.get('joint_score_669',{}).get('data')
+   if joint:
+    if (joint.get('no_odds_input') is not True or joint.get('calibrated') is not False
+        or joint.get('production_approved') is not False or joint.get('model_probability_input') is not False
+        or str(joint.get('game_id'))!=gid or joint.get('tipoff_utc')!=row['tipoff_utc']
+        or joint.get('input_snapshot_at_utc')!=snapshot['created_at_utc']):
+     raise ValueError('Joint score research must remain tied to the frozen fixture and unapproved')
+    # Dedicated shadow output; never overwrite either selected ML route.
+    copy['joint_score_research']=joint
    copy['supporting_modules']=modules
    effect_rows=[]
    stage_by_name={row.get('stage'):row for row in probability_stages}
@@ -347,6 +356,7 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
     "delta_from_baseline_percentage_points":round((trace_candidate-baseline)*100.0,6),
     "calibrated":trace_calibrated,"validation_state":"experimental" if probability_stages else "not_evaluated"},
    "stages":probability_stages,
+   "joint_score_research":copy.get("joint_score_research"),
    "inputs":trace_modules,
    "selected_for_display_and_scoring":{"source":"research_candidate" if trace_calibrated else "frozen_hybrid_baseline",
     "home_probability":trace_selected,"away_probability":1.0-trace_selected,
@@ -359,3 +369,4 @@ def build(snapshot,run_id,module_context=None,injury_adjustment=None,travel_adju
 
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--snapshot',required=True);p.add_argument('--run-id',required=True);p.add_argument('--output',required=True);p.add_argument('--module-context');p.add_argument('--injury-adjustment');p.add_argument('--travel-adjustment');p.add_argument('--matchup-adjustment');p.add_argument('--player-stat-projections');p.add_argument('--score-audit');p.add_argument('--rotowire-context');a=p.parse_args();out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True);context=json.loads(Path(a.module_context).read_text()) if a.module_context else None;adjustment=json.loads(Path(a.injury_adjustment).read_text()) if a.injury_adjustment else None;travel=json.loads(Path(a.travel_adjustment).read_text()) if a.travel_adjustment else None;matchup=json.loads(Path(a.matchup_adjustment).read_text()) if a.matchup_adjustment else None;stats=json.loads(Path(a.player_stat_projections).read_text()) if a.player_stat_projections else None;score=json.loads(Path(a.score_audit).read_text()) if a.score_audit and Path(a.score_audit).is_file() else None;markets=json.loads(Path(a.rotowire_context).read_text()) if a.rotowire_context and Path(a.rotowire_context).is_file() else None;out.write_text(json.dumps(build(json.loads(Path(a.snapshot).read_text()),a.run_id,context,adjustment,travel,matchup,stats,score,markets),indent=2,allow_nan=False))
+

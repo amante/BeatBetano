@@ -23,6 +23,7 @@ from roster_matchups import evaluate as build_roster_matchups
 from availability_impact import build as build_availability_features
 from travel_context import build as build_travel
 from possession_intelligence import build as build_efficiency, markdown as efficiency_markdown
+from joint_score_669 import build_game as build_joint_score
 from player_workload_668 import build as build_workload
 
 
@@ -286,6 +287,7 @@ def build(seed, history, scoreboard, game_date, roster, lineups, sporting, offic
             team.get("travel_distance_km") is not None or team.get("rest_days") is not None
             or team.get("is_back_to_back") is True or team.get("body_clock_tipoff_hour") is not None
             for team in travel_data.get("teams", {}).values())
+        joint_score = build_joint_score(fixture, efficiency["games"][gid], issued["created_at_utc"])
         modules[gid] = {
             "statistical_baseline": {"connected": True, "affects_prediction": True,
                 "status": "included", "entered_prediction": True,
@@ -324,6 +326,10 @@ def build(seed, history, scoreboard, game_date, roster, lineups, sporting, offic
             "team_efficiency_668": {"connected": True, "affects_prediction": False,
                 "status": "available_not_used" if efficiency["games"][gid]["projection_basis"] != "unavailable" else "failed" if "input_error" in efficiency else "pending",
                 "entered_prediction": False, "data": efficiency["games"][gid]},
+            "joint_score_669": {"connected": True, "affects_prediction": False,
+                "status": "available_not_used" if joint_score["probabilities"] is not None else "pending",
+                "entered_prediction": False, "data": joint_score,
+                "detail": "Simulación sintética de marcador, ML y +20; no calibrada ni incorporada al modelo seleccionado."},
             "player_workload_668": {"connected": True, "affects_prediction": False,
                 "status": "available_not_used" if any(t.get("players") for t in workload[gid]["teams"].values()) else "pending",
                 "entered_prediction": False, "data": workload[gid]},
@@ -353,7 +359,8 @@ def build(seed, history, scoreboard, game_date, roster, lineups, sporting, offic
         "recent_schedule_load_contexts": sum(t.get("games_last_4_days") is not None for g in travel["games"].values() for t in g["teams"].values()),
         "fixtures_with_efficiency_projections":sum(g["projection_basis"]!="unavailable" for g in efficiency["games"].values()),
         "fixtures_with_official_pace_fallback":sum(g["projection_basis"]=="nba_official_season_aggregate_fallback" for g in efficiency["games"].values()),
-        "modules_connected": ["player_matchups", "rotation_minutes", "rotation_role_candidate_667", "availability_impact", "travel_time_zones", "team_efficiency_668", "player_workload_668"],
+        "fixtures_with_joint_score_simulation": sum(g["joint_score_669"]["data"]["probabilities"] is not None for g in modules.values()),
+        "modules_connected": ["joint_score_669", "player_matchups", "rotation_minutes", "rotation_role_candidate_667", "availability_impact", "travel_time_zones", "team_efficiency_668", "player_workload_668"],
         "modules_affecting_probabilities": [],
         "probabilities_unchanged_from_seed": True,
         "coverage_limitations": ["Projected lineup positions do not establish defensive assignments.",
