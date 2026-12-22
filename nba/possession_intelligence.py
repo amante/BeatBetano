@@ -4,12 +4,14 @@ ESPN completed boxscores are postgame historical observations. Never classify
 current starters from past starters, projections, or headlines.
 """
 import argparse,json,re,math
+from collections import Counter
 from team_identity import canonical
 from prospective import utc
 from datetime import datetime,timezone
 from pathlib import Path
 import requests
-from team_efficiency_668 import aggregate, project, boxscore_counts, duration_minutes, METHOD, finite, official_pair
+from team_efficiency_668 import aggregate, project, boxscore_counts, METHOD, finite, official_pair
+from game_duration_671 import resolve as resolve_game_duration
 URL="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary"
 METRICS={"fieldGoalsAttempted":("fieldGoalsAttempted","fga"),
  "freeThrowsAttempted":("freeThrowsAttempted","fta"),
@@ -66,11 +68,13 @@ def extract(payload,fixture):
   if three is None:three=pair_part(1,"threePointFieldGoalsMade-threePointFieldGoalsAttempted","threePointFieldGoals","threePointFieldGoalsMadeAttempted")
   drb=num("defensiveRebounds","defRebounds","defensiveReboundsTotal")
   counts=boxscore_counts(fga,fta,orb,turnovers,fgm,three,ftm,drb)
-  duration=duration_minutes(comps[0].get("status",{}).get("period"))
   poss=estimate_possessions(fga,fta,orb,turnovers)
   if not 50<=poss<=160 or not 0<=pts<=250:continue
-  result[team]={"possessions_estimated":poss,"points":pts,"duration_minutes":duration,"boxscore_counts":counts}
+  result[team]={"possessions_estimated":poss,"points":pts,"boxscore_counts":counts}
  if set(result)!={fixture["home_team"],fixture["away_team"]}:raise ValueError("Incomplete team stats")
+ duration,source=resolve_game_duration(comps[0],payload,{"home":result[fixture["home_team"]]["points"],"away":result[fixture["away_team"]]["points"]})
+ for row in result.values():
+  row.update(duration_minutes=duration,duration_source=source)
  return result
 
 def select_games(history,limit,per_team=0):
@@ -128,7 +132,8 @@ def capture(history,limit=80,session=None,cache_dir=None,per_team=0):
  from collections import Counter
  return {"games":rows,"source":URL,"errors":errors,"postgame_history_only":True,
          "selected_games":len(selected),"team_sample_games":dict(Counter(canonical(r["team"]) for r in rows)),
-         "capture_schema_version":2}
+         "capture_schema_version":3,
+         "duration_source_game_counts":dict(Counter(next(iter(group)).get("duration_source","legacy_unreported") for group,_ in result if group))}
 
 def lineup_confirmed(entry,tip,team):
  if not isinstance(entry,dict):return []
@@ -203,6 +208,7 @@ def build(snapshot,history,observations,lineups=None,official=None):
    pairs=[(r,rows[(r["game_id"],r["opponent"])]) for r in previous]
    metrics=aggregate(pairs)
    metrics.update(history_game_ids=[r["game_id"] for r in previous],
+                  duration_sources=dict(Counter(r.get("duration_source","legacy_unreported") for r in previous)),
                   source_url=observations.get("source") if previous else None,
                   observed_at_utc=max((r["observed_at_utc"] for r in previous),key=utc,default=None))
    confirmed=lineup_confirmed((lineups or {}).get(str(future["game_id"]),{}).get(team),tip,team)

@@ -40,7 +40,7 @@ jobs:
       - name: Capture archived individual and team observations
         run: |
           python nba/player_game_history.py --history results/nba/history.json --limit 250 --cache-dir results/nba/raw/player-observations --output results/nba/player_game_history.json
-          python nba/capture_team_boxscores.py --history results/nba/history.json --limit 80 --per-team 8 --cache-dir results/nba/raw/team-observations-v2 --output results/nba/team_boxscores.json
+          python nba/capture_team_boxscores.py --history results/nba/history.json --limit 80 --per-team 8 --cache-dir results/nba/raw/team-observations-v3 --output results/nba/team_boxscores.json
       - name: Persist verified daily history deltas
         uses: actions/cache/save@v4
         with:
