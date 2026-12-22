@@ -1,0 +1,58 @@
+name: NBA daily prospective tracking 670
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '45 13 * * *'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: nba-prospective-tracking-670
+  cancel-in-progress: false
+jobs:
+  tracking:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install requests
+      - name: Check tracking and archive invariants
+        run: python -m unittest discover -s nba/tests -p test_prospective_tracking_670.py -v
+      - name: Settle unique first-issue cohort and publish descriptive calibration
+        run: |
+          python nba/prospective_tracking_670.py --run-id "${{ github.run_id }}-${{ github.run_attempt }}" --output frontend/data/nba-tracking-670-latest.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          d=json.loads(Path('frontend/data/nba-tracking-670-latest.json').read_text())
+          print('## NBA BASE vs experimental — prospective tracking')
+          print(f"- Unique fixtures: {d['cohort_games']}; settled: {d['settled_games']}; pending: {d['pending_games']}")
+          print(f"- Joint ML coverage: {d['joint_scored_games']}; verified +20: {d['verified_plus20_games']}")
+          for name in ('sporting_vs_base','joint_vs_base'):
+              x=d['overall'][name]
+              print(f"- {name}: n={x['paired_games']}; Brier delta={x['candidate_minus_base_brier']}; log loss delta={x['candidate_minus_base_log_loss']}")
+          print(f"- Capture errors: {len(d['capture_errors'])}; verdict: {d['verdict']}. No automatic promotion.")
+          PY
+      - name: Preserve observations and refresh PULSO
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "nba/learning/tracking_670/observations/run-${{ github.run_id }}-${{ github.run_attempt }}.json" frontend/data/nba-tracking-670-latest.json
+          if ! git diff --cached --quiet; then git commit -m 'data(nba): publish prospective paired tracking'; fi
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run pages-deploy.yml --repo "${{ github.repository }}" --ref main
+      - name: Archive tracking report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: nba-tracking-670-${{ github.run_id }}-${{ github.run_attempt }}
+          path: frontend/data/nba-tracking-670-latest.json
+          retention-days: 90
