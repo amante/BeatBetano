@@ -19,12 +19,14 @@ def _label(game, day):
         or home["abbrev"] not in TEAM_DIVISION or away["abbrev"] not in TEAM_DIVISION
         or home["abbrev"]==away["abbrev"] or period not in ("REG","OT","SO") or h==a):
         raise ValueError("invalid_final_game")
+    winner="home" if h>a else "away"
     if period != "REG":
         if abs(h-a)!=1:
             raise ValueError("invalid_extra_time_score")
         h=a=min(h,a)
     return {"game_id":str(gid),"date":day,"home":home["abbrev"],"away":away["abbrev"],
-            "rt_home_goals":h,"rt_away_goals":a,"data_class":"POSTGAME_LABELS_NOT_PREGAME_FEATURES"}
+            "rt_home_goals":h,"rt_away_goals":a,"ml_winner":winner,
+            "rt_result":"draw" if period!="REG" else winner,"shootout":period=="SO","data_class":"POSTGAME_LABELS_NOT_PREGAME_FEATURES"}
 
 def refresh(labels, metadata, cutoff, fetch):
     cutoff_day = date.fromisoformat(cutoff)
