@@ -53,13 +53,15 @@ def _clock_seconds(value):
         minutes, seconds = int(match.group(1)), int(match.group(2))
         if seconds < 60:
             return minutes * 60 + seconds
+    if re.fullmatch(r"\d{1,2}(?:\.\d+)?", value) and float(value)<60:
+        return float(value)
     match = re.fullmatch(r"PT(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?", value)
     if match:
         return float(match.group(1) or 0) * 60 + float(match.group(2) or 0)
     return None
 
 
-def parse_game(payload, fixture, outcome_home, content_sha256, fetched_at_utc):
+def parse_game(payload, fixture, outcome_home, content_sha256, fetched_at_utc, strict=False):
     header = payload.get("header", {}) if isinstance(payload, dict) else {}
     competitions = header.get("competitions", []) if isinstance(header, dict) else []
     if not competitions or str(competitions[0].get("id")) != str(fixture["game_id"]):
@@ -90,6 +92,13 @@ def parse_game(payload, fixture, outcome_home, content_sha256, fetched_at_utc):
             pair[0],
         ))
 
+    if strict:
+        if len(parsed_clocks) != len(plays) or any(period is None or _clock_seconds(clock) is None for period,clock in parsed_clocks):
+            raise ValueError("score_path_clock_coverage_incomplete")
+        periods = {p for p,_ in parsed_clocks}
+        if max(periods) < 4 or periods != set(range(1,max(periods)+1)):
+            raise ValueError("score_path_period_coverage_incomplete")
+
     home_score = away_score = 0
     max_home = {"points": 0, "period": None, "clock": None, "play_id": None}
     max_away = {"points": 0, "period": None, "clock": None, "play_id": None}
@@ -104,6 +113,13 @@ def parse_game(payload, fixture, outcome_home, content_sha256, fetched_at_utc):
             continue
         next_home = number_score(action.get("homeScore", action.get("scoreHome")))
         next_away = number_score(action.get("awayScore", action.get("scoreAway")))
+        if strict:
+            if action.get("scoringPlay") is True and (next_home is None or next_away is None):
+                raise ValueError("scoring_play_missing_cumulative_scores")
+            dh = 0 if next_home is None else next_home-home_score
+            da = 0 if next_away is None else next_away-away_score
+            if min(dh,da)<0 or max(dh,da)>4 or (dh and da):
+                raise ValueError("score_path_discontinuous_or_corrected")
         if next_home is not None:
             home_score = next_home
         if next_away is not None:
@@ -158,7 +174,7 @@ def parse_game(payload, fixture, outcome_home, content_sha256, fetched_at_utc):
         "fetched_at_utc": fetched_at_utc,
     }
 
-def collect(snapshot, settled, session=None):
+def collect(snapshot, settled, session=None, strict=False):
     fixtures = {str(row["game_id"]): row for row in snapshot.get("predictions", [])}
     outcome_rows = {str(row.get("game_id")): row for row in settled.get("games", [])}
     client = session or requests.Session()
@@ -177,7 +193,7 @@ def collect(snapshot, settled, session=None):
             payload = response.json()
             report = parse_game(payload, fixture, result.get("outcome_home"),
                                 hashlib.sha256(raw).hexdigest(),
-                                datetime.now(timezone.utc).isoformat())
+                                datetime.now(timezone.utc).isoformat(), strict=strict)
             completed.append(report)
         except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
             unavailable.append({"game_id": game_id, "status": "unavailable_or_invalid",
@@ -241,3 +257,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

@@ -1,5 +1,7 @@
 name: NBA PULSO — dispatch verified auto-history pregame
 on:
+  schedule:
+    - cron: '0 14 * 1-4,10-12 *'
   workflow_dispatch:
     inputs:
       game_date:
@@ -29,6 +31,8 @@ jobs:
           HISTORY_RUN_ID: ${{ inputs.history_run_id }}
           OFFICIAL_INJURY_REPORT_URL: ${{ inputs.official_injury_report_url }}
         run: |
+          if [ -z "$GAME_DATE" ]; then GAME_DATE=$(TZ=America/New_York date +%F); fi
+          export GAME_DATE
           python - <<'PY'
           import os
           from datetime import date
