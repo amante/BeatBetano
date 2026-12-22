@@ -39,12 +39,24 @@ def build(protocol,observations,records,as_of,evidence_errors=None):
     def capture_order(state):
         try:return utc(state.get('captured_at_utc'))
         except (ValueError,TypeError):return datetime.min.replace(tzinfo=timezone.utc)
+    report_states=[state for state in report_states if capture_order(state)<=utc(as_of)]
     report_states.sort(key=capture_order)
+    observations_by_team=[team for row in rows for team in row['sporting'].values() if team]
+    coverage_audit={
+        'team_games_expected':2*len(rows),
+        'team_games_observed':len(observations_by_team),
+        'complete_projected_fives':sum(t['lineup_status']=='projected' and len(t['provider_starters'])==5 for t in observations_by_team),
+        'confirmed_fives':sum(t['lineup_status']=='confirmed' for t in observations_by_team),
+        'rotation_ready':sum(t['allocation_ready'] for t in observations_by_team),
+        'team_games_with_official_claims':sum(t['official_verified_players']>0 for t in observations_by_team),
+        'official_verified_player_observations':sum(t['official_verified_players'] for t in observations_by_team),
+        'scope':'latest_pregame_sidecars_not_features_of_first_prediction',
+    }
     injury_state=report_states[-1] if report_states else {'status':'not_observed','entered_prediction':False,
         'detail':'No se encontró captura de la fuente oficial.'}
     return {'kind':'nba_forward_publication_v2','as_of_utc':as_of,'protocol_sha256':ledger['protocol_sha256'],
             'last_source_capture_utc':max((o['created_at_utc'] for o in observations if utc(o['created_at_utc'])<=utc(as_of)),key=utc,default=None),
-            'games':rows,'calendar_date_coverage_chile':calendar,
+            'games':rows,'sporting_coverage':coverage_audit,'calendar_date_coverage_chile':calendar,
             'source_error_count':len(ledger['source_errors']),'sporting_evidence_errors':evidence_errors or [],
             'module_statuses':[
                 {'module':'Probabilidad estadística base','status':'included','entered_prediction':True,

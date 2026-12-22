@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from datetime import datetime,time,timezone
 from prospective import utc
+from official_injury_impact import _official_claims
 
 LEGACY=Path('reports/nba-availability-2026-11-04-2147')
 OFFICIAL_REPORT_RELEASE_UTC=time(10,30)
@@ -15,6 +16,9 @@ def official_report_module_state(summary,error=None):
     if error is None and not summary.get('errors',{}).get('official_injury_report'):
         return {'status':'not_observed','entered_prediction':False,
                 'detail':'No hay captura de la fuente oficial en este paquete.'}
+    failure=error or summary.get('errors',{}).get('official_injury_report') or {}
+    if failure.get('error_type') in ('HTTPError','Timeout','ConnectionError','ReadTimeout'):
+        return {'status':'failed','entered_prediction':False,'detail':str(failure.get('detail',''))[:500]}
     captured=summary.get('captured_at_utc')
     try:
         at=datetime.fromisoformat(str(captured).replace('Z','+00:00'))
@@ -64,6 +68,18 @@ def team_observation(records,gid,team,tip,as_of):
         when=availability.get('observed_at_utc')
         try:timely=bool(when and utc(when)<utc(tip) and utc(when)<=utc(as_of))
         except (ValueError,TypeError):timely=False
+        players=availability.get('players',[])
+        ids=[str(p.get('player_id') or '').strip() for p in players]
+        if not ids or not all(ids) or len(ids)!=len(set(ids)):
+            timely=False
+        # A roster timestamp alone cannot attest later status observations.
+        if timely:
+            try:
+                when=max([utc(when)]+[utc(src.get('observed_at_utc')) for player in players
+                                     for src in player.get('status_sources',[])]).isoformat()
+                timely=utc(when)<utc(tip) and utc(when)<=utc(as_of)
+            except (TypeError,ValueError):
+                timely=False
         if timely and availability.get('roster_complete'):
             availability_candidates.append((utc(when),bundle,availability))
 
@@ -73,7 +89,9 @@ def team_observation(records,gid,team,tip,as_of):
         status=lineup.get('lineup_status')
         try:lineup_timely=bool(lineup_time and utc(lineup_time)<utc(tip) and utc(lineup_time)<=utc(as_of))
         except (ValueError,TypeError):lineup_timely=False
-        if lineup_timely and status in ('confirmed','projected') and isinstance(starters,list) and 0<len(starters)<=5 and all(isinstance(name,str) and name.strip() for name in starters) and len(set(starters))==len(starters):
+        if lineup_timely and status in ('confirmed','projected') and isinstance(starters,list) and 0<len(starters)<=5 and all(isinstance(name,str) and name.strip() for name in starters) and len({name.strip().casefold() for name in starters})==len(starters):
+            if status=='confirmed' and len(starters)!=5:
+                continue
             lineup_candidates.append((utc(lineup_time),bundle,lineup))
 
     availability_choice=max(availability_candidates,key=lambda item:(item[0],item[1]['ref'])) if availability_candidates else None
@@ -85,18 +103,26 @@ def team_observation(records,gid,team,tip,as_of):
     observed_times=[item[0] for item in (availability_choice,lineup_choice) if item]
     latest_observed=max(observed_times).isoformat().replace('+00:00','Z')
     ref_bundle=(availability_choice or lineup_choice)[1]
+    players=[]
+    for player in a.get('players',[]):
+        claims=_official_claims(player,as_of,tip)
+        verified=len({c['status'] for c in claims})==1 and player['status']!='unknown'
+        players.append({**{k:player[k] for k in ('player_id','player','status')},
+                        'status_sources':player.get('status_sources',[]),
+                        'official_status_verified':verified})
+    verified_count=sum(p['official_status_verified'] for p in players)
     return {'observed_at_utc':latest_observed,'source_ref':ref_bundle['ref'],
             'source_url':a.get('roster_source') or lineup.get('source_url'),
             'roster_complete':a.get('roster_complete') is True,
             'allocation_ready':a.get('allocation_ready') is True,
-            'players':[{'player_id':p['player_id'],'player':p['player'],'status':p['status'],
-                        'status_sources':p.get('status_sources',[])} for p in a.get('players',[])],
+            'players':players,'official_verified_players':verified_count,
+            'lineup_source_ref':l_bundle['ref'] if l_bundle else None,
             'provider_starters':lineup.get('starters',[]) if lineup else [],
             'lineup_status':lineup.get('lineup_status','unavailable'),
             'lineup_source_provider':lineup.get('source_provider') or lineup.get('provider'),
             'lineup_source_url':lineup.get('source_url'),
             'lineup_observed_at_utc':lineup.get('observed_at_utc'),
-            'official_injury_status_verified':False,'probabilities_adjusted':False}
+            'official_injury_status_verified':bool(players) and verified_count==len(players),'probabilities_adjusted':False}
 
 def market_observation(records,gid,tip,as_of):
     """Select the latest timestamped RotoWire market context for display only."""

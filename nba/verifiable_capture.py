@@ -11,14 +11,13 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlparse
 
 import requests
 from current_feed import parse_current
 from espn_games import BASE
 from espn_current_roster_feed import collect as rosters
 from lineup_live_collector import collect as lineups
-from official_injury_pdf import report_datetime
+from official_injury_pdf import report_datetime, official_pdf
 from official_injury_table import extract as injury_rows
 from player_status_intake import normalize
 from player_game_history import parse_boxscore, SUMMARY
@@ -229,11 +228,10 @@ def capture(day, historical, output, official_url, workers=4):
     save_new(root,'lineups.json',selected)
     save_new(root,'lineup_candidates.json',candidates)
     try:
-        host = urlparse(official_url).hostname
         published = report_datetime(official_url)
-        if host != 'ak-static.cms.nba.com' or not published or published > utc(now()):
+        if not official_pdf(official_url) or not published or published > utc(now()):
             raise ValueError('Require an already published NBA official PDF URL')
-        r = requests.get(official_url,timeout=30)
+        r = requests.get(official_url,timeout=30,allow_redirects=False)
         r.raise_for_status()
         if not r.content.startswith(b'%PDF-'):
             raise ValueError('Expected actual PDF bytes')
