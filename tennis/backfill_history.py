@@ -24,6 +24,7 @@ def _request(tour, start, end, diagnostics=None):
     request = Request(url, headers={"User-Agent": "BeatBetano tennis history research/1.0",
                                     "Accept": "application/json"})
     last_error = None
+    issues = []
     for attempt in range(3):
         try:
             with urlopen(request, timeout=25) as response:
@@ -55,6 +56,10 @@ def _request(tour, start, end, diagnostics=None):
             last_error = exc
             if attempt < 2:
                 time.sleep(1 + attempt)
+    if diagnostics is not None:
+        diagnostics.append({"tour":tour,"start":str(start),"end":str(end),
+                            "error":str(last_error),"parse_issue_count":len(issues),
+                            "parse_issues":issues[:30]})
     raise RuntimeError(f"ESPN fetch failed for {tour} {start}..{end}: {last_error}") from last_error
 
 
@@ -108,30 +113,33 @@ def main():
     parser.add_argument("--summary", default="tennis-backfill-summary.json")
     args = parser.parse_args()
     diagnostics = []
-    rows = collect(args.start_date, args.end_date, diagnostics)
-    if not rows:
-        raise RuntimeError("ESPN returned no completed singles matches; history was not changed")
-    added, total = merge(Path(args.history), rows)
     summary = {
         "sport": "tennis",
         "source": "ESPN public ATP/WTA scoreboards",
         "range_start": args.start_date.isoformat(),
         "range_end": args.end_date.isoformat(),
-        "captured_at_utc": datetime.now(timezone.utc).isoformat(),
-        "results_fetched": len(rows),
         "slices": diagnostics,
-        "parse_issue_count": sum(x["parse_issue_count"] for x in diagnostics),
         "coverage_verified_against_independent_draw": False,
-        "results_by_tour": dict(Counter(r["league"] for r in rows)),
         "availability_policy": "first observed final; retrospective rows usable prospectively only",
-        "results_added": added,
-        "history_rows_after_merge": total,
         "forecast_role": "historical training evidence only; no predictions are generated here",
     }
-    summary_path = Path(args.summary)
-    summary_path.parent.mkdir(parents=True, exist_ok=True)
-    summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
-    print(json.dumps(summary, ensure_ascii=False))
+    try:
+        rows = collect(args.start_date, args.end_date, diagnostics)
+        summary.update(results_fetched=len(rows), results_by_tour=dict(Counter(r["league"] for r in rows)))
+        if not rows:
+            raise RuntimeError("ESPN returned no completed singles matches; history was not changed")
+        added, total = merge(Path(args.history), rows)
+        summary.update(status="completed", results_added=added, history_rows_after_merge=total)
+    except Exception as exc:
+        summary.update(status="failed", error=str(exc))
+        raise
+    finally:
+        summary.update(captured_at_utc=datetime.now(timezone.utc).isoformat(),
+                       parse_issue_count=sum(x.get("parse_issue_count",0) for x in diagnostics))
+        summary_path = Path(args.summary)
+        summary_path.parent.mkdir(parents=True, exist_ok=True)
+        summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
+        print(json.dumps(summary, ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -29,3 +29,15 @@ point-in-time availability. Missing old timestamps are deliberately excluded.
    alone or fabricate historical timestamps.
 
 No model weights, odds inputs, release approval or CTL/TAS code were changed.
+
+## ESPN schema regression (2026-12-22)
+
+Run 51157528574 failed with 955 missing-athlete-ID diagnostics. Live ESPN
+payloads for 2026-06-10 through 2026-07-14 show the identifier in
+`competitors[].id` and `competitors[].uid`, while `athlete` holds the name.
+Both endpoints can contain both men's and women's draws. The parser now
+validates the identity fields and selects the requested singles circuit
+from the draw. A local live run of the original July 1–14 range recovered
+433 normal completed singles (ATP 135, WTA 298), with no parser issues.
+Coverage remains subject to independent draw reconciliation. Failed runs
+also write the summary artifact and keep history unchanged.
