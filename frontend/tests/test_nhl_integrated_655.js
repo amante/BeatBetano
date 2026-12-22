@@ -1,7 +1,7 @@
 "use strict";
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const {integratedComparison}=require("../nhl-joint-model.js");
+const {integratedComparison,validate}=require("../nhl-joint-model.js");
 const fixture={game_id:"2026020567",home:"NJD",away:"BOS",date:"2026-12-19",start_utc:"2026-12-19T17:00:00Z"};
 function data(){
  const goalie=(id,confirmed=false)=>({id,name:"Goalie "+id,provider_confirmed:confirmed,confirmation_source:confirmed?"RotoWire":null});
@@ -60,4 +60,22 @@ test("new contract reads challenger not legacy; missing inputs never substitute 
  assert.equal(integratedComparison(d,fixture).probabilities,null);
  delete g.scenarios[0].challenger_664;
  assert.equal(integratedComparison(d,fixture),null);
+});
+
+test("published #659 goalie evidence validates without a DOM and preserves challenger output",()=>{
+ const d=data(),g=d.games[0],version="nhl-challenger-2026-27.1-v1";
+ Object.assign(d,{generated_at_utc:g.captured_at_utc,published_at_utc:g.captured_at_utc,blocked_games:[],challenger_664:{model_version:version}});
+ for(const [i,s] of g.scenarios.entries()){
+  Object.assign(s,{expected_goals:{home:3,away:2},goalie_integrity_659:{status:"experimental_conditional",official:false,calibrated:false,markets:{illustrative_ml:{home:.6,away:.4}}}});
+  Object.assign(s.markets,{regulation:{home:.5,draw:.2,away:.3},three_goal_lead:{home:.2,away:.1},first_to_three_goal_lead:{home:.2,away:.1}});
+  const p=i===0?.7:.5;
+  s.challenger_664={status:"experimental_conditional",model_version:version,captured_at_utc:g.captured_at_utc,official:false,calibrated:false,odds_used:false,markets:{illustrative_ml:{home:p,away:1-p},regulation:{home:p-.1,draw:.2,away:.9-p}}};
+ }
+ assert.equal(validate(d),true);
+ assert.ok(Math.abs(integratedComparison(d,fixture).probabilities.home-.55)<1e-12);
+ g.scenarios[0].markets.regulation.draw=1;
+ assert.equal(validate(d),false);
+ g.scenarios[0].markets.regulation.draw=.2;
+ g.captured_at_utc=g.start_utc;
+ assert.equal(validate(d),false);
 });
