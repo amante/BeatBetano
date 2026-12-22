@@ -570,27 +570,54 @@
   const selected=dateInput?.value||comparisonFeed.current_capture?.date;
   const daily=c.daily?.[selected],all=c.comparison;
   const fmt=v=>finite(v)?v.toFixed(4).replace(".",","):"—";
-  compareRoot.append(make("p","Base #206 · Challenger 2026–27.1 · no calibrado · primera captura pregame por partido, sin cuotas.","nhl-joint-note"));
+  compareRoot.append(make("p","Base #206 y Challenger 2026–27.1 originales · candidatos calibrados separados · primera captura pregame por partido, sin cuotas.","nhl-joint-note"));
   compareRoot.append(make("p","Acumulado: "+c.frozen+" partidos congelados · "+c.settled+" resueltos · "+all.n+" comparables · "+(c.coverage?.challenger_664||0)+" con challenger.","daily-source"));
   const summary=make("article",undefined,"nhl-joint-scenario");
   for(const [market,label] of [["ml","ML"],["rt","RT"]]){
    const m=all.metrics?.[market];
-   summary.append(make("p",label+" acumulado · Brier base "+fmt(m?.baseline?.brier)+" / experimental "+fmt(m?.candidate?.brier)+" · Log Loss base "+fmt(m?.baseline?.log_loss)+" / experimental "+fmt(m?.candidate?.log_loss)));
+   summary.append(make("p",label+" originales · Brier base "+fmt(m?.baseline?.brier)+" / experimental "+fmt(m?.candidate?.brier)+" · Log Loss base "+fmt(m?.baseline?.log_loss)+" / experimental "+fmt(m?.candidate?.log_loss)));
   }
   summary.append(make("small",all.verdict==="eligible_for_manual_review"?"Elegible para revisión manual; sin promoción automática.":all.verdict==="do_not_promote"?"No promover: el gate no se superó.":"Evidencia todavía insuficiente; ambos modelos siguen separados."));
   compareRoot.append(summary);
+  const four=c.four_way;
+  const names=[["public_206","Base original"],["public_206_calibrated","Base calibrado"],["challenger_664","Experimental original"],["challenger_664_calibrated","Experimental calibrado"]];
+  if(four){
+   const box=make("article",undefined,"nhl-joint-scenario");
+   box.append(make("h5","Cuatro modelos · misma cohorte de evaluación"));
+   box.append(make("p","Calibración conjunta ML/RT, mínimo 100 resultados previos observados por modelo. "+four.common_n+" partidos resueltos con las cuatro predicciones. No se modifica el pronóstico original.","nhl-joint-footnote"));
+   for(const [name,label] of names){
+    const values=four.common?.[name];
+    box.append(make("p",label+" · cobertura "+(four.coverage?.[name]||0)+" · ML Brier "+fmt(values?.ml?.brier)+" / LL "+fmt(values?.ml?.log_loss)+" · RT Brier "+fmt(values?.rt?.brier)+" / LL "+fmt(values?.rt?.log_loss)));
+   }
+   for(const [raw,cal,label] of [["public_206","public_206_calibrated","Base"],["challenger_664","challenger_664_calibrated","Experimental"]]){
+    const pair=four.pairs?.[raw+"__vs__"+cal];
+    box.append(make("small",label+" · "+(pair?.n||0)+" comparables raw/cal · Δ Brier ML "+fmt(pair?.metrics?.ml?.brier?.delta)+" · Δ Brier RT "+fmt(pair?.metrics?.rt?.brier?.delta)));
+   }
+   compareRoot.append(box);
+  }
   if(!daily){compareRoot.append(make("p","Sin primera captura congelada para "+(selected||"esta fecha")+".","daily-empty"));return;}
   compareRoot.append(make("p",selected+" · "+daily.baseline_available+"/"+daily.frozen+" base · "+daily.challenger_available+"/"+daily.frozen+" experimental · "+daily.paired_settled+" comparables con resultado.","daily-source"));
   for(const [market,label] of [["ml","ML"],["rt","RT"]]){
    const b=daily.paired_base?.[market],x=daily.paired_challenger?.[market];
    compareRoot.append(make("p",label+" del día · Brier "+fmt(b?.brier)+" / "+fmt(x?.brier)+" · Log Loss "+fmt(b?.log_loss)+" / "+fmt(x?.log_loss),"nhl-joint-footnote"));
   }
+  if(daily.four_common){
+   compareRoot.append(make("p","Cuatro modelos del día · "+daily.four_common_n+" partidos comparables","daily-source"));
+   for(const [name,label] of names){
+    const v=daily.four_common[name];
+    compareRoot.append(make("p",label+" · ML Brier "+fmt(v?.ml?.brier)+" / LL "+fmt(v?.ml?.log_loss)+" · RT Brier "+fmt(v?.rt?.brier)+" / LL "+fmt(v?.rt?.log_loss),"nhl-joint-footnote"));
+   }
+  }
   for(const g of c.recent_games?.[selected]||[]){
    const card=make("article",undefined,"nhl-joint-scenario");
    card.append(make("h5",g.away+" @ "+g.home));
-   for(const [key,label] of [["baseline","Base #206"],["challenger","Experimental 2026–27.1"]]){
+   for(const [key,label] of [["baseline","Base original #206"],["baseline_calibrated","Base calibrado"],["challenger","Experimental 2026–27.1 original"],["challenger_calibrated","Experimental 2026–27.1 calibrado"]]){
     const p=g[key];
     card.append(make("p",p?label+" · ML "+g.home+" "+pct(p.ml.home)+" / "+g.away+" "+pct(p.ml.away)+" · RT "+pct(p.rt.home)+" / empate "+pct(p.rt.draw)+" / "+pct(p.rt.away):label+" · no disponible","nhl-joint-footnote"));
+   }
+   for(const [name,label] of [["public_206_calibrated","Base calibrado"],["challenger_664_calibrated","Experimental calibrado"]]){
+    const fit=g.calibration?.[name],missing=g.calibration_missing?.[name];
+    if(fit)card.append(make("small",label+" · "+fit.training_n+"/"+fit.minimum_prior_results+" previos"+(missing==="raw_model_unavailable"?" · original no disponible":fit.status==="fitted_research"?" · T="+fit.temperature:" · calentamiento; sin pronóstico calibrado")));
    }
    if(g.challenger_missing)card.append(make("small",g.challenger_missing==="unknown_or_invalid_scenario_weights"?"Sin pesos completos de arqueros; no se imputan.":"Faltan componentes requeridos para el challenger."));
    card.append(make("p",g.result?"Final: "+g.home+" "+g.result.home_score+" – "+g.result.away_score+" "+g.away+" ("+g.result.stage+")":"Resultado oficial pendiente","nhl-joint-footnote"));
