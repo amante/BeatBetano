@@ -12,6 +12,6 @@ def main():
  if not 1<=a.limit<=200 or not 0<=a.per_team<=10:raise ValueError("Limit out of range")
  report=capture(json.loads(Path(a.history).read_text()),limit=a.limit,cache_dir=a.cache_dir,per_team=a.per_team)
  target=Path(a.output);target.parent.mkdir(parents=True,exist_ok=True);target.write_text(json.dumps(report,indent=2))
- print(json.dumps({"team_games":len(report["games"]),"errors":len(report["errors"])}))
+ print(json.dumps({"team_games":len(report["games"]),"errors":len(report["errors"]),"duration_source_game_counts":report.get("duration_source_game_counts",{})}))
 if __name__=="__main__":main()
 
