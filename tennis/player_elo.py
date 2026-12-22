@@ -5,6 +5,7 @@ import os
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
+from tennis.scoreboard import event_key, merge_observation
 
 FINAL_STATUSES = {"STATUS_FINAL", "FINAL", "STATUS_FULL_TIME"}
 TOURS = {"ATP", "WTA"}
@@ -33,9 +34,13 @@ def _valid_completed(row, tour, as_of):
         return False
     try:
         start = _moment(row["start_utc"])
+        settled = _moment(row["settled_at_utc"])
+        available = _moment(row["available_at_utc"])
+        observed = _moment(row["observed_at_utc"])
     except (KeyError, TypeError, ValueError):
         return False
-    if start >= as_of:
+    if (row.get("normal_completion") is not True or not row.get("id")
+            or not start < settled <= available <= observed < as_of):
         return False
     home = str(row.get("home_player_id") or "")
     away = str(row.get("away_player_id") or "")
@@ -44,7 +49,21 @@ def _valid_completed(row, tour, as_of):
 
 
 def _ratings(history, tour, as_of):
-    rows = [row for row in history if _valid_completed(row, tour, as_of)]
+    unique = {}
+    conflicts = {event_key(r) for r in history if isinstance(r,dict)
+                 and r.get("sport")=="tennis" and _tour(r)==tour and r.get("status")=="STATUS_CONFLICT"}
+    for row in history:
+        if not _valid_completed(row, tour, as_of):
+            continue
+        key = event_key(row)
+        if key in conflicts:
+            continue
+        try:
+            unique[key] = merge_observation(unique.get(key), row)
+        except ValueError:
+            unique.pop(key, None)
+            conflicts.add(key)
+    rows = list(unique.values())
     rows.sort(key=lambda row: (_moment(row["start_utc"]), str(row.get("id", ""))))
     ratings = {}
     played = Counter()
@@ -76,7 +95,7 @@ def build_source(games, as_of_utc, history, model_code_revision=None):
     training_rows = [row for tour in sorted(TOURS) for row in usable[tour][0]]
     encoded = json.dumps(training_rows, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     training_sha = hashlib.sha256(encoded.encode()).hexdigest()
-    latest_training = max((_moment(row["start_utc"]) for row in training_rows), default=None)
+    latest_training = max((_moment(row["available_at_utc"]) for row in training_rows), default=None)
     code_sha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     provenance = {
         "model_code_sha256": code_sha,
@@ -114,11 +133,13 @@ def build_source(games, as_of_utc, history, model_code_revision=None):
             "away": game["away"],
             "home_player_id": first_id or None,
             "away_player_id": second_id or None,
-            "model_version": "tennis-player-elo-overall-v1",
+            "model_version": "tennis-player-elo-overall-v2",
             "assumptions": assumptions,
             "unresolved_inputs": unresolved,
         }
-        if tour not in TOURS:
+        if _moment(game["start_utc"]) <= as_of:
+            event["missing_baseline_reason"] = "fixture_not_pregame"
+        elif tour not in TOURS:
             event["missing_baseline_reason"] = "unsupported_tour"
         elif not first_id or not second_id or first_id == second_id:
             event["missing_baseline_reason"] = "player_identity_unavailable"
@@ -140,7 +161,7 @@ def build_source(games, as_of_utc, history, model_code_revision=None):
         "sport": "tennis",
         "as_of_utc": as_of.isoformat().replace("+00:00", "Z"),
         "odds_used_in_sport_model": False,
-        "model_version": "tennis-player-elo-overall-v1",
+        "model_version": "tennis-player-elo-overall-v2",
         "model_provenance": provenance,
         "events": events,
         "source": "ESPN public scoreboard and prior completed results",

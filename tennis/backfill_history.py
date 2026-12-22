@@ -7,17 +7,19 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from frontend.collect_daily import parse_event
+from tennis.scoreboard import parse_scoreboard, event_key, merge_observation, moment
+from collections import Counter
 
 BASE = "https://site.api.espn.com/apis/site/v2/sports/tennis"
 TOURS = ("ATP", "WTA")
-FINAL = {"STATUS_FINAL", "STATUS_FULL_TIME", "FINAL"}
 MAX_DAYS = 3 * 366
 SPLIT_THRESHOLD = 900
 
 
-def _request(tour, start, end):
-    query = urlencode({"dates": f"{start:%Y%m%d}-{end:%Y%m%d}", "limit": 1000})
+def _request(tour, start, end, diagnostics=None):
+    # Include tournaments that began before the requested slice.
+    query_start = start - timedelta(days=21)
+    query = urlencode({"dates": f"{query_start:%Y%m%d}-{end:%Y%m%d}", "limit": 1000})
     url = f"{BASE}/{tour.lower()}/scoreboard?{query}"
     request = Request(url, headers={"User-Agent": "BeatBetano tennis history research/1.0",
                                     "Accept": "application/json"})
@@ -31,23 +33,23 @@ def _request(tour, start, end):
                 raise ValueError(f"Unexpected ESPN scoreboard schema for {tour} {start}..{end}")
             if len(events) >= SPLIT_THRESHOLD and start < end:
                 middle = start + timedelta(days=(end - start).days // 2)
-                return (_request(tour, start, middle)
-                        + _request(tour, middle + timedelta(days=1), end))
-            rows = []
-            for event in events:
-                row = parse_event(event, "tennis", league=tour)
-                if not row or row.get("completed") is not True:
-                    continue
-                if str(row.get("status", "")).upper() not in FINAL:
-                    continue
-                first, second, winner = (row.get("home_player_id"), row.get("away_player_id"),
-                                         row.get("winner_player_id"))
-                if not first or not second or not winner or first == second or winner not in (first, second):
-                    continue
-                started = datetime.fromisoformat(row["start_utc"].replace("Z", "+00:00"))
-                if started.date() < start or started.date() > end:
-                    continue
-                rows.append(row)
+                return (_request(tour, start, middle, diagnostics)
+                        + _request(tour, middle + timedelta(days=1), end, diagnostics))
+            observed = datetime.now(timezone.utc).isoformat()
+            parsed, issues = parse_scoreboard(payload, tour, observed)
+            if issues:
+                print(json.dumps({"tour": tour, "start": str(start), "end": str(end),
+                                  "partial_parse": issues[:30], "issue_count": len(issues)}))
+            rows = [r for r in parsed if r["normal_completion"]
+                    and start <= moment(r["start_utc"]).date() <= end]
+            # A nonempty response with unknown structure cannot silently become a valid empty slice.
+            if issues and not parsed:
+                raise ValueError("Tennis response cannot be parsed")
+            if diagnostics is not None:
+                diagnostics.append({"tour":tour,"start":str(start),"end":str(end),
+                                    "tournaments":len(events),"parsed_matches":len(parsed),
+                                    "normal_finals_in_range":len(rows),"parse_issue_count":len(issues),
+                                    "parse_issues":issues[:30]})
             return rows
         except Exception as exc:
             last_error = exc
@@ -56,7 +58,7 @@ def _request(tour, start, end):
     raise RuntimeError(f"ESPN fetch failed for {tour} {start}..{end}: {last_error}") from last_error
 
 
-def collect(start, end):
+def collect(start, end, diagnostics=None):
     if end < start:
         raise ValueError("end-date must be on or after start-date")
     if (end - start).days > MAX_DAYS:
@@ -66,20 +68,15 @@ def collect(start, end):
     while cursor <= end:
         chunk_end = min(end, cursor + timedelta(days=27))
         for tour in TOURS:
-            rows.extend(_request(tour, cursor, chunk_end))
+            rows.extend(_request(tour, cursor, chunk_end, diagnostics))
         cursor = chunk_end + timedelta(days=1)
     by_id = {}
     for row in rows:
         event_id = str(row.get("id") or "")
         if not event_id:
             continue
-        storage_key = f"{row.get('league')}:{event_id}"
-        existing = by_id.get(storage_key)
-        if existing is not None:
-            identity = ("start_utc", "league", "home_player_id", "away_player_id", "winner_player_id")
-            if any(existing.get(key) != row.get(key) for key in identity):
-                raise ValueError(f"Conflicting ESPN tennis result for event {storage_key}")
-        by_id[storage_key] = row
+        storage_key = event_key(row)
+        by_id[storage_key] = merge_observation(by_id.get(storage_key), row)
     return sorted(by_id.values(), key=lambda row: (row["start_utc"], row["league"], row["id"]))
 
 
@@ -87,20 +84,13 @@ def merge(history_path, additions):
     existing = json.loads(history_path.read_text()) if history_path.exists() else []
     if not isinstance(existing, list):
         raise ValueError("History file must contain a JSON list")
-    keyed = {f"{row.get('sport', '')}:{row.get('id')}": row
-             for row in existing if isinstance(row, dict) and row.get("id") is not None}
+    keyed = {event_key(row): row for row in existing
+             if isinstance(row, dict) and row.get("id") is not None}
     added = 0
     for row in additions:
-        key = f"{row['sport']}:{row['id']}"
-        old = keyed.get(key)
-        if old is not None:
-            identity = ("sport", "start_utc", "league", "home_player_id", "away_player_id", "winner_player_id")
-            if any(old.get(field) not in (None, row.get(field)) for field in identity):
-                raise ValueError(f"History conflicts with ESPN event {key}; no file written")
-            keyed[key] = {**old, **row}
-        else:
-            keyed[key] = row
-            added += 1
+        key = event_key(row)
+        added += key not in keyed
+        keyed[key] = merge_observation(keyed.get(key), row)
     merged = sorted(keyed.values(), key=lambda row: (
         str(row.get("start_utc") or ""), str(row.get("sport") or ""), str(row.get("id") or "")))
     temp = history_path.with_suffix(history_path.suffix + ".tmp")
@@ -117,7 +107,8 @@ def main():
     parser.add_argument("--history", default="frontend/data/history.json")
     parser.add_argument("--summary", default="tennis-backfill-summary.json")
     args = parser.parse_args()
-    rows = collect(args.start_date, args.end_date)
+    diagnostics = []
+    rows = collect(args.start_date, args.end_date, diagnostics)
     if not rows:
         raise RuntimeError("ESPN returned no completed singles matches; history was not changed")
     added, total = merge(Path(args.history), rows)
@@ -128,6 +119,11 @@ def main():
         "range_end": args.end_date.isoformat(),
         "captured_at_utc": datetime.now(timezone.utc).isoformat(),
         "results_fetched": len(rows),
+        "slices": diagnostics,
+        "parse_issue_count": sum(x["parse_issue_count"] for x in diagnostics),
+        "coverage_verified_against_independent_draw": False,
+        "results_by_tour": dict(Counter(r["league"] for r in rows)),
+        "availability_policy": "first observed final; retrospective rows usable prospectively only",
         "results_added": added,
         "history_rows_after_merge": total,
         "forecast_role": "historical training evidence only; no predictions are generated here",

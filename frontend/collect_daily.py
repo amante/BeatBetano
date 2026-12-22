@@ -2,10 +2,13 @@
 
 Snapshots contain fixtures/results only. They are NOT model predictions.
 """
-import argparse,json,urllib.request
+import argparse,json,urllib.request,sys
 from datetime import datetime,timedelta
 from zoneinfo import ZoneInfo
 from pathlib import Path
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from tennis.scoreboard import parse_scoreboard, merge_observation, moment
 
 TZ=ZoneInfo("America/Santiago")
 NBA_SCHEDULE_TZ=ZoneInfo("America/New_York")
@@ -77,8 +80,13 @@ def collect(day,fetch=get_json):
     d=(datetime.fromisoformat(day)+timedelta(days=delta)).strftime("%Y%m%d")
     try:
      data=fetch(BASE+path+"/scoreboard?dates="+d+"&limit=300")
-     for e in data.get("events") or []:
-      item=parse_event(e,sport,country,league)
+     if sport=="tennis":
+      candidates, issues=parse_scoreboard(data,league,datetime.now(ZoneInfo("UTC")).isoformat())
+      for issue in issues:
+       result["errors"].append({"sport":sport,"feed":league,"date":d,"error":issue[:150]})
+     else:
+      candidates=[parse_event(e,sport,country,league) for e in data.get("events") or []]
+     for item in candidates:
       if item:
        start=datetime.fromisoformat(item["start_utc"].replace("Z","+00:00"))
        if sport=="nba":
@@ -91,11 +99,22 @@ def collect(day,fetch=get_json):
         rows.append(item)
     except Exception as exc:
      result["errors"].append({"sport":sport,"feed":league,"date":d,"error":str(exc)[:150]})
-   unique={x["id"]:x for x in rows}
+   unique={}
+   quarantined=set()
+   for x in rows:
+    if x["id"] in quarantined:continue
+    try:
+     unique[x["id"]]=merge_observation(unique.get(x["id"]),x) if sport=="tennis" else x
+    except ValueError as exc:
+     unique.pop(x["id"],None)
+     quarantined.add(x["id"])
+     result["errors"].append({"sport":sport,"feed":league,"date":day,"error":str(exc)})
+
    result["games"].extend(unique.values())
    result["feeds"][sport].append({"competition":league,"country":country,
       "games":len(unique),"complete":not any(e["sport"]==sport and e["feed"]==league for e in result["errors"])})
  result["games"].sort(key=lambda x:(x["start_utc"],x["sport"],x["id"]))
+ result["as_of_utc"]=datetime.now(ZoneInfo("UTC")).isoformat()
  return result
 
 def main():
@@ -109,6 +128,7 @@ def main():
  out["games"]=sorted(older["games"]+out["games"],key=lambda x:(x["start_utc"],x["sport"],x["id"]))
  out["errors"].extend(older["errors"])
  out["included_dates"]=[prev,a.date]
+ out["as_of_utc"]=older["as_of_utc"]
  target=Path(a.out);target.parent.mkdir(parents=True,exist_ok=True)
  target.write_text(json.dumps(out,ensure_ascii=False,indent=2))
  print(json.dumps({"games":len(out["games"]),"feed_errors":len(out["errors"]),"sports":list(out["feeds"])}))
