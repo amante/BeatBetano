@@ -14,7 +14,7 @@ class Response:
    ex=requests.HTTPError(str(self.status_code));ex.response=self;raise ex
 class Fake:
  def __init__(self):self.calls=[]
- def get(self,url,timeout=0):
+ def get(self,url,timeout=0,allow_redirects=True):
   self.calls.append(url)
   if "official.nba.com" in url:
    return Response(text='<a href="'+entry("12_00PM")["url"]+'">A</a><a href="'+entry("11_45AM")["url"]+'">B</a>')
