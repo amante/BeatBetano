@@ -49,7 +49,7 @@ def estimate(team, roster_team, lineup_record, player_history, emitted_at, tipof
     source = lineup_record.get("source_url")
     observed = lineup_record.get("observed_at_utc")
     host = (urlparse(str(source)).hostname or "").lower()
-    if not (lineup_status in ("projected", "confirmed") and host.endswith("rotowire.com")):
+    if not (lineup_status in ("projected", "confirmed") and (host == "rotowire.com" or host.endswith(".rotowire.com"))):
         return {"status": "lineup_source_unavailable", "weights": {}, "players": []}
     try:
         observed_at = utc(observed)
@@ -70,20 +70,31 @@ def estimate(team, roster_team, lineup_record, player_history, emitted_at, tipof
         return {"status": "five_unique_roster_matched_starters_required", "weights": {}, "players": []}
     rows = player_history if isinstance(player_history, list) else player_history.get("players", [])
     by_id = {pid: [] for pid in ids}
+    seen = {}
+    conflicts = set()
     for row in rows:
         pid = str(row.get("player_id") or "")
         if pid not in by_id or row.get("team") != team or row.get("starter_reported_postgame") is not True:
             continue
         try:
-            if utc(row["tipoff_utc"]) >= start or utc(row["observed_at_utc"]) > emitted:
+            if not utc(row["tipoff_utc"]) < utc(row["observed_at_utc"]) <= emitted or utc(row["observed_at_utc"]) >= start:
                 continue
         except (KeyError, TypeError, ValueError):
             continue
         minutes = row.get("minutes_played")
         if (row.get("did_not_play") or type(minutes) not in (int, float)
-                or not math.isfinite(minutes) or minutes <= 0):
+                or not math.isfinite(minutes) or not 0 < minutes <= 65):
             continue
-        by_id[pid].append((utc(row["tipoff_utc"]), float(minutes)))
+        event = utc(row["tipoff_utc"])
+        key = (pid, str(row.get("game_id") or event.isoformat()))
+        sample = (event, float(minutes))
+        if key in seen and seen[key] != sample:
+            conflicts.add(key)
+        else:
+            seen[key] = sample
+    for key, sample in seen.items():
+        if key not in conflicts:
+            by_id[key[0]].append(sample)
     details = []
     weights = {}
     for player, pid in zip(starters, ids):
@@ -124,3 +135,4 @@ def apply_role_weights(rotation_samples, starter_evidence, history_by_player=Non
         row["position_abbreviation"] = details.get(pid, {}).get("position")
         applied.append(pid)
     return applied
+

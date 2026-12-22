@@ -23,20 +23,21 @@ def resolve(snapshot,roster_feed,status_feed,lineups):
   raise ValueError("Source snapshot mismatch")
  output={}
  for game in snapshot["predictions"]:
-  gid=str(game["game_id"]);tip=utc(game["tipoff_utc"])
+  gid=str(game["game_id"]);tip=utc(game["tipoff_utc"]);issue=utc(snapshot.get("created_at_utc")) or tip
   teams={}
   for team in (game["home_team"],game["away_team"]):
    evidence=roster_feed.get("games",{}).get(gid,{}).get("teams",{}).get(team,{})
    observed=utc(evidence.get("observed_at_utc"))
    members=evidence.get("players",[])
-   good=bool(observed and tip and observed<tip and evidence.get("source_url") and evidence.get("roster_complete") is True and isinstance(members,list) and len(members)>=5)
+   good=bool(observed and tip and observed<tip and observed<=issue and evidence.get("source_url") and evidence.get("roster_complete") is True and isinstance(members,list) and len(members)>=5)
    selected=lineups.get("games",{}).get(gid,{}).get("teams",{}).get(team,{})
-   starter_names=selected.get("starters",[]) if selected.get("lineup_status") in ("confirmed","projected") else []
+   lineup_time=utc(selected.get("observed_at_utc"))
+   starter_names=selected.get("starters",[]) if selected.get("lineup_status") in ("confirmed","projected") and lineup_time and lineup_time<tip and lineup_time<=issue else []
    status_rows=status_feed.get("games",{}).get(gid,{}).get("teams",{}).get(team,[])
    statuses={}
    for row in status_rows if isinstance(status_rows,list) else []:
     pid=str(row.get("player_id") or "");time=utc(row.get("observed_at_utc"))
-    if pid and time and time<tip and row.get("source_url") and row.get("status") in OUT|IN|UNKNOWN:
+    if pid and time and time<tip and time<=issue and row.get("source_url") and row.get("status") in OUT|IN|UNKNOWN:
      statuses.setdefault(pid,[]).append(row)
    players=[];unresolved=[];seen=set()
    for member in members if good else []:
@@ -110,3 +111,4 @@ def main():
   target=Path(path);target.parent.mkdir(parents=True,exist_ok=True);target.write_text(value)
  print(json.dumps({"games":len(result["games"]),"ready_teams":sum(t["allocation_ready"] for g in result["games"].values() for t in g["teams"].values())}))
 if __name__=="__main__":main()
+

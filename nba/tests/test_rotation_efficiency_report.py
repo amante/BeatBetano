@@ -5,7 +5,7 @@ from rotation_efficiency_report import build
 def data():
  snap={"content_sha256":"abc","predictions":[{"game_id":"future","away_team":"BOS","home_team":"NYK","tipoff_utc":"2026-11-01T01:00:00Z"}]}
  history=[{"game_id":str(i),"tipoff_utc":f"2026-10-{i+10:02d}T01:00:00Z"} for i in range(3)]
- players={"players":[{"game_id":str(i),"team":"BOS","player_id":"a","player":"Athlete One","minutes_played":30+i,"did_not_play":False} for i in range(3)]}
+ players={"players":[{"game_id":str(i),"team":"BOS","player_id":"a","player":"Athlete One","minutes_played":30+i,"observed_at_utc":f"2026-10-{i+10:02d}T05:00:00Z","did_not_play":False} for i in range(3)]}
  return snap,history,players
 class Tests(unittest.TestCase):
  def test_minutes_and_missing_efficiency(self):
@@ -28,3 +28,4 @@ class Tests(unittest.TestCase):
   a,b,c=data();c["players"]=c["players"][:1]
   self.assertIsNone(build(a,b,c)["games"]["future"]["teams"]["BOS"]["provisional_rotation"][0]["minutes_projection"])
 if __name__=="__main__":unittest.main()
+

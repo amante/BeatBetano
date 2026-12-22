@@ -74,6 +74,8 @@ class OfficialInjuryImpactTests(unittest.TestCase):
         self.assertEqual(home["replacement_history_gaps"], [])
         self.assertGreater(home["historical_output_loss_per_game"]["points"], 0)
         self.assertGreater(home["historical_output_from_added_minutes_per_game"]["points"], 0)
+        # Identical player scoring rates imply no net production change after reallocating minutes.
+        self.assertAlmostEqual(home["historical_output_loss_per_game"]["points"], home["historical_output_from_added_minutes_per_game"]["points"], places=2)
         self.assertFalse(result["baseline_probabilities_changed"])
         self.assertFalse(game["probabilities_adjusted"])
 
@@ -102,3 +104,4 @@ class OfficialInjuryImpactTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

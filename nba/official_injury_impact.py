@@ -63,30 +63,43 @@ def _official_claims(player, emitted_at, tipoff):
 
 def _history_by_player(rows, team, emitted_at, tipoff):
     grouped = defaultdict(list)
+    seen = {}
+    conflicts = set()
     for row in rows:
         if row.get("team") != team or not row.get("player_id"):
             continue
         try:
             event = utc(row["tipoff_utc"])
             observed = utc(row["observed_at_utc"])
-            if event >= utc(tipoff) or observed > utc(emitted_at):
+            if not event < observed <= min(utc(emitted_at), utc(tipoff)):
                 continue
         except (KeyError, TypeError, ValueError):
             continue
         if (row.get("did_not_play") or type(row.get("minutes_played")) not in (int, float)
-                or row["minutes_played"] <= 0):
+                or not math.isfinite(row["minutes_played"]) or not 0 < row["minutes_played"] <= 65):
             continue
-        grouped[str(row["player_id"])].append(row)
+        pid = str(row["player_id"])
+        key = (pid, str(row.get("game_id") or event.isoformat()))
+        signature = (event, row["minutes_played"], *(row.get(f) for f in STAT_FIELDS))
+        if key in seen and signature != seen[key][0]:
+            conflicts.add(key)
+        else:
+            seen[key] = (signature, row)
+    for key, (_, row) in seen.items():
+        if key not in conflicts:
+            grouped[key[0]].append(row)
     result = {}
     for pid, sample in grouped.items():
         sample.sort(key=lambda item: utc(item["tipoff_utc"]))
         sample = sample[-MAX_HISTORY:]
         rates = {}
+        per_minute = {}
         for field in STAT_FIELDS:
-            values = [row.get(field) for row in sample]
-            valid = [value for value in values if type(value) in (int, float)
-                     and math.isfinite(value) and value >= 0]
-            rates[field] = round(sum(valid) / len(valid), 3) if len(valid) >= MIN_HISTORY else None
+            valid = [row for row in sample if type(row.get(field)) in (int, float)
+                     and math.isfinite(row[field]) and row[field] >= 0]
+            rates[field] = round(sum(row[field] for row in valid) / len(valid), 3) if len(valid) >= MIN_HISTORY else None
+            per_minute[field] = (sum(row[field] for row in valid) / sum(row["minutes_played"] for row in valid)
+                                 if len(valid) >= MIN_HISTORY else None)
         valid_minutes = [row["minutes_played"] for row in sample
                          if type(row["minutes_played"]) in (int, float)
                          and math.isfinite(row["minutes_played"]) and row["minutes_played"] > 0]
@@ -99,15 +112,17 @@ def _history_by_player(rows, team, emitted_at, tipoff):
                                                        "limited" if minute_count >= MIN_MINUTE_HISTORY else None),
                        "minutes_estimate_method": "mean_last_5_observed_appearances"
                        if minute_count >= MIN_MINUTE_HISTORY else None,
-                       "per_game": rates,
+                       "per_game": rates, "per_minute": per_minute,
                        "observed_through_utc": max(row["observed_at_utc"] for row in sample)}
     return result
 
 
-def _allocations(team, rotation_team, out_ids, history_by_player, out_players, starter_evidence=None):
-    samples = {str(row.get("player_id")): row for row in rotation_team.get("provisional_rotation", [])
+def _allocations(team, rotation_team, out_ids, history_by_player, out_players, starter_evidence=None, current_roster=None):
+    samples = {str(row.get("player_id")): dict(row) for row in rotation_team.get("provisional_rotation", [])
                if row.get("player_id") and type(row.get("minutes_projection")) in (int, float)
                and math.isfinite(row["minutes_projection"]) and row["minutes_projection"] >= 0}
+    if current_roster is not None:
+        samples = {pid: row for pid, row in samples.items() if pid in current_roster}
     # Officially OUT players can be absent from the recent rotation list
     # precisely because they have been unavailable. Recover their weight from
     # pre-tipoff appearances in the longer current-season sample.
@@ -125,6 +140,8 @@ def _allocations(team, rotation_team, out_ids, history_by_player, out_players, s
     starter_evidence = starter_evidence or {"status": "lineup_source_unavailable", "weights": {}, "players": []}
     from starting_lineup_minutes import apply_role_weights
     starter_details = {str(row.get("player_id")): row for row in starter_evidence.get("players", [])}
+    if current_roster is not None:
+        starter_evidence = {**starter_evidence, "weights": {pid: v for pid, v in starter_evidence.get("weights", {}).items() if pid in current_roster}}
     starter_applied = apply_role_weights(samples, starter_evidence, history_by_player)
     missing_out = sorted(out_ids - set(samples))
     if missing_out:
@@ -140,14 +157,20 @@ def _allocations(team, rotation_team, out_ids, history_by_player, out_players, s
 
     def allocate(excluded):
         candidates = [{"player_id": pid, "status": "out" if pid in excluded else "available",
-                      "expected_weight": row["minutes_projection"], "max_units": 48}
+                      "expected_weight": row["minutes_projection"], "max_units": (current_roster or {}).get(pid, {}).get("max_minutes", 48)}
                      for pid, row in sorted(samples.items())]
         return project_nba_minutes({"roster_complete": True,
                                     "availability_source_verified": True,
                                     "players": candidates})
 
-    baseline = allocate(set())
-    conditional = allocate(out_ids)
+    try:
+        if current_roster is not None and any(type(p.get("max_minutes", 48)) not in (int, float)
+                or not 0 <= p.get("max_minutes", 48) <= 48 for p in current_roster.values()):
+            raise ValueError("invalid regulation cap")
+        baseline = allocate(set())
+        conditional = allocate(out_ids)
+    except ValueError:
+        return {"status": "invalid_rotation_caps_or_weights", "baseline": None, "conditional": None, "changes": []}
     if baseline.get("allocations") is None or conditional.get("allocations") is None:
         return {"status": "minute_allocation_infeasible", "baseline": baseline,
                 "conditional": conditional, "changes": []}
@@ -222,30 +245,34 @@ def _team_impact(team, roster, rotation_team, history, emitted_at, tipoff, repor
         if out_ids.intersection(starter_evidence.get("weights", {})):
             starter_evidence = {"status": "official_injury_conflicts_with_reported_starters",
                                 "weights": {}, "players": []}
-    allocation = _allocations(team, rotation_team, out_ids, samples, out_players, starter_evidence) if out_ids else {
+    allocation = _allocations(team, rotation_team, out_ids, samples, out_players, starter_evidence, by_id) if out_ids else {
         "status": "no_official_out_players", "baseline": None,
         "conditional": None, "changes": [], "lineup_role_weights_applied": 0,
         "lineup_evidence_status": "no_official_out_players"}
 
     change_by_id = {row["player_id"]: row for row in allocation["changes"]}
     redistributed = {field: 0.0 for field in STAT_FIELDS}
+    if allocation["status"] == "conditional_historical_rotation_scenario":
+        losses = {field: 0.0 for field in STAT_FIELDS}
     missing_recipient_history = []
     for pid, change in change_by_id.items():
         delta = change["minute_delta"]
-        if delta <= 0:
+        if delta == 0:
             continue
         historical = samples.get(pid)
         if not historical:
             missing_recipient_history.append(pid)
             continue
         for field in STAT_FIELDS:
-            per_game = historical["per_game"].get(field)
-            minutes = historical.get("average_minutes")
-            if per_game is None or not minutes:
+            rate = historical["per_minute"].get(field)
+            if rate is None:
                 missing_recipient_history.append(pid + ":" + field)
                 continue
-            amount = delta * per_game / minutes
-            redistributed[field] += amount
+            amount = delta * rate
+            if amount >= 0:
+                redistributed[field] += amount
+            else:
+                losses[field] -= amount
             change.setdefault("historical_output_delta_per_game", {})[field] = round(amount, 3)
 
     unknown_statuses = sum(player.get("status") in ("unknown", "questionable", "doubtful")
@@ -334,3 +361,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

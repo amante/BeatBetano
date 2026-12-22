@@ -319,44 +319,50 @@ def _multi_source_team_points(team, availability_team, rotation_team, lineup_rec
                 losses[field] += float(value)
     unquantified_outs = [row for row in outs
                          if row not in quantified_outs]
-    if unquantified_outs and not quantified_outs:
+    # Do not allocate minutes to an accepted OUT whose history is missing.
+    if unquantified_outs:
         return {"accepted_out_players": outs, "unquantified_out_players": unquantified_outs,
                 "players_without_required_history": sorted(set(missing_required)),
                 "unsupported_descriptive_statistics": sorted(set(missing_descriptive))}, "missing_out_player_history"
-    # Partial scenarios use only absences with historical minutes and scoring;
-    # unresolved absences remain visible and are never assigned invented values.
     out_ids = {row["player_id"] for row in quantified_outs}
 
     starter_evidence = estimate_starter_minutes(team, availability_team, lineup_record or {},
                                                 player_rows, emitted_at, tipoff)
-    allocation = _allocations(team, rotation_team, out_ids, samples, quantified_outs, starter_evidence)
+    if out_ids.intersection(starter_evidence.get("weights", {})):
+        starter_evidence = {"status": "injury_conflicts_with_reported_starters", "weights": {}, "players": []}
+    allocation = _allocations(team, rotation_team, out_ids, samples, quantified_outs, starter_evidence, by_id)
     if allocation.get("status") != "conditional_historical_rotation_scenario":
         return {"accepted_out_players": outs, "minute_redistribution": allocation}, "minute_redistribution_unavailable"
     added = {field: 0.0 for field in STAT_FIELDS}
+    losses = {field: 0.0 for field in STAT_FIELDS}
     missing_recipients = []
     missing_descriptive_recipients = []
     for change in allocation.get("changes", []):
         delta = change.get("minute_delta", 0)
-        if delta <= 0:
+        if delta == 0:
             continue
         historical = samples.get(str(change.get("player_id")))
         if not historical or not historical.get("average_minutes"):
             missing_recipients.append(str(change.get("player_id")) + ":minutes")
             continue
         for field in STAT_FIELDS:
-            value = historical.get("per_game", {}).get(field)
+            value = historical.get("per_minute", {}).get(field)
             if value is None:
                 (missing_recipients if field == "points" else missing_descriptive_recipients).append(
                     str(change.get("player_id")) + ":" + field)
             else:
-                added[field] += delta * float(value) / float(historical["average_minutes"])
+                amount = delta * float(value)
+                if amount >= 0:
+                    added[field] += amount
+                else:
+                    losses[field] -= amount
     if missing_recipients:
         return {"accepted_out_players": outs, "minute_redistribution": allocation,
                 "replacement_history_gaps": sorted(set(missing_recipients)),
                 "unsupported_descriptive_replacement_statistics":
                     sorted(set(missing_descriptive_recipients))}, "incomplete_replacement_history"
-    return {"status": "partial_historical_rotation_scenario" if unquantified_outs else "conditional_historical_rotation_scenario",
-            "is_partial": bool(unquantified_outs),
+    return {"status": "conditional_historical_rotation_scenario",
+            "is_partial": False,
             "official_out_count": official_count, "secondary_consensus_out_count": secondary_count,
             "secondary_provider_out_count": provider_count,
             "quantified_out_count": len(quantified_outs),
@@ -598,3 +604,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

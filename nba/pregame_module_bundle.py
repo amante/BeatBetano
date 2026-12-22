@@ -15,6 +15,7 @@ from prospective import generate, utc
 from active_roster_resolver import resolve
 from player_status_intake import reconcile
 from rotation_efficiency_report import build as build_rotation
+from rotation_candidate_667 import build as build_rotation_candidate
 from joint_minutes_report import build as build_minutes
 from availability_scenarios import scenarios as build_scenarios
 from official_injury_impact import build as build_injury_impact
@@ -221,6 +222,7 @@ def build(seed, history, scoreboard, game_date, roster, lineups, sporting, offic
     availability = resolve(issued, rebound_roster, statuses, rebound_lineups)
     rotation = build_rotation(issued, history, player_history)
     minutes = build_minutes(issued, rotation, availability)
+    rotation_candidate = build_rotation_candidate(issued, history, player_history, rebound_roster, availability, rebound_lineups)
     scenarios = build_scenarios(issued, rotation, availability)
     injury_impact = build_injury_impact(issued, availability, rotation,
         player_history.get("players", []), emitted_at=issued["created_at_utc"],
@@ -290,6 +292,9 @@ def build(seed, history, scoreboard, game_date, roster, lineups, sporting, offic
                 "joint_allocation": minutes_data,
                 "availability_status": availability.get("games", {}).get(gid, {}),
                 "availability_scenarios": scenarios.get("games", {}).get(gid, {})},
+            "rotation_role_candidate_667": {"connected": True, "affects_prediction": False,
+                "status": "available_not_used" if any(t.get("status") == "conditional_rotation_ready" for t in rotation_candidate["games"][gid]["teams"].values()) else "pending",
+                "entered_prediction": False, "data": rotation_candidate["games"][gid]},
             "availability_impact": {"connected": True, "affects_prediction": False,
                 "status": "available_not_used" if impact_ready else "pending",
                 "entered_prediction": False, "conditional_production_scenario": impact_data,
@@ -312,12 +317,13 @@ def build(seed, history, scoreboard, game_date, roster, lineups, sporting, offic
         "injury_source_conflicts": injury_reconciliation.get("conflict_count", 0),
         "injury_source_unmatched_candidates": injury_reconciliation.get("unmatched_candidate_count", 0),
         "teams_with_minutes_allocations": sum(t.get("allocations") is not None for g in minutes.get("games", {}).values() for t in g.get("teams", {}).values()),
+        "teams_with_role_conditioned_candidate": sum(t.get("status") == "conditional_rotation_ready" for g in rotation_candidate["games"].values() for t in g["teams"].values()),
         "player_position_entries": sum(len(t.get("reported_starters", [])) for g in matchups["games"].values() for t in g["teams"].values()),
         "travel_distance_estimates": sum(t.get("travel_distance_km") is not None for g in travel["games"].values() for t in g["teams"].values()),
         "travel_rest_contexts": sum(t.get("rest_days") is not None for g in travel["games"].values() for t in g["teams"].values()),
         "back_to_back_contexts": sum(t.get("is_back_to_back") is True for g in travel["games"].values() for t in g["teams"].values()),
         "recent_schedule_load_contexts": sum(t.get("games_last_4_days") is not None for g in travel["games"].values() for t in g["teams"].values()),
-        "modules_connected": ["player_matchups", "rotation_minutes", "availability_impact", "travel_time_zones"],
+        "modules_connected": ["player_matchups", "rotation_minutes", "rotation_role_candidate_667", "availability_impact", "travel_time_zones"],
         "modules_affecting_probabilities": [],
         "probabilities_unchanged_from_seed": True,
         "coverage_limitations": ["Projected lineup positions do not establish defensive assignments.",
@@ -351,3 +357,4 @@ def main():
         print(json.dumps(result, indent=2))
 
 if __name__ == "__main__": main()
+
