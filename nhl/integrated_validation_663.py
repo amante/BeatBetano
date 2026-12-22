@@ -30,6 +30,9 @@ PAIRS = [("public_206", name) for name in PATHS] + [
     ("xg_base_662", "xg_ot_662"), ("xg_ot_662", "xg_travel_ot_662"),
     ("xg_base_662", "xg_travel_ot_662"),
 ]
+CHALLENGER_VERSION = "nhl-challenger-2026-27.1-v1"
+CHALLENGER = "challenger_664"
+CHALLENGER_PATH = (CHALLENGER, "markets")
 TEMPERATURES = (0.7, 0.85, 1.0, 1.15, 1.3, 1.5)
 EPS = 2e-5
 
@@ -127,7 +130,9 @@ def weighted(game, path, issued):
             block = s.get(path[0]) or {}
             if block.get("official") is not False or block.get("odds_used", False) is not False:
                 return None, "candidate_provenance_invalid"
-            if path[0] == "shot_quality_661" and not before(block.get("captured_at_utc"), issued, True):
+            if path[0] == CHALLENGER and (block.get("model_version") != CHALLENGER_VERSION or block.get("calibrated") is not False):
+                return None, "challenger_version_or_provenance_invalid"
+            if path[0] in ("shot_quality_661", CHALLENGER) and not before(block.get("captured_at_utc"), issued, True):
                 return None, "candidate_capture_invalid"
             if path[0] != "schedule_overtime_662" and block.get("status") != "experimental_conditional":
                 return None, "candidate_unavailable"
@@ -156,6 +161,9 @@ def freeze(integrated, public, issued, revision):
                     and str(slate.get("run_id")) == run and slate.get("odds_used") is False
                     and slate.get("official") is False and public.get("slate_sha256") == digest(slate))
     publ = {str(g["game_id"]): g for g in slate.get("games", [])} if valid_public else {}
+    marker = integrated.get(CHALLENGER) or {}
+    challenger_active = (marker.get("model_version") == CHALLENGER_VERSION and all(marker.get(k) is False for k in ("official","calibrated","odds_used")))
+    paths = {**PATHS, CHALLENGER: CHALLENGER_PATH} if challenger_active else PATHS
     rows, skipped = [], Counter()
     seen = set()
     for g in integrated.get("games", []):
@@ -177,7 +185,7 @@ def freeze(integrated, public, issued, revision):
             models["public_206"] = p
         else:
             missing["public_206"] = "public_snapshot_missing_or_ineligible"
-        for name, path in PATHS.items():
+        for name, path in paths.items():
             p, reason = weighted(g, path, issued)
             if p:
                 models[name] = p
@@ -200,11 +208,12 @@ def freeze(integrated, public, issued, revision):
         if p:
             rows.append({"game_id": gid, "home": home, "away": away, "start_utc": start,
                          "date": day, "issued_at_utc": issued, "run_id": run, "model_version": None,
-                         "models": {"public_206": p}, "missing": dict.fromkeys(PATHS, "integrated_fixture_unavailable"),
+                         "models": {"public_206": p}, "missing": dict.fromkeys(paths, "integrated_fixture_unavailable"),
                          "personnel_660_present": False})
     return {"kind": "nhl_integrated_validation_forecast_663", "run_id": run, "date": day,
             "issued_at_utc": issued, "code_revision": revision,
             "integrated_sha256": digest(integrated), "public_sha256": digest(public) if valid_public else None,
+            "challenger_version": CHALLENGER_VERSION if challenger_active else None,
             "scheduled_public_games": len(publ), "integrated_games": len(seen),
             "skipped": dict(skipped), "games": rows}
 
@@ -337,12 +346,12 @@ def calibrate(rows, name, market):
             "applied_to_production": False}
 
 
-def evaluate(forecasts, outcomes):
+def evaluate(forecasts, outcomes, pairs_to_compare=PAIRS, common_names=None):
     rows = [(g, outcomes[gid]) for gid, g in forecasts.items() if gid in outcomes
             and same_fixture(g, outcomes[gid]) and before(g["issued_at_utc"], outcomes[gid]["settled_at_utc"])]
     rows.sort(key=lambda r: (r[0]["date"], r[0]["game_id"]))
     pairs = {}
-    for base, name in PAIRS:
+    for base, name in pairs_to_compare:
         cohort = [(g, o) for g, o in rows if base in g["models"] and name in g["models"]]
         denom = sum(base in g["models"] for g, _ in rows)
         coverage = len(cohort)/denom if denom else 0
@@ -359,7 +368,7 @@ def evaluate(forecasts, outcomes):
         pairs[f"{base}__vs__{name}"] = {"n": len(cohort), "baseline_settled_n": denom, "coverage": coverage,
             "seasons": dict(seasons), "model_versions": dict(versions), "metrics": comparisons, "verdict": "eligible_for_manual_review" if enough and improves and stable
             else "do_not_promote" if enough else "experiment_insufficient_evidence"}
-    common_names = ("public_206", "integrated", "goalie_659", "xg_goalie_661", "xg_travel_ot_662")
+    common_names = common_names or ("public_206", "integrated", "goalie_659", "xg_goalie_661", "xg_travel_ot_662")
     common = [(g, o) for g, o in rows if all(n in g["models"] for n in common_names)]
     return {"unique_first_forecasts": len(forecasts), "settled": len(rows),
             "pending": len(forecasts)-len(rows), "coverage": dict(Counter(n for g in forecasts.values() for n in g["models"])),
@@ -372,12 +381,86 @@ def evaluate(forecasts, outcomes):
                                               for m in CLASSES} for n in common_names}}
 
 
+def head_to_head(snapshots, outcomes):
+    """Separate prospective cohort starts only at the new contract; no backfill."""
+    cohort = first_forecasts([s for s in snapshots if s.get("challenger_version") == CHALLENGER_VERSION])
+    base = "public_206"
+    evaluated = evaluate(cohort, outcomes, [(base, CHALLENGER)], (base, CHALLENGER))
+    pair = evaluated["pairs"][f"{base}__vs__{CHALLENGER}"]
+    daily = {}
+    recent = {}
+    for gid, g in sorted(cohort.items(), key=lambda item:(item[1]["date"],item[0])):
+        o = outcomes.get(gid)
+        valid = bool(o and same_fixture(g,o) and before(g["issued_at_utc"],o["settled_at_utc"]))
+        bucket = daily.setdefault(g["date"], {"frozen":0,"baseline_available":0,"challenger_available":0,
+                                               "settled":0,"paired_settled":0,"paired_base":{m:[] for m in CLASSES},
+                                               "paired_challenger":{m:[] for m in CLASSES}})
+        bucket["frozen"] += 1
+        bucket["baseline_available"] += base in g["models"]
+        bucket["challenger_available"] += CHALLENGER in g["models"]
+        bucket["settled"] += valid
+        if valid and base in g["models"] and CHALLENGER in g["models"]:
+            bucket["paired_settled"] += 1
+            for market in CLASSES:
+                for key,name in (("paired_base",base),("paired_challenger",CHALLENGER)):
+                    bucket[key][market].append((g["models"][name][market],o[market]))
+        recent.setdefault(g["date"],[]).append({
+            "game_id":gid,"home":g["home"],"away":g["away"],"start_utc":g["start_utc"],
+            "issued_at_utc":g["issued_at_utc"],"baseline":g["models"].get(base),
+            "challenger":g["models"].get(CHALLENGER),"challenger_missing":g["missing"].get(CHALLENGER),
+            "result":{k:o[k] for k in ("ml","rt","stage","home_score","away_score")} if valid else None})
+    for bucket in daily.values():
+        for key in ("paired_base","paired_challenger"):
+            for market,values in bucket[key].items():
+                bucket[key][market]={m:sum(loss(p,y,m) for p,y in values)/len(values) if values else None
+                                     for m in ("brier","log_loss")}
+    return {"model_version":CHALLENGER_VERSION,"baseline_model":"outcome-only-206-rest-context-v1",
+            "cohort_policy":"first_pre_game_capture_since_challenger_version; same_games_and_same_snapshot",
+            "frozen":len(cohort),"coverage":evaluated["coverage"],"settled":evaluated["settled"],
+            "pending":evaluated["pending"],"comparison":pair,"daily":daily,
+            "recent_games":{day:recent[day] for day in sorted(recent)[-30:]},
+            "walk_forward_temperature":evaluated["walk_forward_temperature"],"official":False,
+            "odds_used":False,"production_changed":False}
+
+
+def report_archive(archive, current, report_path, cutoff, rerun=False, daily_refresh_day=None):
+    snapshots=[verified(p) for p in (archive / "forecasts").glob("run-*.json")]
+    forecasts=first_forecasts(snapshots)
+    outcomes={o["game_id"]:o for p in (archive / "outcomes").glob("game-*.json") for o in [verified(p)]}
+    errors=settle(forecasts,outcomes,archive,cutoff)
+    report={"kind":"nhl_integrated_validation_663","official":False,"odds_used":False,
+            "production_changed":False,"generated_at_utc":now(),"current_capture":current,
+            "rerun_input_differs":rerun,"settlement_errors":errors,
+            "settlement_through_exclusive":cutoff,"daily_refresh_day":daily_refresh_day,
+            **evaluate(forecasts,outcomes),"champion_challenger":head_to_head(snapshots,outcomes)}
+    report_path.parent.mkdir(parents=True,exist_ok=True)
+    report_path.write_text(json.dumps(report,indent=2,sort_keys=True,allow_nan=False)+"\n")
+    print(f"NHL #663/#664: {report['unique_first_forecasts']} frozen, {report['settled']} settled; research only")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("runs", "public-snapshot", "archive", "report"):
-        parser.add_argument("--"+arg, type=Path, required=True)
-    parser.add_argument("--code-revision", required=True)
+        parser.add_argument("--"+arg, type=Path, required=arg in ("archive","report"))
+    parser.add_argument("--code-revision")
+    parser.add_argument("--settle-only", metavar="NHL_DAY")
     args = parser.parse_args()
+    if args.settle_only:
+        cutoff=date.fromisoformat(args.settle_only).isoformat()
+        if args.report.exists():
+            previous=read(args.report)
+            if previous.get("daily_refresh_day")==cutoff and not previous.get("settlement_errors"):
+                print("NHL daily comparison already refreshed")
+                return
+        snapshots=[verified(p) for p in (args.archive/"forecasts").glob("run-*.json")]
+        if not snapshots:
+            print("No frozen forecasts yet")
+            return
+        current=max(snapshots,key=lambda s:stamp(s["issued_at_utc"]))
+        report_archive(args.archive,current,args.report,cutoff,daily_refresh_day=cutoff)
+        return
+    if not all((args.runs,args.public_snapshot,args.code_revision)):
+        parser.error("forecast capture requires runs, public-snapshot and code-revision")
     i = read(args.runs)
     public = read(args.public_snapshot) if args.public_snapshot.exists() else None
     run = str(i["run_id"])
@@ -391,16 +474,9 @@ def main():
     else:
         current = freeze(i, public, now(), args.code_revision)
         write_once(path, current)
-    forecasts = first_forecasts([verified(p) for p in (args.archive / "forecasts").glob("run-*.json")])
-    outcomes = {o["game_id"]: o for p in (args.archive / "outcomes").glob("game-*.json") for o in [verified(p)]}
-    errors = settle(forecasts, outcomes, args.archive, current["date"])
-    report = {"kind": "nhl_integrated_validation_663", "official": False, "odds_used": False,
-              "production_changed": False, "generated_at_utc": now(), "current_capture": current,
-              "rerun_input_differs": current["integrated_sha256"] != digest(i),
-              "settlement_errors": errors, **evaluate(forecasts, outcomes)}
-    args.report.parent.mkdir(parents=True, exist_ok=True)
-    args.report.write_text(json.dumps(report, indent=2, sort_keys=True, allow_nan=False)+"\n")
-    print(f"NHL #663: {report['unique_first_forecasts']} frozen, {report['settled']} settled; research only")
+    previous=read(args.report) if args.report.exists() else {}
+    report_archive(args.archive,current,args.report,current["date"],
+                   current["integrated_sha256"]!=digest(i),previous.get("daily_refresh_day"))
 
 
 if __name__ == "__main__":
