@@ -13,7 +13,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from challenger import predict_challenger
-from travel_context import game_context
+from travel_context import game_context, completed_before, same_season_history
+from model import evaluate
+from guardrails import guardrail
 
 MIN_TRAIN = 500
 MIN_HOLDOUT = 100
@@ -55,71 +57,94 @@ FEATURE_KEYS = (
 )
 
 
+def _feature(row, teams):
+    home = teams.get(row["home_team"], {})
+    away = teams.get(row["away_team"], {})
+    required = (
+        home.get("travel_distance_km"), away.get("travel_distance_km"),
+        home.get("timezone_shift_hours"), away.get("timezone_shift_hours"),
+        home.get("body_clock_tipoff_hour"), away.get("body_clock_tipoff_hour"),
+    )
+    if all(type(value) in (int, float) and math.isfinite(value) for value in required):
+        home_b2b = home.get("is_back_to_back") is True
+        away_b2b = away.get("is_back_to_back") is True
+        home_rest = home.get("rest_days")
+        away_rest = away.get("rest_days")
+        home_rest = home_rest if type(home_rest) is int else 0
+        away_rest = away_rest if type(away_rest) is int else 0
+        home_hour = math.tau * home["body_clock_tipoff_hour"] / 24.0
+        away_hour = math.tau * away["body_clock_tipoff_hour"] / 24.0
+        home_sin, away_sin = math.sin(home_hour), math.sin(away_hour)
+        home_cos, away_cos = math.cos(home_hour), math.cos(away_hour)
+        distance_imbalance = (away["travel_distance_km"] - home["travel_distance_km"]) / 1000.0
+        body_sin_imbalance = away_sin - home_sin
+        body_cos_imbalance = away_cos - home_cos
+        home_path = home.get("back_to_back_path")
+        away_path = away.get("back_to_back_path")
+        return {
+            "game_id": str(row["game_id"]),
+            "tipoff_utc": row["tipoff_utc"],
+            "distance_imbalance_1000km": distance_imbalance,
+            "timezone_shift_imbalance_hours": away["timezone_shift_hours"] - home["timezone_shift_hours"],
+            "cumulative_travel_imbalance_1000km": (
+                away.get("cumulative_travel_km_last_7_days", 0) -
+                home.get("cumulative_travel_km_last_7_days", 0)) / 1000.0,
+            "cumulative_timezone_shift_imbalance_hours": (
+                away.get("cumulative_timezone_shift_hours_last_7_days", 0) -
+                home.get("cumulative_timezone_shift_hours_last_7_days", 0)),
+            "cumulative_absolute_timezone_imbalance_hours": (
+                away.get("cumulative_absolute_timezone_shift_hours_last_7_days", 0) -
+                home.get("cumulative_absolute_timezone_shift_hours_last_7_days", 0)),
+            "body_clock_sin_imbalance": body_sin_imbalance,
+            "body_clock_cos_imbalance": body_cos_imbalance,
+            "distance_body_clock_sin_interaction": distance_imbalance * body_sin_imbalance,
+            "distance_body_clock_cos_interaction": distance_imbalance * body_cos_imbalance,
+            "back_to_back_imbalance": int(away_b2b) - int(home_b2b),
+            "rested_vs_back_to_back_imbalance": (
+                int(away_b2b and home_rest >= 1) - int(home_b2b and away_rest >= 1)),
+            "games_last_4_days_imbalance": away.get("games_last_4_days", 0) - home.get("games_last_4_days", 0),
+            "games_last_7_days_imbalance": away.get("games_last_7_days", 0) - home.get("games_last_7_days", 0),
+            "home_b2b_after_home": int(home_b2b and home_path == "home_to_home"),
+            "home_b2b_after_road": int(home_b2b and home_path == "road_to_home"),
+            "away_b2b_after_home": int(away_b2b and away_path == "home_to_road"),
+            "away_b2b_after_road": int(away_b2b and away_path == "road_to_road"),
+        }
+    return None
+
+
 def _travel_rows(rows):
-    """Return pregame fatigue/travel features from strictly prior games."""
+    """Historical chronology; no cross-season or duplicate previous games."""
     features = []
     seen = []
     active_season = object()
     ordered = sorted(rows, key=lambda x: (utc(x["tipoff_utc"]), str(x["game_id"])))
     for row in ordered:
-        season = row.get("season")
+        season = str(row["season"]) if row.get("season") is not None else None
         if season != active_season:
             seen = []
             active_season = season
         teams = game_context(row["home_team"], row["away_team"], row["tipoff_utc"], seen)
-        home = teams.get(row["home_team"], {})
-        away = teams.get(row["away_team"], {})
-        required = (
-            home.get("travel_distance_km"), away.get("travel_distance_km"),
-            home.get("timezone_shift_hours"), away.get("timezone_shift_hours"),
-            home.get("body_clock_tipoff_hour"), away.get("body_clock_tipoff_hour"),
-        )
-        if all(type(value) in (int, float) and math.isfinite(value) for value in required):
-            home_b2b = home.get("is_back_to_back") is True
-            away_b2b = away.get("is_back_to_back") is True
-            home_rest = home.get("rest_days")
-            away_rest = away.get("rest_days")
-            home_rest = home_rest if type(home_rest) is int else 0
-            away_rest = away_rest if type(away_rest) is int else 0
-            home_hour = math.tau * home["body_clock_tipoff_hour"] / 24.0
-            away_hour = math.tau * away["body_clock_tipoff_hour"] / 24.0
-            home_sin, away_sin = math.sin(home_hour), math.sin(away_hour)
-            home_cos, away_cos = math.cos(home_hour), math.cos(away_hour)
-            distance_imbalance = (away["travel_distance_km"] - home["travel_distance_km"]) / 1000.0
-            body_sin_imbalance = away_sin - home_sin
-            body_cos_imbalance = away_cos - home_cos
-            home_path = home.get("back_to_back_path")
-            away_path = away.get("back_to_back_path")
-            features.append({
-                "game_id": str(row["game_id"]),
-                "tipoff_utc": row["tipoff_utc"],
-                "distance_imbalance_1000km": distance_imbalance,
-                "timezone_shift_imbalance_hours": away["timezone_shift_hours"] - home["timezone_shift_hours"],
-                "cumulative_travel_imbalance_1000km": (
-                    away.get("cumulative_travel_km_last_7_days", 0) -
-                    home.get("cumulative_travel_km_last_7_days", 0)) / 1000.0,
-                "cumulative_timezone_shift_imbalance_hours": (
-                    away.get("cumulative_timezone_shift_hours_last_7_days", 0) -
-                    home.get("cumulative_timezone_shift_hours_last_7_days", 0)),
-                "cumulative_absolute_timezone_imbalance_hours": (
-                    away.get("cumulative_absolute_timezone_shift_hours_last_7_days", 0) -
-                    home.get("cumulative_absolute_timezone_shift_hours_last_7_days", 0)),
-                "body_clock_sin_imbalance": body_sin_imbalance,
-                "body_clock_cos_imbalance": body_cos_imbalance,
-                "distance_body_clock_sin_interaction": distance_imbalance * body_sin_imbalance,
-                "distance_body_clock_cos_interaction": distance_imbalance * body_cos_imbalance,
-                "back_to_back_imbalance": int(away_b2b) - int(home_b2b),
-                "rested_vs_back_to_back_imbalance": (
-                    int(away_b2b and home_rest >= 1) - int(home_b2b and away_rest >= 1)),
-                "games_last_4_days_imbalance": away.get("games_last_4_days", 0) - home.get("games_last_4_days", 0),
-                "games_last_7_days_imbalance": away.get("games_last_7_days", 0) - home.get("games_last_7_days", 0),
-                "home_b2b_after_home": int(home_b2b and home_path == "home_to_home"),
-                "home_b2b_after_road": int(home_b2b and home_path == "road_to_home"),
-                "away_b2b_after_home": int(away_b2b and away_path == "home_to_road"),
-                "away_b2b_after_road": int(away_b2b and away_path == "road_to_road"),
-            })
+        feature = _feature(row, teams)
+        if feature is not None:
+            features.append(feature)
         seen.append(row)
     return features
+
+
+def _future_features(fixtures, history, cutoff):
+    """Compute every fixture from the same completed prefix, never other future fixtures."""
+    historical = completed_before(history, cutoff)
+    output = {}
+    for row in fixtures:
+        tip = utc(row["tipoff_utc"])
+        if tip <= cutoff:
+            continue
+        teams = game_context(row["home_team"], row["away_team"], row["tipoff_utc"],
+                             same_season_history(historical, tip))
+        feature = _feature(row, teams)
+        if feature is not None:
+            output[str(row["game_id"])] = feature
+    return output
 
 
 def _sigmoid(x):
@@ -180,11 +205,15 @@ def _fit(samples):
     return {"coefficients_standardized": beta, "feature_means": means, "feature_scales": scales}
 
 
+def _bounded_delta(coefficients, x):
+    return max(-MAX_LOG_ODDS_DELTA,min(MAX_LOG_ODDS_DELTA,sum(a*b for a,b in zip(coefficients,x))))
+
+
 def _metrics(samples, model):
     brier = base_ll = adjusted_ll = adjusted_brier = 0.0
     for x, (offset, outcome) in zip(model["holdout_x"], samples):
         base = _sigmoid(offset)
-        adjusted = _sigmoid(offset + sum(a * b for a, b in zip(model["fit"]["coefficients_standardized"], x)))
+        adjusted = _sigmoid(offset + _bounded_delta(model["fit"]["coefficients_standardized"], x))
         brier += (base - outcome) ** 2
         adjusted_brier += (adjusted - outcome) ** 2
         base_ll -= outcome * math.log(max(base, 1e-12)) + (1-outcome) * math.log(max(1-base, 1e-12))
@@ -195,32 +224,25 @@ def _metrics(samples, model):
 
 
 def _sample(history, cutoff):
-    rows = []
-    for row in history if isinstance(history, list) else history.get("games", []):
-        try:
-            if utc(row["tipoff_utc"]) >= cutoff:
-                continue
-            home, away = row["home_points"], row["away_points"]
-            if type(home) not in (int, float) or type(away) not in (int, float):
-                continue
-            if not math.isfinite(home) or not math.isfinite(away):
-                continue
-            rows.append(dict(row))
-        except (KeyError, TypeError, ValueError):
-            continue
+    rows = [dict(row) for row in completed_before(history, cutoff)]
     rows.sort(key=lambda x: (utc(x["tipoff_utc"]), str(x["game_id"])))
     if not rows:
         return []
     features = {row["game_id"]: row for row in _travel_rows(rows)}
     challenger = predict_challenger(rows)
-    predictions = {str(row["game_id"]): pred for row, pred in zip(rows, challenger)}
+    # Fit travel as a residual to the *same* selected hybrid used at issue.
+    # The challenger already contains rest; don't fit a second unconditional rest boost.
+    elo = list(evaluate(rows, season_min=min(int(r["season"]) for r in rows),
+                        season_max=max(int(r["season"]) for r in rows)))
+    predictions = {str(row["game_id"]): guardrail(e.p_home, c["p_home"], c["n_home"], c["n_away"])[0]
+                   for row, e, c in zip(rows, elo, challenger)}
     samples = []
     for row in rows:
         feature = features.get(str(row["game_id"]))
         pred = predictions.get(str(row["game_id"]))
         if feature is None or pred is None:
             continue
-        samples.append((feature, (_logit(pred["p_home"]), int(row["home_points"] > row["away_points"]))))
+        samples.append((feature, (_logit(pred), int(row["home_points"] > row["away_points"]))))
     return samples
 
 
@@ -257,18 +279,7 @@ def build(snapshot, module_context, history):
     emitted = utc(snapshot["created_at_utc"])
     sample_rows = _sample(history, emitted)
     fitted = _apply_fit(sample_rows)
-    rows = history if isinstance(history, list) else history.get("games", [])
-    historical = []
-    for row in rows:
-        try:
-            if utc(row["tipoff_utc"]) < emitted and row.get("home_points") is not None and row.get("away_points") is not None:
-                historical.append(row)
-        except (KeyError, TypeError, ValueError):
-            continue
-    future = [{"game_id": p["game_id"], "tipoff_utc": p["tipoff_utc"],
-               "home_team": p["home_team"], "away_team": p["away_team"]}
-              for p in snapshot.get("predictions", [])]
-    feature_map = {x["game_id"]: x for x in _travel_rows([*historical, *future])}
+    feature_map = _future_features(snapshot.get("predictions", []), history, emitted)
     result = []
     for fixture in snapshot.get("predictions", []):
         gid = str(fixture["game_id"]); feature = feature_map.get(gid)
@@ -282,8 +293,7 @@ def build(snapshot, module_context, history):
             fit = fitted["fit"]
             z = [(feature.get(key, 0.0)-fit["feature_means"][i])/fit["feature_scales"][i]
                  for i, key in enumerate(FEATURE_KEYS)]
-            delta = sum(a*b for a, b in zip(fit["coefficients_standardized"], z))
-            delta = max(-MAX_LOG_ODDS_DELTA, min(MAX_LOG_ODDS_DELTA, delta))
+            delta = _bounded_delta(fit["coefficients_standardized"], z)
             adjusted = _sigmoid(_logit(base)+delta)
             row.update({"status": "research_scenario", "log_odds_delta": delta,
                         "travel_adjusted_home_probability": adjusted,
@@ -291,7 +301,7 @@ def build(snapshot, module_context, history):
         result.append(row)
     body = {"schema_version": 1, "snapshot_sha256": snapshot["content_sha256"],
             "created_at_utc": snapshot["created_at_utc"], "games": result,
-            "validation": fitted, "calibrated": False, "production_approved": False,
+            "validation": fitted, "fit_offset": "frozen_guardrail_selected_hybrid", "calibrated": False, "production_approved": False,
             "no_odds_input": True}
     body["content_sha256"] = digest(body)
     return body
@@ -313,3 +323,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

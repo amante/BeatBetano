@@ -22,6 +22,8 @@ from official_injury_impact import build as build_injury_impact
 from roster_matchups import evaluate as build_roster_matchups
 from availability_impact import build as build_availability_features
 from travel_context import build as build_travel
+from possession_intelligence import build as build_efficiency, markdown as efficiency_markdown
+from player_workload_668 import build as build_workload
 
 
 def read(path, default=None):
@@ -196,7 +198,7 @@ def _same_probabilities(seed, issued):
                 raise ValueError("Reissued snapshot changed the baseline probability: " + key)
 
 
-def build(seed, history, scoreboard, game_date, roster, lineups, sporting, official, player_history, injury_reconciliation=None):
+def build(seed, history, scoreboard, game_date, roster, lineups, sporting, official, player_history, injury_reconciliation=None, team_boxscores=None, official_pace=None):
     now = datetime.now(timezone.utc).isoformat()
     freeze = datetime.fromisoformat(now.replace('Z', '+00:00'))
     seed_games = {str(p["game_id"]): p for p in seed.get("predictions", [])}
@@ -235,6 +237,26 @@ def build(seed, history, scoreboard, game_date, roster, lineups, sporting, offic
     verified_matchups = build_roster_matchups(issued, rebound_sporting)
     availability_features = build_availability_features(issued, verified_matchups)
     travel = build_travel(issued, history)
+    workload = build_workload(issued, history, player_history, rebound_roster)
+    # Only explicit provider-confirmed quintets are accepted by the historical efficiency report.
+    confirmed = {}
+    for gid, game in rebound_lineups.get("games", {}).items():
+        confirmed[gid] = {team: {**entry,"team":team,"is_confirmed":entry.get("is_official_confirmation") is True}
+                          for team,entry in game.get("teams",{}).items()}
+    empty_boxes={"postgame_history_only":True,"games":[]}
+    try:
+        efficiency = build_efficiency(issued, history,
+            team_boxscores if team_boxscores is not None else empty_boxes,
+            confirmed, official_pace)
+    except (ValueError, KeyError, TypeError) as exc:
+        # The optional boxscore source must not halt issuance of the BASE.
+        # Reject the invalid feed as a whole; only the independent dated
+        # official aggregate can serve as the fallback.
+        efficiency = build_efficiency(issued, history, empty_boxes, confirmed, official_pace)
+        diagnostic={"status":"invalid_boxscore_feed","error_type":type(exc).__name__,"detail":str(exc)[:400]}
+        efficiency["input_error"]=diagnostic
+        for game in efficiency["games"].values():
+            game["input_error"]=diagnostic
     modules = {}
     injury_reconciliation = injury_reconciliation or {}
     for fixture in issued["predictions"]:
@@ -299,6 +321,12 @@ def build(seed, history, scoreboard, game_date, roster, lineups, sporting, offic
                 "status": "available_not_used" if impact_ready else "pending",
                 "entered_prediction": False, "conditional_production_scenario": impact_data,
                 "feature_readiness": availability_features.get("games", {}).get(gid, {})},
+            "team_efficiency_668": {"connected": True, "affects_prediction": False,
+                "status": "available_not_used" if efficiency["games"][gid]["projection_basis"] != "unavailable" else "failed" if "input_error" in efficiency else "pending",
+                "entered_prediction": False, "data": efficiency["games"][gid]},
+            "player_workload_668": {"connected": True, "affects_prediction": False,
+                "status": "available_not_used" if any(t.get("players") for t in workload[gid]["teams"].values()) else "pending",
+                "entered_prediction": False, "data": workload[gid]},
             "travel_time_zones": {"connected": True, "affects_prediction": False,
                 "status": "available_not_used" if travel_ready else "pending",
                 "entered_prediction": False, "data": travel_data},
@@ -323,7 +351,9 @@ def build(seed, history, scoreboard, game_date, roster, lineups, sporting, offic
         "travel_rest_contexts": sum(t.get("rest_days") is not None for g in travel["games"].values() for t in g["teams"].values()),
         "back_to_back_contexts": sum(t.get("is_back_to_back") is True for g in travel["games"].values() for t in g["teams"].values()),
         "recent_schedule_load_contexts": sum(t.get("games_last_4_days") is not None for g in travel["games"].values() for t in g["teams"].values()),
-        "modules_connected": ["player_matchups", "rotation_minutes", "rotation_role_candidate_667", "availability_impact", "travel_time_zones"],
+        "fixtures_with_efficiency_projections":sum(g["projection_basis"]!="unavailable" for g in efficiency["games"].values()),
+        "fixtures_with_official_pace_fallback":sum(g["projection_basis"]=="nba_official_season_aggregate_fallback" for g in efficiency["games"].values()),
+        "modules_connected": ["player_matchups", "rotation_minutes", "rotation_role_candidate_667", "availability_impact", "travel_time_zones", "team_efficiency_668", "player_workload_668"],
         "modules_affecting_probabilities": [],
         "probabilities_unchanged_from_seed": True,
         "coverage_limitations": ["Projected lineup positions do not establish defensive assignments.",
@@ -332,7 +362,7 @@ def build(seed, history, scoreboard, game_date, roster, lineups, sporting, offic
             "Rest is tipoff-to-tipoff; game duration and actual flight itinerary are unavailable.",
             "B2B classification uses local game dates and a maximum 36-hour tipoff gap.",
             "A travel/fatigue candidate changes probabilities only if chronological holdout improves both Brier score and log loss; this remains experimental."]}
-    return issued, {"summary": summary, "context": body}
+    return issued, {"summary": summary, "context": body, "efficiency": efficiency}
 
 
 def main():
@@ -340,6 +370,10 @@ def main():
     for name in ("seed-snapshot", "history", "fixtures", "date", "roster", "lineups", "sporting", "official", "players", "snapshot-output", "context-output", "summary-output"):
         parser.add_argument("--" + name, required=True)
     parser.add_argument("--injury-reconciliation", required=False)
+    parser.add_argument("--team-boxscores")
+    parser.add_argument("--official-pace")
+    parser.add_argument("--possession-output")
+    parser.add_argument("--possession-summary")
     args = parser.parse_args()
     seed = read(args.seed_snapshot); history = read(args.history, []); roster = read(args.roster)
     lineups = read(args.lineups); sporting = read(args.sporting); official = read(args.official)
@@ -347,14 +381,21 @@ def main():
     scoreboard = read(args.fixtures, {"future_fixtures": []})
     injury_reconciliation = read(args.injury_reconciliation)
     issued, result = build(seed, history, scoreboard, args.date, roster, lineups, sporting, official, players,
-                           injury_reconciliation)
+                           injury_reconciliation, read(args.team_boxscores, {"postgame_history_only":True,"games":[]}) if args.team_boxscores else None,
+                           read(args.official_pace, None) if args.official_pace else None)
     write_new(args.summary_output, result["summary"] if issued else result)
     if issued:
         write_new(args.snapshot_output, issued)
         write_new(args.context_output, result["context"])
+        if args.possession_output:
+            write_new(args.possession_output, result["efficiency"])
+        if args.possession_summary:
+            path=Path(args.possession_summary);path.parent.mkdir(parents=True,exist_ok=True)
+            with path.open("x") as out:out.write(efficiency_markdown(result["efficiency"]))
         print(json.dumps(result["summary"], indent=2))
     else:
         print(json.dumps(result, indent=2))
 
 if __name__ == "__main__": main()
+
 

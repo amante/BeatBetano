@@ -73,7 +73,7 @@ jobs:
         run: |
           python nba/auto_history.py --date "$GAME_DATE" --timestamp "$HISTORY_TIME" --output results/nba/history.json --workdir results/nba/raw
           python nba/player_game_history.py --history results/nba/history.json --limit 250 --cache-dir results/nba/raw/player-observations --output results/nba/player_game_history.json
-          python nba/capture_team_boxscores.py --history results/nba/history.json --limit 80 --cache-dir results/nba/raw/team-observations --output results/nba/team_boxscores.json
+          python nba/capture_team_boxscores.py --history results/nba/history.json --limit 80 --per-team 8 --cache-dir results/nba/raw/team-observations-v2 --output results/nba/team_boxscores.json
       - name: Download precomputed historical evidence
         if: ${{ inputs.history_run_id != '' }}
         uses: actions/download-artifact@v7
@@ -120,26 +120,6 @@ jobs:
           GAME_DATE: ${{ inputs.game_date }}
         run: |
           python nba/nba_official_pace_capture.py --date "$GAME_DATE" --output results/nba/prospective/nba_official_pace.json
-      - name: Report confirmed lineup coverage and possession-driven matchup projections
-        if: ${{ hashFiles('results/nba/prospective/snapshot.json') != '' && hashFiles('results/nba/team_boxscores.json') != '' }}
-        run: |
-          python nba/possession_intelligence.py --snapshot results/nba/prospective/snapshot.json --history results/nba/history.json --observations results/nba/team_boxscores.json --output results/nba/prospective/possession_intelligence.json --summary results/nba/prospective/possession_intelligence.md
-          cat results/nba/prospective/possession_intelligence.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Flag disagreement between NBA hybrid winners and scoring projections
-        if: ${{ hashFiles('results/nba/prospective/possession_intelligence.json') != '' }}
-        run: |
-          python nba/probability_score_audit.py --snapshot results/nba/prospective/snapshot.json --possessions results/nba/prospective/possession_intelligence.json --output results/nba/prospective/probability_score_audit.json --summary results/nba/prospective/probability_score_audit.md
-          cat results/nba/prospective/probability_score_audit.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Compare NBA possession-informed challenger against frozen three-model probabilities
-        if: ${{ hashFiles('results/nba/prospective/possession_intelligence.json') != '' }}
-        run: |
-          python nba/possession_challenger.py --snapshot results/nba/prospective/snapshot.json --possessions results/nba/prospective/possession_intelligence.json --output results/nba/prospective/possession_challenger.json --summary results/nba/prospective/possession_challenger.md
-          cat results/nba/prospective/possession_challenger.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Audit NBA each offense against the opposing defense
-        if: ${{ hashFiles('results/nba/prospective/possession_intelligence.json') != '' }}
-        run: |
-          python nba/offense_defense_matchups.py --snapshot results/nba/prospective/snapshot.json --possessions results/nba/prospective/possession_intelligence.json --output results/nba/prospective/offense_defense_matchups.json --summary results/nba/prospective/offense_defense_matchups.md
-          cat results/nba/prospective/offense_defense_matchups.md >> "$GITHUB_STEP_SUMMARY"
       - name: Capture RotoWire as the primary third-party NBA pregame source
         if: ${{ hashFiles('results/nba/prospective/snapshot.json') != '' }}
         run: |
@@ -288,10 +268,28 @@ jobs:
       - name: Freeze post-capture baseline and connect pregame module context
         if: ${{ hashFiles('results/nba/prospective/snapshot.json') != '' && hashFiles('results/nba/history.json') != '' && hashFiles('results/nba/initial_scoreboard.json') != '' }}
         run: |
-          python nba/pregame_module_bundle.py --seed-snapshot results/nba/prospective/snapshot.json --history results/nba/history.json --fixtures results/nba/initial_scoreboard.json --date "${{ inputs.game_date }}" --roster results/nba/prospective/current_roster_feed.json --lineups results/nba/prospective/lineup_cascade.json --sporting results/nba/prospective/sporting_observations.json --official results/nba/prospective/official_injury_source.json --players results/nba/player_game_history.json --snapshot-output results/nba/prospective/snapshot_module_freeze.json --context-output results/nba/prospective/pregame_module_context.json --summary-output results/nba/prospective/pregame_module_connection_summary.json --injury-reconciliation results/nba/prospective/injury_source_reconciliation.json
+          python nba/pregame_module_bundle.py --seed-snapshot results/nba/prospective/snapshot.json --history results/nba/history.json --fixtures results/nba/initial_scoreboard.json --date "${{ inputs.game_date }}" --roster results/nba/prospective/current_roster_feed.json --lineups results/nba/prospective/lineup_cascade.json --sporting results/nba/prospective/sporting_observations.json --official results/nba/prospective/official_injury_source.json --players results/nba/player_game_history.json --snapshot-output results/nba/prospective/snapshot_module_freeze.json --context-output results/nba/prospective/pregame_module_context.json --summary-output results/nba/prospective/pregame_module_connection_summary.json --injury-reconciliation results/nba/prospective/injury_source_reconciliation.json --team-boxscores results/nba/team_boxscores.json --official-pace results/nba/prospective/nba_official_pace.json --possession-output results/nba/prospective/possession_intelligence.json --possession-summary results/nba/prospective/possession_intelligence.md
           if [ -s results/nba/prospective/pregame_module_connection_summary.json ]; then
             cat results/nba/prospective/pregame_module_connection_summary.json >> "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Report final-issue possession and Four Factors coverage
+        if: ${{ hashFiles('results/nba/prospective/possession_intelligence.json') != '' }}
+        run: cat results/nba/prospective/possession_intelligence.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Flag disagreement between NBA hybrid winners and scoring projections
+        if: ${{ hashFiles('results/nba/prospective/possession_intelligence.json') != '' }}
+        run: |
+          python nba/probability_score_audit.py --snapshot results/nba/prospective/snapshot_module_freeze.json --possessions results/nba/prospective/possession_intelligence.json --output results/nba/prospective/probability_score_audit.json --summary results/nba/prospective/probability_score_audit.md
+          cat results/nba/prospective/probability_score_audit.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Compare NBA possession-informed challenger against frozen three-model probabilities
+        if: ${{ hashFiles('results/nba/prospective/possession_intelligence.json') != '' }}
+        run: |
+          python nba/possession_challenger.py --snapshot results/nba/prospective/snapshot_module_freeze.json --possessions results/nba/prospective/possession_intelligence.json --output results/nba/prospective/possession_challenger.json --summary results/nba/prospective/possession_challenger.md
+          cat results/nba/prospective/possession_challenger.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Audit NBA each offense against the opposing defense
+        if: ${{ hashFiles('results/nba/prospective/possession_intelligence.json') != '' }}
+        run: |
+          python nba/offense_defense_matchups.py --snapshot results/nba/prospective/snapshot_module_freeze.json --possessions results/nba/prospective/possession_intelligence.json --output results/nba/prospective/offense_defense_matchups.json --summary results/nba/prospective/offense_defense_matchups.md
+          cat results/nba/prospective/offense_defense_matchups.md >> "$GITHUB_STEP_SUMMARY"
       - name: Generate unified NBA model output
         if: ${{ hashFiles('results/nba/prospective/snapshot_module_freeze.json') != '' }}
         run: |
@@ -439,3 +437,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages-deploy.yml --repo amante/BeatBetano --ref main
+

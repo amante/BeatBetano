@@ -14,7 +14,7 @@ def evaluate(snapshot,report):
   gid=str(game["game_id"]);row=report.get("games",{}).get(gid)
   if not row:raise ValueError("Missing matchup "+gid)
   home=game["home_team"];away=game["away_team"]
-  stats=row["teams"];projections=row["projections"]
+  stats=row.get("matchup_inputs",row["teams"]);projections=row["projections"]
   edges={}
   for team,opp in ((home,away),(away,home)):
    attack=stats[team].get("offensive_rating")
@@ -25,11 +25,11 @@ def evaluate(snapshot,report):
     continue
    n=min(stats[team].get("sample_games",0),stats[opp].get("sample_games",0))
    # This is a transparent pairwise descriptive comparison; NOT trained impact.
-   ppp=(attack+defense)/200
+   ppp=projections[team].get("matchup_points_per_possession")
    edges[team]={"status":"team_level_only","attack_ortg":attack,"opponent_drtg":defense,
     "own_drtg":own_defense,"sample_games_min":n,
     "opponent_defensive_concession_vs_own_attack":round(defense-attack,2),
-    "pairwise_ppp":round(ppp,4),"projected_possessions":projections[team].get("possessions_projected"),
+    "pairwise_ppp":round(ppp,6) if type(ppp) in (int,float) and math.isfinite(ppp) else None,"projected_possessions":projections[team].get("possessions_projected"),
     "projected_points":projections[team].get("projected_points"),
     "player_vs_defender_matchups_verified":False,
     "scheme_matchups_verified":False,"lineup_matchups_verified":False}
@@ -65,3 +65,4 @@ def main():
   f=Path(dest);f.parent.mkdir(parents=True,exist_ok=True);f.write_text(content)
  print(json.dumps({"games":len(r["games"]),"adjustment_authorized":False}))
 if __name__=="__main__":main()
+

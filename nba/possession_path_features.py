@@ -21,7 +21,7 @@ def extract(archive, created_at, target_tipoff):
     teams = defaultdict(lambda:{'possessions':0,'turnovers':0,'opponent_possessions':0,
                                 'forced_turnovers':0,'minutes':0,'game_ids':[],
                                 'non_turnover_blocks':[],'after_turnover':[],'other':[],
-                                'max_leads':[]})
+                                'max_leads':[],'scoring_possessions':0,'opponent_scoring_possessions':0})
     opponents = defaultdict(lambda:defaultdict(int))
     defensive_opponents = defaultdict(lambda:defaultdict(int))
     allowed = defaultdict(lambda:{'after':[], 'other':[]})
@@ -68,6 +68,8 @@ def extract(archive, created_at, target_tipoff):
             opponents[t][opponent] += 1
             defensive_opponents[opponent][t] += 1
             teams[t]['possessions'] += 1
+            teams[t]['scoring_possessions'] += int(scored > 0)
+            teams[opponent]['opponent_scoring_possessions'] += int(scored > 0)
             teams[t]['turnovers'] += int(turnover)
             teams[opponent]['opponent_possessions'] += 1
             teams[opponent]['forced_turnovers'] += int(turnover)
@@ -133,7 +135,12 @@ def extract(archive, created_at, target_tipoff):
                      'offensive_explosiveness':{'blocks':len(blocks),
                                                'eight_plus_points_in_four_non_turnover_possessions':sum(sum(b)>=8 for b in blocks)/len(blocks)},
                      'game_ids':values['game_ids'],'historical_max_leads':values['max_leads']}
-    return {'created_at_utc':created_at,'target_tipoff_utc':target_tipoff,'teams':output,
+    scoring_rates = {t: {"games":len(v['game_ids']),"possessions":v['possessions'],
+                         "opponent_possessions":v['opponent_possessions'],
+                         "scoring_possession_rate_pct":100*v['scoring_possessions']/v['possessions'] if len(v['game_ids'])>=3 and v['possessions'] else None,
+                         "opponent_scoring_possession_rate_pct":100*v['opponent_scoring_possessions']/v['opponent_possessions'] if len(v['game_ids'])>=3 and v['opponent_possessions'] else None}
+                     for t,v in teams.items()}
+    return {'scoring_possession_rates':scoring_rates,'created_at_utc':created_at,'target_tipoff_utc':target_tipoff,'teams':output,
             'input_sha256':digest(archive),'calibrated':False,
             'limitations':['Blocks preserve four consecutive non-turnover scoring opportunities; turnovers are modeled separately.',
                            'Four-point maximum excludes unusual technical/free-throw possessions; reconcile upstream or PASS.',
@@ -153,3 +160,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
