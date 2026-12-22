@@ -4,7 +4,11 @@
 
 - Historical minutes count distinct player-games, exclude undated or late
   observations and conflicting duplicates. Current roster/status and scenario
-  cutoffs use the actual issue time, not merely tipoff.
+  cutoffs use the actual issue time, not merely tipoff. The separate create-only
+  availability capture uses its own explicit observation cutoff via
+  `resolve_observation` for descriptive evidence collected after the seed;
+  the forecast path uses `resolve` and cannot backdate those observations.
+  The 2026-11-04 archive is replayed at its recorded capture time, not rewritten.
 - Existing injury research allocator excludes players no longer in the current
   roster, respects individual regulation caps, and does not modify the input
   rotation rows. A known OUT with no quantifiable history blocks the combined

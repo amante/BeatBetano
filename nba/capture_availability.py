@@ -14,7 +14,7 @@ from sporting_feed import collect as collect_sporting
 from espn_current_roster_feed import collect as collect_rosters
 from lineup_live_collector import collect as collect_lineups
 from player_status_intake import reconcile
-from active_roster_resolver import resolve
+from active_roster_resolver import resolve_observation
 from joint_minutes_report import stamp
 from reproducible_slate import digest
 from official_injury_pdf import retrieve as retrieve_official_injury_report
@@ -101,13 +101,17 @@ def capture(snapshot,output,history=None):
         for team in game.get('teams',{}).values():
             if team.get('observed_at_utc'):team['observed_at_utc']=roster_completed
     status=reconcile(snapshot,roster,sporting,official,include_reported_status=True)
-    availability=resolve(snapshot,roster,status,lineups)
+    # The raw evidence was collected AFTER the statistical seed. This is a
+    # later descriptive observation, not a reissue or modification of that seed.
+    availability_observed_at=datetime.now(timezone.utc).isoformat()
+    availability=resolve_observation(snapshot,roster,status,lineups,availability_observed_at)
     for name,obj in [('sporting',sporting),('roster',roster),('lineups',lineups),('lineup_candidates',candidates),('official_injury_source',official),('status',status),('availability',availability)]:save(name+'.json',obj)
     teams=[t for g in availability['games'].values() for t in g['teams'].values()]
     summary={'captured_at_utc':datetime.now(timezone.utc).isoformat(),
         'statistical_snapshot_sha256':snapshot['content_sha256'],
         'statistical_snapshot_created_at_utc':snapshot['created_at_utc'],
         'later_sidecar_not_retroactive_snapshot_update':True,
+        'availability_observation_cutoff_utc':availability_observed_at,
         'games':len(snapshot['predictions']),'teams':len(teams),
         'roster_members':sum(len(t['players']) for t in teams),
         'matched_injury_claims':sum(len(t) for g in status['games'].values() for t in g['teams'].values()),
@@ -167,3 +171,4 @@ def main():
                      json.loads(Path(args.history).read_text()) if args.history else None),indent=2))
 
 if __name__=='__main__':main()
+

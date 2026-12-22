@@ -18,12 +18,29 @@ def utc(value):
  except (TypeError,ValueError):return None
 
 def resolve(snapshot,roster_feed,status_feed,lineups):
+ """Resolve evidence strictly as of the original forecast issue."""
+ return _resolve(snapshot,roster_feed,status_feed,lineups)
+
+def resolve_observation(snapshot,roster_feed,status_feed,lineups,captured_at_utc):
+ """Replay a later descriptive capture without revising the original forecast.
+
+ The explicit observation cutoff is for the create-only capture sidecar only;
+ prediction builders must call resolve() on their own issued snapshot. Both
+ paths still reject observations at or after each fixture's tipoff.
+ """
+ capture_time=utc(captured_at_utc)
+ issue=utc(snapshot.get("created_at_utc"))
+ if not issue or not capture_time or capture_time<issue:
+  raise ValueError("Sidecar capture must have an explicit time at or after forecast issue")
+ return _resolve(snapshot,roster_feed,status_feed,lineups,observation_cutoff=capture_time)
+
+def _resolve(snapshot,roster_feed,status_feed,lineups,observation_cutoff=None):
  digest=snapshot.get("content_sha256")
  if any(x.get("snapshot_sha256")!=digest for x in (roster_feed,status_feed,lineups)):
   raise ValueError("Source snapshot mismatch")
  output={}
  for game in snapshot["predictions"]:
-  gid=str(game["game_id"]);tip=utc(game["tipoff_utc"]);issue=utc(snapshot.get("created_at_utc")) or tip
+  gid=str(game["game_id"]);tip=utc(game["tipoff_utc"]);issue=observation_cutoff or utc(snapshot.get("created_at_utc")) or tip
   teams={}
   for team in (game["home_team"],game["away_team"]):
    evidence=roster_feed.get("games",{}).get(gid,{}).get("teams",{}).get(team,{})
