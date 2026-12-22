@@ -54,7 +54,7 @@ class ConnectedPregameModulesTests(unittest.TestCase):
         snapshot["predictions"][0]["away_team"] = "BOS"
         seal(snapshot)
         history = [{
-            "season": 2026, "game_id": "previous", "tipoff_utc": "2026-11-10T23:00:00Z",
+            "season": 2027, "game_id": "previous", "tipoff_utc": "2026-11-10T23:00:00Z",
             "home_team": "BOS", "away_team": "MIA", "home_points": 110, "away_points": 105,
         }]
         result = build_travel(snapshot, history)
@@ -97,3 +97,4 @@ class ConnectedPregameModulesTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

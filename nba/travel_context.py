@@ -181,23 +181,50 @@ def game_context(home_team, away_team, tipoff_utc, history):
     return teams
 
 
-def build(snapshot, history):
-    freeze = utc(snapshot["created_at_utc"])
+def completed_before(history, cutoff):
+    """Deduplicate completed known fixtures; don't use late observed results."""
     rows = history if isinstance(history, list) else history.get("games", [])
-    seasons = [int(g.get("season", 0)) for g in rows if str(g.get("season", "")).isdigit()]
-    current_season = max(seasons) if seasons else None
-    completed = []
+    seen = {}
+    conflicts = set()
     for game in rows:
         try:
-            if current_season is not None and int(game.get("season", 0)) != current_season:
+            tip = utc(game["tipoff_utc"])
+            if tip >= cutoff or not game.get("game_id"):
                 continue
-            if utc(game["tipoff_utc"]) < freeze and game.get("home_points") is not None and game.get("away_points") is not None:
-                completed.append(game)
+            hp, ap = game["home_points"], game["away_points"]
+            if any(type(v) not in (int, float) or not math.isfinite(v) or v < 0 for v in (hp,ap)) or hp == ap:
+                continue
+            observed = game.get("observed_at_utc")
+            if observed is not None and not tip < utc(observed) <= cutoff:
+                continue
+            gid = str(game["game_id"])
+            signature = (tip, game.get("season"), canonical(game["home_team"]), canonical(game["away_team"]), hp, ap)
+            if gid in seen and seen[gid][0] != signature:
+                conflicts.add(gid)
+            else:
+                seen[gid] = (signature, game)
         except (KeyError, TypeError, ValueError):
             continue
+    return [v[1] for k,v in seen.items() if k not in conflicts]
+
+
+def fixture_season(tip):
+    # NBA season-end year. Regular season fixtures fall Oct–Apr.
+    return tip.year + int(tip.month >= 7)
+
+
+def same_season_history(history, tip):
+    season = fixture_season(tip)
+    return [g for g in history if g.get("season") is None or str(g["season"]) == str(season)]
+
+
+def build(snapshot, history):
+    freeze = utc(snapshot["created_at_utc"])
+    completed = completed_before(history, freeze)
     output = {}
     for fixture in snapshot["predictions"]:
-        teams = game_context(fixture["home_team"], fixture["away_team"], fixture["tipoff_utc"], completed)
+        teams = game_context(fixture["home_team"], fixture["away_team"], fixture["tipoff_utc"],
+                             same_season_history(completed, utc(fixture["tipoff_utc"])))
         output[str(fixture["game_id"])] = {
             "home_team": fixture["home_team"], "away_team": fixture["away_team"],
             "tipoff_utc": fixture["tipoff_utc"], "teams": teams,
@@ -244,3 +271,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

@@ -7,6 +7,7 @@ import argparse,json
 from datetime import date,datetime,timedelta,timezone
 from pathlib import Path
 import requests
+from zoneinfo import ZoneInfo
 
 URL="https://stats.nba.com/stats/leaguedashteamstats"
 HEADERS={"User-Agent":"Mozilla/5.0 (compatible; research; +https://www.nba.com/)",
@@ -33,7 +34,7 @@ def collect(game_date,session=None,observed_at=None):
  now=datetime.fromisoformat(observed.replace("Z","+00:00"))
  if now.tzinfo is None:raise ValueError("UTC capture timestamp required")
  # Only use prior calendar dates even if request occurs midday.
- cutoff=min(day-timedelta(days=1),now.date()-timedelta(days=1))
+ cutoff=min(day,now.astimezone(ZoneInfo("America/New_York")).date())-timedelta(days=1)
  season_year=day.year if day.month>=10 else day.year-1
  season=f"{season_year}-{str((season_year+1)%100).zfill(2)}"
  params={"Season":season,"SeasonType":"Regular Season","MeasureType":"Advanced",
@@ -48,6 +49,7 @@ def collect(game_date,session=None,observed_at=None):
   response=(session or requests.Session()).get(URL,params=params,headers=HEADERS,timeout=18)
   response.raise_for_status()
   result["teams"]=parse(response.json())
+  if observed_at is None:result["captured_at_utc"]=datetime.now(timezone.utc).isoformat()
   result["status"]="observed_unvalidated"
  except (requests.RequestException,ValueError,KeyError,TypeError) as exc:
   result["error_type"]=type(exc).__name__
@@ -60,3 +62,4 @@ def main():
  f=Path(args.output);f.parent.mkdir(parents=True,exist_ok=True);f.write_text(json.dumps(out,indent=2))
  print(json.dumps({"status":out["status"],"teams":len(out["teams"]),"cutoff":out["cutoff_date"]}))
 if __name__=="__main__":main()
+

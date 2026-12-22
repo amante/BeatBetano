@@ -13,7 +13,7 @@ class Tests(unittest.TestCase):
  def test_official_advanced_and_prior_date(self):
   session=Session();out=collect("2026-10-27",session,"2026-10-27T02:00:00Z")
   self.assertEqual(out["status"],"observed_unvalidated")
-  self.assertEqual(session.params["DateTo"],"10/26/2026")
+  self.assertEqual(session.params["DateTo"],"10/25/2026")
   self.assertEqual(out["teams"][0]["PACE"],99.4)
  def test_earlier_capture_excludes_current_day(self):
   s=Session();collect("2026-10-27",s,"2026-10-26T21:00:00Z")
@@ -21,3 +21,4 @@ class Tests(unittest.TestCase):
  def test_incompatible_schema_fails(self):
   with self.assertRaises(ValueError):parse({"resultSets":[{"headers":["TEAM_ID"],"rowSet":[[1]]}]})
 if __name__=="__main__":unittest.main()
+
