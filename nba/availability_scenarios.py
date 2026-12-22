@@ -36,7 +36,7 @@ def scenarios(snapshot,rotation,availability,max_questionable=3):
     }}}}}
     # Re-use original joint budget and chronology constraints.
     try:
-     one=build({"content_sha256":snapshot["content_sha256"],"predictions":[{
+     one=build({"content_sha256":snapshot["content_sha256"],"created_at_utc":snapshot.get("created_at_utc"),"predictions":[{
        **game,"home_team":team,"away_team":"__SCENARIO_PLACEHOLDER__"
      }]},rotation,fork)["games"][gid]["teams"][team]
     except (KeyError,ValueError) as exc:
@@ -59,3 +59,4 @@ def main():
  path=Path(q.output);path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(out,indent=2))
  print(json.dumps({"games":len(out["games"]),"branches":sum(len(t["branches"]) for g in out["games"].values() for t in g["teams"].values())}))
 if __name__=="__main__":main()
+

@@ -18,25 +18,43 @@ def utc(value):
  except (TypeError,ValueError):return None
 
 def resolve(snapshot,roster_feed,status_feed,lineups):
+ """Resolve evidence strictly as of the original forecast issue."""
+ return _resolve(snapshot,roster_feed,status_feed,lineups)
+
+def resolve_observation(snapshot,roster_feed,status_feed,lineups,captured_at_utc):
+ """Replay a later descriptive capture without revising the original forecast.
+
+ The explicit observation cutoff is for the create-only capture sidecar only;
+ prediction builders must call resolve() on their own issued snapshot. Both
+ paths still reject observations at or after each fixture's tipoff.
+ """
+ capture_time=utc(captured_at_utc)
+ issue=utc(snapshot.get("created_at_utc"))
+ if not issue or not capture_time or capture_time<issue:
+  raise ValueError("Sidecar capture must have an explicit time at or after forecast issue")
+ return _resolve(snapshot,roster_feed,status_feed,lineups,observation_cutoff=capture_time)
+
+def _resolve(snapshot,roster_feed,status_feed,lineups,observation_cutoff=None):
  digest=snapshot.get("content_sha256")
  if any(x.get("snapshot_sha256")!=digest for x in (roster_feed,status_feed,lineups)):
   raise ValueError("Source snapshot mismatch")
  output={}
  for game in snapshot["predictions"]:
-  gid=str(game["game_id"]);tip=utc(game["tipoff_utc"])
+  gid=str(game["game_id"]);tip=utc(game["tipoff_utc"]);issue=observation_cutoff or utc(snapshot.get("created_at_utc")) or tip
   teams={}
   for team in (game["home_team"],game["away_team"]):
    evidence=roster_feed.get("games",{}).get(gid,{}).get("teams",{}).get(team,{})
    observed=utc(evidence.get("observed_at_utc"))
    members=evidence.get("players",[])
-   good=bool(observed and tip and observed<tip and evidence.get("source_url") and evidence.get("roster_complete") is True and isinstance(members,list) and len(members)>=5)
+   good=bool(observed and tip and observed<tip and observed<=issue and evidence.get("source_url") and evidence.get("roster_complete") is True and isinstance(members,list) and len(members)>=5)
    selected=lineups.get("games",{}).get(gid,{}).get("teams",{}).get(team,{})
-   starter_names=selected.get("starters",[]) if selected.get("lineup_status") in ("confirmed","projected") else []
+   lineup_time=utc(selected.get("observed_at_utc"))
+   starter_names=selected.get("starters",[]) if selected.get("lineup_status") in ("confirmed","projected") and lineup_time and lineup_time<tip and lineup_time<=issue else []
    status_rows=status_feed.get("games",{}).get(gid,{}).get("teams",{}).get(team,[])
    statuses={}
    for row in status_rows if isinstance(status_rows,list) else []:
     pid=str(row.get("player_id") or "");time=utc(row.get("observed_at_utc"))
-    if pid and time and time<tip and row.get("source_url") and row.get("status") in OUT|IN|UNKNOWN:
+    if pid and time and time<tip and time<=issue and row.get("source_url") and row.get("status") in OUT|IN|UNKNOWN:
      statuses.setdefault(pid,[]).append(row)
    players=[];unresolved=[];seen=set()
    for member in members if good else []:
@@ -110,3 +128,4 @@ def main():
   target=Path(path);target.parent.mkdir(parents=True,exist_ok=True);target.write_text(value)
  print(json.dumps({"games":len(result["games"]),"ready_teams":sum(t["allocation_ready"] for g in result["games"].values() for t in g["teams"].values())}))
 if __name__=="__main__":main()
+

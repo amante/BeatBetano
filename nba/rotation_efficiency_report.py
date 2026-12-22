@@ -3,7 +3,7 @@
 Historical completed-game minutes are a provisional role estimate, NOT confirmed
 pregame starters. A missing possession or scoring input remains null.
 """
-import argparse,json,statistics
+import argparse,json,statistics,math
 from prospective import utc
 from pathlib import Path
 
@@ -18,17 +18,25 @@ def build(snapshot,history,player_sample):
   cutoff=utc(snapshot.get("created_at_utc",g["tipoff_utc"]))
   teams={}
   for team in (g["home_team"],g["away_team"]):
-   by_player={}
+   by_player={};seen={};conflicts=set()
    for p in players:
     if p.get("team")!=team:continue
     event=games_by_id.get(str(p.get("game_id")))
     if not event or utc(event["tipoff_utc"])>=min(cutoff,tip):continue
     observed=p.get("observed_at_utc")
-    if observed and not (utc(observed)<=cutoff and utc(observed)<tip):continue
+    try:
+     if not observed or not utc(event["tipoff_utc"])<utc(observed)<=cutoff or utc(observed)>=tip:continue
+    except (ValueError,TypeError):continue
+    if event.get("home_team") and event.get("away_team") and team not in (event["home_team"],event["away_team"]):continue
     minute=p.get("minutes_played")
-    if p.get("did_not_play") or type(minute) not in (int,float) or not 0<=minute<=65:continue
+    if p.get("did_not_play") or type(minute) not in (int,float) or not math.isfinite(minute) or not 0<minute<=65:continue
     pid=str(p.get("player_id") or "")
     if not pid:continue
+    key=(pid,str(event["game_id"]))
+    if key in seen and seen[key][0]!=minute:conflicts.add(key)
+    else:seen[key]=(minute,event,p)
+   for (pid, gid),(minute,event,p) in seen.items():
+    if (pid,gid) in conflicts:continue
     data=by_player.setdefault(pid,{"player_id":pid,"player":p.get("player"),"minutes":[],"games":[]})
     data["minutes"].append((event["tipoff_utc"],float(minute)));data["games"].append(event["game_id"])
    rotation=[]
@@ -84,3 +92,4 @@ def main():
   path=Path(file);path.parent.mkdir(parents=True,exist_ok=True);path.write_text(body)
  print(json.dumps({"games":len(x["games"]),"confirmed_starters":0}))
 if __name__=="__main__":main()
+

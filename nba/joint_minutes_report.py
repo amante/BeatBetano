@@ -3,7 +3,7 @@
 No roster or verified statuses => no allocation. Historical candidate lists alone
 are NEVER treated as the current roster. Source must precede game tipoff.
 """
-import argparse,json
+import argparse,json,math
 from datetime import datetime,timezone
 from pathlib import Path
 from rotation_allocation_adapter import project_nba_minutes
@@ -21,7 +21,7 @@ def build(snapshot,rotation,availability):
   raise ValueError("Availability / snapshot mismatch")
  out={}
  for game in snapshot["predictions"]:
-  gid=str(game["game_id"]);tip=stamp(game["tipoff_utc"])
+  gid=str(game["game_id"]);tip=stamp(game["tipoff_utc"]);issue=stamp(snapshot.get("created_at_utc")) or tip
   event=availability.get("games",{}).get(gid,{})
   archive=rotation.get("games",{}).get(gid,{})
   teams={}
@@ -29,20 +29,20 @@ def build(snapshot,rotation,availability):
    evidence=event.get("teams",{}).get(team,{})
    roster=evidence.get("players",[])
    recorded=stamp(evidence.get("observed_at_utc"))
-   if not recorded or not tip or recorded>=tip or not evidence.get("roster_complete") or not evidence.get("availability_source_verified"):
+   if not recorded or not tip or recorded>=tip or recorded>issue or not evidence.get("roster_complete") or not evidence.get("availability_source_verified"):
     teams[team]={"status":"current_roster_or_availability_unverified","allocations":None}
     continue
    historical={p["player_id"]:p for p in archive.get("teams",{}).get(team,{}).get("provisional_rotation",[])}
    players=[];reasons=[]
    for player in roster:
     pid=str(player.get("player_id") or "")
-    if not pid or pid not in historical:
+    status=player.get("status","unknown")
+    avg=historical.get(pid,{}).get("minutes_projection")
+    if not pid or (status!="out" and (type(avg) not in (int,float) or not math.isfinite(avg) or avg<=0)):
      reasons.append(pid or "missing_player_id")
      continue
-    avg=historical[pid].get("minutes_projection")
-    status=player.get("status","unknown")
     # Historical model remains descriptive; cap is a roster-evidence setting.
-    players.append({"player_id":pid,"status":status,"expected_weight":avg if isinstance(avg,(int,float)) and avg>=0 else 0,
+    players.append({"player_id":pid,"status":status,"expected_weight":avg if type(avg) in (int,float) and math.isfinite(avg) and avg>=0 else 0,
      "max_units":player.get("max_minutes",48)})
    if reasons:
     teams[team]={"status":"missing_historical_player_weights","player_ids":reasons,"allocations":None}
@@ -82,3 +82,4 @@ def main():
   f=Path(path);f.parent.mkdir(parents=True,exist_ok=True);f.write_text(content)
  print(json.dumps({"games":len(report["games"]),"allocated_teams":sum(r["allocations"] is not None for g in report["games"].values() for r in g["teams"].values())}))
 if __name__=="__main__":main()
+
