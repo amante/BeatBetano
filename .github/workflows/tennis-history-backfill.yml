@@ -10,10 +10,15 @@ on:
         description: 'Last ESPN scoreboard date (YYYY-MM-DD)'
         required: true
         type: string
+      dry_run:
+        description: 'Validate source and upload counts without publishing to main'
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
-  group: tennis-history-backfill
+  group: daily-forecast-publication
   cancel-in-progress: false
 jobs:
   backfill:
@@ -45,6 +50,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 90
       - name: Save backfilled results to main
+        if: ${{ !inputs.dry_run }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

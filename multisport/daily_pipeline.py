@@ -235,11 +235,19 @@ def run(feed,archive,workdir,provider=generate_source,results_history=None,relea
     for sport in SPORTS:
         sport_now=datetime.now(timezone.utc).isoformat()
         games=[g for g in active if g['sport']==sport and utc(g['start_utc'])>utc(sport_now)]
+        tennis_feed_errors=[e for e in feed.get('errors',[]) if e.get('sport')=='tennis'] if sport=='tennis' else []
         if not games:
-            report['sports'][sport]={'status':'no_pending_fixtures','events':[]};continue
+            report['sports'][sport]={'status':'no_pending_fixtures' if not tennis_feed_errors else 'source_error','events':[]}
+            if tennis_feed_errors:
+                report['errors'].append({'sport':sport,'type':'incomplete_scoreboard','detail':tennis_feed_errors[:20]})
+            continue
         try:
             if provider is generate_source and sport in ('tennis','soccer'):
-                kwargs={'tennis_history':results_history or []} if sport=='tennis' else {'results_history':results_history or []}
+                if sport=='tennis':
+                    kwargs={'tennis_history':[r for r in (results_history or []) if r.get('sport')=='tennis']
+                            + [r for r in feed['games'] if r.get('sport')=='tennis' and r.get('completed')]}
+                else:
+                    kwargs={'results_history':results_history or []}
                 sources=provider(sport,games,sport_now,workdir,archive,**kwargs)
             else:
                 sources=provider(sport,games,sport_now,workdir,archive)
@@ -264,6 +272,9 @@ def run(feed,archive,workdir,provider=generate_source,results_history=None,relea
                                     'fixtures_with_forecast':len(games)-len(missing),'fixture_bindings':bindings,
                                     'missing_baseline_fixture_ids':missing}
             if sport == 'nba':report['sports'][sport]['sporting_integration']=integration
+            if tennis_feed_errors:
+                report['sports'][sport]['scoreboard_partial']=True
+                report['errors'].append({'sport':sport,'type':'incomplete_scoreboard','detail':tennis_feed_errors[:20]})
         except Exception as exc:
             # A failed sport must not suppress another sport's baseline or erase its archive.
             error={'sport':sport,'type':type(exc).__name__,'detail':str(exc)[:1200]}
