@@ -17,24 +17,6 @@
     if(!scenario.home_goalie||!scenario.away_goalie||!scenario.home_goalie.name||!scenario.away_goalie.name||!finite(scenario.expected_goals&&scenario.expected_goals.home)||scenario.expected_goals.home<=0||!finite(scenario.expected_goals&&scenario.expected_goals.away)||scenario.expected_goals.away<=0)return false;
     if(scenario.scenario_weight!==null&&scenario.scenario_weight!==undefined&&!inRange(scenario.scenario_weight))return false;
     for(const goalie of [scenario.home_goalie,scenario.away_goalie])if(goalie.starter_probability!==null&&goalie.starter_probability!==undefined&&!inRange(goalie.starter_probability))return false;
-    const integrity=scenario.goalie_integrity_659;
-  if(integrity?.status==="experimental_conditional"&&integrity.official===false&&integrity.calibrated===false&&inRange(integrity.markets?.illustrative_ml?.home)){
-   const details=make("details",undefined,"nhl-joint-goal-audit");
-   details.append(make("summary","Arqueros · 5v5 y situaciones especiales regularizados #659"));
-   details.append(make("p","ML local #659: "+pct(integrity.markets.illustrative_ml.home)+" · v12: "+pct(scenario.markets.illustrative_ml.home)+(inRange(reliable?.markets?.illustrative_ml?.home)?" · #658: "+pct(reliable.markets.illustrative_ml.home):"")));
-   for(const [goalie,components] of [[scenario.home_goalie,integrity.away_components],[scenario.away_goalie,integrity.home_components]]){
-    const evidence=goalie.goalie_integrity_659, audit=evidence?.reconciliation;
-    details.append(make("p",goalie.name+" · "+(audit?audit.reconciled_games+"/"+audit.requested_games+" partidos reconciliados":"sin evidencia situacional; factor neutro")));
-    if(audit)details.append(make("small","Tiros 5v5 PBP "+audit.pbp_shots_5v5+" · EDGE "+(audit.edge_shots_5v5??"sin datos")+" · diferencia "+(audit.edge_minus_pbp??"sin comparación")));
-    for(const phase of ["EV","PP","SH"]){
-     for(const row of components?.[phase]?.states||[]){
-      details.append(make("small",row.state+" · SV% ajustado "+pct(1-row.goal_rate)+" · peso de evidencia "+pct(row.data_weight)+" · referencia "+pct(1-row.reference_rate)));
-     }
-    }
-   }
-   details.append(make("small","Comparación experimental; referencia de candidatos reconciliados, sin calidad de tiros (GSAx). No modifica Base ni v12."));
-   card.append(details);
-  }
   const m=scenario.markets;
     if(!m||!sumToOne([m.illustrative_ml&&m.illustrative_ml.home,m.illustrative_ml&&m.illustrative_ml.away])||!sumToOne([m.regulation&&m.regulation.home,m.regulation&&m.regulation.draw,m.regulation&&m.regulation.away])||!inRange(m.three_goal_lead&&m.three_goal_lead.home)||!inRange(m.three_goal_lead&&m.three_goal_lead.away)||!inRange(m.first_to_three_goal_lead&&m.first_to_three_goal_lead.home)||!inRange(m.first_to_three_goal_lead&&m.first_to_three_goal_lead.away)||m.first_to_three_goal_lead.home+m.first_to_three_goal_lead.away>1.00001)return false;
     if(m.comeback_after_two_goal_deficit&&(!inRange(m.comeback_after_two_goal_deficit.home)||!inRange(m.comeback_after_two_goal_deficit.away)))return false;
@@ -523,6 +505,24 @@
     }
    }
    details.append(make("small","Prior de 40 tiros; exposición anterior ponderada al 50%. Parámetros experimentales, no calibrados. Base y v12 sin cambios."));
+   card.append(details);
+  }
+    const integrity=scenario.goalie_integrity_659;
+  if(integrity?.status==="experimental_conditional"&&integrity.official===false&&integrity.calibrated===false&&inRange(integrity.markets?.illustrative_ml?.home)){
+   const details=make("details",undefined,"nhl-joint-goal-audit");
+   details.append(make("summary","Arqueros · 5v5 y situaciones especiales regularizados #659"));
+   details.append(make("p","ML local #659: "+pct(integrity.markets.illustrative_ml.home)+" · v12: "+pct(scenario.markets.illustrative_ml.home)+(inRange(reliable?.markets?.illustrative_ml?.home)?" · #658: "+pct(reliable.markets.illustrative_ml.home):"")));
+   for(const [goalie,components] of [[scenario.home_goalie,integrity.away_components],[scenario.away_goalie,integrity.home_components]]){
+    const evidence=goalie.goalie_integrity_659, audit=evidence?.reconciliation;
+    details.append(make("p",goalie.name+" · "+(audit?audit.reconciled_games+"/"+audit.requested_games+" partidos reconciliados":"sin evidencia situacional; factor neutro")));
+    if(audit)details.append(make("small","Tiros 5v5 PBP "+audit.pbp_shots_5v5+" · EDGE "+(audit.edge_shots_5v5??"sin datos")+" · diferencia "+(audit.edge_minus_pbp??"sin comparación")));
+    for(const phase of ["EV","PP","SH"]){
+     for(const row of components?.[phase]?.states||[]){
+      details.append(make("small",row.state+" · SV% ajustado "+pct(1-row.goal_rate)+" · peso de evidencia "+pct(row.data_weight)+" · referencia "+pct(1-row.reference_rate)));
+     }
+    }
+   }
+   details.append(make("small","Comparación experimental; referencia de candidatos reconciliados, sin calidad de tiros (GSAx). No modifica Base ni v12."));
    card.append(details);
   }
   const m=scenario.markets,none=Math.max(0,1-m.first_to_three_goal_lead.home-m.first_to_three_goal_lead.away),grid=make("div",undefined,"nhl-joint-market-grid");
