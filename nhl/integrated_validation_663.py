@@ -33,6 +33,10 @@ PAIRS = [("public_206", name) for name in PATHS] + [
 CHALLENGER_VERSION = "nhl-challenger-2026-27.1-v1"
 CHALLENGER = "challenger_664"
 CHALLENGER_PATH = (CHALLENGER, "markets")
+CALIBRATION_VERSION = "joint-temperature-ml-rt-v1"
+CALIBRATED_NAMES = {"public_206":"public_206_calibrated",CHALLENGER:"challenger_664_calibrated"}
+FOUR_MODELS = ("public_206","public_206_calibrated",CHALLENGER,"challenger_664_calibrated")
+MIN_CALIBRATION_RESULTS = 100
 TEMPERATURES = (0.7, 0.85, 1.0, 1.15, 1.3, 1.5)
 EPS = 2e-5
 
@@ -323,6 +327,86 @@ def temperature(p, t):
     return {k: v/sum(q.values()) for k, v in q.items()}
 
 
+def joint_temperature(p, t):
+    """Four mutually exclusive outcomes, then marginalize; preserves ML/RT coherence."""
+    checked=probabilities(p["ml"],p["rt"])
+    if checked is None:
+        raise ValueError("incoherent raw ML/RT")
+    ml,rt=checked["ml"],checked["rt"]
+    # Allow the same tiny rounding tolerance as the raw probability validator.
+    draw_home=min(rt["draw"],max(0.,ml["home"]-rt["home"]))
+    joint={"reg_home":rt["home"],"reg_away":rt["away"],
+           "draw_home":draw_home,"draw_away":rt["draw"]-draw_home}
+    q=temperature(joint,t)
+    return {"ml":{"home":q["reg_home"]+q["draw_home"],"away":q["reg_away"]+q["draw_away"]},
+            "rt":{"home":q["reg_home"],"draw":q["draw_home"]+q["draw_away"],"away":q["reg_away"]}}
+
+
+def fit_prospective(snapshots, outcomes, target, name, min_results=MIN_CALIBRATION_RESULTS):
+    # Base identity is enforced at freeze via the exact #206 version. Challenger
+    # additionally requires the same contract and underlying integrated version.
+    if name==CHALLENGER:
+        snapshots=[s for s in snapshots if s.get("challenger_version")==CHALLENGER_VERSION]
+    prior=[]
+    for gid,g in first_forecasts(snapshots).items():
+        o=outcomes.get(gid)
+        if (not o or name not in g["models"] or g["date"]>=target["date"]
+                or not same_fixture(g,o) or not before(g["issued_at_utc"],g["start_utc"])
+                or not before(g["start_utc"],o.get("settled_at_utc"))
+                or not before(o.get("settled_at_utc"),target["issued_at_utc"])
+                or (name==CHALLENGER and g.get("model_version")!=target.get("model_version"))):
+            continue
+        # Draws must be consistent with the official ML winner and stage.
+        if (o.get("ml") not in CLASSES["ml"] or o.get("rt") not in CLASSES["rt"]
+                or (o["rt"]!="draw" and o["rt"]!=o["ml"])):
+            continue
+        prior.append((g,o))
+    prior.sort(key=lambda r:(r[0]["date"],r[0]["game_id"]))
+    evidence={"version":CALIBRATION_VERSION,"training_n":len(prior),"minimum_prior_results":min_results,
+              "fitted_as_of_utc":target["issued_at_utc"],"source_cutoff_exclusive":target["date"],
+              "objective":"mean_ml_and_rt_log_loss_equal_weight","temperature_grid":list(TEMPERATURES),
+              "official":False,"odds_used":False,"production_changed":False}
+    if len(prior)<min_results:
+        return {**evidence,"status":"insufficient_prior_results","temperature":None}
+    def objective(t):
+        total=0.
+        for g,o in prior:
+            q=joint_temperature(g["models"][name],t)
+            total+=sum(loss(q[m],o[m],"log_loss") for m in CLASSES)/2
+        return total/len(prior)
+    scores={t:objective(t) for t in TEMPERATURES}
+    t=min(TEMPERATURES,key=lambda t:(scores[t],abs(t-1)))
+    evidence.update(status="fitted_research",temperature=t,
+                    training_sha256=digest([{"game_id":g["game_id"],"issued":g["issued_at_utc"],
+                        "p":g["models"][name],"outcome":o} for g,o in prior]),
+                    latest_result_observed_at_utc=max((o["settled_at_utc"] for _,o in prior),key=stamp),
+                    training_loss=scores[t],identity_temperature_loss=scores[1.0])
+    return evidence
+
+
+def freeze_calibrated(current,snapshots,outcomes):
+    """Only called for a NEW snapshot before it is sealed. No retroactive writes."""
+    if current.get("challenger_version")!=CHALLENGER_VERSION:
+        return current
+    current["prospective_calibration_version"]=CALIBRATION_VERSION
+    fits={}
+    for g in current["games"]:
+        g["calibration"]={}
+        for raw,cal in CALIBRATED_NAMES.items():
+            key=(raw,g.get("model_version") if raw==CHALLENGER else None)
+            if key not in fits:
+                fits[key]=fit_prospective(snapshots,outcomes,g,raw)
+            fit=fits[key]
+            g["calibration"][cal]=fit
+            if raw not in g["models"]:
+                g["missing"][cal]="raw_model_unavailable"
+            elif fit["status"]!="fitted_research":
+                g["missing"][cal]=fit["status"]
+            else:
+                g["models"][cal]=joint_temperature(g["models"][raw],fit["temperature"])
+    return current
+
+
 def calibrate(rows, name, market):
     raw, calibrated = [], []
     cache = {}
@@ -346,7 +430,7 @@ def calibrate(rows, name, market):
             "applied_to_production": False}
 
 
-def evaluate(forecasts, outcomes, pairs_to_compare=PAIRS, common_names=None):
+def evaluate(forecasts, outcomes, pairs_to_compare=PAIRS, common_names=None, replay=True):
     rows = [(g, outcomes[gid]) for gid, g in forecasts.items() if gid in outcomes
             and same_fixture(g, outcomes[gid]) and before(g["issued_at_utc"], outcomes[gid]["settled_at_utc"])]
     rows.sort(key=lambda r: (r[0]["date"], r[0]["game_id"]))
@@ -359,7 +443,9 @@ def evaluate(forecasts, outcomes, pairs_to_compare=PAIRS, common_names=None):
         comparisons = {m: {"baseline": metrics(cohort, base, m), "candidate": metrics(cohort, name, m),
                            **{k: paired_delta(cohort, base, name, m, k) for k in ("brier", "log_loss")}}
                        for m in CLASSES}
-        versions = Counter(g["model_version"] or "unknown" for g, _ in cohort)
+        versions = (Counter({"outcome-only-206-rest-context-v1":len(cohort)}) if cohort and
+                    (base,name)==("public_206","public_206_calibrated") else
+                    Counter(g["model_version"] or "unknown" for g, _ in cohort))
         enough = len(versions) == 1 and "unknown" not in versions and len(cohort) >= 300 and coverage >= .9 and sum(n >= 100 for n in seasons.values()) >= 2
         improves = all(d[k]["ci95"] is not None and d[k]["ci95"][1] < 0
                        for d in comparisons.values() for k in ("brier", "log_loss"))
@@ -378,7 +464,17 @@ def evaluate(forecasts, outcomes, pairs_to_compare=PAIRS, common_names=None):
             "pairs": pairs, "common_cohort_n": len(common),
             "common_cohort": {n: {m: metrics(common, n, m) for m in CLASSES} for n in common_names},
             "walk_forward_temperature": {n: {m: calibrate([(g,o) for g,o in rows if n in g["models"]], n,m)
-                                              for m in CLASSES} for n in common_names}}
+                                              for m in CLASSES} for n in common_names} if replay else {}}
+
+
+def four_way(cohort,outcomes):
+    pairs=[("public_206","public_206_calibrated"),
+           (CHALLENGER,"challenger_664_calibrated"),
+           ("public_206_calibrated","challenger_664_calibrated")]
+    result=evaluate(cohort,outcomes,pairs,FOUR_MODELS,replay=False)
+    return {"version":CALIBRATION_VERSION,"pairs":result["pairs"],
+            "common_n":result["common_cohort_n"],"common":result["common_cohort"],
+            "coverage":result["coverage"],"promotion_automatic":False}
 
 
 def head_to_head(snapshots, outcomes):
@@ -394,11 +490,20 @@ def head_to_head(snapshots, outcomes):
         valid = bool(o and same_fixture(g,o) and before(g["issued_at_utc"],o["settled_at_utc"]))
         bucket = daily.setdefault(g["date"], {"frozen":0,"baseline_available":0,"challenger_available":0,
                                                "settled":0,"paired_settled":0,"paired_base":{m:[] for m in CLASSES},
-                                               "paired_challenger":{m:[] for m in CLASSES}})
+                                               "paired_challenger":{m:[] for m in CLASSES},
+                                               "four_common_n":0,"four_available":dict.fromkeys(FOUR_MODELS,0),
+                                               "four_common":{n:{m:[] for m in CLASSES} for n in FOUR_MODELS}})
         bucket["frozen"] += 1
         bucket["baseline_available"] += base in g["models"]
         bucket["challenger_available"] += CHALLENGER in g["models"]
         bucket["settled"] += valid
+        for name in FOUR_MODELS:
+            bucket["four_available"][name]+=name in g["models"]
+        if valid and all(name in g["models"] for name in FOUR_MODELS):
+            bucket["four_common_n"]+=1
+            for name in FOUR_MODELS:
+                for market in CLASSES:
+                    bucket["four_common"][name][market].append((g["models"][name][market],o[market]))
         if valid and base in g["models"] and CHALLENGER in g["models"]:
             bucket["paired_settled"] += 1
             for market in CLASSES:
@@ -408,8 +513,16 @@ def head_to_head(snapshots, outcomes):
             "game_id":gid,"home":g["home"],"away":g["away"],"start_utc":g["start_utc"],
             "issued_at_utc":g["issued_at_utc"],"baseline":g["models"].get(base),
             "challenger":g["models"].get(CHALLENGER),"challenger_missing":g["missing"].get(CHALLENGER),
+            "baseline_calibrated":g["models"].get("public_206_calibrated"),
+            "challenger_calibrated":g["models"].get("challenger_664_calibrated"),
+            "calibration":g.get("calibration",{}),
+            "calibration_missing":{n:g["missing"].get(n) for n in CALIBRATED_NAMES.values()},
             "result":{k:o[k] for k in ("ml","rt","stage","home_score","away_score")} if valid else None})
     for bucket in daily.values():
+        for name,markets in bucket["four_common"].items():
+            for market,values in markets.items():
+                markets[market]={m:sum(loss(p,y,m) for p,y in values)/len(values) if values else None
+                                 for m in ("brier","log_loss")}
         for key in ("paired_base","paired_challenger"):
             for market,values in bucket[key].items():
                 bucket[key][market]={m:sum(loss(p,y,m) for p,y in values)/len(values) if values else None
@@ -417,7 +530,7 @@ def head_to_head(snapshots, outcomes):
     return {"model_version":CHALLENGER_VERSION,"baseline_model":"outcome-only-206-rest-context-v1",
             "cohort_policy":"first_pre_game_capture_since_challenger_version; same_games_and_same_snapshot",
             "frozen":len(cohort),"coverage":evaluated["coverage"],"settled":evaluated["settled"],
-            "pending":evaluated["pending"],"comparison":pair,"daily":daily,
+            "pending":evaluated["pending"],"comparison":pair,"daily":daily,"four_way":four_way(cohort,outcomes),
             "recent_games":{day:recent[day] for day in sorted(recent)[-30:]},
             "walk_forward_temperature":evaluated["walk_forward_temperature"],"official":False,
             "odds_used":False,"production_changed":False}
@@ -472,7 +585,21 @@ def main():
         if current["integrated_sha256"] != digest(i):
             print("NHL #663: rerun differs; preserving original immutable capture")
     else:
+        history=[verified(p) for p in (args.archive/"forecasts").glob("run-*.json")]
+        observed={o["game_id"]:o for p in (args.archive/"outcomes").glob("game-*.json") for o in [verified(p)]}
+        # Fit before the actual issuance. Recheck time after computation so a
+        # calibration that finishes after puck drop cannot be frozen pregame.
         current = freeze(i, public, now(), args.code_revision)
+        freeze_calibrated(current,history,observed)
+        completed=now()
+        before_count=len(current["games"])
+        current["games"]=[g for g in current["games"] if before(completed,g["start_utc"])]
+        if before_count!=len(current["games"]):
+            current["skipped"]["calibration_completed_after_start"]=before_count-len(current["games"])
+        current["issued_at_utc"]=completed
+        for g in current["games"]:
+            g["issued_at_utc"]=completed
+        current["calibration_completed_at_utc"]=completed
         write_once(path, current)
     previous=read(args.report) if args.report.exists() else {}
     report_archive(args.archive,current,args.report,current["date"],
