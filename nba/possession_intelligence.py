@@ -3,7 +3,9 @@
 ESPN completed boxscores are postgame historical observations. Never classify
 current starters from past starters, projections, or headlines.
 """
-import argparse,json,statistics,re
+import argparse,json,statistics,re,math
+from team_identity import canonical
+from prospective import utc
 from datetime import datetime,timezone
 from pathlib import Path
 import requests
@@ -22,7 +24,10 @@ def extract(payload,fixture):
  groups=payload.get("boxscore",{}).get("teams",[])
  result={}
  for row in groups:
-  team=row.get("team",{}).get("abbreviation")
+  code=canonical(row.get("team",{}).get("abbreviation"))
+  matches=[t for t in (fixture["home_team"],fixture["away_team"]) if canonical(t)==code]
+  if len(matches)!=1 or matches[0] in result:raise ValueError("Duplicate or mismatched team")
+  team=matches[0]
   if team not in (fixture["home_team"],fixture["away_team"]):raise ValueError("Team mismatch")
   stats={str(x.get("name")):x.get("displayValue",x.get("value")) for x in row.get("statistics",[]) if isinstance(x,dict)}
   def num(*names):
@@ -46,7 +51,7 @@ def extract(payload,fixture):
   turnovers=num("totalTurnovers","turnovers","to")
   pts=num("points","PTS")
   if pts is None:
-   match=next((x for x in comps[0].get("competitors",[]) if x.get("team",{}).get("abbreviation")==team),None)
+   match=next((x for x in comps[0].get("competitors",[]) if canonical(x.get("team",{}).get("abbreviation"))==code),None)
    if match:pts=float(match["score"])
   missing=[key for key,val in (("FGA",fga),("FTA",fta),("ORB",orb),("TOV",turnovers),("PTS",pts)) if val is None]
   if missing:raise ValueError("Missing boxscore fields "+team+": "+",".join(missing)+"; available="+",".join(sorted(stats)))
@@ -70,11 +75,12 @@ def capture(history,limit=80,session=None,cache_dir=None):
    resp=request.get(URL,params={"event":str(game["game_id"])},timeout=20)
    resp.raise_for_status()
    stats=extract(resp.json(),game)
+   observed=datetime.now(timezone.utc).isoformat()
    game_rows=[]
    for team,values in stats.items():
     opponent=game["away_team"] if team==game["home_team"] else game["home_team"]
     game_rows.append({"game_id":str(game["game_id"]),"tipoff_utc":game["tipoff_utc"],"team":team,
-     "opponent":opponent,**values})
+     "opponent":opponent,"observed_at_utc":observed,**values})
    if cache_dir is not None:save(cache_dir,game,game_rows)
    rows.extend(game_rows)
   except (requests.RequestException,ValueError,TypeError,KeyError) as exc:
@@ -96,30 +102,69 @@ def lineup_confirmed(entry,tip,team):
 
 def build(snapshot,history,observations,lineups=None):
  if not observations.get("postgame_history_only"):raise ValueError("Expected postgame history data")
- games={str(g["game_id"]):g for g in history}
- by_team={}
+ games={}
+ for game in history:
+  gid=str(game["game_id"])
+  if gid in games and games[gid]!=game:raise ValueError("Conflicting historical fixture")
+  games[gid]=game
+ cutoff=utc(snapshot["created_at_utc"]) if snapshot.get("created_at_utc") else None
+ rows={};excluded={};duplicates=0
  for row in observations["games"]:
-  g=games.get(str(row["game_id"]))
-  if not g or row.get("tipoff_utc")!=g.get("tipoff_utc"):continue
-  if row["team"] not in (g["home_team"],g["away_team"]):continue
-  by_team.setdefault(row["team"],[]).append(row)
+  gid=str(row["game_id"]);g=games.get(gid)
+  if not g:continue
+  try:
+   observed=utc(row.get("observed_at_utc"))
+   started=utc(g["tipoff_utc"])
+   if not cutoff or not started<observed<=cutoff:raise ValueError
+  except (TypeError,ValueError):
+   excluded[gid]="unproven_or_late_observation"
+   continue
+  sides={canonical(g[k+"_team"]):k for k in ("home","away")}
+  team=canonical(row["team"]);opp=canonical(row["opponent"])
+  if len(sides)!=2 or {team,opp}!=set(sides) or utc(row["tipoff_utc"])!=started:
+   raise ValueError("Boxscore identity mismatch")
+  points=row["points"];poss=row["possessions_estimated"]
+  if any(type(x) not in (int,float) or not math.isfinite(x) for x in (points,poss)) or not 50<=poss<=160 or not 0<=points<=250:
+   raise ValueError("Invalid boxscore metrics")
+  if g.get(sides[team]+"_points")!=points:
+   excluded[gid]="unfinished_or_score_mismatch"
+   continue
+  key=(gid,team)
+  if key in rows:
+   if rows[key]["possessions_estimated"]!=poss or rows[key]["points"]!=points:
+    raise ValueError("Conflicting team observations")
+   duplicates+=1
+   continue
+  rows[key]={**row,"team":team,"opponent":opp,"game_id":gid}
+ by_team={}
+ for (gid,team),row in rows.items():
+  if gid in excluded:continue
+  opponent=rows.get((gid,row["opponent"]))
+  if not opponent or opponent["points"]==row["points"]:
+   excluded[gid]="incomplete_or_tied_game"
+   continue
+  by_team.setdefault(team,[]).append(row)
  output={}
  for future in snapshot["predictions"]:
   tip=future["tipoff_utc"];teams=(future["home_team"],future["away_team"])
+  if str(future["game_id"]) in output or str(future["game_id"]) in games:
+   raise ValueError("Duplicate or historical target")
+  if cutoff and cutoff>=utc(tip):raise ValueError("Snapshot is not pregame")
   stats={}
   for team in teams:
-   previous=sorted((r for r in by_team.get(team,[]) if r["tipoff_utc"]<tip),key=lambda r:r["tipoff_utc"])[-10:]
+   previous=sorted((r for r in by_team.get(canonical(team),[]) if utc(r["tipoff_utc"])<utc(tip)),key=lambda r:utc(r["tipoff_utc"]))[-10:]
    # Historical context only; must not treat sample as a validated forecast.
    n=len(previous)
    poss=statistics.mean(r["possessions_estimated"] for r in previous) if n>=3 else None
    offense=statistics.mean(100*r["points"]/r["possessions_estimated"] for r in previous) if n>=3 else None
    allowed=[]
    for r in previous:
-    match=next((o for o in observations["games"] if str(o["game_id"])==str(r["game_id"]) and o["team"]==r["opponent"]),None)
+    match=rows[(r["game_id"],r["opponent"])]
     if match and match["possessions_estimated"]>0:
      allowed.append(100*match["points"]/match["possessions_estimated"])
    defense=statistics.mean(allowed) if len(allowed)>=3 else None
    confirmed=lineup_confirmed((lineups or {}).get(str(future["game_id"]),{}).get(team),tip,team)
+   if confirmed and (not cutoff or utc(lineups[str(future["game_id"])][team]["observed_at_utc"])>cutoff):confirmed=[]
    stats[team]={"confirmed_starters":confirmed,"starting_five_status":"confirmed" if len(confirmed)==5 else "unavailable",
     "sample_games":n,"offensive_rating":round(offense,2) if offense is not None else None,
     "defensive_rating":round(defense,2) if defense is not None else None,
@@ -139,7 +184,7 @@ def build(snapshot,history,observations,lineups=None):
    "projected_game_pace":estimated,
    "all_starters_confirmed":all(stats[t]["starting_five_status"]=="confirmed" for t in teams),
    "probability_adjustment_authorized":False}
- return {"games":output,"snapshot_sha256":snapshot["content_sha256"],"no_odds_input":True,
+ return {"games":output,"excluded_history":excluded,"duplicates_removed":duplicates,"snapshot_sha256":snapshot["content_sha256"],"no_odds_input":True,
  "limitations":"ORtg/DRtg and possessions derived from sampled completed-game boxscores; projected PPP is a transparent uncalibrated opponent-average heuristic. Scoring-possession percentage requires play-by-play scoring possession counts. No validated probability adjustment."}
 
 def markdown(report):
