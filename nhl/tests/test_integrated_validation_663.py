@@ -135,6 +135,81 @@ class ValidationTest(unittest.TestCase):
         missing=v.freeze(i,p,ISSUED,"sha")
         self.assertEqual(v.head_to_head([missing,new],{GID:o})["comparison"]["n"],0)
 
+    def test_joint_temperature_coherence(self):
+        for t in v.TEMPERATURES:
+            q=v.joint_temperature({"ml":ML,"rt":RT},t)
+            self.assertIsNotNone(v.probabilities(q["ml"],q["rt"]))
+            self.assertGreaterEqual(q["ml"]["home"],q["rt"]["home"])
+            self.assertLessEqual(q["ml"]["home"],q["rt"]["home"]+q["rt"]["draw"]+1e-12)
+        identity=v.joint_temperature({"ml":ML,"rt":RT},1.0)
+        self.assertAlmostEqual(identity["ml"]["home"],ML["home"])
+        self.assertAlmostEqual(identity["rt"]["draw"],RT["draw"])
+
+    def test_prospective_four_versions_threshold_and_no_leakage(self):
+        import copy
+        i,p=fixture()
+        i["challenger_664"]={"model_version":v.CHALLENGER_VERSION,"official":False,"calibrated":False,"odds_used":False}
+        i["games"][0]["scenarios"][0]["challenger_664"]={
+            "model_version":v.CHALLENGER_VERSION,"status":"experimental_conditional",
+            "official":False,"calibrated":False,"odds_used":False,"captured_at_utc":CAPTURE,
+            "markets":{"illustrative_ml":ML,"regulation":RT}}
+        p["slate_sha256"]=v.digest(p["slate"])
+        current=v.freeze(i,p,ISSUED,"sha")
+        g=current["games"][0]
+        history=copy.deepcopy(current)
+        history["run_id"]="0"
+        history["issued_at_utc"]="2026-12-20T10:00:00Z"
+        history["games"]=[]
+        observed={}
+        for idx in range(100):
+            gid=f"202602{idx:04d}"
+            h={**copy.deepcopy(g),"game_id":gid,"date":"2026-12-20",
+               "start_utc":"2026-12-20T20:00:00Z","issued_at_utc":"2026-12-20T10:00:00Z"}
+            history["games"].append(h)
+            observed[gid]={**h,"ml":"home","rt":"home","stage":"REG","home_score":3,"away_score":2,
+                           "season":"20262027","settled_at_utc":"2026-12-20T23:00:00Z"}
+        # Exactly 99 available results: a future-observed outcome cannot help.
+        late=copy.deepcopy(observed)
+        late["2026020000"]["settled_at_utc"]="2026-12-22T01:00:00Z"
+        warm=copy.deepcopy(current)
+        v.freeze_calibrated(warm,[history],late)
+        self.assertNotIn("public_206_calibrated",warm["games"][0]["models"])
+        self.assertEqual(warm["games"][0]["calibration"]["public_206_calibrated"]["training_n"],99)
+        # Baseline and challenger each get independent, version-specific frozen fits.
+        v.freeze_calibrated(current,[history],observed)
+        g=current["games"][0]
+        for name in v.FOUR_MODELS:
+            self.assertIn(name,g["models"])
+        for name in v.CALIBRATED_NAMES.values():
+            self.assertEqual(g["calibration"][name]["training_n"],100)
+            self.assertEqual(g["calibration"][name]["status"],"fitted_research")
+            self.assertIsNotNone(v.probabilities(g["models"][name]["ml"],g["models"][name]["rt"]))
+        original=copy.deepcopy(history)
+        official={**g,"ml":"home","rt":"draw","stage":"OT","home_score":3,"away_score":2,
+                  "season":"20262027","settled_at_utc":"2026-12-22T06:00:00Z"}
+        report=v.head_to_head([history,current],{**observed,GID:official})
+        self.assertEqual(report["four_way"]["common_n"],1)
+        self.assertEqual(report["daily"][DAY]["four_common_n"],1)
+        self.assertEqual(history,original)  # replay must never write historical calibrated predictions
+        self.assertEqual(report["four_way"]["pairs"]["public_206__vs__public_206_calibrated"]["n"],1)
+
+    def test_calibrator_version_and_duplicate_gate(self):
+        import copy
+        raw={"ml":ML,"rt":RT}
+        g={"game_id":"2026020001","home":"UTA","away":"VAN","date":"2026-12-20",
+           "start_utc":"2026-12-20T20:00:00Z","issued_at_utc":"2026-12-20T10:00:00Z",
+           "model_version":"old","models":{"public_206":raw,v.CHALLENGER:raw}}
+        snap={"run_id":"1","issued_at_utc":g["issued_at_utc"],"games":[g],
+              "challenger_version":v.CHALLENGER_VERSION}
+        out={g["game_id"]:{**g,"ml":"away","rt":"draw","settled_at_utc":"2026-12-20T23:00:00Z"}}
+        target={**g,"date":DAY,"issued_at_utc":ISSUED,"model_version":"new"}
+        base=v.fit_prospective([snap,copy.deepcopy(snap)],out,target,"public_206",min_results=2)
+        self.assertEqual(base["training_n"],1)
+        ch=v.fit_prospective([snap],out,target,v.CHALLENGER,min_results=1)
+        self.assertEqual(ch["training_n"],0)
+        target["date"]=g["date"]
+        self.assertEqual(v.fit_prospective([snap],out,target,"public_206",min_results=1)["training_n"],0)
+
     def test_walk_forward_excludes_unavailable_results(self):
         i, p = fixture()
         g = v.freeze(i, p, ISSUED, "sha")["games"][0]
