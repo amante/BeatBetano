@@ -110,6 +110,31 @@ class ValidationTest(unittest.TestCase):
         self.assertEqual(result["pairs"]["public_206__vs__integrated"]["n"], 1)
         self.assertEqual(result["pairs"]["public_206__vs__integrated"]["metrics"]["ml"]["brier"]["delta"], 0)
 
+    def test_challenger_cohort_version_and_same_capture(self):
+        i,p=fixture()
+        old=v.freeze(i,p,ISSUED,"sha")
+        i["challenger_664"]={"model_version":v.CHALLENGER_VERSION,"official":False,"calibrated":False,"odds_used":False}
+        i["games"][0]["scenarios"][0]["challenger_664"]={
+            "model_version":v.CHALLENGER_VERSION,"status":"experimental_conditional",
+            "official":False,"calibrated":False,"odds_used":False,
+            "captured_at_utc":CAPTURE,"markets":{"illustrative_ml":ML,"regulation":RT}}
+        p["slate_sha256"]=v.digest(p["slate"])
+        new=v.freeze(i,p,ISSUED,"sha")
+        self.assertIn(v.CHALLENGER,new["games"][0]["models"])
+        g=new["games"][0]
+        o={**g,"ml":"home","rt":"draw","season":"20262027","stage":"OT","home_score":3,"away_score":2,
+           "settled_at_utc":"2026-12-22T06:00:00Z"}
+        r=v.head_to_head([old,new],{GID:o})
+        self.assertEqual(r["frozen"],1)
+        self.assertEqual(r["comparison"]["n"],1)
+        self.assertEqual(r["daily"][DAY]["paired_settled"],1)
+        self.assertAlmostEqual(r["daily"][DAY]["paired_base"]["ml"]["brier"],.45**2)
+        self.assertEqual(v.head_to_head([old],{GID:o})["frozen"],0)
+        i["games"][0]["scenarios"][0]["scenario_weight"]=None
+        p["slate_sha256"]=v.digest(p["slate"])
+        missing=v.freeze(i,p,ISSUED,"sha")
+        self.assertEqual(v.head_to_head([missing,new],{GID:o})["comparison"]["n"],0)
+
     def test_walk_forward_excludes_unavailable_results(self):
         i, p = fixture()
         g = v.freeze(i, p, ISSUED, "sha")["games"][0]
