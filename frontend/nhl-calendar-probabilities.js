@@ -104,7 +104,8 @@
    const expValue=experimental?.probabilities?.[team.side];
    const format=x=>Math.round(x*1000)/10+"%";
    const displayed=conditional&&range?(range[0]===range[1]?format(range[0]):format(range[0])+"–"+format(range[1])):Number.isFinite(expValue)?format(expValue):"—";
-   const label=conditional?(experimental?.limited?"Exp. integrado · cond./parcial":"Exp. integrado · cond."):experimental?.limited?"Exp. integrado · parcial":"Exp. integrado";
+   const labelBase=experimental?.modelVersion==="nhl-challenger-2026-27.1-v1"?"Exp. 2026–27.1":experimental?"Exp. anterior":"Exp. 2026–27.1";
+   const label=labelBase+(conditional?(experimental?.limited?" · cond./parcial":" · cond."):experimental?.limited?" · parcial":"");
    const signature=[baseline,base?.prediction_as_of_utc,displayed,label,experimental?.runId,experimental?.capturedAt].join("|");
    if(target.dataset.nhlModelComparison===signature&&target.querySelector(":scope > .nhl-model-probabilities"))continue;
    const group=target.querySelector(":scope > .nhl-model-probabilities")||make("span",undefined,"nhl-model-probabilities");
@@ -120,6 +121,7 @@
    const note=experimental?
     (conditional?"Rango entre escenarios de arqueros disponibles, no probabilidad incondicional (masa de titularidades incompleta).":"Estimación ponderada por titularidades históricas disponibles; no calibrada.")+
     (experimental.limited?" Integración parcial: faltan algunos datos individuales o se usa referencia agregada.":" Equipos, patinadores y arqueros.")+
+    (experimental.modelVersion==="nhl-challenger-2026-27.1-v1"?" · xG, regularización por situación, rivalidad, calendario y OT integrados; pesos fijos experimentales.":" · Versión anterior.")+
     " · Arqueros considerados: "+experimental.providerNames[team.side].join(", ")+" · "+experimental.scenarioCount+" escenarios · corrida "+experimental.runId+
     " · captura "+dateLabel(experimental.capturedAt):
     "No hay escenario integrado pregame verificable en esta emisión; no se sustituye por el challenger antiguo de equipos.";
