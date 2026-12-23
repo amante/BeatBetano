@@ -6,13 +6,13 @@
     "selection_policy": "Un único pronóstico congelado por partido/modelo/mercado: primera emisión válida antes del inicio; resultados NHL oficiales.",
     "paired_policy": "Solo ganador (ML), fuentes pregame verificadas y mismos game_id con resultado oficial; no se imputan modelos ni se promedian escenarios.",
     "coverage": {
-      "official_games": 386,
-      "forecast_games": 371,
-      "graded_forecast_games": 356,
+      "official_games": 398,
+      "forecast_games": 383,
+      "graded_forecast_games": 368,
       "unpredicted_official_games": 15,
       "ungraded_forecast_games": 15,
       "partially_graded_forecast_games": 0,
-      "verified_scored_ml_predictions": 359,
+      "verified_scored_ml_predictions": 383,
       "unverified_scored_ml_predictions": 226,
       "two_way_market_paired_predictions": 0
     },
@@ -39,15 +39,15 @@
       {
         "model_a": "nhl-prior-day-standings",
         "model_b": "outcome-only-206-rest-context-v1",
-        "n": 81,
-        "model_a_accuracy": 0.530864,
-        "model_b_accuracy": 0.530864,
-        "model_a_brier": 0.247561,
-        "model_b_brier": 0.245541,
-        "delta_brier_a_minus_b": 0.002021,
-        "model_a_log_loss": 0.68838,
-        "model_b_log_loss": 0.684047,
-        "delta_log_loss_a_minus_b": 0.004333,
+        "n": 93,
+        "model_a_accuracy": 0.516129,
+        "model_b_accuracy": 0.526882,
+        "model_a_brier": 0.251194,
+        "model_b_brier": 0.246665,
+        "delta_brier_a_minus_b": 0.004528,
+        "model_a_log_loss": 0.695686,
+        "model_b_log_loss": 0.686348,
+        "delta_log_loss_a_minus_b": 0.009338,
         "common_game_ids": [
           "2026020457",
           "2026020458",
@@ -129,7 +129,19 @@
           "2026020584",
           "2026020586",
           "2026020587",
-          "2026020588"
+          "2026020588",
+          "2026020589",
+          "2026020590",
+          "2026020591",
+          "2026020592",
+          "2026020593",
+          "2026020594",
+          "2026020595",
+          "2026020596",
+          "2026020597",
+          "2026020598",
+          "2026020599",
+          "2026020600"
         ]
       },
       {
@@ -5143,8 +5155,8 @@
           "log_loss": 0.776543
         }
       ],
-      "revision_sha256": "c69dd4f42848a0f7feced02a6b643f8488ae93485b0c6b717b9af124319e8862",
-      "generated_at_utc": "2026-12-22T19:26:01.116823+00:00",
+      "revision_sha256": "8e12b5083f5f742dee0a1463e343168b29dd6cbfc6ff0458d7f57ecd326cdd97",
+      "generated_at_utc": "2026-12-23T19:05:43.172240+00:00",
       "market_probability_comparison": {
         "provider": "the-odds-api",
         "scope": "two_way_multibook_no_vig_h2h",
@@ -5221,6 +5233,158 @@
             "event": "point_at_least_one",
             "n": 106,
             "brier": 0.23618
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "status": "complete",
+      "complete": true,
+      "official_games": 12,
+      "forecast_games": 12,
+      "graded_games": 12,
+      "market_forecasts_scored": 72,
+      "metrics": [
+        {
+          "model_version": "nhl-prior-day-standings",
+          "market": "ml",
+          "source_classification": "unvalidated_model_output",
+          "point_in_time_sources_verified": true,
+          "n": 12,
+          "modal_correct": 5,
+          "brier": 0.275711,
+          "log_loss": 0.745005
+        },
+        {
+          "model_version": "outcome-only-206-frozen-params",
+          "market": "away3",
+          "source_classification": "verified_legacy_frozen_ledger",
+          "point_in_time_sources_verified": true,
+          "n": 12,
+          "modal_correct": 10,
+          "brier": 0.14302,
+          "log_loss": 0.4623
+        },
+        {
+          "model_version": "outcome-only-206-frozen-params",
+          "market": "first3",
+          "source_classification": "verified_legacy_frozen_ledger",
+          "point_in_time_sources_verified": true,
+          "n": 12,
+          "modal_correct": 6,
+          "brier": 0.203136,
+          "log_loss": 1.01049
+        },
+        {
+          "model_version": "outcome-only-206-frozen-params",
+          "market": "home3",
+          "source_classification": "verified_legacy_frozen_ledger",
+          "point_in_time_sources_verified": true,
+          "n": 12,
+          "modal_correct": 8,
+          "brier": 0.21592,
+          "log_loss": 0.620179
+        },
+        {
+          "model_version": "outcome-only-206-frozen-params",
+          "market": "rt",
+          "source_classification": "verified_legacy_frozen_ledger",
+          "point_in_time_sources_verified": true,
+          "n": 12,
+          "modal_correct": 6,
+          "brier": 0.215569,
+          "log_loss": 1.07299
+        },
+        {
+          "model_version": "outcome-only-206-rest-context-v1",
+          "market": "ml",
+          "source_classification": "verified_legacy_frozen_ledger",
+          "point_in_time_sources_verified": true,
+          "n": 12,
+          "modal_correct": 6,
+          "brier": 0.254257,
+          "log_loss": 0.701877
+        }
+      ],
+      "revision_sha256": "92d17eed7d10eb89413a15190bf452aa089d3b31aadc417125a8e357d4cea22a",
+      "generated_at_utc": "2026-12-23T19:06:14.024579+00:00",
+      "market_probability_comparison": {
+        "provider": "the-odds-api",
+        "scope": "two_way_multibook_no_vig_h2h",
+        "status": "no_comparable_two_way_quotes",
+        "scored_forecasts": 0,
+        "bookmaker_quotes_total": 0,
+        "market_accuracy": null,
+        "market_brier": null,
+        "model_brier_on_market_sample": null,
+        "delta_brier_model_minus_market": null,
+        "market_log_loss": null,
+        "model_log_loss_on_market_sample": null,
+        "delta_log_loss_model_minus_market": null,
+        "model_market_agreement": 0,
+        "evidence_status_counts": {
+          "not_captured": 12,
+          "skipped_no_api_key": 12
+        },
+        "games": [],
+        "probabilities_modified": false,
+        "limitation": "Las métricas usan solo partidos con cuotas bilaterales, multicasa y capturadas antes de emitir el pronóstico y del inicio. No se usa este mercado para cambiar el modelo."
+      },
+      "player_props": {
+        "status": "complete",
+        "forecast_games": 12,
+        "graded_games": 12,
+        "forecast_players": 415,
+        "graded_players": 410,
+        "metrics": [
+          {
+            "type": "count",
+            "stat": "assists",
+            "projection_basis": "matched_goalie_scenario",
+            "n": 410,
+            "mae": 0.394573,
+            "bias_predicted_minus_actual": -0.05545,
+            "predicted_total": 100.265384,
+            "actual_total": 123
+          },
+          {
+            "type": "count",
+            "stat": "goals",
+            "projection_basis": "matched_goalie_scenario",
+            "n": 410,
+            "mae": 0.252563,
+            "bias_predicted_minus_actual": -0.028516,
+            "predicted_total": 59.308371,
+            "actual_total": 71
+          },
+          {
+            "type": "count",
+            "stat": "points",
+            "projection_basis": "matched_goalie_scenario",
+            "n": 410,
+            "mae": 0.520994,
+            "bias_predicted_minus_actual": -0.083966,
+            "predicted_total": 159.573754,
+            "actual_total": 194
+          },
+          {
+            "type": "probability_ge1",
+            "event": "assist_at_least_one",
+            "n": 410,
+            "brier": 0.202372
+          },
+          {
+            "type": "probability_ge1",
+            "event": "goal_at_least_one",
+            "n": 410,
+            "brier": 0.128127
+          },
+          {
+            "type": "probability_ge1",
+            "event": "point_at_least_one",
+            "n": 410,
+            "brier": 0.238891
           }
         ]
       }
