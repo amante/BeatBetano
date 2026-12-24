@@ -1,14 +1,14 @@
 {
   "kind": "nba_forward_tracking_670_v1",
-  "as_of_utc": "2026-12-23T19:42:24.389734+00:00",
-  "cohort_games": 3,
-  "settled_games": 3,
+  "as_of_utc": "2026-12-24T19:40:44.250121+00:00",
+  "cohort_games": 18,
+  "settled_games": 18,
   "pending_games": 0,
-  "verified_plus20_games": 0,
+  "verified_plus20_games": 14,
   "future_games": 0,
-  "joint_issued_games": 0,
-  "sporting_active_issued_games": 3,
-  "joint_scored_games": 0,
+  "joint_issued_games": 15,
+  "sporting_active_issued_games": 18,
+  "joint_scored_games": 15,
   "conflicting_result_ids": [],
   "archive_diagnostics": {
     "legacy_archives_excluded": 1,
@@ -17,12 +17,798 @@
   },
   "overall": {
     "base_ml": {
-      "n": 3,
-      "brier": 0.36383132883096825,
-      "log_loss": 0.9259521777538365,
+      "n": 18,
+      "brier": 0.2885620589295076,
+      "log_loss": 0.7843127081709457,
+      "accuracy": 0.5,
+      "mean_forecast": 0.522201720397165,
+      "observed_rate": 0.2777777777777778,
+      "reliability_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 4,
+          "mean_forecast": 0.22892146024102866,
+          "observed_rate": 0.0,
+          "observed_rate_wilson95": [
+            0,
+            0.4898908364545973
+          ]
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 2,
+          "mean_forecast": 0.3625953616354854,
+          "observed_rate": 0.5,
+          "observed_rate_wilson95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ]
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 2,
+          "mean_forecast": 0.41111792284160276,
+          "observed_rate": 0.5,
+          "observed_rate_wilson95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ]
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 3,
+          "mean_forecast": 0.5766253011399721,
+          "observed_rate": 0.6666666666666666,
+          "observed_rate_wilson95": [
+            0.2076596008020477,
+            0.9385080552796037
+          ]
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 2,
+          "mean_forecast": 0.6593674684981331,
+          "observed_rate": 0.0,
+          "observed_rate_wilson95": [
+            0,
+            0.6576197724933469
+          ]
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 3,
+          "mean_forecast": 0.7519291389963926,
+          "observed_rate": 0.0,
+          "observed_rate_wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 2,
+          "mean_forecast": 0.8160601499126598,
+          "observed_rate": 0.5,
+          "observed_rate_wilson95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ]
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        }
+      ]
+    },
+    "sporting_vs_base": {
+      "paired_games": 18,
+      "base": {
+        "n": 18,
+        "brier": 0.2885620589295076,
+        "log_loss": 0.7843127081709457,
+        "accuracy": 0.5,
+        "mean_forecast": 0.522201720397165,
+        "observed_rate": 0.2777777777777778,
+        "reliability_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 4,
+            "mean_forecast": 0.22892146024102866,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.4898908364545973
+            ]
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 2,
+            "mean_forecast": 0.3625953616354854,
+            "observed_rate": 0.5,
+            "observed_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 2,
+            "mean_forecast": 0.41111792284160276,
+            "observed_rate": 0.5,
+            "observed_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 3,
+            "mean_forecast": 0.5766253011399721,
+            "observed_rate": 0.6666666666666666,
+            "observed_rate_wilson95": [
+              0.2076596008020477,
+              0.9385080552796037
+            ]
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 2,
+            "mean_forecast": 0.6593674684981331,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.6576197724933469
+            ]
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 3,
+            "mean_forecast": 0.7519291389963926,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ]
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 2,
+            "mean_forecast": 0.8160601499126598,
+            "observed_rate": 0.5,
+            "observed_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          }
+        ]
+      },
+      "candidate": {
+        "n": 18,
+        "brier": 0.23496055646415634,
+        "log_loss": 0.6624501860227585,
+        "accuracy": 0.6666666666666666,
+        "mean_forecast": 0.5158086743774275,
+        "observed_rate": 0.2777777777777778,
+        "reliability_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 6,
+            "mean_forecast": 0.2386114046071587,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              2.7755575615628914e-17,
+              0.3903342879021653
+            ]
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 1,
+            "mean_forecast": 0.35542325350767745,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 3,
+            "mean_forecast": 0.5723565295103151,
+            "observed_rate": 1.0,
+            "observed_rate_wilson95": [
+              0.4385029682449546,
+              1
+            ]
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 4,
+            "mean_forecast": 0.6467428320717057,
+            "observed_rate": 0.25,
+            "observed_rate_wilson95": [
+              0.04558726080970055,
+              0.6993581574175981
+            ]
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 2,
+            "mean_forecast": 0.7461482010621017,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.6576197724933469
+            ]
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 1,
+            "mean_forecast": 0.8001101288940132,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "n": 1,
+            "mean_forecast": 0.9010170098070802,
+            "observed_rate": 1.0,
+            "observed_rate_wilson95": [
+              0.20654931437723745,
+              1
+            ]
+          }
+        ]
+      },
+      "candidate_minus_base_brier": -0.05360150246535125,
+      "candidate_minus_base_log_loss": -0.12186252214818716,
+      "weekly_cluster_uncertainty": null
+    },
+    "sporting_active_vs_base": {
+      "paired_games": 18,
+      "base": {
+        "n": 18,
+        "brier": 0.2885620589295076,
+        "log_loss": 0.7843127081709457,
+        "accuracy": 0.5,
+        "mean_forecast": 0.522201720397165,
+        "observed_rate": 0.2777777777777778,
+        "reliability_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 4,
+            "mean_forecast": 0.22892146024102866,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.4898908364545973
+            ]
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 2,
+            "mean_forecast": 0.3625953616354854,
+            "observed_rate": 0.5,
+            "observed_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 2,
+            "mean_forecast": 0.41111792284160276,
+            "observed_rate": 0.5,
+            "observed_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 3,
+            "mean_forecast": 0.5766253011399721,
+            "observed_rate": 0.6666666666666666,
+            "observed_rate_wilson95": [
+              0.2076596008020477,
+              0.9385080552796037
+            ]
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 2,
+            "mean_forecast": 0.6593674684981331,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.6576197724933469
+            ]
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 3,
+            "mean_forecast": 0.7519291389963926,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ]
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 2,
+            "mean_forecast": 0.8160601499126598,
+            "observed_rate": 0.5,
+            "observed_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          }
+        ]
+      },
+      "candidate": {
+        "n": 18,
+        "brier": 0.23496055646415634,
+        "log_loss": 0.6624501860227585,
+        "accuracy": 0.6666666666666666,
+        "mean_forecast": 0.5158086743774275,
+        "observed_rate": 0.2777777777777778,
+        "reliability_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 6,
+            "mean_forecast": 0.2386114046071587,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              2.7755575615628914e-17,
+              0.3903342879021653
+            ]
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 1,
+            "mean_forecast": 0.35542325350767745,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 3,
+            "mean_forecast": 0.5723565295103151,
+            "observed_rate": 1.0,
+            "observed_rate_wilson95": [
+              0.4385029682449546,
+              1
+            ]
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 4,
+            "mean_forecast": 0.6467428320717057,
+            "observed_rate": 0.25,
+            "observed_rate_wilson95": [
+              0.04558726080970055,
+              0.6993581574175981
+            ]
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 2,
+            "mean_forecast": 0.7461482010621017,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.6576197724933469
+            ]
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 1,
+            "mean_forecast": 0.8001101288940132,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "n": 1,
+            "mean_forecast": 0.9010170098070802,
+            "observed_rate": 1.0,
+            "observed_rate_wilson95": [
+              0.20654931437723745,
+              1
+            ]
+          }
+        ]
+      },
+      "candidate_minus_base_brier": -0.05360150246535125,
+      "candidate_minus_base_log_loss": -0.12186252214818716,
+      "weekly_cluster_uncertainty": null
+    },
+    "joint_vs_base": {
+      "paired_games": 15,
+      "base": {
+        "n": 15,
+        "brier": 0.27350820494921546,
+        "log_loss": 0.7559848142543674,
+        "accuracy": 0.6,
+        "mean_forecast": 0.5249189208622239,
+        "observed_rate": 0.26666666666666666,
+        "reliability_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 4,
+            "mean_forecast": 0.22892146024102866,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.4898908364545973
+            ]
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 1,
+            "mean_forecast": 0.36486371833980374,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 2,
+            "mean_forecast": 0.41111792284160276,
+            "observed_rate": 0.5,
+            "observed_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 2,
+            "mean_forecast": 0.593223355772638,
+            "observed_rate": 1.0,
+            "observed_rate_wilson95": [
+              0.34238022750665303,
+              1
+            ]
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_forecast": 0.6966439795864605,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 3,
+            "mean_forecast": 0.7519291389963926,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ]
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 2,
+            "mean_forecast": 0.8160601499126598,
+            "observed_rate": 0.5,
+            "observed_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          }
+        ]
+      },
+      "candidate": {
+        "n": 15,
+        "brier": 0.22564416898148149,
+        "log_loss": 0.6421206861443411,
+        "accuracy": 0.5333333333333333,
+        "mean_forecast": 0.4768833333333333,
+        "observed_rate": 0.26666666666666666,
+        "reliability_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 5,
+            "mean_forecast": 0.35641666666666666,
+            "observed_rate": 0.2,
+            "observed_rate_wilson95": [
+              0.03622410863243014,
+              0.6244653702374747
+            ]
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 3,
+            "mean_forecast": 0.44716666666666666,
+            "observed_rate": 0.3333333333333333,
+            "observed_rate_wilson95": [
+              0.06149194472039621,
+              0.7923403991979522
+            ]
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 6,
+            "mean_forecast": 0.5501527777777778,
+            "observed_rate": 0.16666666666666666,
+            "observed_rate_wilson95": [
+              0.030053369748306635,
+              0.5635028221864702
+            ]
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 1,
+            "mean_forecast": 0.72875,
+            "observed_rate": 1.0,
+            "observed_rate_wilson95": [
+              0.20654931437723745,
+              1
+            ]
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          }
+        ]
+      },
+      "candidate_minus_base_brier": -0.047864035967733976,
+      "candidate_minus_base_log_loss": -0.11386412811002622,
+      "weekly_cluster_uncertainty": null
+    },
+    "dual_shadow_ml": {
+      "n": 2,
+      "brier": 0.2709648923611111,
+      "log_loss": 0.735101037305625,
       "accuracy": 0.0,
-      "mean_forecast": 0.5086157180718711,
-      "observed_rate": 0.3333333333333333,
+      "mean_forecast": 0.5011249999999999,
+      "observed_rate": 0.5,
       "reliability_bins": [
         {
           "lower": 0.0,
@@ -51,8 +837,16 @@
         {
           "lower": 0.3,
           "upper": 0.4,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
           "n": 1,
-          "mean_forecast": 0.36032700493116704,
+          "mean_forecast": 0.4805833333333333,
           "observed_rate": 1.0,
           "observed_rate_wilson95": [
             0.20654931437723745,
@@ -60,18 +854,10 @@
           ]
         },
         {
-          "lower": 0.4,
-          "upper": 0.5,
-          "n": 0,
-          "mean_forecast": null,
-          "observed_rate": null,
-          "observed_rate_wilson95": null
-        },
-        {
           "lower": 0.5,
           "upper": 0.6,
           "n": 1,
-          "mean_forecast": 0.5434291918746406,
+          "mean_forecast": 0.5216666666666666,
           "observed_rate": 0.0,
           "observed_rate_wilson95": [
             0,
@@ -81,13 +867,10 @@
         {
           "lower": 0.6,
           "upper": 0.7,
-          "n": 1,
-          "mean_forecast": 0.6220909574098057,
-          "observed_rate": 0.0,
-          "observed_rate_wilson95": [
-            0,
-            0.7934506856227626
-          ]
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
         },
         {
           "lower": 0.7,
@@ -114,438 +897,6 @@
           "observed_rate_wilson95": null
         }
       ]
-    },
-    "sporting_vs_base": {
-      "paired_games": 3,
-      "base": {
-        "n": 3,
-        "brier": 0.36383132883096825,
-        "log_loss": 0.9259521777538365,
-        "accuracy": 0.0,
-        "mean_forecast": 0.5086157180718711,
-        "observed_rate": 0.3333333333333333,
-        "reliability_bins": [
-          {
-            "lower": 0.0,
-            "upper": 0.1,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.1,
-            "upper": 0.2,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.2,
-            "upper": 0.3,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.3,
-            "upper": 0.4,
-            "n": 1,
-            "mean_forecast": 0.36032700493116704,
-            "observed_rate": 1.0,
-            "observed_rate_wilson95": [
-              0.20654931437723745,
-              1
-            ]
-          },
-          {
-            "lower": 0.4,
-            "upper": 0.5,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.5,
-            "upper": 0.6,
-            "n": 1,
-            "mean_forecast": 0.5434291918746406,
-            "observed_rate": 0.0,
-            "observed_rate_wilson95": [
-              0,
-              0.7934506856227626
-            ]
-          },
-          {
-            "lower": 0.6,
-            "upper": 0.7,
-            "n": 1,
-            "mean_forecast": 0.6220909574098057,
-            "observed_rate": 0.0,
-            "observed_rate_wilson95": [
-              0,
-              0.7934506856227626
-            ]
-          },
-          {
-            "lower": 0.7,
-            "upper": 0.8,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.8,
-            "upper": 0.9,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.9,
-            "upper": 1.0,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          }
-        ]
-      },
-      "candidate": {
-        "n": 3,
-        "brier": 0.24366214144159715,
-        "log_loss": 0.6805251294557598,
-        "accuracy": 0.6666666666666666,
-        "mean_forecast": 0.5084402031202021,
-        "observed_rate": 0.3333333333333333,
-        "reliability_bins": [
-          {
-            "lower": 0.0,
-            "upper": 0.1,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.1,
-            "upper": 0.2,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.2,
-            "upper": 0.3,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.3,
-            "upper": 0.4,
-            "n": 1,
-            "mean_forecast": 0.35542325350767745,
-            "observed_rate": 0.0,
-            "observed_rate_wilson95": [
-              0,
-              0.7934506856227626
-            ]
-          },
-          {
-            "lower": 0.4,
-            "upper": 0.5,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.5,
-            "upper": 0.6,
-            "n": 1,
-            "mean_forecast": 0.5417046354244317,
-            "observed_rate": 1.0,
-            "observed_rate_wilson95": [
-              0.20654931437723745,
-              1
-            ]
-          },
-          {
-            "lower": 0.6,
-            "upper": 0.7,
-            "n": 1,
-            "mean_forecast": 0.6281927204284968,
-            "observed_rate": 0.0,
-            "observed_rate_wilson95": [
-              0,
-              0.7934506856227626
-            ]
-          },
-          {
-            "lower": 0.7,
-            "upper": 0.8,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.8,
-            "upper": 0.9,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.9,
-            "upper": 1.0,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          }
-        ]
-      },
-      "candidate_minus_base_brier": -0.1201691873893711,
-      "candidate_minus_base_log_loss": -0.2454270482980767,
-      "weekly_cluster_uncertainty": null
-    },
-    "sporting_active_vs_base": {
-      "paired_games": 3,
-      "base": {
-        "n": 3,
-        "brier": 0.36383132883096825,
-        "log_loss": 0.9259521777538365,
-        "accuracy": 0.0,
-        "mean_forecast": 0.5086157180718711,
-        "observed_rate": 0.3333333333333333,
-        "reliability_bins": [
-          {
-            "lower": 0.0,
-            "upper": 0.1,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.1,
-            "upper": 0.2,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.2,
-            "upper": 0.3,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.3,
-            "upper": 0.4,
-            "n": 1,
-            "mean_forecast": 0.36032700493116704,
-            "observed_rate": 1.0,
-            "observed_rate_wilson95": [
-              0.20654931437723745,
-              1
-            ]
-          },
-          {
-            "lower": 0.4,
-            "upper": 0.5,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.5,
-            "upper": 0.6,
-            "n": 1,
-            "mean_forecast": 0.5434291918746406,
-            "observed_rate": 0.0,
-            "observed_rate_wilson95": [
-              0,
-              0.7934506856227626
-            ]
-          },
-          {
-            "lower": 0.6,
-            "upper": 0.7,
-            "n": 1,
-            "mean_forecast": 0.6220909574098057,
-            "observed_rate": 0.0,
-            "observed_rate_wilson95": [
-              0,
-              0.7934506856227626
-            ]
-          },
-          {
-            "lower": 0.7,
-            "upper": 0.8,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.8,
-            "upper": 0.9,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.9,
-            "upper": 1.0,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          }
-        ]
-      },
-      "candidate": {
-        "n": 3,
-        "brier": 0.24366214144159715,
-        "log_loss": 0.6805251294557598,
-        "accuracy": 0.6666666666666666,
-        "mean_forecast": 0.5084402031202021,
-        "observed_rate": 0.3333333333333333,
-        "reliability_bins": [
-          {
-            "lower": 0.0,
-            "upper": 0.1,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.1,
-            "upper": 0.2,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.2,
-            "upper": 0.3,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.3,
-            "upper": 0.4,
-            "n": 1,
-            "mean_forecast": 0.35542325350767745,
-            "observed_rate": 0.0,
-            "observed_rate_wilson95": [
-              0,
-              0.7934506856227626
-            ]
-          },
-          {
-            "lower": 0.4,
-            "upper": 0.5,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.5,
-            "upper": 0.6,
-            "n": 1,
-            "mean_forecast": 0.5417046354244317,
-            "observed_rate": 1.0,
-            "observed_rate_wilson95": [
-              0.20654931437723745,
-              1
-            ]
-          },
-          {
-            "lower": 0.6,
-            "upper": 0.7,
-            "n": 1,
-            "mean_forecast": 0.6281927204284968,
-            "observed_rate": 0.0,
-            "observed_rate_wilson95": [
-              0,
-              0.7934506856227626
-            ]
-          },
-          {
-            "lower": 0.7,
-            "upper": 0.8,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.8,
-            "upper": 0.9,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
-            "lower": 0.9,
-            "upper": 1.0,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          }
-        ]
-      },
-      "candidate_minus_base_brier": -0.1201691873893711,
-      "candidate_minus_base_log_loss": -0.2454270482980767,
-      "weekly_cluster_uncertainty": null
-    },
-    "joint_vs_base": {
-      "paired_games": 0,
-      "base": {
-        "n": 0,
-        "brier": null,
-        "log_loss": null,
-        "reliability_bins": []
-      },
-      "candidate": {
-        "n": 0,
-        "brier": null,
-        "log_loss": null,
-        "reliability_bins": []
-      },
-      "candidate_minus_base_brier": null,
-      "candidate_minus_base_log_loss": null,
-      "weekly_cluster_uncertainty": null
-    },
-    "dual_shadow_ml": {
-      "n": 0,
-      "brier": null,
-      "log_loss": null,
-      "reliability_bins": []
     },
     "calibration_replay": {
       "base": {
@@ -594,70 +945,880 @@
   },
   "same_three_model_cohort": {
     "base_ml": {
-      "n": 0,
-      "brier": null,
-      "log_loss": null,
-      "reliability_bins": []
+      "n": 15,
+      "brier": 0.27350820494921546,
+      "log_loss": 0.7559848142543674,
+      "accuracy": 0.6,
+      "mean_forecast": 0.5249189208622239,
+      "observed_rate": 0.26666666666666666,
+      "reliability_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 4,
+          "mean_forecast": 0.22892146024102866,
+          "observed_rate": 0.0,
+          "observed_rate_wilson95": [
+            0,
+            0.4898908364545973
+          ]
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 1,
+          "mean_forecast": 0.36486371833980374,
+          "observed_rate": 0.0,
+          "observed_rate_wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 2,
+          "mean_forecast": 0.41111792284160276,
+          "observed_rate": 0.5,
+          "observed_rate_wilson95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ]
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 2,
+          "mean_forecast": 0.593223355772638,
+          "observed_rate": 1.0,
+          "observed_rate_wilson95": [
+            0.34238022750665303,
+            1
+          ]
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 1,
+          "mean_forecast": 0.6966439795864605,
+          "observed_rate": 0.0,
+          "observed_rate_wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 3,
+          "mean_forecast": 0.7519291389963926,
+          "observed_rate": 0.0,
+          "observed_rate_wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 2,
+          "mean_forecast": 0.8160601499126598,
+          "observed_rate": 0.5,
+          "observed_rate_wilson95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ]
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        }
+      ]
     },
     "sporting_vs_base": {
-      "paired_games": 0,
+      "paired_games": 15,
       "base": {
-        "n": 0,
-        "brier": null,
-        "log_loss": null,
-        "reliability_bins": []
+        "n": 15,
+        "brier": 0.27350820494921546,
+        "log_loss": 0.7559848142543674,
+        "accuracy": 0.6,
+        "mean_forecast": 0.5249189208622239,
+        "observed_rate": 0.26666666666666666,
+        "reliability_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 4,
+            "mean_forecast": 0.22892146024102866,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.4898908364545973
+            ]
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 1,
+            "mean_forecast": 0.36486371833980374,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 2,
+            "mean_forecast": 0.41111792284160276,
+            "observed_rate": 0.5,
+            "observed_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 2,
+            "mean_forecast": 0.593223355772638,
+            "observed_rate": 1.0,
+            "observed_rate_wilson95": [
+              0.34238022750665303,
+              1
+            ]
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_forecast": 0.6966439795864605,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 3,
+            "mean_forecast": 0.7519291389963926,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ]
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 2,
+            "mean_forecast": 0.8160601499126598,
+            "observed_rate": 0.5,
+            "observed_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          }
+        ]
       },
       "candidate": {
-        "n": 0,
-        "brier": null,
-        "log_loss": null,
-        "reliability_bins": []
+        "n": 15,
+        "brier": 0.2332202394686682,
+        "log_loss": 0.6588351973361584,
+        "accuracy": 0.6666666666666666,
+        "mean_forecast": 0.5172823686288726,
+        "observed_rate": 0.26666666666666666,
+        "reliability_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 6,
+            "mean_forecast": 0.2386114046071587,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              2.7755575615628914e-17,
+              0.3903342879021653
+            ]
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 2,
+            "mean_forecast": 0.5876824765532567,
+            "observed_rate": 1.0,
+            "observed_rate_wilson95": [
+              0.34238022750665303,
+              1
+            ]
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 3,
+            "mean_forecast": 0.6529262026194419,
+            "observed_rate": 0.3333333333333333,
+            "observed_rate_wilson95": [
+              0.06149194472039621,
+              0.7923403991979522
+            ]
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 2,
+            "mean_forecast": 0.7461482010621017,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.6576197724933469
+            ]
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 1,
+            "mean_forecast": 0.8001101288940132,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "n": 1,
+            "mean_forecast": 0.9010170098070802,
+            "observed_rate": 1.0,
+            "observed_rate_wilson95": [
+              0.20654931437723745,
+              1
+            ]
+          }
+        ]
       },
-      "candidate_minus_base_brier": null,
-      "candidate_minus_base_log_loss": null,
+      "candidate_minus_base_brier": -0.04028796548054725,
+      "candidate_minus_base_log_loss": -0.097149616918209,
       "weekly_cluster_uncertainty": null
     },
     "sporting_active_vs_base": {
-      "paired_games": 0,
+      "paired_games": 15,
       "base": {
-        "n": 0,
-        "brier": null,
-        "log_loss": null,
-        "reliability_bins": []
+        "n": 15,
+        "brier": 0.27350820494921546,
+        "log_loss": 0.7559848142543674,
+        "accuracy": 0.6,
+        "mean_forecast": 0.5249189208622239,
+        "observed_rate": 0.26666666666666666,
+        "reliability_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 4,
+            "mean_forecast": 0.22892146024102866,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.4898908364545973
+            ]
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 1,
+            "mean_forecast": 0.36486371833980374,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 2,
+            "mean_forecast": 0.41111792284160276,
+            "observed_rate": 0.5,
+            "observed_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 2,
+            "mean_forecast": 0.593223355772638,
+            "observed_rate": 1.0,
+            "observed_rate_wilson95": [
+              0.34238022750665303,
+              1
+            ]
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_forecast": 0.6966439795864605,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 3,
+            "mean_forecast": 0.7519291389963926,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ]
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 2,
+            "mean_forecast": 0.8160601499126598,
+            "observed_rate": 0.5,
+            "observed_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          }
+        ]
       },
       "candidate": {
-        "n": 0,
-        "brier": null,
-        "log_loss": null,
-        "reliability_bins": []
+        "n": 15,
+        "brier": 0.2332202394686682,
+        "log_loss": 0.6588351973361584,
+        "accuracy": 0.6666666666666666,
+        "mean_forecast": 0.5172823686288726,
+        "observed_rate": 0.26666666666666666,
+        "reliability_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 6,
+            "mean_forecast": 0.2386114046071587,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              2.7755575615628914e-17,
+              0.3903342879021653
+            ]
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 2,
+            "mean_forecast": 0.5876824765532567,
+            "observed_rate": 1.0,
+            "observed_rate_wilson95": [
+              0.34238022750665303,
+              1
+            ]
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 3,
+            "mean_forecast": 0.6529262026194419,
+            "observed_rate": 0.3333333333333333,
+            "observed_rate_wilson95": [
+              0.06149194472039621,
+              0.7923403991979522
+            ]
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 2,
+            "mean_forecast": 0.7461482010621017,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.6576197724933469
+            ]
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 1,
+            "mean_forecast": 0.8001101288940132,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "n": 1,
+            "mean_forecast": 0.9010170098070802,
+            "observed_rate": 1.0,
+            "observed_rate_wilson95": [
+              0.20654931437723745,
+              1
+            ]
+          }
+        ]
       },
-      "candidate_minus_base_brier": null,
-      "candidate_minus_base_log_loss": null,
+      "candidate_minus_base_brier": -0.04028796548054725,
+      "candidate_minus_base_log_loss": -0.097149616918209,
       "weekly_cluster_uncertainty": null
     },
     "joint_vs_base": {
-      "paired_games": 0,
+      "paired_games": 15,
       "base": {
-        "n": 0,
-        "brier": null,
-        "log_loss": null,
-        "reliability_bins": []
+        "n": 15,
+        "brier": 0.27350820494921546,
+        "log_loss": 0.7559848142543674,
+        "accuracy": 0.6,
+        "mean_forecast": 0.5249189208622239,
+        "observed_rate": 0.26666666666666666,
+        "reliability_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 4,
+            "mean_forecast": 0.22892146024102866,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.4898908364545973
+            ]
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 1,
+            "mean_forecast": 0.36486371833980374,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 2,
+            "mean_forecast": 0.41111792284160276,
+            "observed_rate": 0.5,
+            "observed_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 2,
+            "mean_forecast": 0.593223355772638,
+            "observed_rate": 1.0,
+            "observed_rate_wilson95": [
+              0.34238022750665303,
+              1
+            ]
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_forecast": 0.6966439795864605,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 3,
+            "mean_forecast": 0.7519291389963926,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ]
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 2,
+            "mean_forecast": 0.8160601499126598,
+            "observed_rate": 0.5,
+            "observed_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          }
+        ]
       },
       "candidate": {
-        "n": 0,
-        "brier": null,
-        "log_loss": null,
-        "reliability_bins": []
+        "n": 15,
+        "brier": 0.22564416898148149,
+        "log_loss": 0.6421206861443411,
+        "accuracy": 0.5333333333333333,
+        "mean_forecast": 0.4768833333333333,
+        "observed_rate": 0.26666666666666666,
+        "reliability_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 5,
+            "mean_forecast": 0.35641666666666666,
+            "observed_rate": 0.2,
+            "observed_rate_wilson95": [
+              0.03622410863243014,
+              0.6244653702374747
+            ]
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 3,
+            "mean_forecast": 0.44716666666666666,
+            "observed_rate": 0.3333333333333333,
+            "observed_rate_wilson95": [
+              0.06149194472039621,
+              0.7923403991979522
+            ]
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 6,
+            "mean_forecast": 0.5501527777777778,
+            "observed_rate": 0.16666666666666666,
+            "observed_rate_wilson95": [
+              0.030053369748306635,
+              0.5635028221864702
+            ]
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 1,
+            "mean_forecast": 0.72875,
+            "observed_rate": 1.0,
+            "observed_rate_wilson95": [
+              0.20654931437723745,
+              1
+            ]
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          }
+        ]
       },
-      "candidate_minus_base_brier": null,
-      "candidate_minus_base_log_loss": null,
+      "candidate_minus_base_brier": -0.047864035967733976,
+      "candidate_minus_base_log_loss": -0.11386412811002622,
       "weekly_cluster_uncertainty": null
     },
     "dual_shadow_ml": {
-      "n": 0,
-      "brier": null,
-      "log_loss": null,
-      "reliability_bins": []
+      "n": 2,
+      "brier": 0.2709648923611111,
+      "log_loss": 0.735101037305625,
+      "accuracy": 0.0,
+      "mean_forecast": 0.5011249999999999,
+      "observed_rate": 0.5,
+      "reliability_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 1,
+          "mean_forecast": 0.4805833333333333,
+          "observed_rate": 1.0,
+          "observed_rate_wilson95": [
+            0.20654931437723745,
+            1
+          ]
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 1,
+          "mean_forecast": 0.5216666666666666,
+          "observed_rate": 0.0,
+          "observed_rate_wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        }
+      ]
     },
     "calibration_replay": {
       "base": {
@@ -706,14 +1867,14 @@
   },
   "sporting_stage_segments": {
     "injury+travel": {
-      "paired_games": 2,
+      "paired_games": 10,
       "base": {
-        "n": 2,
-        "brier": 0.352248413600928,
-        "log_loss": 0.9023773964375562,
-        "accuracy": 0.0,
-        "mean_forecast": 0.4518780984029038,
-        "observed_rate": 0.5,
+        "n": 10,
+        "brier": 0.26844180544890694,
+        "log_loss": 0.7404280643031481,
+        "accuracy": 0.5,
+        "mean_forecast": 0.4907919015816972,
+        "observed_rate": 0.3,
         "reliability_bins": [
           {
             "lower": 0.0,
@@ -734,29 +1895,35 @@
           {
             "lower": 0.2,
             "upper": 0.3,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
+            "n": 2,
+            "mean_forecast": 0.2441494877881874,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.6576197724933469
+            ]
           },
           {
             "lower": 0.3,
             "upper": 0.4,
-            "n": 1,
-            "mean_forecast": 0.36032700493116704,
-            "observed_rate": 1.0,
+            "n": 2,
+            "mean_forecast": 0.3625953616354854,
+            "observed_rate": 0.5,
             "observed_rate_wilson95": [
-              0.20654931437723745,
-              1
+              0.09453120573423074,
+              0.9054687942657693
             ]
           },
           {
             "lower": 0.4,
             "upper": 0.5,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
+            "n": 2,
+            "mean_forecast": 0.41111792284160276,
+            "observed_rate": 0.5,
+            "observed_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
           },
           {
             "lower": 0.5,
@@ -772,10 +1939,13 @@
           {
             "lower": 0.6,
             "upper": 0.7,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
+            "n": 1,
+            "mean_forecast": 0.6966439795864605,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
           },
           {
             "lower": 0.7,
@@ -788,10 +1958,13 @@
           {
             "lower": 0.8,
             "upper": 0.9,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
+            "n": 2,
+            "mean_forecast": 0.8160601499126598,
+            "observed_rate": 0.5,
+            "observed_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
           },
           {
             "lower": 0.9,
@@ -804,12 +1977,12 @@
         ]
       },
       "candidate": {
-        "n": 2,
-        "brier": 0.16818016516271792,
-        "log_loss": 0.5260978818739511,
-        "accuracy": 1.0,
-        "mean_forecast": 0.4485639444660546,
-        "observed_rate": 0.5,
+        "n": 10,
+        "brier": 0.17489118283476934,
+        "log_loss": 0.5284411247691512,
+        "accuracy": 0.8,
+        "mean_forecast": 0.4814217058618674,
+        "observed_rate": 0.3,
         "reliability_bins": [
           {
             "lower": 0.0,
@@ -830,10 +2003,13 @@
           {
             "lower": 0.2,
             "upper": 0.3,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
+            "n": 4,
+            "mean_forecast": 0.24552574241804917,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.4898908364545973
+            ]
           },
           {
             "lower": 0.3,
@@ -868,18 +2044,24 @@
           {
             "lower": 0.6,
             "upper": 0.7,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
+            "n": 2,
+            "mean_forecast": 0.6318035881297154,
+            "observed_rate": 0.5,
+            "observed_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
           },
           {
             "lower": 0.7,
             "upper": 0.8,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
+            "n": 1,
+            "mean_forecast": 0.7703620139478576,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
           },
           {
             "lower": 0.8,
@@ -892,26 +2074,29 @@
           {
             "lower": 0.9,
             "upper": 1.0,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
+            "n": 1,
+            "mean_forecast": 0.9010170098070802,
+            "observed_rate": 1.0,
+            "observed_rate_wilson95": [
+              0.20654931437723745,
+              1
+            ]
           }
         ]
       },
-      "candidate_minus_base_brier": -0.1840682484382101,
-      "candidate_minus_base_log_loss": -0.3762795145636051,
+      "candidate_minus_base_brier": -0.0935506226141376,
+      "candidate_minus_base_log_loss": -0.21198693953399694,
       "weekly_cluster_uncertainty": null
     },
     "travel": {
-      "paired_games": 1,
+      "paired_games": 8,
       "base": {
-        "n": 1,
-        "brier": 0.38699715929104866,
-        "log_loss": 0.9731017403863971,
-        "accuracy": 0.0,
-        "mean_forecast": 0.6220909574098057,
-        "observed_rate": 0.0,
+        "n": 8,
+        "brier": 0.3137123757802584,
+        "log_loss": 0.8391685130056925,
+        "accuracy": 0.5,
+        "mean_forecast": 0.5614639939164998,
+        "observed_rate": 0.25,
         "reliability_bins": [
           {
             "lower": 0.0,
@@ -932,10 +2117,13 @@
           {
             "lower": 0.2,
             "upper": 0.3,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
+            "n": 2,
+            "mean_forecast": 0.21369343269386992,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.6576197724933469
+            ]
           },
           {
             "lower": 0.3,
@@ -956,10 +2144,13 @@
           {
             "lower": 0.5,
             "upper": 0.6,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
+            "n": 2,
+            "mean_forecast": 0.593223355772638,
+            "observed_rate": 1.0,
+            "observed_rate_wilson95": [
+              0.34238022750665303,
+              1
+            ]
           },
           {
             "lower": 0.6,
@@ -975,10 +2166,13 @@
           {
             "lower": 0.7,
             "upper": 0.8,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
+            "n": 3,
+            "mean_forecast": 0.7519291389963926,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ]
           },
           {
             "lower": 0.8,
@@ -999,12 +2193,12 @@
         ]
       },
       "candidate": {
-        "n": 1,
-        "brier": 0.39462609399935555,
-        "log_loss": 0.9893796246193771,
-        "accuracy": 0.0,
-        "mean_forecast": 0.6281927204284968,
-        "observed_rate": 0.0,
+        "n": 8,
+        "brier": 0.31004727350089006,
+        "log_loss": 0.8299615125897676,
+        "accuracy": 0.5,
+        "mean_forecast": 0.5587923850218776,
+        "observed_rate": 0.25,
         "reliability_bins": [
           {
             "lower": 0.0,
@@ -1025,10 +2219,13 @@
           {
             "lower": 0.2,
             "upper": 0.3,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
+            "n": 2,
+            "mean_forecast": 0.22478272898537793,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.6576197724933469
+            ]
           },
           {
             "lower": 0.3,
@@ -1049,16 +2246,30 @@
           {
             "lower": 0.5,
             "upper": 0.6,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
+            "n": 2,
+            "mean_forecast": 0.5876824765532567,
+            "observed_rate": 1.0,
+            "observed_rate_wilson95": [
+              0.34238022750665303,
+              1
+            ]
           },
           {
             "lower": 0.6,
             "upper": 0.7,
+            "n": 2,
+            "mean_forecast": 0.6616820760136959,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.6576197724933469
+            ]
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
             "n": 1,
-            "mean_forecast": 0.6281927204284968,
+            "mean_forecast": 0.7219343881763457,
             "observed_rate": 0.0,
             "observed_rate_wilson95": [
               0,
@@ -1066,20 +2277,15 @@
             ]
           },
           {
-            "lower": 0.7,
-            "upper": 0.8,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
-          },
-          {
             "lower": 0.8,
             "upper": 0.9,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
+            "n": 1,
+            "mean_forecast": 0.8001101288940132,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
           },
           {
             "lower": 0.9,
@@ -1091,20 +2297,20 @@
           }
         ]
       },
-      "candidate_minus_base_brier": 0.007628934708306889,
-      "candidate_minus_base_log_loss": 0.016277884232980044,
+      "candidate_minus_base_brier": -0.0036651022793683374,
+      "candidate_minus_base_log_loss": -0.009207000415924926,
       "weekly_cluster_uncertainty": null
     }
   },
   "by_season": {
     "2027": {
       "base_ml": {
-        "n": 3,
-        "brier": 0.36383132883096825,
-        "log_loss": 0.9259521777538365,
-        "accuracy": 0.0,
-        "mean_forecast": 0.5086157180718711,
-        "observed_rate": 0.3333333333333333,
+        "n": 18,
+        "brier": 0.2885620589295076,
+        "log_loss": 0.7843127081709457,
+        "accuracy": 0.5,
+        "mean_forecast": 0.522201720397165,
+        "observed_rate": 0.2777777777777778,
         "reliability_bins": [
           {
             "lower": 0.0,
@@ -1125,67 +2331,79 @@
           {
             "lower": 0.2,
             "upper": 0.3,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
+            "n": 4,
+            "mean_forecast": 0.22892146024102866,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.4898908364545973
+            ]
           },
           {
             "lower": 0.3,
             "upper": 0.4,
-            "n": 1,
-            "mean_forecast": 0.36032700493116704,
-            "observed_rate": 1.0,
+            "n": 2,
+            "mean_forecast": 0.3625953616354854,
+            "observed_rate": 0.5,
             "observed_rate_wilson95": [
-              0.20654931437723745,
-              1
+              0.09453120573423074,
+              0.9054687942657693
             ]
           },
           {
             "lower": 0.4,
             "upper": 0.5,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
+            "n": 2,
+            "mean_forecast": 0.41111792284160276,
+            "observed_rate": 0.5,
+            "observed_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
           },
           {
             "lower": 0.5,
             "upper": 0.6,
-            "n": 1,
-            "mean_forecast": 0.5434291918746406,
-            "observed_rate": 0.0,
+            "n": 3,
+            "mean_forecast": 0.5766253011399721,
+            "observed_rate": 0.6666666666666666,
             "observed_rate_wilson95": [
-              0,
-              0.7934506856227626
+              0.2076596008020477,
+              0.9385080552796037
             ]
           },
           {
             "lower": 0.6,
             "upper": 0.7,
-            "n": 1,
-            "mean_forecast": 0.6220909574098057,
+            "n": 2,
+            "mean_forecast": 0.6593674684981331,
             "observed_rate": 0.0,
             "observed_rate_wilson95": [
               0,
-              0.7934506856227626
+              0.6576197724933469
             ]
           },
           {
             "lower": 0.7,
             "upper": 0.8,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
+            "n": 3,
+            "mean_forecast": 0.7519291389963926,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ]
           },
           {
             "lower": 0.8,
             "upper": 0.9,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
+            "n": 2,
+            "mean_forecast": 0.8160601499126598,
+            "observed_rate": 0.5,
+            "observed_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
           },
           {
             "lower": 0.9,
@@ -1198,14 +2416,14 @@
         ]
       },
       "sporting_vs_base": {
-        "paired_games": 3,
+        "paired_games": 18,
         "base": {
-          "n": 3,
-          "brier": 0.36383132883096825,
-          "log_loss": 0.9259521777538365,
-          "accuracy": 0.0,
-          "mean_forecast": 0.5086157180718711,
-          "observed_rate": 0.3333333333333333,
+          "n": 18,
+          "brier": 0.2885620589295076,
+          "log_loss": 0.7843127081709457,
+          "accuracy": 0.5,
+          "mean_forecast": 0.522201720397165,
+          "observed_rate": 0.2777777777777778,
           "reliability_bins": [
             {
               "lower": 0.0,
@@ -1226,67 +2444,79 @@
             {
               "lower": 0.2,
               "upper": 0.3,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 4,
+              "mean_forecast": 0.22892146024102866,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.4898908364545973
+              ]
             },
             {
               "lower": 0.3,
               "upper": 0.4,
-              "n": 1,
-              "mean_forecast": 0.36032700493116704,
-              "observed_rate": 1.0,
+              "n": 2,
+              "mean_forecast": 0.3625953616354854,
+              "observed_rate": 0.5,
               "observed_rate_wilson95": [
-                0.20654931437723745,
-                1
+                0.09453120573423074,
+                0.9054687942657693
               ]
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 2,
+              "mean_forecast": 0.41111792284160276,
+              "observed_rate": 0.5,
+              "observed_rate_wilson95": [
+                0.09453120573423074,
+                0.9054687942657693
+              ]
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 1,
-              "mean_forecast": 0.5434291918746406,
-              "observed_rate": 0.0,
+              "n": 3,
+              "mean_forecast": 0.5766253011399721,
+              "observed_rate": 0.6666666666666666,
               "observed_rate_wilson95": [
-                0,
-                0.7934506856227626
+                0.2076596008020477,
+                0.9385080552796037
               ]
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 1,
-              "mean_forecast": 0.6220909574098057,
+              "n": 2,
+              "mean_forecast": 0.6593674684981331,
               "observed_rate": 0.0,
               "observed_rate_wilson95": [
                 0,
-                0.7934506856227626
+                0.6576197724933469
               ]
             },
             {
               "lower": 0.7,
               "upper": 0.8,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 3,
+              "mean_forecast": 0.7519291389963926,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                5.551115123125783e-17,
+                0.5614970317550454
+              ]
             },
             {
               "lower": 0.8,
               "upper": 0.9,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 2,
+              "mean_forecast": 0.8160601499126598,
+              "observed_rate": 0.5,
+              "observed_rate_wilson95": [
+                0.09453120573423074,
+                0.9054687942657693
+              ]
             },
             {
               "lower": 0.9,
@@ -1299,12 +2529,12 @@
           ]
         },
         "candidate": {
-          "n": 3,
-          "brier": 0.24366214144159715,
-          "log_loss": 0.6805251294557598,
+          "n": 18,
+          "brier": 0.23496055646415634,
+          "log_loss": 0.6624501860227585,
           "accuracy": 0.6666666666666666,
-          "mean_forecast": 0.5084402031202021,
-          "observed_rate": 0.3333333333333333,
+          "mean_forecast": 0.5158086743774275,
+          "observed_rate": 0.2777777777777778,
           "reliability_bins": [
             {
               "lower": 0.0,
@@ -1325,10 +2555,13 @@
             {
               "lower": 0.2,
               "upper": 0.3,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 6,
+              "mean_forecast": 0.2386114046071587,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                2.7755575615628914e-17,
+                0.3903342879021653
+              ]
             },
             {
               "lower": 0.3,
@@ -1352,19 +2585,41 @@
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 1,
-              "mean_forecast": 0.5417046354244317,
+              "n": 3,
+              "mean_forecast": 0.5723565295103151,
               "observed_rate": 1.0,
               "observed_rate_wilson95": [
-                0.20654931437723745,
+                0.4385029682449546,
                 1
               ]
             },
             {
               "lower": 0.6,
               "upper": 0.7,
+              "n": 4,
+              "mean_forecast": 0.6467428320717057,
+              "observed_rate": 0.25,
+              "observed_rate_wilson95": [
+                0.04558726080970055,
+                0.6993581574175981
+              ]
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 2,
+              "mean_forecast": 0.7461482010621017,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.6576197724933469
+              ]
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
               "n": 1,
-              "mean_forecast": 0.6281927204284968,
+              "mean_forecast": 0.8001101288940132,
               "observed_rate": 0.0,
               "observed_rate_wilson95": [
                 0,
@@ -1372,44 +2627,31 @@
               ]
             },
             {
-              "lower": 0.7,
-              "upper": 0.8,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
-            },
-            {
-              "lower": 0.8,
-              "upper": 0.9,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
-            },
-            {
               "lower": 0.9,
               "upper": 1.0,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 1,
+              "mean_forecast": 0.9010170098070802,
+              "observed_rate": 1.0,
+              "observed_rate_wilson95": [
+                0.20654931437723745,
+                1
+              ]
             }
           ]
         },
-        "candidate_minus_base_brier": -0.1201691873893711,
-        "candidate_minus_base_log_loss": -0.2454270482980767,
+        "candidate_minus_base_brier": -0.05360150246535125,
+        "candidate_minus_base_log_loss": -0.12186252214818716,
         "weekly_cluster_uncertainty": null
       },
       "sporting_active_vs_base": {
-        "paired_games": 3,
+        "paired_games": 18,
         "base": {
-          "n": 3,
-          "brier": 0.36383132883096825,
-          "log_loss": 0.9259521777538365,
-          "accuracy": 0.0,
-          "mean_forecast": 0.5086157180718711,
-          "observed_rate": 0.3333333333333333,
+          "n": 18,
+          "brier": 0.2885620589295076,
+          "log_loss": 0.7843127081709457,
+          "accuracy": 0.5,
+          "mean_forecast": 0.522201720397165,
+          "observed_rate": 0.2777777777777778,
           "reliability_bins": [
             {
               "lower": 0.0,
@@ -1430,67 +2672,79 @@
             {
               "lower": 0.2,
               "upper": 0.3,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 4,
+              "mean_forecast": 0.22892146024102866,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.4898908364545973
+              ]
             },
             {
               "lower": 0.3,
               "upper": 0.4,
-              "n": 1,
-              "mean_forecast": 0.36032700493116704,
-              "observed_rate": 1.0,
+              "n": 2,
+              "mean_forecast": 0.3625953616354854,
+              "observed_rate": 0.5,
               "observed_rate_wilson95": [
-                0.20654931437723745,
-                1
+                0.09453120573423074,
+                0.9054687942657693
               ]
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 2,
+              "mean_forecast": 0.41111792284160276,
+              "observed_rate": 0.5,
+              "observed_rate_wilson95": [
+                0.09453120573423074,
+                0.9054687942657693
+              ]
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 1,
-              "mean_forecast": 0.5434291918746406,
-              "observed_rate": 0.0,
+              "n": 3,
+              "mean_forecast": 0.5766253011399721,
+              "observed_rate": 0.6666666666666666,
               "observed_rate_wilson95": [
-                0,
-                0.7934506856227626
+                0.2076596008020477,
+                0.9385080552796037
               ]
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 1,
-              "mean_forecast": 0.6220909574098057,
+              "n": 2,
+              "mean_forecast": 0.6593674684981331,
               "observed_rate": 0.0,
               "observed_rate_wilson95": [
                 0,
-                0.7934506856227626
+                0.6576197724933469
               ]
             },
             {
               "lower": 0.7,
               "upper": 0.8,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 3,
+              "mean_forecast": 0.7519291389963926,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                5.551115123125783e-17,
+                0.5614970317550454
+              ]
             },
             {
               "lower": 0.8,
               "upper": 0.9,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 2,
+              "mean_forecast": 0.8160601499126598,
+              "observed_rate": 0.5,
+              "observed_rate_wilson95": [
+                0.09453120573423074,
+                0.9054687942657693
+              ]
             },
             {
               "lower": 0.9,
@@ -1503,12 +2757,12 @@
           ]
         },
         "candidate": {
-          "n": 3,
-          "brier": 0.24366214144159715,
-          "log_loss": 0.6805251294557598,
+          "n": 18,
+          "brier": 0.23496055646415634,
+          "log_loss": 0.6624501860227585,
           "accuracy": 0.6666666666666666,
-          "mean_forecast": 0.5084402031202021,
-          "observed_rate": 0.3333333333333333,
+          "mean_forecast": 0.5158086743774275,
+          "observed_rate": 0.2777777777777778,
           "reliability_bins": [
             {
               "lower": 0.0,
@@ -1529,10 +2783,13 @@
             {
               "lower": 0.2,
               "upper": 0.3,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 6,
+              "mean_forecast": 0.2386114046071587,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                2.7755575615628914e-17,
+                0.3903342879021653
+              ]
             },
             {
               "lower": 0.3,
@@ -1556,11 +2813,131 @@
             {
               "lower": 0.5,
               "upper": 0.6,
+              "n": 3,
+              "mean_forecast": 0.5723565295103151,
+              "observed_rate": 1.0,
+              "observed_rate_wilson95": [
+                0.4385029682449546,
+                1
+              ]
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 4,
+              "mean_forecast": 0.6467428320717057,
+              "observed_rate": 0.25,
+              "observed_rate_wilson95": [
+                0.04558726080970055,
+                0.6993581574175981
+              ]
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 2,
+              "mean_forecast": 0.7461482010621017,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.6576197724933469
+              ]
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
               "n": 1,
-              "mean_forecast": 0.5417046354244317,
+              "mean_forecast": 0.8001101288940132,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 1,
+              "mean_forecast": 0.9010170098070802,
               "observed_rate": 1.0,
               "observed_rate_wilson95": [
                 0.20654931437723745,
+                1
+              ]
+            }
+          ]
+        },
+        "candidate_minus_base_brier": -0.05360150246535125,
+        "candidate_minus_base_log_loss": -0.12186252214818716,
+        "weekly_cluster_uncertainty": null
+      },
+      "joint_vs_base": {
+        "paired_games": 15,
+        "base": {
+          "n": 15,
+          "brier": 0.27350820494921546,
+          "log_loss": 0.7559848142543674,
+          "accuracy": 0.6,
+          "mean_forecast": 0.5249189208622239,
+          "observed_rate": 0.26666666666666666,
+          "reliability_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 4,
+              "mean_forecast": 0.22892146024102866,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.4898908364545973
+              ]
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 1,
+              "mean_forecast": 0.36486371833980374,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 2,
+              "mean_forecast": 0.41111792284160276,
+              "observed_rate": 0.5,
+              "observed_rate_wilson95": [
+                0.09453120573423074,
+                0.9054687942657693
+              ]
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 2,
+              "mean_forecast": 0.593223355772638,
+              "observed_rate": 1.0,
+              "observed_rate_wilson95": [
+                0.34238022750665303,
                 1
               ]
             },
@@ -1568,7 +2945,7 @@
               "lower": 0.6,
               "upper": 0.7,
               "n": 1,
-              "mean_forecast": 0.6281927204284968,
+              "mean_forecast": 0.6966439795864605,
               "observed_rate": 0.0,
               "observed_rate_wilson95": [
                 0,
@@ -1578,10 +2955,118 @@
             {
               "lower": 0.7,
               "upper": 0.8,
+              "n": 3,
+              "mean_forecast": 0.7519291389963926,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                5.551115123125783e-17,
+                0.5614970317550454
+              ]
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 2,
+              "mean_forecast": 0.8160601499126598,
+              "observed_rate": 0.5,
+              "observed_rate_wilson95": [
+                0.09453120573423074,
+                0.9054687942657693
+              ]
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
               "n": 0,
               "mean_forecast": null,
               "observed_rate": null,
               "observed_rate_wilson95": null
+            }
+          ]
+        },
+        "candidate": {
+          "n": 15,
+          "brier": 0.22564416898148149,
+          "log_loss": 0.6421206861443411,
+          "accuracy": 0.5333333333333333,
+          "mean_forecast": 0.4768833333333333,
+          "observed_rate": 0.26666666666666666,
+          "reliability_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 5,
+              "mean_forecast": 0.35641666666666666,
+              "observed_rate": 0.2,
+              "observed_rate_wilson95": [
+                0.03622410863243014,
+                0.6244653702374747
+              ]
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 3,
+              "mean_forecast": 0.44716666666666666,
+              "observed_rate": 0.3333333333333333,
+              "observed_rate_wilson95": [
+                0.06149194472039621,
+                0.7923403991979522
+              ]
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 6,
+              "mean_forecast": 0.5501527777777778,
+              "observed_rate": 0.16666666666666666,
+              "observed_rate_wilson95": [
+                0.030053369748306635,
+                0.5635028221864702
+              ]
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 1,
+              "mean_forecast": 0.72875,
+              "observed_rate": 1.0,
+              "observed_rate_wilson95": [
+                0.20654931437723745,
+                1
+              ]
             },
             {
               "lower": 0.8,
@@ -1601,33 +3086,105 @@
             }
           ]
         },
-        "candidate_minus_base_brier": -0.1201691873893711,
-        "candidate_minus_base_log_loss": -0.2454270482980767,
-        "weekly_cluster_uncertainty": null
-      },
-      "joint_vs_base": {
-        "paired_games": 0,
-        "base": {
-          "n": 0,
-          "brier": null,
-          "log_loss": null,
-          "reliability_bins": []
-        },
-        "candidate": {
-          "n": 0,
-          "brier": null,
-          "log_loss": null,
-          "reliability_bins": []
-        },
-        "candidate_minus_base_brier": null,
-        "candidate_minus_base_log_loss": null,
+        "candidate_minus_base_brier": -0.047864035967733976,
+        "candidate_minus_base_log_loss": -0.11386412811002622,
         "weekly_cluster_uncertainty": null
       },
       "dual_shadow_ml": {
-        "n": 0,
-        "brier": null,
-        "log_loss": null,
-        "reliability_bins": []
+        "n": 2,
+        "brier": 0.2709648923611111,
+        "log_loss": 0.735101037305625,
+        "accuracy": 0.0,
+        "mean_forecast": 0.5011249999999999,
+        "observed_rate": 0.5,
+        "reliability_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 1,
+            "mean_forecast": 0.4805833333333333,
+            "observed_rate": 1.0,
+            "observed_rate_wilson95": [
+              0.20654931437723745,
+              1
+            ]
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 1,
+            "mean_forecast": 0.5216666666666666,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          }
+        ]
       },
       "calibration_replay": {
         "base": {
@@ -2240,12 +3797,798 @@
     },
     "2026-12-23": {
       "base_ml": {
-        "n": 1,
-        "brier": 0.2953152865815249,
-        "log_loss": 0.7840114800766402,
+        "n": 13,
+        "brier": 0.26296722306710163,
+        "log_loss": 0.7341211233396188,
+        "accuracy": 0.6153846153846154,
+        "mean_forecast": 0.5377397440615654,
+        "observed_rate": 0.23076923076923078,
+        "reliability_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 3,
+            "mean_forecast": 0.21393206275599894,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ]
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 1,
+            "mean_forecast": 0.36486371833980374,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 1,
+            "mean_forecast": 0.4139727896494442,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 3,
+            "mean_forecast": 0.5766253011399721,
+            "observed_rate": 0.6666666666666666,
+            "observed_rate_wilson95": [
+              0.2076596008020477,
+              0.9385080552796037
+            ]
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "mean_forecast": 0.6966439795864605,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 2,
+            "mean_forecast": 0.7556718968557045,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.6576197724933469
+            ]
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 2,
+            "mean_forecast": 0.8160601499126598,
+            "observed_rate": 0.5,
+            "observed_rate_wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          }
+        ]
+      },
+      "sporting_vs_base": {
+        "paired_games": 13,
+        "base": {
+          "n": 13,
+          "brier": 0.26296722306710163,
+          "log_loss": 0.7341211233396188,
+          "accuracy": 0.6153846153846154,
+          "mean_forecast": 0.5377397440615654,
+          "observed_rate": 0.23076923076923078,
+          "reliability_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 3,
+              "mean_forecast": 0.21393206275599894,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                5.551115123125783e-17,
+                0.5614970317550454
+              ]
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 1,
+              "mean_forecast": 0.36486371833980374,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 1,
+              "mean_forecast": 0.4139727896494442,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 3,
+              "mean_forecast": 0.5766253011399721,
+              "observed_rate": 0.6666666666666666,
+              "observed_rate_wilson95": [
+                0.2076596008020477,
+                0.9385080552796037
+              ]
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_forecast": 0.6966439795864605,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 2,
+              "mean_forecast": 0.7556718968557045,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.6576197724933469
+              ]
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 2,
+              "mean_forecast": 0.8160601499126598,
+              "observed_rate": 0.5,
+              "observed_rate_wilson95": [
+                0.09453120573423074,
+                0.9054687942657693
+              ]
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            }
+          ]
+        },
+        "candidate": {
+          "n": 13,
+          "brier": 0.22229459504126392,
+          "log_loss": 0.6353933415045143,
+          "accuracy": 0.6923076923076923,
+          "mean_forecast": 0.5015832085833322,
+          "observed_rate": 0.23076923076923078,
+          "reliability_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 5,
+              "mean_forecast": 0.23502003530020668,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.43448246478317476
+              ]
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 1,
+              "mean_forecast": 0.35542325350767745,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 2,
+              "mean_forecast": 0.5876824765532567,
+              "observed_rate": 1.0,
+              "observed_rate_wilson95": [
+                0.34238022750665303,
+                1
+              ]
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 2,
+              "mean_forecast": 0.6716020879095714,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.6576197724933469
+              ]
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 1,
+              "mean_forecast": 0.7703620139478576,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 1,
+              "mean_forecast": 0.8001101288940132,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 1,
+              "mean_forecast": 0.9010170098070802,
+              "observed_rate": 1.0,
+              "observed_rate_wilson95": [
+                0.20654931437723745,
+                1
+              ]
+            }
+          ]
+        },
+        "candidate_minus_base_brier": -0.04067262802583771,
+        "candidate_minus_base_log_loss": -0.09872778183510444,
+        "weekly_cluster_uncertainty": null
+      },
+      "sporting_active_vs_base": {
+        "paired_games": 13,
+        "base": {
+          "n": 13,
+          "brier": 0.26296722306710163,
+          "log_loss": 0.7341211233396188,
+          "accuracy": 0.6153846153846154,
+          "mean_forecast": 0.5377397440615654,
+          "observed_rate": 0.23076923076923078,
+          "reliability_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 3,
+              "mean_forecast": 0.21393206275599894,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                5.551115123125783e-17,
+                0.5614970317550454
+              ]
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 1,
+              "mean_forecast": 0.36486371833980374,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 1,
+              "mean_forecast": 0.4139727896494442,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 3,
+              "mean_forecast": 0.5766253011399721,
+              "observed_rate": 0.6666666666666666,
+              "observed_rate_wilson95": [
+                0.2076596008020477,
+                0.9385080552796037
+              ]
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_forecast": 0.6966439795864605,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 2,
+              "mean_forecast": 0.7556718968557045,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.6576197724933469
+              ]
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 2,
+              "mean_forecast": 0.8160601499126598,
+              "observed_rate": 0.5,
+              "observed_rate_wilson95": [
+                0.09453120573423074,
+                0.9054687942657693
+              ]
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            }
+          ]
+        },
+        "candidate": {
+          "n": 13,
+          "brier": 0.22229459504126392,
+          "log_loss": 0.6353933415045143,
+          "accuracy": 0.6923076923076923,
+          "mean_forecast": 0.5015832085833322,
+          "observed_rate": 0.23076923076923078,
+          "reliability_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 5,
+              "mean_forecast": 0.23502003530020668,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.43448246478317476
+              ]
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 1,
+              "mean_forecast": 0.35542325350767745,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 2,
+              "mean_forecast": 0.5876824765532567,
+              "observed_rate": 1.0,
+              "observed_rate_wilson95": [
+                0.34238022750665303,
+                1
+              ]
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 2,
+              "mean_forecast": 0.6716020879095714,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.6576197724933469
+              ]
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 1,
+              "mean_forecast": 0.7703620139478576,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 1,
+              "mean_forecast": 0.8001101288940132,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 1,
+              "mean_forecast": 0.9010170098070802,
+              "observed_rate": 1.0,
+              "observed_rate_wilson95": [
+                0.20654931437723745,
+                1
+              ]
+            }
+          ]
+        },
+        "candidate_minus_base_brier": -0.04067262802583771,
+        "candidate_minus_base_log_loss": -0.09872778183510444,
+        "weekly_cluster_uncertainty": null
+      },
+      "joint_vs_base": {
+        "paired_games": 12,
+        "base": {
+          "n": 12,
+          "brier": 0.26027155110756633,
+          "log_loss": 0.7299635936115337,
+          "accuracy": 0.6666666666666666,
+          "mean_forecast": 0.5372656234104759,
+          "observed_rate": 0.25,
+          "reliability_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 3,
+              "mean_forecast": 0.21393206275599894,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                5.551115123125783e-17,
+                0.5614970317550454
+              ]
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 1,
+              "mean_forecast": 0.36486371833980374,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 1,
+              "mean_forecast": 0.4139727896494442,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 2,
+              "mean_forecast": 0.593223355772638,
+              "observed_rate": 1.0,
+              "observed_rate_wilson95": [
+                0.34238022750665303,
+                1
+              ]
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 1,
+              "mean_forecast": 0.6966439795864605,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 2,
+              "mean_forecast": 0.7556718968557045,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.6576197724933469
+              ]
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 2,
+              "mean_forecast": 0.8160601499126598,
+              "observed_rate": 0.5,
+              "observed_rate_wilson95": [
+                0.09453120573423074,
+                0.9054687942657693
+              ]
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            }
+          ]
+        },
+        "candidate": {
+          "n": 12,
+          "brier": 0.21270851157407408,
+          "log_loss": 0.6152494235642908,
+          "accuracy": 0.5833333333333334,
+          "mean_forecast": 0.49511111111111106,
+          "observed_rate": 0.25,
+          "reliability_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 3,
+              "mean_forecast": 0.36766666666666664,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                5.551115123125783e-17,
+                0.5614970317550454
+              ]
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 3,
+              "mean_forecast": 0.44716666666666666,
+              "observed_rate": 0.3333333333333333,
+              "observed_rate_wilson95": [
+                0.06149194472039621,
+                0.7923403991979522
+              ]
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 5,
+              "mean_forecast": 0.5536166666666666,
+              "observed_rate": 0.2,
+              "observed_rate_wilson95": [
+                0.03622410863243014,
+                0.6244653702374747
+              ]
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 1,
+              "mean_forecast": 0.72875,
+              "observed_rate": 1.0,
+              "observed_rate_wilson95": [
+                0.20654931437723745,
+                1
+              ]
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            }
+          ]
+        },
+        "candidate_minus_base_brier": -0.04756303953349225,
+        "candidate_minus_base_log_loss": -0.11471417004724294,
+        "weekly_cluster_uncertainty": null
+      },
+      "dual_shadow_ml": {
+        "n": 2,
+        "brier": 0.2709648923611111,
+        "log_loss": 0.735101037305625,
         "accuracy": 0.0,
-        "mean_forecast": 0.5434291918746406,
-        "observed_rate": 0.0,
+        "mean_forecast": 0.5011249999999999,
+        "observed_rate": 0.5,
         "reliability_bins": [
           {
             "lower": 0.0,
@@ -2282,16 +4625,19 @@
           {
             "lower": 0.4,
             "upper": 0.5,
-            "n": 0,
-            "mean_forecast": null,
-            "observed_rate": null,
-            "observed_rate_wilson95": null
+            "n": 1,
+            "mean_forecast": 0.4805833333333333,
+            "observed_rate": 1.0,
+            "observed_rate_wilson95": [
+              0.20654931437723745,
+              1
+            ]
           },
           {
             "lower": 0.5,
             "upper": 0.6,
             "n": 1,
-            "mean_forecast": 0.5434291918746406,
+            "mean_forecast": 0.5216666666666666,
             "observed_rate": 0.0,
             "observed_rate_wilson95": [
               0,
@@ -2332,15 +4678,160 @@
           }
         ]
       },
-      "sporting_vs_base": {
-        "paired_games": 1,
+      "calibration_replay": {
         "base": {
-          "n": 1,
-          "brier": 0.2953152865815249,
-          "log_loss": 0.7840114800766402,
-          "accuracy": 0.0,
-          "mean_forecast": 0.5434291918746406,
-          "observed_rate": 0.0,
+          "raw": {
+            "n": 0,
+            "brier": null,
+            "log_loss": null,
+            "reliability_bins": []
+          },
+          "recalibrated": {
+            "n": 0,
+            "brier": null,
+            "log_loss": null,
+            "reliability_bins": []
+          }
+        },
+        "sporting": {
+          "raw": {
+            "n": 0,
+            "brier": null,
+            "log_loss": null,
+            "reliability_bins": []
+          },
+          "recalibrated": {
+            "n": 0,
+            "brier": null,
+            "log_loss": null,
+            "reliability_bins": []
+          }
+        },
+        "joint_ml": {
+          "raw": {
+            "n": 0,
+            "brier": null,
+            "log_loss": null,
+            "reliability_bins": []
+          },
+          "recalibrated": {
+            "n": 0,
+            "brier": null,
+            "log_loss": null,
+            "reliability_bins": []
+          }
+        }
+      }
+    },
+    "2026-12-24": {
+      "base_ml": {
+        "n": 3,
+        "brier": 0.32645482031581197,
+        "log_loss": 0.8600696968257026,
+        "accuracy": 0.3333333333333333,
+        "mean_forecast": 0.475532110669216,
+        "observed_rate": 0.3333333333333333,
+        "reliability_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 1,
+            "mean_forecast": 0.27388965269611787,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 1,
+            "mean_forecast": 0.40826305603376134,
+            "observed_rate": 1.0,
+            "observed_rate_wilson95": [
+              0.20654931437723745,
+              1
+            ]
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 1,
+            "mean_forecast": 0.7444436232777687,
+            "observed_rate": 0.0,
+            "observed_rate_wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "n": 0,
+            "mean_forecast": null,
+            "observed_rate": null,
+            "observed_rate_wilson95": null
+          }
+        ]
+      },
+      "sporting_vs_base": {
+        "paired_games": 3,
+        "base": {
+          "n": 3,
+          "brier": 0.32645482031581197,
+          "log_loss": 0.8600696968257026,
+          "accuracy": 0.3333333333333333,
+          "mean_forecast": 0.475532110669216,
+          "observed_rate": 0.3333333333333333,
           "reliability_bins": [
             {
               "lower": 0.0,
@@ -2361,10 +4852,13 @@
             {
               "lower": 0.2,
               "upper": 0.3,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 1,
+              "mean_forecast": 0.27388965269611787,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
             },
             {
               "lower": 0.3,
@@ -2377,21 +4871,21 @@
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 1,
+              "mean_forecast": 0.40826305603376134,
+              "observed_rate": 1.0,
+              "observed_rate_wilson95": [
+                0.20654931437723745,
+                1
+              ]
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 1,
-              "mean_forecast": 0.5434291918746406,
-              "observed_rate": 0.0,
-              "observed_rate_wilson95": [
-                0,
-                0.7934506856227626
-              ]
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
             },
             {
               "lower": 0.6,
@@ -2404,10 +4898,13 @@
             {
               "lower": 0.7,
               "upper": 0.8,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 1,
+              "mean_forecast": 0.7444436232777687,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
             },
             {
               "lower": 0.8,
@@ -2428,12 +4925,12 @@
           ]
         },
         "candidate": {
-          "n": 1,
-          "brier": 0.12632568913398276,
-          "log_loss": 0.43916138457305337,
-          "accuracy": 1.0,
-          "mean_forecast": 0.35542325350767745,
-          "observed_rate": 0.0,
+          "n": 3,
+          "brier": 0.24493318187585808,
+          "log_loss": 0.6871919683522467,
+          "accuracy": 0.6666666666666666,
+          "mean_forecast": 0.5313590237858159,
+          "observed_rate": 0.3333333333333333,
           "reliability_bins": [
             {
               "lower": 0.0,
@@ -2454,21 +4951,21 @@
             {
               "lower": 0.2,
               "upper": 0.3,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
-            },
-            {
-              "lower": 0.3,
-              "upper": 0.4,
               "n": 1,
-              "mean_forecast": 0.35542325350767745,
+              "mean_forecast": 0.25656825114191906,
               "observed_rate": 0.0,
               "observed_rate_wilson95": [
                 0,
                 0.7934506856227626
               ]
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
             },
             {
               "lower": 0.4,
@@ -2489,18 +4986,24 @@
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 1,
+              "mean_forecast": 0.6155744320391829,
+              "observed_rate": 1.0,
+              "observed_rate_wilson95": [
+                0.20654931437723745,
+                1
+              ]
             },
             {
               "lower": 0.7,
               "upper": 0.8,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 1,
+              "mean_forecast": 0.7219343881763457,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
             },
             {
               "lower": 0.8,
@@ -2520,19 +5023,19 @@
             }
           ]
         },
-        "candidate_minus_base_brier": -0.16898959744754213,
-        "candidate_minus_base_log_loss": -0.34485009550358686,
+        "candidate_minus_base_brier": -0.08152163843995389,
+        "candidate_minus_base_log_loss": -0.17287772847345584,
         "weekly_cluster_uncertainty": null
       },
       "sporting_active_vs_base": {
-        "paired_games": 1,
+        "paired_games": 3,
         "base": {
-          "n": 1,
-          "brier": 0.2953152865815249,
-          "log_loss": 0.7840114800766402,
-          "accuracy": 0.0,
-          "mean_forecast": 0.5434291918746406,
-          "observed_rate": 0.0,
+          "n": 3,
+          "brier": 0.32645482031581197,
+          "log_loss": 0.8600696968257026,
+          "accuracy": 0.3333333333333333,
+          "mean_forecast": 0.475532110669216,
+          "observed_rate": 0.3333333333333333,
           "reliability_bins": [
             {
               "lower": 0.0,
@@ -2553,10 +5056,13 @@
             {
               "lower": 0.2,
               "upper": 0.3,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 1,
+              "mean_forecast": 0.27388965269611787,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
             },
             {
               "lower": 0.3,
@@ -2569,21 +5075,21 @@
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 1,
+              "mean_forecast": 0.40826305603376134,
+              "observed_rate": 1.0,
+              "observed_rate_wilson95": [
+                0.20654931437723745,
+                1
+              ]
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 1,
-              "mean_forecast": 0.5434291918746406,
-              "observed_rate": 0.0,
-              "observed_rate_wilson95": [
-                0,
-                0.7934506856227626
-              ]
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
             },
             {
               "lower": 0.6,
@@ -2596,10 +5102,13 @@
             {
               "lower": 0.7,
               "upper": 0.8,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 1,
+              "mean_forecast": 0.7444436232777687,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
             },
             {
               "lower": 0.8,
@@ -2620,12 +5129,12 @@
           ]
         },
         "candidate": {
-          "n": 1,
-          "brier": 0.12632568913398276,
-          "log_loss": 0.43916138457305337,
-          "accuracy": 1.0,
-          "mean_forecast": 0.35542325350767745,
-          "observed_rate": 0.0,
+          "n": 3,
+          "brier": 0.24493318187585808,
+          "log_loss": 0.6871919683522467,
+          "accuracy": 0.6666666666666666,
+          "mean_forecast": 0.5313590237858159,
+          "observed_rate": 0.3333333333333333,
           "reliability_bins": [
             {
               "lower": 0.0,
@@ -2646,21 +5155,21 @@
             {
               "lower": 0.2,
               "upper": 0.3,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
-            },
-            {
-              "lower": 0.3,
-              "upper": 0.4,
               "n": 1,
-              "mean_forecast": 0.35542325350767745,
+              "mean_forecast": 0.25656825114191906,
               "observed_rate": 0.0,
               "observed_rate_wilson95": [
                 0,
                 0.7934506856227626
               ]
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
             },
             {
               "lower": 0.4,
@@ -2681,18 +5190,24 @@
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 1,
+              "mean_forecast": 0.6155744320391829,
+              "observed_rate": 1.0,
+              "observed_rate_wilson95": [
+                0.20654931437723745,
+                1
+              ]
             },
             {
               "lower": 0.7,
               "upper": 0.8,
-              "n": 0,
-              "mean_forecast": null,
-              "observed_rate": null,
-              "observed_rate_wilson95": null
+              "n": 1,
+              "mean_forecast": 0.7219343881763457,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
             },
             {
               "lower": 0.8,
@@ -2712,26 +5227,209 @@
             }
           ]
         },
-        "candidate_minus_base_brier": -0.16898959744754213,
-        "candidate_minus_base_log_loss": -0.34485009550358686,
+        "candidate_minus_base_brier": -0.08152163843995389,
+        "candidate_minus_base_log_loss": -0.17287772847345584,
         "weekly_cluster_uncertainty": null
       },
       "joint_vs_base": {
-        "paired_games": 0,
+        "paired_games": 3,
         "base": {
-          "n": 0,
-          "brier": null,
-          "log_loss": null,
-          "reliability_bins": []
+          "n": 3,
+          "brier": 0.32645482031581197,
+          "log_loss": 0.8600696968257026,
+          "accuracy": 0.3333333333333333,
+          "mean_forecast": 0.475532110669216,
+          "observed_rate": 0.3333333333333333,
+          "reliability_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 1,
+              "mean_forecast": 0.27388965269611787,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 1,
+              "mean_forecast": 0.40826305603376134,
+              "observed_rate": 1.0,
+              "observed_rate_wilson95": [
+                0.20654931437723745,
+                1
+              ]
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 1,
+              "mean_forecast": 0.7444436232777687,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            }
+          ]
         },
         "candidate": {
-          "n": 0,
-          "brier": null,
-          "log_loss": null,
-          "reliability_bins": []
+          "n": 3,
+          "brier": 0.27738679861111115,
+          "log_loss": 0.7496057364645424,
+          "accuracy": 0.3333333333333333,
+          "mean_forecast": 0.40397222222222223,
+          "observed_rate": 0.3333333333333333,
+          "reliability_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 2,
+              "mean_forecast": 0.33954166666666663,
+              "observed_rate": 0.5,
+              "observed_rate_wilson95": [
+                0.09453120573423074,
+                0.9054687942657693
+              ]
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 1,
+              "mean_forecast": 0.5328333333333334,
+              "observed_rate": 0.0,
+              "observed_rate_wilson95": [
+                0,
+                0.7934506856227626
+              ]
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "mean_forecast": null,
+              "observed_rate": null,
+              "observed_rate_wilson95": null
+            }
+          ]
         },
-        "candidate_minus_base_brier": null,
-        "candidate_minus_base_log_loss": null,
+        "candidate_minus_base_brier": -0.049068021704700815,
+        "candidate_minus_base_log_loss": -0.11046396036116013,
         "weekly_cluster_uncertainty": null
       },
       "dual_shadow_ml": {
@@ -2788,10 +5486,106 @@
   },
   "plus20": {
     "home_plus20": {
-      "n": 0,
-      "brier": null,
-      "log_loss": null,
-      "reliability_bins": [],
+      "n": 14,
+      "brier": 0.18015846825396825,
+      "log_loss": 0.5465719893401988,
+      "accuracy": 0.7857142857142857,
+      "mean_forecast": 0.23745238095238097,
+      "observed_rate": 0.21428571428571427,
+      "reliability_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 6,
+          "mean_forecast": 0.1666388888888889,
+          "observed_rate": 0.16666666666666666,
+          "observed_rate_wilson95": [
+            0.030053369748306635,
+            0.5635028221864702
+          ]
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 6,
+          "mean_forecast": 0.2597777777777778,
+          "observed_rate": 0.3333333333333333,
+          "observed_rate_wilson95": [
+            0.09677141110578041,
+            0.700006684861608
+          ]
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 1,
+          "mean_forecast": 0.3144166666666667,
+          "observed_rate": 0.0,
+          "observed_rate_wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 1,
+          "mean_forecast": 0.4514166666666667,
+          "observed_rate": 0.0,
+          "observed_rate_wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        }
+      ],
       "past_frequency_baseline": {
         "n": 0,
         "brier": null,
@@ -2806,10 +5600,103 @@
       }
     },
     "away_plus20": {
-      "n": 0,
-      "brier": null,
-      "log_loss": null,
-      "reliability_bins": [],
+      "n": 14,
+      "brier": 0.24531324404761903,
+      "log_loss": 0.6873940315787835,
+      "accuracy": 0.6428571428571429,
+      "mean_forecast": 0.27871428571428575,
+      "observed_rate": 0.35714285714285715,
+      "reliability_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 1,
+          "mean_forecast": 0.11125,
+          "observed_rate": 0.0,
+          "observed_rate_wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 7,
+          "mean_forecast": 0.23288095238095238,
+          "observed_rate": 0.42857142857142855,
+          "observed_rate_wilson95": [
+            0.15821985525146975,
+            0.7495416354723428
+          ]
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 6,
+          "mean_forecast": 0.36009722222222224,
+          "observed_rate": 0.3333333333333333,
+          "observed_rate_wilson95": [
+            0.09677141110578041,
+            0.700006684861608
+          ]
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        }
+      ],
       "past_frequency_baseline": {
         "n": 0,
         "brier": null,
@@ -2824,10 +5711,100 @@
       }
     },
     "either_plus20": {
-      "n": 0,
-      "brier": null,
-      "log_loss": null,
-      "reliability_bins": [],
+      "n": 14,
+      "brier": 0.2524239375,
+      "log_loss": 0.6980499751480983,
+      "accuracy": 0.5714285714285714,
+      "mean_forecast": 0.5148809523809524,
+      "observed_rate": 0.5714285714285714,
+      "reliability_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 4,
+          "mean_forecast": 0.48870833333333336,
+          "observed_rate": 0.5,
+          "observed_rate_wilson95": [
+            0.15003898915214947,
+            0.8499610108478506
+          ]
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 10,
+          "mean_forecast": 0.52535,
+          "observed_rate": 0.6,
+          "observed_rate_wilson95": [
+            0.31267376973365824,
+            0.8318196702937638
+          ]
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        }
+      ],
       "past_frequency_baseline": {
         "n": 0,
         "brier": null,
@@ -2842,10 +5819,97 @@
       }
     },
     "both_plus20": {
-      "n": 0,
-      "brier": null,
-      "log_loss": null,
-      "reliability_bins": [],
+      "n": 14,
+      "brier": 1.783730158730159e-06,
+      "log_loss": 0.0012866070333651819,
+      "accuracy": 1.0,
+      "mean_forecast": 0.0012857142857142856,
+      "observed_rate": 0.0,
+      "reliability_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "n": 14,
+          "mean_forecast": 0.0012857142857142856,
+          "observed_rate": 0.0,
+          "observed_rate_wilson95": [
+            1.3877787807814457e-17,
+            0.2153108027376358
+          ]
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        }
+      ],
       "past_frequency_baseline": {
         "n": 0,
         "brier": null,
@@ -2860,10 +5924,106 @@
       }
     },
     "home_ml_and_home_plus20": {
-      "n": 0,
-      "brier": null,
-      "log_loss": null,
-      "reliability_bins": [],
+      "n": 14,
+      "brier": 0.18008753422619048,
+      "log_loss": 0.5474983213698688,
+      "accuracy": 0.7857142857142857,
+      "mean_forecast": 0.22679166666666664,
+      "observed_rate": 0.21428571428571427,
+      "reliability_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 7,
+          "mean_forecast": 0.16002380952380954,
+          "observed_rate": 0.14285714285714285,
+          "observed_rate_wilson95": [
+            0.02567962434474355,
+            0.5131278292743189
+          ]
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 5,
+          "mean_forecast": 0.2611833333333333,
+          "observed_rate": 0.4,
+          "observed_rate_wilson95": [
+            0.11762077423264783,
+            0.769275718723987
+          ]
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 1,
+          "mean_forecast": 0.30475,
+          "observed_rate": 0.0,
+          "observed_rate_wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 1,
+          "mean_forecast": 0.44425,
+          "observed_rate": 0.0,
+          "observed_rate_wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        }
+      ],
       "past_frequency_baseline": {
         "n": 0,
         "brier": null,
@@ -2878,10 +6038,106 @@
       }
     },
     "away_ml_and_away_plus20": {
-      "n": 0,
-      "brier": null,
-      "log_loss": null,
-      "reliability_bins": [],
+      "n": 14,
+      "brier": 0.24776997470238094,
+      "log_loss": 0.6943339580553923,
+      "accuracy": 0.6428571428571429,
+      "mean_forecast": 0.26819642857142856,
+      "observed_rate": 0.35714285714285715,
+      "reliability_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "n": 1,
+          "mean_forecast": 0.09941666666666667,
+          "observed_rate": 0.0,
+          "observed_rate_wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 3,
+          "mean_forecast": 0.19258333333333333,
+          "observed_rate": 0.3333333333333333,
+          "observed_rate_wilson95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ]
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 4,
+          "mean_forecast": 0.24381250000000002,
+          "observed_rate": 0.5,
+          "observed_rate_wilson95": [
+            0.15003898915214947,
+            0.8499610108478506
+          ]
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 6,
+          "mean_forecast": 0.35038888888888886,
+          "observed_rate": 0.3333333333333333,
+          "observed_rate_wilson95": [
+            0.09677141110578041,
+            0.700006684861608
+          ]
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "n": 0,
+          "mean_forecast": null,
+          "observed_rate": null,
+          "observed_rate_wilson95": null
+        }
+      ],
       "past_frequency_baseline": {
         "n": 0,
         "brier": null,
@@ -2981,9 +6237,532 @@
       "base_calibrated_replay": null,
       "sporting_calibrated_replay": null,
       "joint_ml_calibrated_replay": null
+    },
+    {
+      "game_id": "401910172",
+      "home_team": "ATL",
+      "away_team": "DET",
+      "tipoff_utc": "2026-12-24T00:00:00Z",
+      "base": 0.5981415398246874,
+      "sporting": 0.5907207803826491,
+      "sporting_stages": [
+        "travel"
+      ],
+      "joint": {
+        "home_ml": 0.4805833333333333,
+        "away_ml": 0.5194166666666666,
+        "home_plus20": 0.23541666666666666,
+        "away_plus20": 0.2569166666666667,
+        "either_plus20": 0.4915,
+        "both_plus20": 0.0008333333333333334,
+        "home_ml_and_home_plus20": 0.22483333333333333,
+        "away_ml_and_away_plus20": 0.24808333333333332
+      },
+      "joint_status": "synthetic_research_only",
+      "issue_at_utc": "2026-12-23T20:11:22.616358+00:00",
+      "run_id": "51423822531",
+      "snapshot_sha256": "ef9b792361d25be1ad42de3872ce32d74a0dfc9bdcb8176648d00130523785ec",
+      "y": 1,
+      "season": 2027,
+      "observed_at_utc": "2026-12-24T19:40:42.818666+00:00",
+      "league_date": "2026-12-23",
+      "chile_date": "2026-12-23",
+      "joint_ml": 0.4805833333333333,
+      "base_calibrated_replay": null,
+      "sporting_calibrated_replay": null,
+      "joint_ml_calibrated_replay": null
+    },
+    {
+      "game_id": "401910173",
+      "home_team": "ORL",
+      "away_team": "CHA",
+      "tipoff_utc": "2026-12-24T00:00:00Z",
+      "base": 0.7123803366992676,
+      "sporting": 0.6951714315988949,
+      "sporting_stages": [
+        "travel"
+      ],
+      "joint": {
+        "home_ml": 0.5615,
+        "away_ml": 0.4385,
+        "home_plus20": 0.28508333333333336,
+        "away_plus20": 0.2015,
+        "either_plus20": 0.4851666666666667,
+        "both_plus20": 0.0014166666666666668,
+        "home_ml_and_home_plus20": 0.27666666666666667,
+        "away_ml_and_away_plus20": 0.18941666666666668
+      },
+      "joint_status": "synthetic_research_only",
+      "issue_at_utc": "2026-12-23T20:11:22.616358+00:00",
+      "run_id": "51423822531",
+      "snapshot_sha256": "ef9b792361d25be1ad42de3872ce32d74a0dfc9bdcb8176648d00130523785ec",
+      "y": 0,
+      "season": 2027,
+      "observed_at_utc": "2026-12-24T19:40:42.818666+00:00",
+      "league_date": "2026-12-23",
+      "chile_date": "2026-12-23",
+      "joint_ml": 0.5615,
+      "base_calibrated_replay": null,
+      "sporting_calibrated_replay": null,
+      "joint_ml_calibrated_replay": null
+    },
+    {
+      "game_id": "401910174",
+      "home_team": "WSH",
+      "away_team": "CLE",
+      "tipoff_utc": "2026-12-24T00:00:00Z",
+      "base": 0.36486371833980374,
+      "sporting": 0.22905665177991097,
+      "sporting_stages": [
+        "injury",
+        "travel"
+      ],
+      "joint": {
+        "home_ml": 0.5216666666666666,
+        "away_ml": 0.47833333333333333,
+        "home_plus20": 0.27058333333333334,
+        "away_plus20": 0.23308333333333334,
+        "either_plus20": 0.5024166666666666,
+        "both_plus20": 0.00125,
+        "home_ml_and_home_plus20": 0.25958333333333333,
+        "away_ml_and_away_plus20": 0.22341666666666668
+      },
+      "joint_status": "synthetic_research_only",
+      "issue_at_utc": "2026-12-23T20:11:22.616358+00:00",
+      "run_id": "51423822531",
+      "snapshot_sha256": "ef9b792361d25be1ad42de3872ce32d74a0dfc9bdcb8176648d00130523785ec",
+      "y": 0,
+      "season": 2027,
+      "observed_at_utc": "2026-12-24T19:40:42.818666+00:00",
+      "league_date": "2026-12-23",
+      "chile_date": "2026-12-23",
+      "joint_ml": 0.5216666666666666,
+      "base_calibrated_replay": null,
+      "sporting_calibrated_replay": null,
+      "joint_ml_calibrated_replay": null
+    },
+    {
+      "game_id": "401910175",
+      "home_team": "BOS",
+      "away_team": "POR",
+      "tipoff_utc": "2026-12-24T00:30:00Z",
+      "base": 0.8065594912819951,
+      "sporting": 0.9010170098070802,
+      "sporting_stages": [
+        "injury",
+        "travel"
+      ],
+      "joint": {
+        "home_ml": 0.72875,
+        "away_ml": 0.27125,
+        "home_plus20": 0.4514166666666667,
+        "away_plus20": 0.11125,
+        "either_plus20": 0.5615,
+        "both_plus20": 0.0011666666666666668,
+        "home_ml_and_home_plus20": 0.44425,
+        "away_ml_and_away_plus20": 0.09941666666666667
+      },
+      "joint_status": "synthetic_research_only",
+      "issue_at_utc": "2026-12-23T20:11:22.616358+00:00",
+      "run_id": "51423822531",
+      "snapshot_sha256": "ef9b792361d25be1ad42de3872ce32d74a0dfc9bdcb8176648d00130523785ec",
+      "y": 1,
+      "season": 2027,
+      "observed_at_utc": "2026-12-24T19:40:42.818666+00:00",
+      "league_date": "2026-12-23",
+      "chile_date": "2026-12-23",
+      "joint_ml": 0.72875,
+      "base_calibrated_replay": null,
+      "sporting_calibrated_replay": null,
+      "joint_ml_calibrated_replay": null
+    },
+    {
+      "game_id": "401910176",
+      "home_team": "BKN",
+      "away_team": "SA",
+      "tipoff_utc": "2026-12-24T00:30:00Z",
+      "base": 0.20019215579007435,
+      "sporting": 0.22037806423648496,
+      "sporting_stages": [
+        "travel"
+      ],
+      "joint": {
+        "home_ml": 0.44775,
+        "away_ml": 0.55225,
+        "home_plus20": 0.20208333333333334,
+        "away_plus20": 0.28441666666666665,
+        "either_plus20": 0.4856666666666667,
+        "both_plus20": 0.0008333333333333334,
+        "home_ml_and_home_plus20": 0.19308333333333333,
+        "away_ml_and_away_plus20": 0.27491666666666664
+      },
+      "joint_status": "synthetic_research_only",
+      "issue_at_utc": "2026-12-23T20:11:22.616358+00:00",
+      "run_id": "51423822531",
+      "snapshot_sha256": "ef9b792361d25be1ad42de3872ce32d74a0dfc9bdcb8176648d00130523785ec",
+      "y": 0,
+      "season": 2027,
+      "observed_at_utc": "2026-12-24T19:40:42.818666+00:00",
+      "league_date": "2026-12-23",
+      "chile_date": "2026-12-23",
+      "joint_ml": 0.44775,
+      "base_calibrated_replay": null,
+      "sporting_calibrated_replay": null,
+      "joint_ml_calibrated_replay": null
+    },
+    {
+      "game_id": "401910177",
+      "home_team": "MIA",
+      "away_team": "CHI",
+      "tipoff_utc": "2026-12-24T00:30:00Z",
+      "base": 0.7989634570121413,
+      "sporting": 0.8001101288940132,
+      "sporting_stages": [
+        "travel"
+      ],
+      "joint": {
+        "home_ml": 0.5775833333333333,
+        "away_ml": 0.42241666666666666,
+        "home_plus20": 0.3144166666666667,
+        "away_plus20": 0.20483333333333334,
+        "either_plus20": 0.5176666666666667,
+        "both_plus20": 0.0015833333333333333,
+        "home_ml_and_home_plus20": 0.30475,
+        "away_ml_and_away_plus20": 0.193
+      },
+      "joint_status": "synthetic_research_only",
+      "issue_at_utc": "2026-12-23T20:11:22.616358+00:00",
+      "run_id": "51423822531",
+      "snapshot_sha256": "ef9b792361d25be1ad42de3872ce32d74a0dfc9bdcb8176648d00130523785ec",
+      "y": 0,
+      "season": 2027,
+      "observed_at_utc": "2026-12-24T19:40:42.818666+00:00",
+      "league_date": "2026-12-23",
+      "chile_date": "2026-12-23",
+      "joint_ml": 0.5775833333333333,
+      "base_calibrated_replay": null,
+      "sporting_calibrated_replay": null,
+      "joint_ml_calibrated_replay": null
+    },
+    {
+      "game_id": "401910178",
+      "home_team": "NY",
+      "away_team": "UTAH",
+      "tipoff_utc": "2026-12-24T00:30:00Z",
+      "base": 0.8255608085433246,
+      "sporting": 0.7703620139478576,
+      "sporting_stages": [
+        "injury",
+        "travel"
+      ],
+      "joint": {
+        "home_ml": 0.5559166666666666,
+        "away_ml": 0.44408333333333333,
+        "home_plus20": 0.29141666666666666,
+        "away_plus20": 0.21458333333333332,
+        "either_plus20": 0.50475,
+        "both_plus20": 0.00125,
+        "home_ml_and_home_plus20": 0.2813333333333333,
+        "away_ml_and_away_plus20": 0.20308333333333334
+      },
+      "joint_status": "synthetic_research_only",
+      "issue_at_utc": "2026-12-23T20:11:22.616358+00:00",
+      "run_id": "51423822531",
+      "snapshot_sha256": "ef9b792361d25be1ad42de3872ce32d74a0dfc9bdcb8176648d00130523785ec",
+      "y": 0,
+      "season": 2027,
+      "observed_at_utc": "2026-12-24T19:40:42.818666+00:00",
+      "league_date": "2026-12-23",
+      "chile_date": "2026-12-23",
+      "joint_ml": 0.5559166666666666,
+      "base_calibrated_replay": null,
+      "sporting_calibrated_replay": null,
+      "joint_ml_calibrated_replay": null
+    },
+    {
+      "game_id": "401910179",
+      "home_team": "PHI",
+      "away_team": "HOU",
+      "tipoff_utc": "2026-12-24T00:30:00Z",
+      "base": 0.4139727896494442,
+      "sporting": 0.25193535969789477,
+      "sporting_stages": [
+        "injury",
+        "travel"
+      ],
+      "joint": {
+        "home_ml": 0.34991666666666665,
+        "away_ml": 0.6500833333333333,
+        "home_plus20": 0.15591666666666668,
+        "away_plus20": 0.3655833333333333,
+        "either_plus20": 0.52025,
+        "both_plus20": 0.00125,
+        "home_ml_and_home_plus20": 0.1455,
+        "away_ml_and_away_plus20": 0.3555
+      },
+      "joint_status": "synthetic_research_only",
+      "issue_at_utc": "2026-12-23T20:11:22.616358+00:00",
+      "run_id": "51423822531",
+      "snapshot_sha256": "ef9b792361d25be1ad42de3872ce32d74a0dfc9bdcb8176648d00130523785ec",
+      "y": 0,
+      "season": 2027,
+      "observed_at_utc": "2026-12-24T19:40:42.818666+00:00",
+      "league_date": "2026-12-23",
+      "chile_date": "2026-12-23",
+      "joint_ml": 0.34991666666666665,
+      "base_calibrated_replay": null,
+      "sporting_calibrated_replay": null,
+      "joint_ml_calibrated_replay": null
+    },
+    {
+      "game_id": "401910180",
+      "home_team": "MEM",
+      "away_team": "TOR",
+      "tipoff_utc": "2026-12-24T01:00:00Z",
+      "base": 0.5883051717205885,
+      "sporting": 0.5846441727238644,
+      "sporting_stages": [
+        "travel"
+      ],
+      "joint": {
+        "home_ml": 0.5514166666666667,
+        "away_ml": 0.44858333333333333,
+        "home_plus20": 0.28733333333333333,
+        "away_plus20": 0.20658333333333334,
+        "either_plus20": 0.4925,
+        "both_plus20": 0.0014166666666666668,
+        "home_ml_and_home_plus20": 0.27858333333333335,
+        "away_ml_and_away_plus20": 0.19533333333333333
+      },
+      "joint_status": "synthetic_research_only",
+      "issue_at_utc": "2026-12-23T20:11:22.616358+00:00",
+      "run_id": "51423822531",
+      "snapshot_sha256": "ef9b792361d25be1ad42de3872ce32d74a0dfc9bdcb8176648d00130523785ec",
+      "y": 1,
+      "season": 2027,
+      "observed_at_utc": "2026-12-24T19:40:42.818666+00:00",
+      "league_date": "2026-12-23",
+      "chile_date": "2026-12-23",
+      "joint_ml": 0.5514166666666667,
+      "base_calibrated_replay": null,
+      "sporting_calibrated_replay": null,
+      "joint_ml_calibrated_replay": null
+    },
+    {
+      "game_id": "401910181",
+      "home_team": "MIL",
+      "away_team": "MIN",
+      "tipoff_utc": "2026-12-24T01:00:00Z",
+      "base": 0.2144093228802569,
+      "sporting": 0.24454270705247186,
+      "sporting_stages": [
+        "injury",
+        "travel"
+      ],
+      "joint": {
+        "home_ml": 0.3585833333333333,
+        "away_ml": 0.6414166666666666,
+        "home_plus20": 0.16566666666666666,
+        "away_plus20": 0.37316666666666665,
+        "either_plus20": 0.5374166666666667,
+        "both_plus20": 0.0014166666666666668,
+        "home_ml_and_home_plus20": 0.15391666666666667,
+        "away_ml_and_away_plus20": 0.36391666666666667
+      },
+      "joint_status": "synthetic_research_only",
+      "issue_at_utc": "2026-12-23T20:11:22.616358+00:00",
+      "run_id": "51423822531",
+      "snapshot_sha256": "ef9b792361d25be1ad42de3872ce32d74a0dfc9bdcb8176648d00130523785ec",
+      "y": 0,
+      "season": 2027,
+      "observed_at_utc": "2026-12-24T19:40:42.818666+00:00",
+      "league_date": "2026-12-23",
+      "chile_date": "2026-12-23",
+      "joint_ml": 0.3585833333333333,
+      "base_calibrated_replay": null,
+      "sporting_calibrated_replay": null,
+      "joint_ml_calibrated_replay": null
+    },
+    {
+      "game_id": "401910182",
+      "home_team": "NO",
+      "away_team": "OKC",
+      "tipoff_utc": "2026-12-24T01:00:00Z",
+      "base": 0.22719470959766552,
+      "sporting": 0.2291873937342709,
+      "sporting_stages": [
+        "travel"
+      ],
+      "joint": {
+        "home_ml": 0.3945,
+        "away_ml": 0.6055,
+        "home_plus20": 0.18033333333333335,
+        "away_plus20": 0.33266666666666667,
+        "either_plus20": 0.5118333333333334,
+        "both_plus20": 0.0011666666666666668,
+        "home_ml_and_home_plus20": 0.16833333333333333,
+        "away_ml_and_away_plus20": 0.3224166666666667
+      },
+      "joint_status": "synthetic_research_only",
+      "issue_at_utc": "2026-12-23T20:11:22.616358+00:00",
+      "run_id": "51423822531",
+      "snapshot_sha256": "ef9b792361d25be1ad42de3872ce32d74a0dfc9bdcb8176648d00130523785ec",
+      "y": 0,
+      "season": 2027,
+      "observed_at_utc": "2026-12-24T19:40:42.818666+00:00",
+      "league_date": "2026-12-23",
+      "chile_date": "2026-12-23",
+      "joint_ml": 0.3945,
+      "base_calibrated_replay": null,
+      "sporting_calibrated_replay": null,
+      "joint_ml_calibrated_replay": null
+    },
+    {
+      "game_id": "401910183",
+      "home_team": "PHX",
+      "away_team": "IND",
+      "tipoff_utc": "2026-12-24T02:00:00Z",
+      "base": 0.6966439795864605,
+      "sporting": 0.6480327442202478,
+      "sporting_stages": [
+        "injury",
+        "travel"
+      ],
+      "joint": {
+        "home_ml": 0.4131666666666667,
+        "away_ml": 0.5868333333333333,
+        "home_plus20": 0.18916666666666668,
+        "away_plus20": 0.3259166666666667,
+        "either_plus20": 0.5133333333333333,
+        "both_plus20": 0.00175,
+        "home_ml_and_home_plus20": 0.17716666666666667,
+        "away_ml_and_away_plus20": 0.3150833333333333
+      },
+      "joint_status": "synthetic_research_only",
+      "issue_at_utc": "2026-12-23T20:11:22.616358+00:00",
+      "run_id": "51423822531",
+      "snapshot_sha256": "ef9b792361d25be1ad42de3872ce32d74a0dfc9bdcb8176648d00130523785ec",
+      "y": 0,
+      "season": 2027,
+      "observed_at_utc": "2026-12-24T19:40:42.818666+00:00",
+      "league_date": "2026-12-23",
+      "chile_date": "2026-12-23",
+      "joint_ml": 0.4131666666666667,
+      "base_calibrated_replay": null,
+      "sporting_calibrated_replay": null,
+      "joint_ml_calibrated_replay": null
+    },
+    {
+      "game_id": "401910184",
+      "home_team": "LAL",
+      "away_team": "DEN",
+      "tipoff_utc": "2026-12-24T03:00:00Z",
+      "base": 0.7444436232777687,
+      "sporting": 0.7219343881763457,
+      "sporting_stages": [
+        "travel"
+      ],
+      "joint": {
+        "home_ml": 0.5328333333333334,
+        "away_ml": 0.4671666666666667,
+        "home_plus20": 0.2781666666666667,
+        "away_plus20": 0.24283333333333335,
+        "either_plus20": 0.5189166666666667,
+        "both_plus20": 0.0020833333333333333,
+        "home_ml_and_home_plus20": 0.26625,
+        "away_ml_and_away_plus20": 0.22883333333333333
+      },
+      "joint_status": "synthetic_research_only",
+      "issue_at_utc": "2026-12-23T20:11:22.616358+00:00",
+      "run_id": "51423822531",
+      "snapshot_sha256": "ef9b792361d25be1ad42de3872ce32d74a0dfc9bdcb8176648d00130523785ec",
+      "y": 0,
+      "season": 2027,
+      "observed_at_utc": "2026-12-24T19:40:42.818666+00:00",
+      "league_date": "2026-12-23",
+      "chile_date": "2026-12-24",
+      "joint_ml": 0.5328333333333334,
+      "base_calibrated_replay": null,
+      "sporting_calibrated_replay": null,
+      "joint_ml_calibrated_replay": null
+    },
+    {
+      "game_id": "401910185",
+      "home_team": "SAC",
+      "away_team": "DAL",
+      "tipoff_utc": "2026-12-24T03:00:00Z",
+      "base": 0.27388965269611787,
+      "sporting": 0.25656825114191906,
+      "sporting_stages": [
+        "injury",
+        "travel"
+      ],
+      "joint": {
+        "home_ml": 0.33791666666666664,
+        "away_ml": 0.6620833333333334,
+        "home_plus20": 0.15208333333333332,
+        "away_plus20": 0.38383333333333336,
+        "either_plus20": 0.53475,
+        "both_plus20": 0.0011666666666666668,
+        "home_ml_and_home_plus20": 0.13875,
+        "away_ml_and_away_plus20": 0.3745833333333333
+      },
+      "joint_status": "synthetic_research_only",
+      "issue_at_utc": "2026-12-23T20:11:22.616358+00:00",
+      "run_id": "51423822531",
+      "snapshot_sha256": "ef9b792361d25be1ad42de3872ce32d74a0dfc9bdcb8176648d00130523785ec",
+      "y": 0,
+      "season": 2027,
+      "observed_at_utc": "2026-12-24T19:40:42.818666+00:00",
+      "league_date": "2026-12-23",
+      "chile_date": "2026-12-24",
+      "joint_ml": 0.33791666666666664,
+      "base_calibrated_replay": null,
+      "sporting_calibrated_replay": null,
+      "joint_ml_calibrated_replay": null
+    },
+    {
+      "game_id": "401910186",
+      "home_team": "LAC",
+      "away_team": "GS",
+      "tipoff_utc": "2026-12-24T03:30:00Z",
+      "base": 0.40826305603376134,
+      "sporting": 0.6155744320391829,
+      "sporting_stages": [
+        "injury",
+        "travel"
+      ],
+      "joint": {
+        "home_ml": 0.3411666666666667,
+        "away_ml": 0.6588333333333334,
+        "home_plus20": 0.15666666666666668,
+        "away_plus20": 0.3794166666666667,
+        "either_plus20": 0.5354166666666667,
+        "both_plus20": 0.0006666666666666666,
+        "home_ml_and_home_plus20": 0.14341666666666666,
+        "away_ml_and_away_plus20": 0.37083333333333335
+      },
+      "joint_status": "synthetic_research_only",
+      "issue_at_utc": "2026-12-23T20:11:22.616358+00:00",
+      "run_id": "51423822531",
+      "snapshot_sha256": "ef9b792361d25be1ad42de3872ce32d74a0dfc9bdcb8176648d00130523785ec",
+      "y": 1,
+      "season": 2027,
+      "observed_at_utc": "2026-12-24T19:40:42.818666+00:00",
+      "league_date": "2026-12-23",
+      "chile_date": "2026-12-24",
+      "joint_ml": 0.3411666666666667,
+      "base_calibrated_replay": null,
+      "sporting_calibrated_replay": null,
+      "joint_ml_calibrated_replay": null
     }
   ],
-  "capture_errors": [],
+  "capture_errors": [
+    {
+      "game_id": "401910178",
+      "reason": "PBP unavailable"
+    }
+  ],
   "deferred_scoreboard_dates": 0,
   "deferred_paths": 0
 }
