@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "kind": "sealed_forecast_outcome_evaluation",
-  "generated_at_utc": "2026-12-25T01:18:11.371264+00:00",
+  "generated_at_utc": "2026-12-25T16:34:11.883575+00:00",
   "inputs": {
-    "forecast_snapshot_count": 1501,
-    "forecast_snapshot_manifest_sha256": "0fb4c40e9a60b9cb310173d0c4fbd07f84ec90d2e3b4ea6378cf1faae987dcef",
-    "settled_history_row_count": 1198,
-    "settled_history_sha256": "791a64a01da5c66c182c61e1e1446e70dfcddd8e8412027eb52191286603b0af"
+    "forecast_snapshot_count": 1509,
+    "forecast_snapshot_manifest_sha256": "c5828cefa7f49b5cca8428a255c89b8ba4854d79e29347b8b553cf09ea078ad4",
+    "settled_history_row_count": 1206,
+    "settled_history_sha256": "e04779fb1ff778347fce53e3d3f1b2fa8196bbec9dad4ff63391da3817f35a65"
   },
   "coverage": {
-    "verified_chains": 793,
-    "latest_pregame_forecasts": 813,
-    "forecasts_bound_to_history": 811,
-    "pending_forecasts": 1,
+    "verified_chains": 801,
+    "latest_pregame_forecasts": 821,
+    "forecasts_bound_to_history": 819,
+    "pending_forecasts": 8,
     "scored_forecast_groups": 39,
     "legacy_source_output_digest_scope_unverified": 423
   },
@@ -4868,10 +4868,10 @@
       "model_code_sha256": "812913d702db5ccfec8bee55baa6aa21b5d52f3d4a13ff7d28337af0adab1657",
       "stage": "initial",
       "metrics": {
-        "n": 38,
-        "brier": 0.2244129074061052,
-        "log_loss": 0.6363868205862784,
-        "accuracy": 0.5789473684210527,
+        "n": 39,
+        "brier": 0.2267973755577692,
+        "log_loss": 0.6413182518660524,
+        "accuracy": 0.5641025641025641,
         "reliability_bins": {
           "home": [
             {
@@ -4912,9 +4912,9 @@
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 9,
-              "forecast_mean": 0.556134,
-              "observed_rate": 0.5555555555555556
+              "n": 10,
+              "forecast_mean": 0.5568595000000001,
+              "observed_rate": 0.5
             },
             {
               "lower": 0.6,
@@ -4977,9 +4977,9 @@
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 9,
-              "forecast_mean": 0.443866,
-              "observed_rate": 0.4444444444444444
+              "n": 10,
+              "forecast_mean": 0.4431405,
+              "observed_rate": 0.5
             },
             {
               "lower": 0.5,
@@ -5021,10 +5021,10 @@
       },
       "by_season": {
         "2026-27": {
-          "n": 38,
-          "brier": 0.2244129074061052,
-          "log_loss": 0.6363868205862784,
-          "accuracy": 0.5789473684210527,
+          "n": 39,
+          "brier": 0.2267973755577692,
+          "log_loss": 0.6413182518660524,
+          "accuracy": 0.5641025641025641,
           "reliability_bins": {
             "home": [
               {
@@ -5065,9 +5065,9 @@
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "n": 9,
-                "forecast_mean": 0.556134,
-                "observed_rate": 0.5555555555555556
+                "n": 10,
+                "forecast_mean": 0.5568595000000001,
+                "observed_rate": 0.5
               },
               {
                 "lower": 0.6,
@@ -5130,9 +5130,9 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "n": 9,
-                "forecast_mean": 0.443866,
-                "observed_rate": 0.4444444444444444
+                "n": 10,
+                "forecast_mean": 0.4431405,
+                "observed_rate": 0.5
               },
               {
                 "lower": 0.5,
@@ -5174,15 +5174,15 @@
         }
       },
       "lineage_coverage": {
-        "scored_forecasts": 38,
-        "with_model_code_revision": 38,
-        "with_model_code_sha256": 38,
-        "with_training_data_sha256": 38,
-        "with_training_cutoff_utc": 38,
+        "scored_forecasts": 39,
+        "with_model_code_revision": 39,
+        "with_model_code_sha256": 39,
+        "with_training_data_sha256": 39,
+        "with_training_cutoff_utc": 39,
         "with_predictor_input_sha256": 0,
         "with_predictor_input_as_of_utc": 0,
-        "with_any_data_cutoff": 38,
-        "with_any_data_fingerprint": 38
+        "with_any_data_cutoff": 39,
+        "with_any_data_fingerprint": 39
       }
     },
     {
@@ -74656,18 +74656,448 @@
           "selected_for_scoring": true
         }
       ],
+      "evaluation_status": "scored",
+      "reason": null,
+      "result": {
+        "status": "STATUS_FINAL",
+        "completed": true,
+        "home_score": "13",
+        "away_score": "17",
+        "winner": "away",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401873140",
+        "source_record_sha256": "4f3b0b3920079f7e2933888657b4b9f4e60b03317187d3dd4590851c5f742da9"
+      },
+      "scoring": {
+        "predicted_outcome": "home",
+        "correct": false,
+        "brier": 0.31740716532100005,
+        "log_loss": 0.8287126404974627
+      }
+    },
+    {
+      "sport": "nba",
+      "event_id": "401909097",
+      "participants": [
+        "NY",
+        "SA"
+      ],
+      "start_utc": "2026-12-25T17:00:00Z",
+      "prediction_as_of_utc": "2026-12-25T16:33:41.877100Z",
+      "emitted_at_utc": "2026-12-25T16:33:42.239456+00:00",
+      "snapshot_sha256": "abb2815662ea9e52d495179652d0a4488438942ba0277c24a5bf7fdfd5d12cbd",
+      "model_version": "nba-existing-baselines",
+      "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
+      "stage": "final_pregame",
+      "probabilities": {
+        "home": 0.3664845234943596,
+        "away": 0.6335154765056403
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "final_pregame",
+          "as_of_utc": "2026-12-25T16:33:41.877100Z",
+          "emitted_at_utc": "2026-12-25T16:33:42.239456+00:00",
+          "snapshot_sha256": "abb2815662ea9e52d495179652d0a4488438942ba0277c24a5bf7fdfd5d12cbd",
+          "probabilities": {
+            "home": 0.3664845234943596,
+            "away": 0.6335154765056403
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
       "evaluation_status": "pending",
       "reason": "not_completed",
       "result": {
-        "status": "STATUS_IN_PROGRESS",
+        "status": "STATUS_SCHEDULED",
         "completed": false,
         "home_score": "0",
         "away_score": "0",
         "source_provider": "ESPN public scoreboard",
         "source_url": null,
         "observed_at_utc": null,
-        "source_event_id": "401873140",
-        "source_record_sha256": "5d16dc8f29ae23898f8878f0bd5aa0a5186f9411b023a2e1ebe82be0ce5f28ba"
+        "source_event_id": "401909097",
+        "source_record_sha256": "cf71cba2e64dff18476ab045af49cfe72c562dbbc54f42432e8036aa561ea5d2"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nfl",
+      "event_id": "401873141",
+      "participants": [
+        "CHI",
+        "GB"
+      ],
+      "start_utc": "2026-12-25T18:00:00Z",
+      "prediction_as_of_utc": "2026-12-25T16:34:10.793502Z",
+      "emitted_at_utc": "2026-12-25T16:34:11.009713+00:00",
+      "snapshot_sha256": "4c5e62a7aa3e346ce352257178b976e76368804c425ca259c228eaf713885f69",
+      "model_version": "nfl-historical-elo",
+      "model_code_sha256": "812913d702db5ccfec8bee55baa6aa21b5d52f3d4a13ff7d28337af0adab1657",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.637251,
+        "away": 0.362749
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-25T16:34:10.793502Z",
+          "emitted_at_utc": "2026-12-25T16:34:11.009713+00:00",
+          "snapshot_sha256": "4c5e62a7aa3e346ce352257178b976e76368804c425ca259c228eaf713885f69",
+          "probabilities": {
+            "home": 0.637251,
+            "away": 0.362749
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401873141",
+        "source_record_sha256": "c2c17025e4fd48602a30fb1a960adca3febf988c3c1ba69150d6cdc0b8c30d3b"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nba",
+      "event_id": "401909098",
+      "participants": [
+        "BOS",
+        "MIA"
+      ],
+      "start_utc": "2026-12-25T19:30:00Z",
+      "prediction_as_of_utc": "2026-12-25T16:33:41.877100Z",
+      "emitted_at_utc": "2026-12-25T16:33:42.240065+00:00",
+      "snapshot_sha256": "a29d6e026c444533b64043aea10eac2580dd0386aff476e16601f11e0b6ea648",
+      "model_version": "nba-existing-baselines",
+      "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.7203858472759872,
+        "away": 0.2796141527240128
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-25T16:33:41.877100Z",
+          "emitted_at_utc": "2026-12-25T16:33:42.240065+00:00",
+          "snapshot_sha256": "a29d6e026c444533b64043aea10eac2580dd0386aff476e16601f11e0b6ea648",
+          "probabilities": {
+            "home": 0.7203858472759872,
+            "away": 0.2796141527240128
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401909098",
+        "source_record_sha256": "2e9b4247b98e7bbf57c8f1073f5cfd6125f18de7976dd5d4163b02e69cfb1c0f"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nfl",
+      "event_id": "401873142",
+      "participants": [
+        "DEN",
+        "BUF"
+      ],
+      "start_utc": "2026-12-25T21:30:00Z",
+      "prediction_as_of_utc": "2026-12-25T16:34:10.793502Z",
+      "emitted_at_utc": "2026-12-25T16:34:11.010239+00:00",
+      "snapshot_sha256": "c5a5aedf3685c1edca833dbebcf2c18dcc1876bfa7ac9e6936e37c853b86f8eb",
+      "model_version": "nfl-historical-elo",
+      "model_code_sha256": "812913d702db5ccfec8bee55baa6aa21b5d52f3d4a13ff7d28337af0adab1657",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.531208,
+        "away": 0.468792
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-25T16:34:10.793502Z",
+          "emitted_at_utc": "2026-12-25T16:34:11.010239+00:00",
+          "snapshot_sha256": "c5a5aedf3685c1edca833dbebcf2c18dcc1876bfa7ac9e6936e37c853b86f8eb",
+          "probabilities": {
+            "home": 0.531208,
+            "away": 0.468792
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401873142",
+        "source_record_sha256": "baab956118218f7c59eaf7a18e2a991a3a61ff67253c47d529528f2021677fd4"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nba",
+      "event_id": "401909099",
+      "participants": [
+        "LAL",
+        "PHI"
+      ],
+      "start_utc": "2026-12-25T22:00:00Z",
+      "prediction_as_of_utc": "2026-12-25T16:33:41.877100Z",
+      "emitted_at_utc": "2026-12-25T16:33:42.240610+00:00",
+      "snapshot_sha256": "6c25d2284eb10235cc38592d23645890b512ed3db1b16007e4e73b283231268e",
+      "model_version": "nba-existing-baselines",
+      "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.7303023113827257,
+        "away": 0.2696976886172743
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-25T16:33:41.877100Z",
+          "emitted_at_utc": "2026-12-25T16:33:42.240610+00:00",
+          "snapshot_sha256": "6c25d2284eb10235cc38592d23645890b512ed3db1b16007e4e73b283231268e",
+          "probabilities": {
+            "home": 0.7303023113827257,
+            "away": 0.2696976886172743
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401909099",
+        "source_record_sha256": "717a82d801ebf0db7f55c82f51bed9bb5ca1ce51fe8fc885744cba1be75cb927"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nba",
+      "event_id": "401909100",
+      "participants": [
+        "MIN",
+        "OKC"
+      ],
+      "start_utc": "2026-12-26T01:00:00Z",
+      "prediction_as_of_utc": "2026-12-25T16:33:41.877100Z",
+      "emitted_at_utc": "2026-12-25T16:33:42.241124+00:00",
+      "snapshot_sha256": "3bd8219ab725f804568a04d82cae0d5ef95864b6e8b778003831a08b868c91fb",
+      "model_version": "nba-existing-baselines",
+      "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.5906327839081963,
+        "away": 0.4093672160918037
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-25T16:33:41.877100Z",
+          "emitted_at_utc": "2026-12-25T16:33:42.241124+00:00",
+          "snapshot_sha256": "3bd8219ab725f804568a04d82cae0d5ef95864b6e8b778003831a08b868c91fb",
+          "probabilities": {
+            "home": 0.5906327839081963,
+            "away": 0.4093672160918037
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401909100",
+        "source_record_sha256": "df14e7a7559ba8cac623d7e69d1e464f406949544507a79f587b229dd599e452"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nfl",
+      "event_id": "401873143",
+      "participants": [
+        "SEA",
+        "LAR"
+      ],
+      "start_utc": "2026-12-26T01:15:00Z",
+      "prediction_as_of_utc": "2026-12-25T16:34:10.793502Z",
+      "emitted_at_utc": "2026-12-25T16:34:11.010713+00:00",
+      "snapshot_sha256": "0164c64c9d83c75d268a7654b3ddf9fc5989601938ace97051779c9557990bc6",
+      "model_version": "nfl-historical-elo",
+      "model_code_sha256": "812913d702db5ccfec8bee55baa6aa21b5d52f3d4a13ff7d28337af0adab1657",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.712873,
+        "away": 0.287127
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-25T16:34:10.793502Z",
+          "emitted_at_utc": "2026-12-25T16:34:11.010713+00:00",
+          "snapshot_sha256": "0164c64c9d83c75d268a7654b3ddf9fc5989601938ace97051779c9557990bc6",
+          "probabilities": {
+            "home": 0.712873,
+            "away": 0.287127
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401873143",
+        "source_record_sha256": "1be0c8bd32a4459bebc8064d5b060a9023fa2cc4258aeb583d7e37a537bc0756"
+      },
+      "scoring": null
+    },
+    {
+      "sport": "nba",
+      "event_id": "401909101",
+      "participants": [
+        "GS",
+        "DEN"
+      ],
+      "start_utc": "2026-12-26T03:30:00Z",
+      "prediction_as_of_utc": "2026-12-25T16:33:41.877100Z",
+      "emitted_at_utc": "2026-12-25T16:33:42.241623+00:00",
+      "snapshot_sha256": "9f86276dafaebdb907958698a3d9f6b65216afbd150ab79a632b9fe0fcb6db3d",
+      "model_version": "nba-existing-baselines",
+      "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
+      "stage": "initial",
+      "probabilities": {
+        "home": 0.4142547465460789,
+        "away": 0.5857452534539211
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "stage": "initial",
+          "as_of_utc": "2026-12-25T16:33:41.877100Z",
+          "emitted_at_utc": "2026-12-25T16:33:42.241623+00:00",
+          "snapshot_sha256": "9f86276dafaebdb907958698a3d9f6b65216afbd150ab79a632b9fe0fcb6db3d",
+          "probabilities": {
+            "home": 0.4142547465460789,
+            "away": 0.5857452534539211
+          },
+          "assumptions": [
+            "Existing source-model forecast; availability has not been independently audited by this adapter."
+          ],
+          "unresolved_inputs": [
+            "Current lineup and availability not verified by this adapter"
+          ],
+          "selected_for_scoring": true
+        }
+      ],
+      "evaluation_status": "pending",
+      "reason": "not_completed",
+      "result": {
+        "status": "STATUS_SCHEDULED",
+        "completed": false,
+        "home_score": "0",
+        "away_score": "0",
+        "source_provider": "ESPN public scoreboard",
+        "source_url": null,
+        "observed_at_utc": null,
+        "source_event_id": "401909101",
+        "source_record_sha256": "d83676575bd9c62ae9c549451f14dca5a2ea24617606d806a92777fe1e42a8e6"
       },
       "scoring": null
     }
