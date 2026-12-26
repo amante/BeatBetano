@@ -37,19 +37,19 @@
       "verdict": "experiment_insufficient_evidence"
     },
     "coverage": {
-      "challenger_664": 10,
-      "goalie_658": 10,
-      "goalie_659": 10,
-      "integrated": 10,
-      "legacy_base_662": 10,
-      "legacy_ot_662": 10,
-      "legacy_travel_ot_662": 10,
-      "public_206": 13,
-      "xg_base_662": 10,
-      "xg_goalie_661": 10,
-      "xg_no_goalie_661": 10,
-      "xg_ot_662": 10,
-      "xg_travel_ot_662": 10
+      "challenger_664": 18,
+      "goalie_658": 18,
+      "goalie_659": 18,
+      "integrated": 18,
+      "legacy_base_662": 18,
+      "legacy_ot_662": 18,
+      "legacy_travel_ot_662": 18,
+      "public_206": 23,
+      "xg_base_662": 18,
+      "xg_goalie_661": 18,
+      "xg_no_goalie_661": 18,
+      "xg_ot_662": 18,
+      "xg_travel_ot_662": 18
     },
     "daily": {
       "2026-12-21": {
@@ -203,6 +203,82 @@
         },
         "paired_settled": 0,
         "settled": 0
+      },
+      "2026-12-26": {
+        "baseline_available": 10,
+        "challenger_available": 8,
+        "four_available": {
+          "challenger_664": 8,
+          "challenger_664_calibrated": 0,
+          "public_206": 10,
+          "public_206_calibrated": 0
+        },
+        "four_common": {
+          "challenger_664": {
+            "ml": {
+              "brier": null,
+              "log_loss": null
+            },
+            "rt": {
+              "brier": null,
+              "log_loss": null
+            }
+          },
+          "challenger_664_calibrated": {
+            "ml": {
+              "brier": null,
+              "log_loss": null
+            },
+            "rt": {
+              "brier": null,
+              "log_loss": null
+            }
+          },
+          "public_206": {
+            "ml": {
+              "brier": null,
+              "log_loss": null
+            },
+            "rt": {
+              "brier": null,
+              "log_loss": null
+            }
+          },
+          "public_206_calibrated": {
+            "ml": {
+              "brier": null,
+              "log_loss": null
+            },
+            "rt": {
+              "brier": null,
+              "log_loss": null
+            }
+          }
+        },
+        "four_common_n": 0,
+        "frozen": 11,
+        "paired_base": {
+          "ml": {
+            "brier": null,
+            "log_loss": null
+          },
+          "rt": {
+            "brier": null,
+            "log_loss": null
+          }
+        },
+        "paired_challenger": {
+          "ml": {
+            "brier": null,
+            "log_loss": null
+          },
+          "rt": {
+            "brier": null,
+            "log_loss": null
+          }
+        },
+        "paired_settled": 0,
+        "settled": 0
       }
     },
     "four_way": {
@@ -226,19 +302,19 @@
       },
       "common_n": 0,
       "coverage": {
-        "challenger_664": 10,
-        "goalie_658": 10,
-        "goalie_659": 10,
-        "integrated": 10,
-        "legacy_base_662": 10,
-        "legacy_ot_662": 10,
-        "legacy_travel_ot_662": 10,
-        "public_206": 13,
-        "xg_base_662": 10,
-        "xg_goalie_661": 10,
-        "xg_no_goalie_661": 10,
-        "xg_ot_662": 10,
-        "xg_travel_ot_662": 10
+        "challenger_664": 18,
+        "goalie_658": 18,
+        "goalie_659": 18,
+        "integrated": 18,
+        "legacy_base_662": 18,
+        "legacy_ot_662": 18,
+        "legacy_travel_ot_662": 18,
+        "public_206": 23,
+        "xg_base_662": 18,
+        "xg_goalie_661": 18,
+        "xg_no_goalie_661": 18,
+        "xg_ot_662": 18,
+        "xg_travel_ot_662": 18
       },
       "pairs": {
         "challenger_664__vs__challenger_664_calibrated": {
@@ -347,11 +423,11 @@
       "promotion_automatic": false,
       "version": "joint-temperature-ml-rt-v1"
     },
-    "frozen": 13,
+    "frozen": 24,
     "model_version": "nhl-challenger-2026-27.1-v1",
     "odds_used": false,
     "official": false,
-    "pending": 13,
+    "pending": 24,
     "production_changed": false,
     "recent_games": {
       "2026-12-21": [
@@ -1380,6 +1456,859 @@
           "result": null,
           "start_utc": "2026-12-23T02:30:00Z"
         }
+      ],
+      "2026-12-26": [
+        {
+          "away": "TBL",
+          "baseline": {
+            "ml": {
+              "away": 0.4350641442657177,
+              "home": 0.5649358557342823
+            },
+            "rt": {
+              "away": 0.3618437200526753,
+              "draw": 0.21755657576553097,
+              "home": 0.42059970418179377
+            }
+          },
+          "baseline_calibrated": null,
+          "calibration": {
+            "challenger_664_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            },
+            "public_206_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            }
+          },
+          "calibration_missing": {
+            "challenger_664_calibrated": "raw_model_unavailable",
+            "public_206_calibrated": "insufficient_prior_results"
+          },
+          "challenger": null,
+          "challenger_calibrated": null,
+          "challenger_missing": "unknown_or_invalid_scenario_weights",
+          "game_id": "2026020601",
+          "home": "FLA",
+          "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+          "result": null,
+          "start_utc": "2026-12-26T23:00:00Z"
+        },
+        {
+          "away": "NYI",
+          "baseline": {
+            "ml": {
+              "away": 0.43225323789866865,
+              "home": 0.5677467621013313
+            },
+            "rt": {
+              "away": 0.3208774888881817,
+              "draw": 0.23416817829827408,
+              "home": 0.44495433281354424
+            }
+          },
+          "baseline_calibrated": null,
+          "calibration": {
+            "challenger_664_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            },
+            "public_206_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            }
+          },
+          "calibration_missing": {
+            "challenger_664_calibrated": "insufficient_prior_results",
+            "public_206_calibrated": "insufficient_prior_results"
+          },
+          "challenger": {
+            "ml": {
+              "away": 0.44629420697691946,
+              "home": 0.5537057930230805
+            },
+            "rt": {
+              "away": 0.36147,
+              "draw": 0.1737,
+              "home": 0.46483
+            }
+          },
+          "challenger_calibrated": null,
+          "challenger_missing": null,
+          "game_id": "2026020602",
+          "home": "BOS",
+          "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+          "result": null,
+          "start_utc": "2026-12-27T00:00:00Z"
+        },
+        {
+          "away": "NJD",
+          "baseline": {
+            "ml": {
+              "away": 0.4618763804686308,
+              "home": 0.5381236195313692
+            },
+            "rt": {
+              "away": 0.3588407170496723,
+              "draw": 0.19653555474450995,
+              "home": 0.4446237282058178
+            }
+          },
+          "baseline_calibrated": null,
+          "calibration": {
+            "challenger_664_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            },
+            "public_206_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            }
+          },
+          "calibration_missing": {
+            "challenger_664_calibrated": "insufficient_prior_results",
+            "public_206_calibrated": "insufficient_prior_results"
+          },
+          "challenger": {
+            "ml": {
+              "away": 0.5083008086060331,
+              "home": 0.4916991913939669
+            },
+            "rt": {
+              "away": 0.42594574054259454,
+              "draw": 0.15565844341556584,
+              "home": 0.41839581604183956
+            }
+          },
+          "challenger_calibrated": null,
+          "challenger_missing": null,
+          "game_id": "2026020603",
+          "home": "BUF",
+          "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+          "result": null,
+          "start_utc": "2026-12-27T00:00:00Z"
+        },
+        {
+          "away": "TOR",
+          "baseline": null,
+          "baseline_calibrated": null,
+          "calibration": {
+            "challenger_664_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            },
+            "public_206_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            }
+          },
+          "calibration_missing": {
+            "challenger_664_calibrated": "insufficient_prior_results",
+            "public_206_calibrated": "raw_model_unavailable"
+          },
+          "challenger": {
+            "ml": {
+              "away": 0.4365564429047071,
+              "home": 0.5634435570952929
+            },
+            "rt": {
+              "away": 0.35319,
+              "draw": 0.17522,
+              "home": 0.47159
+            }
+          },
+          "challenger_calibrated": null,
+          "challenger_missing": null,
+          "game_id": "2026020604",
+          "home": "MTL",
+          "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+          "result": null,
+          "start_utc": "2026-12-27T00:00:00Z"
+        },
+        {
+          "away": "CBJ",
+          "baseline": {
+            "ml": {
+              "away": 0.40529422924369396,
+              "home": 0.594705770756306
+            },
+            "rt": {
+              "away": 0.2957776539866092,
+              "draw": 0.229568587777543,
+              "home": 0.4746537582358478
+            }
+          },
+          "baseline_calibrated": null,
+          "calibration": {
+            "challenger_664_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            },
+            "public_206_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            }
+          },
+          "calibration_missing": {
+            "challenger_664_calibrated": "insufficient_prior_results",
+            "public_206_calibrated": "insufficient_prior_results"
+          },
+          "challenger": {
+            "ml": {
+              "away": 0.3085794583426915,
+              "home": 0.6914205416573085
+            },
+            "rt": {
+              "away": 0.23316,
+              "draw": 0.15206,
+              "home": 0.61478
+            }
+          },
+          "challenger_calibrated": null,
+          "challenger_missing": null,
+          "game_id": "2026020605",
+          "home": "WSH",
+          "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+          "result": null,
+          "start_utc": "2026-12-27T01:00:00Z"
+        },
+        {
+          "away": "PIT",
+          "baseline": {
+            "ml": {
+              "away": 0.3792236774003672,
+              "home": 0.6207763225996328
+            },
+            "rt": {
+              "away": 0.31490733963445033,
+              "draw": 0.21625773053708006,
+              "home": 0.46883492982846964
+            }
+          },
+          "baseline_calibrated": null,
+          "calibration": {
+            "challenger_664_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            },
+            "public_206_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            }
+          },
+          "calibration_missing": {
+            "challenger_664_calibrated": "insufficient_prior_results",
+            "public_206_calibrated": "insufficient_prior_results"
+          },
+          "challenger": {
+            "ml": {
+              "away": 0.33948324792975093,
+              "home": 0.6605167520702491
+            },
+            "rt": {
+              "away": 0.27065,
+              "draw": 0.15457,
+              "home": 0.57478
+            }
+          },
+          "challenger_calibrated": null,
+          "challenger_missing": null,
+          "game_id": "2026020606",
+          "home": "CAR",
+          "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+          "result": null,
+          "start_utc": "2026-12-27T00:00:00Z"
+        },
+        {
+          "away": "DET",
+          "baseline": {
+            "ml": {
+              "away": 0.46508905879419116,
+              "home": 0.5349109412058088
+            },
+            "rt": {
+              "away": 0.3596834590374354,
+              "draw": 0.2311831036714084,
+              "home": 0.4091334372911562
+            }
+          },
+          "baseline_calibrated": null,
+          "calibration": {
+            "challenger_664_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            },
+            "public_206_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            }
+          },
+          "calibration_missing": {
+            "challenger_664_calibrated": "raw_model_unavailable",
+            "public_206_calibrated": "insufficient_prior_results"
+          },
+          "challenger": null,
+          "challenger_calibrated": null,
+          "challenger_missing": "unknown_or_invalid_scenario_weights",
+          "game_id": "2026020607",
+          "home": "NSH",
+          "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+          "result": null,
+          "start_utc": "2026-12-27T00:00:00Z"
+        },
+        {
+          "away": "WPG",
+          "baseline": {
+            "ml": {
+              "away": 0.4618763804686308,
+              "home": 0.5381236195313692
+            },
+            "rt": {
+              "away": 0.34082269903165424,
+              "draw": 0.250589608798564,
+              "home": 0.40858769216978175
+            }
+          },
+          "baseline_calibrated": null,
+          "calibration": {
+            "challenger_664_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            },
+            "public_206_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            }
+          },
+          "calibration_missing": {
+            "challenger_664_calibrated": "insufficient_prior_results",
+            "public_206_calibrated": "insufficient_prior_results"
+          },
+          "challenger": {
+            "ml": {
+              "away": 0.4180997533797284,
+              "home": 0.5819002466202716
+            },
+            "rt": {
+              "away": 0.33953,
+              "draw": 0.16312,
+              "home": 0.49735
+            }
+          },
+          "challenger_calibrated": null,
+          "challenger_missing": null,
+          "game_id": "2026020608",
+          "home": "MIN",
+          "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+          "result": null,
+          "start_utc": "2026-12-27T00:00:00Z"
+        },
+        {
+          "away": "VAN",
+          "baseline": {
+            "ml": {
+              "away": 0.45806221468922426,
+              "home": 0.5419377853107757
+            },
+            "rt": {
+              "away": 0.3091537241939079,
+              "draw": 0.24984124180450243,
+              "home": 0.44100503400158975
+            }
+          },
+          "baseline_calibrated": null,
+          "calibration": {
+            "challenger_664_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            },
+            "public_206_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            }
+          },
+          "calibration_missing": {
+            "challenger_664_calibrated": "insufficient_prior_results",
+            "public_206_calibrated": "insufficient_prior_results"
+          },
+          "challenger": {
+            "ml": {
+              "away": 0.4181532839711952,
+              "home": 0.5818467160288048
+            },
+            "rt": {
+              "away": 0.33077,
+              "draw": 0.173,
+              "home": 0.49623
+            }
+          },
+          "challenger_calibrated": null,
+          "challenger_missing": null,
+          "game_id": "2026020609",
+          "home": "CGY",
+          "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+          "result": null,
+          "start_utc": "2026-12-27T03:00:00Z"
+        },
+        {
+          "away": "UTA",
+          "baseline": {
+            "ml": {
+              "away": 0.4844425702299616,
+              "home": 0.5155574297700384
+            },
+            "rt": {
+              "away": 0.3487843077171882,
+              "draw": 0.22888125667641263,
+              "home": 0.42233443560639916
+            }
+          },
+          "baseline_calibrated": null,
+          "calibration": {
+            "challenger_664_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            },
+            "public_206_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            }
+          },
+          "calibration_missing": {
+            "challenger_664_calibrated": "raw_model_unavailable",
+            "public_206_calibrated": "insufficient_prior_results"
+          },
+          "challenger": null,
+          "challenger_calibrated": null,
+          "challenger_missing": "unknown_or_invalid_scenario_weights",
+          "game_id": "2026020610",
+          "home": "LAK",
+          "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+          "result": null,
+          "start_utc": "2026-12-27T03:00:00Z"
+        },
+        {
+          "away": "VGK",
+          "baseline": {
+            "ml": {
+              "away": 0.49941567274267673,
+              "home": 0.5005843272573233
+            },
+            "rt": {
+              "away": 0.39369448735790674,
+              "draw": 0.24385131655665215,
+              "home": 0.36245419608544105
+            }
+          },
+          "baseline_calibrated": null,
+          "calibration": {
+            "challenger_664_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            },
+            "public_206_calibrated": {
+              "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+              "minimum_prior_results": 100,
+              "objective": "mean_ml_and_rt_log_loss_equal_weight",
+              "odds_used": false,
+              "official": false,
+              "production_changed": false,
+              "source_cutoff_exclusive": "2026-12-26",
+              "status": "insufficient_prior_results",
+              "temperature": null,
+              "temperature_grid": [
+                0.7,
+                0.85,
+                1.0,
+                1.15,
+                1.3,
+                1.5
+              ],
+              "training_n": 0,
+              "version": "joint-temperature-ml-rt-v1"
+            }
+          },
+          "calibration_missing": {
+            "challenger_664_calibrated": "insufficient_prior_results",
+            "public_206_calibrated": "insufficient_prior_results"
+          },
+          "challenger": {
+            "ml": {
+              "away": 0.5590810597846327,
+              "home": 0.4409189402153673
+            },
+            "rt": {
+              "away": 0.4851257894736842,
+              "draw": 0.17286842105263156,
+              "home": 0.3420057894736842
+            }
+          },
+          "challenger_calibrated": null,
+          "challenger_missing": null,
+          "game_id": "2026020611",
+          "home": "SJS",
+          "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+          "result": null,
+          "start_utc": "2026-12-27T03:00:00Z"
+        }
       ]
     },
     "settled": 0,
@@ -1442,37 +2371,37 @@
   },
   "common_cohort_n": 0,
   "coverage": {
-    "challenger_664": 9,
-    "goalie_658": 10,
-    "goalie_659": 10,
-    "integrated": 10,
-    "legacy_base_662": 10,
-    "legacy_ot_662": 10,
-    "legacy_travel_ot_662": 10,
-    "public_206": 13,
-    "xg_base_662": 10,
-    "xg_goalie_661": 10,
-    "xg_no_goalie_661": 10,
-    "xg_ot_662": 10,
-    "xg_travel_ot_662": 10
+    "challenger_664": 17,
+    "goalie_658": 18,
+    "goalie_659": 18,
+    "integrated": 18,
+    "legacy_base_662": 18,
+    "legacy_ot_662": 18,
+    "legacy_travel_ot_662": 18,
+    "public_206": 23,
+    "xg_base_662": 18,
+    "xg_goalie_661": 18,
+    "xg_no_goalie_661": 18,
+    "xg_ot_662": 18,
+    "xg_travel_ot_662": 18
   },
   "current_capture": {
-    "calibration_completed_at_utc": "2026-12-22T23:47:32.433788+00:00",
+    "calibration_completed_at_utc": "2026-12-26T21:27:45.532410+00:00",
     "challenger_version": "nhl-challenger-2026-27.1-v1",
-    "code_revision": "9eac666bf2fe3853f289d8939a5c2261bab53423",
-    "date": "2026-12-22",
+    "code_revision": "7581abbbc202a360ebb2ddc14ccb0a43d00715b6",
+    "date": "2026-12-26",
     "games": [
       {
-        "away": "STL",
+        "away": "TBL",
         "calibration": {
           "challenger_664_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
             "minimum_prior_results": 100,
             "objective": "mean_ml_and_rt_log_loss_equal_weight",
             "odds_used": false,
             "official": false,
             "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
+            "source_cutoff_exclusive": "2026-12-26",
             "status": "insufficient_prior_results",
             "temperature": null,
             "temperature_grid": [
@@ -1487,13 +2416,13 @@
             "version": "joint-temperature-ml-rt-v1"
           },
           "public_206_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
             "minimum_prior_results": 100,
             "objective": "mean_ml_and_rt_log_loss_equal_weight",
             "odds_used": false,
             "official": false,
             "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
+            "source_cutoff_exclusive": "2026-12-26",
             "status": "insufficient_prior_results",
             "temperature": null,
             "temperature_grid": [
@@ -1508,2050 +2437,10 @@
             "version": "joint-temperature-ml-rt-v1"
           }
         },
-        "date": "2026-12-22",
-        "game_id": "2026020590",
-        "home": "TBL",
-        "issued_at_utc": "2026-12-22T23:47:32.433788+00:00",
-        "missing": {
-          "challenger_664_calibrated": "insufficient_prior_results",
-          "public_206_calibrated": "insufficient_prior_results"
-        },
-        "model_version": "nhl-joint-match-320-v12",
-        "models": {
-          "challenger_664": {
-            "ml": {
-              "away": 0.45024000463739144,
-              "home": 0.5497599953626086
-            },
-            "rt": {
-              "away": 0.37208,
-              "draw": 0.1698,
-              "home": 0.45812
-            }
-          },
-          "goalie_658": {
-            "ml": {
-              "away": 0.599645631019718,
-              "home": 0.400354368980282
-            },
-            "rt": {
-              "away": 0.52367,
-              "draw": 0.18058,
-              "home": 0.29575
-            }
-          },
-          "goalie_659": {
-            "ml": {
-              "away": 0.5611527946485175,
-              "home": 0.4388472053514825
-            },
-            "rt": {
-              "away": 0.49134,
-              "draw": 0.16907,
-              "home": 0.33959
-            }
-          },
-          "integrated": {
-            "ml": {
-              "away": 0.6088883761116486,
-              "home": 0.39111162388835147
-            },
-            "rt": {
-              "away": 0.53276,
-              "draw": 0.18064,
-              "home": 0.2866
-            }
-          },
-          "legacy_base_662": {
-            "ml": {
-              "away": 0.569315,
-              "home": 0.43068500000000004
-            },
-            "rt": {
-              "away": 0.47608,
-              "draw": 0.18647,
-              "home": 0.33745
-            }
-          },
-          "legacy_ot_662": {
-            "ml": {
-              "away": 0.5619133101574463,
-              "home": 0.4380866898425537
-            },
-            "rt": {
-              "away": 0.47608,
-              "draw": 0.18647,
-              "home": 0.33745
-            }
-          },
-          "legacy_travel_ot_662": {
-            "ml": {
-              "away": 0.5574798142892291,
-              "home": 0.4425201857107709
-            },
-            "rt": {
-              "away": 0.47149,
-              "draw": 0.18681,
-              "home": 0.3417
-            }
-          },
-          "public_206": {
-            "ml": {
-              "away": 0.3998617877691685,
-              "home": 0.6001382122308315
-            },
-            "rt": {
-              "away": 0.32684763814191303,
-              "draw": 0.20431743202961736,
-              "home": 0.46883492982846964
-            }
-          },
-          "xg_base_662": {
-            "ml": {
-              "away": 0.39827500000000005,
-              "home": 0.601725
-            },
-            "rt": {
-              "away": 0.31617,
-              "draw": 0.16421,
-              "home": 0.51962
-            }
-          },
-          "xg_goalie_661": {
-            "ml": {
-              "away": 0.4326667364928144,
-              "home": 0.5673332635071856
-            },
-            "rt": {
-              "away": 0.3634036340363404,
-              "draw": 0.1680816808168082,
-              "home": 0.46851468514685146
-            }
-          },
-          "xg_no_goalie_661": {
-            "ml": {
-              "away": 0.4291131594880294,
-              "home": 0.5708868405119706
-            },
-            "rt": {
-              "away": 0.3582364176358237,
-              "draw": 0.17126828731712684,
-              "home": 0.4704952950470495
-            }
-          },
-          "xg_ot_662": {
-            "ml": {
-              "away": 0.39175689258837487,
-              "home": 0.6082431074116251
-            },
-            "rt": {
-              "away": 0.31617,
-              "draw": 0.16421,
-              "home": 0.51962
-            }
-          },
-          "xg_travel_ot_662": {
-            "ml": {
-              "away": 0.38783356395499624,
-              "home": 0.6121664360450038
-            },
-            "rt": {
-              "away": 0.31244,
-              "draw": 0.16379,
-              "home": 0.52377
-            }
-          }
-        },
-        "personnel_660_present": true,
-        "run_id": "51200101043",
-        "start_utc": "2026-12-23T00:00:00Z"
-      },
-      {
-        "away": "BOS",
-        "calibration": {
-          "challenger_664_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
-            "minimum_prior_results": 100,
-            "objective": "mean_ml_and_rt_log_loss_equal_weight",
-            "odds_used": false,
-            "official": false,
-            "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
-            "status": "insufficient_prior_results",
-            "temperature": null,
-            "temperature_grid": [
-              0.7,
-              0.85,
-              1.0,
-              1.15,
-              1.3,
-              1.5
-            ],
-            "training_n": 0,
-            "version": "joint-temperature-ml-rt-v1"
-          },
-          "public_206_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
-            "minimum_prior_results": 100,
-            "objective": "mean_ml_and_rt_log_loss_equal_weight",
-            "odds_used": false,
-            "official": false,
-            "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
-            "status": "insufficient_prior_results",
-            "temperature": null,
-            "temperature_grid": [
-              0.7,
-              0.85,
-              1.0,
-              1.15,
-              1.3,
-              1.5
-            ],
-            "training_n": 0,
-            "version": "joint-temperature-ml-rt-v1"
-          }
-        },
-        "date": "2026-12-22",
-        "game_id": "2026020591",
-        "home": "NYI",
-        "issued_at_utc": "2026-12-22T23:47:32.433788+00:00",
-        "missing": {
-          "challenger_664_calibrated": "insufficient_prior_results",
-          "public_206_calibrated": "insufficient_prior_results"
-        },
-        "model_version": "nhl-joint-match-320-v12",
-        "models": {
-          "challenger_664": {
-            "ml": {
-              "away": 0.4037056017227132,
-              "home": 0.5962943982772868
-            },
-            "rt": {
-              "away": 0.32772,
-              "draw": 0.16013,
-              "home": 0.51215
-            }
-          },
-          "goalie_658": {
-            "ml": {
-              "away": 0.5991299999999999,
-              "home": 0.40087
-            },
-            "rt": {
-              "away": 0.51826,
-              "draw": 0.16173,
-              "home": 0.32001
-            }
-          },
-          "goalie_659": {
-            "ml": {
-              "away": 0.5722400000000001,
-              "home": 0.42776
-            },
-            "rt": {
-              "away": 0.49363506364936355,
-              "draw": 0.15719842801571987,
-              "home": 0.34916650833491664
-            }
-          },
-          "integrated": {
-            "ml": {
-              "away": 0.61256,
-              "home": 0.38744
-            },
-            "rt": {
-              "away": 0.53257,
-              "draw": 0.15999,
-              "home": 0.30744
-            }
-          },
-          "legacy_base_662": {
-            "ml": {
-              "away": 0.56864,
-              "home": 0.43136
-            },
-            "rt": {
-              "away": 0.48664,
-              "draw": 0.164,
-              "home": 0.34936
-            }
-          },
-          "legacy_ot_662": {
-            "ml": {
-              "away": 0.5644620113815335,
-              "home": 0.43553798861846654
-            },
-            "rt": {
-              "away": 0.48664,
-              "draw": 0.164,
-              "home": 0.34936
-            }
-          },
-          "legacy_travel_ot_662": {
-            "ml": {
-              "away": 0.5669365969787976,
-              "home": 0.4330634030212024
-            },
-            "rt": {
-              "away": 0.48919489194891946,
-              "draw": 0.16382163821638215,
-              "home": 0.34698346983469835
-            }
-          },
-          "public_206": {
-            "ml": {
-              "away": 0.44287153183349415,
-              "home": 0.5571284681665059
-            },
-            "rt": {
-              "away": 0.34075582969506213,
-              "draw": 0.22454267776762446,
-              "home": 0.4347014925373135
-            }
-          },
-          "xg_base_662": {
-            "ml": {
-              "away": 0.2833,
-              "home": 0.7167
-            },
-            "rt": {
-              "away": 0.21084,
-              "draw": 0.14492,
-              "home": 0.64424
-            }
-          },
-          "xg_goalie_661": {
-            "ml": {
-              "away": 0.32401,
-              "home": 0.67599
-            },
-            "rt": {
-              "away": 0.24729,
-              "draw": 0.15343,
-              "home": 0.59928
-            }
-          },
-          "xg_no_goalie_661": {
-            "ml": {
-              "away": 0.46070999999999995,
-              "home": 0.53929
-            },
-            "rt": {
-              "away": 0.3752437524375244,
-              "draw": 0.17092170921709215,
-              "home": 0.45383453834538345
-            }
-          },
-          "xg_ot_662": {
-            "ml": {
-              "away": 0.27960808469153553,
-              "home": 0.7203919153084645
-            },
-            "rt": {
-              "away": 0.21084,
-              "draw": 0.14492,
-              "home": 0.64424
-            }
-          },
-          "xg_travel_ot_662": {
-            "ml": {
-              "away": 0.2818000921659537,
-              "home": 0.7181999078340463
-            },
-            "rt": {
-              "away": 0.2127821278212782,
-              "draw": 0.14543145431454313,
-              "home": 0.6417864178641787
-            }
-          }
-        },
-        "personnel_660_present": true,
-        "run_id": "51200101043",
-        "start_utc": "2026-12-23T00:00:00Z"
-      },
-      {
-        "away": "NJD",
-        "calibration": {
-          "challenger_664_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
-            "minimum_prior_results": 100,
-            "objective": "mean_ml_and_rt_log_loss_equal_weight",
-            "odds_used": false,
-            "official": false,
-            "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
-            "status": "insufficient_prior_results",
-            "temperature": null,
-            "temperature_grid": [
-              0.7,
-              0.85,
-              1.0,
-              1.15,
-              1.3,
-              1.5
-            ],
-            "training_n": 0,
-            "version": "joint-temperature-ml-rt-v1"
-          },
-          "public_206_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
-            "minimum_prior_results": 100,
-            "objective": "mean_ml_and_rt_log_loss_equal_weight",
-            "odds_used": false,
-            "official": false,
-            "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
-            "status": "insufficient_prior_results",
-            "temperature": null,
-            "temperature_grid": [
-              0.7,
-              0.85,
-              1.0,
-              1.15,
-              1.3,
-              1.5
-            ],
-            "training_n": 0,
-            "version": "joint-temperature-ml-rt-v1"
-          }
-        },
-        "date": "2026-12-22",
-        "game_id": "2026020592",
-        "home": "NYR",
-        "issued_at_utc": "2026-12-22T23:47:32.433788+00:00",
-        "missing": {
-          "challenger_664_calibrated": "insufficient_prior_results",
-          "public_206_calibrated": "insufficient_prior_results"
-        },
-        "model_version": "nhl-joint-match-320-v12",
-        "models": {
-          "challenger_664": {
-            "ml": {
-              "away": 0.7028134984056169,
-              "home": 0.2971865015943831
-            },
-            "rt": {
-              "away": 0.62349,
-              "draw": 0.14608,
-              "home": 0.23043
-            }
-          },
-          "goalie_658": {
-            "ml": {
-              "away": 0.76384,
-              "home": 0.23616
-            },
-            "rt": {
-              "away": 0.69444,
-              "draw": 0.13879,
-              "home": 0.16677
-            }
-          },
-          "goalie_659": {
-            "ml": {
-              "away": 0.74265,
-              "home": 0.25734999999999997
-            },
-            "rt": {
-              "away": 0.67595,
-              "draw": 0.1334,
-              "home": 0.19065
-            }
-          },
-          "integrated": {
-            "ml": {
-              "away": 0.74689,
-              "home": 0.25311
-            },
-            "rt": {
-              "away": 0.67286,
-              "draw": 0.14807,
-              "home": 0.17907
-            }
-          },
-          "legacy_base_662": {
-            "ml": {
-              "away": 0.705075,
-              "home": 0.294925
-            },
-            "rt": {
-              "away": 0.62558,
-              "draw": 0.15899,
-              "home": 0.21543
-            }
-          },
-          "legacy_ot_662": {
-            "ml": {
-              "away": 0.7119138103197497,
-              "home": 0.28808618968025035
-            },
-            "rt": {
-              "away": 0.62558,
-              "draw": 0.15899,
-              "home": 0.21543
-            }
-          },
-          "legacy_travel_ot_662": {
-            "ml": {
-              "away": 0.717753590592423,
-              "home": 0.28224640940757695
-            },
-            "rt": {
-              "away": 0.63218,
-              "draw": 0.15759,
-              "home": 0.21023
-            }
-          },
-          "public_206": {
-            "ml": {
-              "away": 0.5024096847187247,
-              "home": 0.49759031528127534
-            },
-            "rt": {
-              "away": 0.39369448735790674,
-              "draw": 0.19594712493988567,
-              "home": 0.41035838770220756
-            }
-          },
-          "xg_base_662": {
-            "ml": {
-              "away": 0.67665,
-              "home": 0.32335
-            },
-            "rt": {
-              "away": 0.60055,
-              "draw": 0.1522,
-              "home": 0.24725
-            }
-          },
-          "xg_goalie_661": {
-            "ml": {
-              "away": 0.71706,
-              "home": 0.28294
-            },
-            "rt": {
-              "away": 0.64517,
-              "draw": 0.14378,
-              "home": 0.21105
-            }
-          },
-          "xg_no_goalie_661": {
-            "ml": {
-              "away": 0.6228400000000001,
-              "home": 0.37716
-            },
-            "rt": {
-              "away": 0.5400945990540095,
-              "draw": 0.16549834501654984,
-              "home": 0.29440705592944066
-            }
-          },
-          "xg_ot_662": {
-            "ml": {
-              "away": 0.6831967446422158,
-              "home": 0.3168032553577842
-            },
-            "rt": {
-              "away": 0.60055,
-              "draw": 0.1522,
-              "home": 0.24725
-            }
-          },
-          "xg_travel_ot_662": {
-            "ml": {
-              "away": 0.688815719564902,
-              "home": 0.31118428043509805
-            },
-            "rt": {
-              "away": 0.6067539324606754,
-              "draw": 0.15112848871511286,
-              "home": 0.24211757882421178
-            }
-          }
-        },
-        "personnel_660_present": true,
-        "run_id": "51200101043",
-        "start_utc": "2026-12-23T00:00:00Z"
-      },
-      {
-        "away": "BUF",
-        "calibration": {
-          "challenger_664_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
-            "minimum_prior_results": 100,
-            "objective": "mean_ml_and_rt_log_loss_equal_weight",
-            "odds_used": false,
-            "official": false,
-            "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
-            "status": "insufficient_prior_results",
-            "temperature": null,
-            "temperature_grid": [
-              0.7,
-              0.85,
-              1.0,
-              1.15,
-              1.3,
-              1.5
-            ],
-            "training_n": 0,
-            "version": "joint-temperature-ml-rt-v1"
-          },
-          "public_206_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
-            "minimum_prior_results": 100,
-            "objective": "mean_ml_and_rt_log_loss_equal_weight",
-            "odds_used": false,
-            "official": false,
-            "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
-            "status": "insufficient_prior_results",
-            "temperature": null,
-            "temperature_grid": [
-              0.7,
-              0.85,
-              1.0,
-              1.15,
-              1.3,
-              1.5
-            ],
-            "training_n": 0,
-            "version": "joint-temperature-ml-rt-v1"
-          }
-        },
-        "date": "2026-12-22",
-        "game_id": "2026020593",
-        "home": "PIT",
-        "issued_at_utc": "2026-12-22T23:47:32.433788+00:00",
-        "missing": {
-          "challenger_664_calibrated": "insufficient_prior_results",
-          "public_206_calibrated": "insufficient_prior_results"
-        },
-        "model_version": "nhl-joint-match-320-v12",
-        "models": {
-          "challenger_664": {
-            "ml": {
-              "away": 0.43514941575517185,
-              "home": 0.5648505842448281
-            },
-            "rt": {
-              "away": 0.35476,
-              "draw": 0.16574,
-              "home": 0.4795
-            }
-          },
-          "goalie_658": {
-            "ml": {
-              "away": 0.49057271711374906,
-              "home": 0.5094272828862509
-            },
-            "rt": {
-              "away": 0.43383566164338355,
-              "draw": 0.17345826541734582,
-              "home": 0.39270607293927057
-            }
-          },
-          "goalie_659": {
-            "ml": {
-              "away": 0.4964747725711487,
-              "home": 0.5035252274288513
-            },
-            "rt": {
-              "away": 0.44426,
-              "draw": 0.16438,
-              "home": 0.39136
-            }
-          },
-          "integrated": {
-            "ml": {
-              "away": 0.49050262406977474,
-              "home": 0.5094973759302253
-            },
-            "rt": {
-              "away": 0.43373433734337347,
-              "draw": 0.17350173501735017,
-              "home": 0.3927639276392764
-            }
-          },
-          "legacy_base_662": {
-            "ml": {
-              "away": 0.43942000000000003,
-              "home": 0.56058
-            },
-            "rt": {
-              "away": 0.35351,
-              "draw": 0.17182,
-              "home": 0.47467
-            }
-          },
-          "legacy_ot_662": {
-            "ml": {
-              "away": 0.4368484180949296,
-              "home": 0.5631515819050704
-            },
-            "rt": {
-              "away": 0.35351,
-              "draw": 0.17182,
-              "home": 0.47467
-            }
-          },
-          "legacy_travel_ot_662": {
-            "ml": {
-              "away": 0.43911632275406864,
-              "home": 0.5608836772459314
-            },
-            "rt": {
-              "away": 0.35571,
-              "draw": 0.17196,
-              "home": 0.47233
-            }
-          },
-          "public_206": {
-            "ml": {
-              "away": 0.4279027131521902,
-              "home": 0.5720972868478098
-            },
-            "rt": {
-              "away": 0.34579029574114034,
-              "draw": 0.24684532853270005,
-              "home": 0.4073643757261597
-            }
-          },
-          "xg_base_662": {
-            "ml": {
-              "away": 0.42133,
-              "home": 0.57867
-            },
-            "rt": {
-              "away": 0.3375,
-              "draw": 0.16766,
-              "home": 0.49484
-            }
-          },
-          "xg_goalie_661": {
-            "ml": {
-              "away": 0.4709726778769814,
-              "home": 0.5290273221230186
-            },
-            "rt": {
-              "away": 0.41553,
-              "draw": 0.17083,
-              "home": 0.41364
-            }
-          },
-          "xg_no_goalie_661": {
-            "ml": {
-              "away": 0.56146456899687,
-              "home": 0.43853543100312997
-            },
-            "rt": {
-              "away": 0.50668,
-              "draw": 0.16816,
-              "home": 0.32516
-            }
-          },
-          "xg_ot_662": {
-            "ml": {
-              "away": 0.4188206796519375,
-              "home": 0.5811793203480625
-            },
-            "rt": {
-              "away": 0.3375,
-              "draw": 0.16766,
-              "home": 0.49484
-            }
-          },
-          "xg_travel_ot_662": {
-            "ml": {
-              "away": 0.4210479856422592,
-              "home": 0.5789520143577408
-            },
-            "rt": {
-              "away": 0.33964,
-              "draw": 0.16784,
-              "home": 0.49252
-            }
-          }
-        },
-        "personnel_660_present": true,
-        "run_id": "51200101043",
-        "start_utc": "2026-12-23T00:00:00Z"
-      },
-      {
-        "away": "MTL",
-        "calibration": {
-          "challenger_664_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
-            "minimum_prior_results": 100,
-            "objective": "mean_ml_and_rt_log_loss_equal_weight",
-            "odds_used": false,
-            "official": false,
-            "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
-            "status": "insufficient_prior_results",
-            "temperature": null,
-            "temperature_grid": [
-              0.7,
-              0.85,
-              1.0,
-              1.15,
-              1.3,
-              1.5
-            ],
-            "training_n": 0,
-            "version": "joint-temperature-ml-rt-v1"
-          },
-          "public_206_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
-            "minimum_prior_results": 100,
-            "objective": "mean_ml_and_rt_log_loss_equal_weight",
-            "odds_used": false,
-            "official": false,
-            "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
-            "status": "insufficient_prior_results",
-            "temperature": null,
-            "temperature_grid": [
-              0.7,
-              0.85,
-              1.0,
-              1.15,
-              1.3,
-              1.5
-            ],
-            "training_n": 0,
-            "version": "joint-temperature-ml-rt-v1"
-          }
-        },
-        "date": "2026-12-22",
-        "game_id": "2026020594",
-        "home": "CBJ",
-        "issued_at_utc": "2026-12-22T23:47:32.433788+00:00",
-        "missing": {
-          "challenger_664_calibrated": "insufficient_prior_results",
-          "public_206_calibrated": "insufficient_prior_results"
-        },
-        "model_version": "nhl-joint-match-320-v12",
-        "models": {
-          "challenger_664": {
-            "ml": {
-              "away": 0.5880616985478544,
-              "home": 0.41193830145214566
-            },
-            "rt": {
-              "away": 0.50985,
-              "draw": 0.16449,
-              "home": 0.32566
-            }
-          },
-          "goalie_658": {
-            "ml": {
-              "away": 0.6537694477664984,
-              "home": 0.34623055223350163
-            },
-            "rt": {
-              "away": 0.5373346266537334,
-              "draw": 0.17758822411775882,
-              "home": 0.2850771492285077
-            }
-          },
-          "goalie_659": {
-            "ml": {
-              "away": 0.5856170345170377,
-              "home": 0.41438296548296233
-            },
-            "rt": {
-              "away": 0.47247,
-              "draw": 0.16752,
-              "home": 0.36001
-            }
-          },
-          "integrated": {
-            "ml": {
-              "away": 0.6582439890449204,
-              "home": 0.34175601095507957
-            },
-            "rt": {
-              "away": 0.5430445695543045,
-              "draw": 0.17543824561754381,
-              "home": 0.2815171848281517
-            }
-          },
-          "legacy_base_662": {
-            "ml": {
-              "away": 0.64429,
-              "home": 0.35570999999999997
-            },
-            "rt": {
-              "away": 0.55761,
-              "draw": 0.17336,
-              "home": 0.26903
-            }
-          },
-          "legacy_ot_662": {
-            "ml": {
-              "away": 0.6400392057891424,
-              "home": 0.3599607942108576
-            },
-            "rt": {
-              "away": 0.55761,
-              "draw": 0.17336,
-              "home": 0.26903
-            }
-          },
-          "legacy_travel_ot_662": {
-            "ml": {
-              "away": 0.63812184977701,
-              "home": 0.3618781502229899
-            },
-            "rt": {
-              "away": 0.55555,
-              "draw": 0.17366,
-              "home": 0.27079
-            }
-          },
-          "public_206": {
-            "ml": {
-              "away": 0.49364125513732904,
-              "home": 0.506358744862671
-            },
-            "rt": {
-              "away": 0.3437320201712526,
-              "draw": 0.2543045825295292,
-              "home": 0.40196339729921826
-            }
-          },
-          "xg_base_662": {
-            "ml": {
-              "away": 0.618185,
-              "home": 0.381815
-            },
-            "rt": {
-              "away": 0.5375,
-              "draw": 0.16137,
-              "home": 0.30113
-            }
-          },
-          "xg_goalie_661": {
-            "ml": {
-              "away": 0.6337919545487951,
-              "home": 0.3662080454512049
-            },
-            "rt": {
-              "away": 0.52411,
-              "draw": 0.16282,
-              "home": 0.31307
-            }
-          },
-          "xg_no_goalie_661": {
-            "ml": {
-              "away": 0.5540371217004122,
-              "home": 0.4459628782995878
-            },
-            "rt": {
-              "away": 0.4361,
-              "draw": 0.17626,
-              "home": 0.38764
-            }
-          },
-          "xg_ot_662": {
-            "ml": {
-              "away": 0.6142282010740303,
-              "home": 0.38577179892596963
-            },
-            "rt": {
-              "away": 0.5375,
-              "draw": 0.16137,
-              "home": 0.30113
-            }
-          },
-          "xg_travel_ot_662": {
-            "ml": {
-              "away": 0.6124328066651333,
-              "home": 0.38756719333486667
-            },
-            "rt": {
-              "away": 0.5356,
-              "draw": 0.16159,
-              "home": 0.30281
-            }
-          }
-        },
-        "personnel_660_present": true,
-        "run_id": "51200101043",
-        "start_utc": "2026-12-23T00:00:00Z"
-      },
-      {
-        "away": "TOR",
-        "calibration": {
-          "challenger_664_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
-            "minimum_prior_results": 100,
-            "objective": "mean_ml_and_rt_log_loss_equal_weight",
-            "odds_used": false,
-            "official": false,
-            "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
-            "status": "insufficient_prior_results",
-            "temperature": null,
-            "temperature_grid": [
-              0.7,
-              0.85,
-              1.0,
-              1.15,
-              1.3,
-              1.5
-            ],
-            "training_n": 0,
-            "version": "joint-temperature-ml-rt-v1"
-          },
-          "public_206_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
-            "minimum_prior_results": 100,
-            "objective": "mean_ml_and_rt_log_loss_equal_weight",
-            "odds_used": false,
-            "official": false,
-            "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
-            "status": "insufficient_prior_results",
-            "temperature": null,
-            "temperature_grid": [
-              0.7,
-              0.85,
-              1.0,
-              1.15,
-              1.3,
-              1.5
-            ],
-            "training_n": 0,
-            "version": "joint-temperature-ml-rt-v1"
-          }
-        },
-        "date": "2026-12-22",
-        "game_id": "2026020595",
-        "home": "DET",
-        "issued_at_utc": "2026-12-22T23:47:32.433788+00:00",
-        "missing": {
-          "challenger_664_calibrated": "insufficient_prior_results",
-          "public_206_calibrated": "insufficient_prior_results"
-        },
-        "model_version": "nhl-joint-match-320-v12",
-        "models": {
-          "challenger_664": {
-            "ml": {
-              "away": 0.2861747112439622,
-              "home": 0.7138252887560378
-            },
-            "rt": {
-              "away": 0.21127,
-              "draw": 0.15545,
-              "home": 0.63328
-            }
-          },
-          "goalie_658": {
-            "ml": {
-              "away": 0.2248307844305656,
-              "home": 0.7751692155694344
-            },
-            "rt": {
-              "away": 0.1573,
-              "draw": 0.15631,
-              "home": 0.68639
-            }
-          },
-          "goalie_659": {
-            "ml": {
-              "away": 0.34814259367236455,
-              "home": 0.6518574063276354
-            },
-            "rt": {
-              "away": 0.2786027860278603,
-              "draw": 0.16655166551665518,
-              "home": 0.5548455484554846
-            }
-          },
-          "integrated": {
-            "ml": {
-              "away": 0.18015732769781112,
-              "home": 0.8198426723021889
-            },
-            "rt": {
-              "away": 0.11731882681173186,
-              "draw": 0.14374856251437484,
-              "home": 0.7389326106738933
-            }
-          },
-          "legacy_base_662": {
-            "ml": {
-              "away": 0.13903,
-              "home": 0.86097
-            },
-            "rt": {
-              "away": 0.0792,
-              "draw": 0.11966,
-              "home": 0.80114
-            }
-          },
-          "legacy_ot_662": {
-            "ml": {
-              "away": 0.13685903986781933,
-              "home": 0.8631409601321807
-            },
-            "rt": {
-              "away": 0.0792,
-              "draw": 0.11966,
-              "home": 0.80114
-            }
-          },
-          "legacy_travel_ot_662": {
-            "ml": {
-              "away": 0.13861198569328936,
-              "home": 0.8613880143067106
-            },
-            "rt": {
-              "away": 0.0805,
-              "draw": 0.1206,
-              "home": 0.7989
-            }
-          },
-          "public_206": {
-            "ml": {
-              "away": 0.45335689322959316,
-              "home": 0.5466431067704068
-            },
-            "rt": {
-              "away": 0.35754883910249513,
-              "draw": 0.22981109712142972,
-              "home": 0.41264006377607515
-            }
-          },
-          "xg_base_662": {
-            "ml": {
-              "away": 0.271285,
-              "home": 0.728715
-            },
-            "rt": {
-              "away": 0.19432,
-              "draw": 0.15393,
-              "home": 0.65175
-            }
-          },
-          "xg_goalie_661": {
-            "ml": {
-              "away": 0.317850935991585,
-              "home": 0.682149064008415
-            },
-            "rt": {
-              "away": 0.24724,
-              "draw": 0.16751,
-              "home": 0.58525
-            }
-          },
-          "xg_no_goalie_661": {
-            "ml": {
-              "away": 0.4362317677621679,
-              "home": 0.5637682322378321
-            },
-            "rt": {
-              "away": 0.3626863731362686,
-              "draw": 0.1767182328176718,
-              "home": 0.46059539404605954
-            }
-          },
-          "xg_ot_662": {
-            "ml": {
-              "away": 0.26849228820703175,
-              "home": 0.7315077117929683
-            },
-            "rt": {
-              "away": 0.19432,
-              "draw": 0.15393,
-              "home": 0.65175
-            }
-          },
-          "xg_travel_ot_662": {
-            "ml": {
-              "away": 0.27067176541849214,
-              "home": 0.7293282345815079
-            },
-            "rt": {
-              "away": 0.19622,
-              "draw": 0.15451,
-              "home": 0.64927
-            }
-          }
-        },
-        "personnel_660_present": true,
-        "run_id": "51200101043",
-        "start_utc": "2026-12-23T00:00:00Z"
-      },
-      {
-        "away": "WPG",
-        "calibration": {
-          "challenger_664_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
-            "minimum_prior_results": 100,
-            "objective": "mean_ml_and_rt_log_loss_equal_weight",
-            "odds_used": false,
-            "official": false,
-            "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
-            "status": "insufficient_prior_results",
-            "temperature": null,
-            "temperature_grid": [
-              0.7,
-              0.85,
-              1.0,
-              1.15,
-              1.3,
-              1.5
-            ],
-            "training_n": 0,
-            "version": "joint-temperature-ml-rt-v1"
-          },
-          "public_206_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
-            "minimum_prior_results": 100,
-            "objective": "mean_ml_and_rt_log_loss_equal_weight",
-            "odds_used": false,
-            "official": false,
-            "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
-            "status": "insufficient_prior_results",
-            "temperature": null,
-            "temperature_grid": [
-              0.7,
-              0.85,
-              1.0,
-              1.15,
-              1.3,
-              1.5
-            ],
-            "training_n": 0,
-            "version": "joint-temperature-ml-rt-v1"
-          }
-        },
-        "date": "2026-12-22",
-        "game_id": "2026020596",
-        "home": "NSH",
-        "issued_at_utc": "2026-12-22T23:47:32.433788+00:00",
-        "missing": {
-          "challenger_664_calibrated": "insufficient_prior_results",
-          "public_206_calibrated": "insufficient_prior_results"
-        },
-        "model_version": "nhl-joint-match-320-v12",
-        "models": {
-          "challenger_664": {
-            "ml": {
-              "away": 0.4512710281134422,
-              "home": 0.5487289718865578
-            },
-            "rt": {
-              "away": 0.36643,
-              "draw": 0.16707,
-              "home": 0.4665
-            }
-          },
-          "goalie_658": {
-            "ml": {
-              "away": 0.49489000000000005,
-              "home": 0.50511
-            },
-            "rt": {
-              "away": 0.40699,
-              "draw": 0.17581,
-              "home": 0.4172
-            }
-          },
-          "goalie_659": {
-            "ml": {
-              "away": 0.5013700000000001,
-              "home": 0.49862999999999996
-            },
-            "rt": {
-              "away": 0.41835,
-              "draw": 0.16605,
-              "home": 0.4156
-            }
-          },
-          "integrated": {
-            "ml": {
-              "away": 0.48753,
-              "home": 0.51247
-            },
-            "rt": {
-              "away": 0.39954,
-              "draw": 0.17599,
-              "home": 0.42447
-            }
-          },
-          "legacy_base_662": {
-            "ml": {
-              "away": 0.440395,
-              "home": 0.559605
-            },
-            "rt": {
-              "away": 0.35329,
-              "draw": 0.17421,
-              "home": 0.4725
-            }
-          },
-          "legacy_ot_662": {
-            "ml": {
-              "away": 0.4417568432851068,
-              "home": 0.5582431567148932
-            },
-            "rt": {
-              "away": 0.35329,
-              "draw": 0.17421,
-              "home": 0.4725
-            }
-          },
-          "legacy_travel_ot_662": {
-            "ml": {
-              "away": 0.44819981384046137,
-              "home": 0.5518001861595386
-            },
-            "rt": {
-              "away": 0.35954,
-              "draw": 0.17459,
-              "home": 0.46587
-            }
-          },
-          "public_206": {
-            "ml": {
-              "away": 0.48001443192851945,
-              "home": 0.5199855680714806
-            },
-            "rt": {
-              "away": 0.3686386829180324,
-              "draw": 0.2222278797908114,
-              "home": 0.4091334372911562
-            }
-          },
-          "xg_base_662": {
-            "ml": {
-              "away": 0.43071499999999996,
-              "home": 0.569285
-            },
-            "rt": {
-              "away": 0.34659,
-              "draw": 0.16825,
-              "home": 0.48516
-            }
-          },
-          "xg_goalie_661": {
-            "ml": {
-              "away": 0.47645000000000004,
-              "home": 0.52355
-            },
-            "rt": {
-              "away": 0.39124,
-              "draw": 0.17042,
-              "home": 0.43834
-            }
-          },
-          "xg_no_goalie_661": {
-            "ml": {
-              "away": 0.39017999999999997,
-              "home": 0.60982
-            },
-            "rt": {
-              "away": 0.30618,
-              "draw": 0.168,
-              "home": 0.52582
-            }
-          },
-          "xg_ot_662": {
-            "ml": {
-              "away": 0.43203025246954374,
-              "home": 0.5679697475304563
-            },
-            "rt": {
-              "away": 0.34659,
-              "draw": 0.16825,
-              "home": 0.48516
-            }
-          },
-          "xg_travel_ot_662": {
-            "ml": {
-              "away": 0.43827353571493566,
-              "home": 0.5617264642850643
-            },
-            "rt": {
-              "away": 0.35262,
-              "draw": 0.16867,
-              "home": 0.47871
-            }
-          }
-        },
-        "personnel_660_present": true,
-        "run_id": "51200101043",
-        "start_utc": "2026-12-23T01:00:00Z"
-      },
-      {
-        "away": "CGY",
-        "calibration": {
-          "challenger_664_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
-            "minimum_prior_results": 100,
-            "objective": "mean_ml_and_rt_log_loss_equal_weight",
-            "odds_used": false,
-            "official": false,
-            "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
-            "status": "insufficient_prior_results",
-            "temperature": null,
-            "temperature_grid": [
-              0.7,
-              0.85,
-              1.0,
-              1.15,
-              1.3,
-              1.5
-            ],
-            "training_n": 0,
-            "version": "joint-temperature-ml-rt-v1"
-          },
-          "public_206_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
-            "minimum_prior_results": 100,
-            "objective": "mean_ml_and_rt_log_loss_equal_weight",
-            "odds_used": false,
-            "official": false,
-            "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
-            "status": "insufficient_prior_results",
-            "temperature": null,
-            "temperature_grid": [
-              0.7,
-              0.85,
-              1.0,
-              1.15,
-              1.3,
-              1.5
-            ],
-            "training_n": 0,
-            "version": "joint-temperature-ml-rt-v1"
-          }
-        },
-        "date": "2026-12-22",
-        "game_id": "2026020597",
-        "home": "DAL",
-        "issued_at_utc": "2026-12-22T23:47:32.433788+00:00",
-        "missing": {
-          "challenger_664_calibrated": "insufficient_prior_results",
-          "public_206_calibrated": "insufficient_prior_results"
-        },
-        "model_version": "nhl-joint-match-320-v12",
-        "models": {
-          "challenger_664": {
-            "ml": {
-              "away": 0.39577875659470996,
-              "home": 0.60422124340529
-            },
-            "rt": {
-              "away": 0.3202632026320263,
-              "draw": 0.17452174521745217,
-              "home": 0.5052150521505215
-            }
-          },
-          "goalie_658": {
-            "ml": {
-              "away": 0.45954125121314227,
-              "home": 0.5404587487868577
-            },
-            "rt": {
-              "away": 0.34806,
-              "draw": 0.19323,
-              "home": 0.45871
-            }
-          },
-          "goalie_659": {
-            "ml": {
-              "away": 0.43152405975105146,
-              "home": 0.5684759402489485
-            },
-            "rt": {
-              "away": 0.32458,
-              "draw": 0.18459,
-              "home": 0.49083
-            }
-          },
-          "integrated": {
-            "ml": {
-              "away": 0.44310096602864313,
-              "home": 0.5568990339713569
-            },
-            "rt": {
-              "away": 0.33067,
-              "draw": 0.19535,
-              "home": 0.47398
-            }
-          },
-          "legacy_base_662": {
-            "ml": {
-              "away": 0.42417499999999997,
-              "home": 0.575825
-            },
-            "rt": {
-              "away": 0.32668,
-              "draw": 0.19499,
-              "home": 0.47833
-            }
-          },
-          "legacy_ot_662": {
-            "ml": {
-              "away": 0.41104541627551294,
-              "home": 0.5889545837244871
-            },
-            "rt": {
-              "away": 0.32668,
-              "draw": 0.19499,
-              "home": 0.47833
-            }
-          },
-          "legacy_travel_ot_662": {
-            "ml": {
-              "away": 0.4054204302943689,
-              "home": 0.5945795697056311
-            },
-            "rt": {
-              "away": 0.32128,
-              "draw": 0.19447,
-              "home": 0.48425
-            }
-          },
-          "public_206": {
-            "ml": {
-              "away": 0.41207481847169736,
-              "home": 0.5879251815283026
-            },
-            "rt": {
-              "away": 0.3038741280764697,
-              "draw": 0.23187526865246053,
-              "home": 0.4642506032710699
-            }
-          },
-          "xg_base_662": {
-            "ml": {
-              "away": 0.4122999999999999,
-              "home": 0.5877000000000001
-            },
-            "rt": {
-              "away": 0.32876,
-              "draw": 0.16708,
-              "home": 0.50416
-            }
-          },
-          "xg_goalie_661": {
-            "ml": {
-              "away": 0.430585507677817,
-              "home": 0.569414492322183
-            },
-            "rt": {
-              "away": 0.33224,
-              "draw": 0.1674,
-              "home": 0.50036
-            }
-          },
-          "xg_no_goalie_661": {
-            "ml": {
-              "away": 0.421608443015824,
-              "home": 0.578391556984176
-            },
-            "rt": {
-              "away": 0.3235832358323583,
-              "draw": 0.16693166931669318,
-              "home": 0.5094850948509486
-            }
-          },
-          "xg_ot_662": {
-            "ml": {
-              "away": 0.40104972640295755,
-              "home": 0.5989502735970424
-            },
-            "rt": {
-              "away": 0.32876,
-              "draw": 0.16708,
-              "home": 0.50416
-            }
-          },
-          "xg_travel_ot_662": {
-            "ml": {
-              "away": 0.3961507003427148,
-              "home": 0.6038492996572852
-            },
-            "rt": {
-              "away": 0.32406,
-              "draw": 0.16662,
-              "home": 0.50932
-            }
-          }
-        },
-        "personnel_660_present": true,
-        "run_id": "51200101043",
-        "start_utc": "2026-12-23T01:00:00Z"
-      },
-      {
-        "away": "LAK",
-        "calibration": {
-          "challenger_664_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
-            "minimum_prior_results": 100,
-            "objective": "mean_ml_and_rt_log_loss_equal_weight",
-            "odds_used": false,
-            "official": false,
-            "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
-            "status": "insufficient_prior_results",
-            "temperature": null,
-            "temperature_grid": [
-              0.7,
-              0.85,
-              1.0,
-              1.15,
-              1.3,
-              1.5
-            ],
-            "training_n": 0,
-            "version": "joint-temperature-ml-rt-v1"
-          },
-          "public_206_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
-            "minimum_prior_results": 100,
-            "objective": "mean_ml_and_rt_log_loss_equal_weight",
-            "odds_used": false,
-            "official": false,
-            "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
-            "status": "insufficient_prior_results",
-            "temperature": null,
-            "temperature_grid": [
-              0.7,
-              0.85,
-              1.0,
-              1.15,
-              1.3,
-              1.5
-            ],
-            "training_n": 0,
-            "version": "joint-temperature-ml-rt-v1"
-          }
-        },
-        "date": "2026-12-22",
-        "game_id": "2026020598",
-        "home": "MIN",
-        "issued_at_utc": "2026-12-22T23:47:32.433788+00:00",
-        "missing": {
-          "challenger_664_calibrated": "insufficient_prior_results",
-          "public_206_calibrated": "insufficient_prior_results"
-        },
-        "model_version": "nhl-joint-match-320-v12",
-        "models": {
-          "challenger_664": {
-            "ml": {
-              "away": 0.39110934372052386,
-              "home": 0.6088906562794761
-            },
-            "rt": {
-              "away": 0.32035,
-              "draw": 0.15712,
-              "home": 0.52253
-            }
-          },
-          "goalie_658": {
-            "ml": {
-              "away": 0.38910664442119014,
-              "home": 0.6108933555788099
-            },
-            "rt": {
-              "away": 0.31307,
-              "draw": 0.18077,
-              "home": 0.50616
-            }
-          },
-          "goalie_659": {
-            "ml": {
-              "away": 0.43017510273404225,
-              "home": 0.5698248972659578
-            },
-            "rt": {
-              "away": 0.3646,
-              "draw": 0.16069,
-              "home": 0.47471
-            }
-          },
-          "integrated": {
-            "ml": {
-              "away": 0.3969422508935939,
-              "home": 0.6030577491064061
-            },
-            "rt": {
-              "away": 0.31923,
-              "draw": 0.18431,
-              "home": 0.49646
-            }
-          },
-          "legacy_base_662": {
-            "ml": {
-              "away": 0.34531500000000004,
-              "home": 0.654685
-            },
-            "rt": {
-              "away": 0.2577125771257713,
-              "draw": 0.1751917519175192,
-              "home": 0.5670956709567095
-            }
-          },
-          "legacy_ot_662": {
-            "ml": {
-              "away": 0.3366172086710705,
-              "home": 0.6633827913289295
-            },
-            "rt": {
-              "away": 0.2577125771257713,
-              "draw": 0.1751917519175192,
-              "home": 0.5670956709567095
-            }
-          },
-          "legacy_travel_ot_662": {
-            "ml": {
-              "away": 0.32993777894004306,
-              "home": 0.6700622210599569
-            },
-            "rt": {
-              "away": 0.25159,
-              "draw": 0.17397,
-              "home": 0.57444
-            }
-          },
-          "public_206": {
-            "ml": {
-              "away": 0.4323972972804162,
-              "home": 0.5676027027195838
-            },
-            "rt": {
-              "away": 0.33580286202251003,
-              "draw": 0.2699890738206621,
-              "home": 0.39420806415682785
-            }
-          },
-          "xg_base_662": {
-            "ml": {
-              "away": 0.42423500000000003,
-              "home": 0.575765
-            },
-            "rt": {
-              "away": 0.3446,
-              "draw": 0.15927,
-              "home": 0.49613
-            }
-          },
-          "xg_goalie_661": {
-            "ml": {
-              "away": 0.4689843574871353,
-              "home": 0.5310156425128647
-            },
-            "rt": {
-              "away": 0.40298,
-              "draw": 0.16195,
-              "home": 0.43507
-            }
-          },
-          "xg_no_goalie_661": {
-            "ml": {
-              "away": 0.40227232586362305,
-              "home": 0.597727674136377
-            },
-            "rt": {
-              "away": 0.33342,
-              "draw": 0.16672,
-              "home": 0.49986
-            }
-          },
-          "xg_ot_662": {
-            "ml": {
-              "away": 0.4163276010334003,
-              "home": 0.5836723989665997
-            },
-            "rt": {
-              "away": 0.3446,
-              "draw": 0.15927,
-              "home": 0.49613
-            }
-          },
-          "xg_travel_ot_662": {
-            "ml": {
-              "away": 0.41015593548128315,
-              "home": 0.5898440645187168
-            },
-            "rt": {
-              "away": 0.3386466135338647,
-              "draw": 0.15879841201587985,
-              "home": 0.5025549744502555
-            }
-          }
-        },
-        "personnel_660_present": true,
-        "run_id": "51200101043",
-        "start_utc": "2026-12-23T01:00:00Z"
-      },
-      {
-        "away": "VGK",
-        "calibration": {
-          "challenger_664_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
-            "minimum_prior_results": 100,
-            "objective": "mean_ml_and_rt_log_loss_equal_weight",
-            "odds_used": false,
-            "official": false,
-            "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
-            "status": "insufficient_prior_results",
-            "temperature": null,
-            "temperature_grid": [
-              0.7,
-              0.85,
-              1.0,
-              1.15,
-              1.3,
-              1.5
-            ],
-            "training_n": 0,
-            "version": "joint-temperature-ml-rt-v1"
-          },
-          "public_206_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
-            "minimum_prior_results": 100,
-            "objective": "mean_ml_and_rt_log_loss_equal_weight",
-            "odds_used": false,
-            "official": false,
-            "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
-            "status": "insufficient_prior_results",
-            "temperature": null,
-            "temperature_grid": [
-              0.7,
-              0.85,
-              1.0,
-              1.15,
-              1.3,
-              1.5
-            ],
-            "training_n": 0,
-            "version": "joint-temperature-ml-rt-v1"
-          }
-        },
-        "date": "2026-12-22",
-        "game_id": "2026020600",
-        "home": "ANA",
-        "issued_at_utc": "2026-12-22T23:47:32.433788+00:00",
-        "missing": {
-          "challenger_664_calibrated": "insufficient_prior_results",
-          "public_206_calibrated": "insufficient_prior_results"
-        },
-        "model_version": "nhl-joint-match-320-v12",
-        "models": {
-          "challenger_664": {
-            "ml": {
-              "away": 0.35142898359042407,
-              "home": 0.6485710164095759
-            },
-            "rt": {
-              "away": 0.28587,
-              "draw": 0.15757,
-              "home": 0.55656
-            }
-          },
-          "goalie_658": {
-            "ml": {
-              "away": 0.3361715584719125,
-              "home": 0.6638284415280875
-            },
-            "rt": {
-              "away": 0.27324,
-              "draw": 0.15291,
-              "home": 0.57385
-            }
-          },
-          "goalie_659": {
-            "ml": {
-              "away": 0.35763157358228814,
-              "home": 0.6423684264177119
-            },
-            "rt": {
-              "away": 0.29607,
-              "draw": 0.15092,
-              "home": 0.55301
-            }
-          },
-          "integrated": {
-            "ml": {
-              "away": 0.2945410279546452,
-              "home": 0.7054589720453548
-            },
-            "rt": {
-              "away": 0.23382,
-              "draw": 0.14668,
-              "home": 0.6195
-            }
-          },
-          "legacy_base_662": {
-            "ml": {
-              "away": 0.264645,
-              "home": 0.735355
-            },
-            "rt": {
-              "away": 0.1960919609196092,
-              "draw": 0.13709137091370913,
-              "home": 0.6668166681666817
-            }
-          },
-          "legacy_ot_662": {
-            "ml": {
-              "away": 0.2531380215803214,
-              "home": 0.7468619784196786
-            },
-            "rt": {
-              "away": 0.1960919609196092,
-              "draw": 0.13709137091370913,
-              "home": 0.6668166681666817
-            }
-          },
-          "legacy_travel_ot_662": {
-            "ml": {
-              "away": 0.25708824480445247,
-              "home": 0.7429117551955475
-            },
-            "rt": {
-              "away": 0.19963,
-              "draw": 0.1381,
-              "home": 0.66227
-            }
-          },
-          "public_206": {
-            "ml": {
-              "away": 0.45158338121302977,
-              "home": 0.5484166187869702
-            },
-            "rt": {
-              "away": 0.36674837957347567,
-              "draw": 0.24983934050874795,
-              "home": 0.38341227991777643
-            }
-          },
-          "xg_base_662": {
-            "ml": {
-              "away": 0.39673,
-              "home": 0.60327
-            },
-            "rt": {
-              "away": 0.3115068849311507,
-              "draw": 0.17045829541704582,
-              "home": 0.5180348196518034
-            }
-          },
-          "xg_goalie_661": {
-            "ml": {
-              "away": 0.4328355196069992,
-              "home": 0.5671644803930008
-            },
-            "rt": {
-              "away": 0.3603,
-              "draw": 0.17464,
-              "home": 0.46506
-            }
-          },
-          "xg_no_goalie_661": {
-            "ml": {
-              "away": 0.5202773477842864,
-              "home": 0.4797226522157136
-            },
-            "rt": {
-              "away": 0.44712552874471256,
-              "draw": 0.1762182378176218,
-              "home": 0.3766562334376656
-            }
-          },
-          "xg_ot_662": {
-            "ml": {
-              "away": 0.3824220304805719,
-              "home": 0.6175779695194281
-            },
-            "rt": {
-              "away": 0.3115068849311507,
-              "draw": 0.17045829541704582,
-              "home": 0.5180348196518034
-            }
-          },
-          "xg_travel_ot_662": {
-            "ml": {
-              "away": 0.3873083830316095,
-              "home": 0.6126916169683905
-            },
-            "rt": {
-              "away": 0.31617,
-              "draw": 0.17098,
-              "home": 0.51285
-            }
-          }
-        },
-        "personnel_660_present": true,
-        "run_id": "51200101043",
-        "start_utc": "2026-12-23T02:30:00Z"
-      },
-      {
-        "away": "SJS",
-        "calibration": {
-          "challenger_664_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
-            "minimum_prior_results": 100,
-            "objective": "mean_ml_and_rt_log_loss_equal_weight",
-            "odds_used": false,
-            "official": false,
-            "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
-            "status": "insufficient_prior_results",
-            "temperature": null,
-            "temperature_grid": [
-              0.7,
-              0.85,
-              1.0,
-              1.15,
-              1.3,
-              1.5
-            ],
-            "training_n": 0,
-            "version": "joint-temperature-ml-rt-v1"
-          },
-          "public_206_calibrated": {
-            "fitted_as_of_utc": "2026-12-22T23:47:32.375493+00:00",
-            "minimum_prior_results": 100,
-            "objective": "mean_ml_and_rt_log_loss_equal_weight",
-            "odds_used": false,
-            "official": false,
-            "production_changed": false,
-            "source_cutoff_exclusive": "2026-12-22",
-            "status": "insufficient_prior_results",
-            "temperature": null,
-            "temperature_grid": [
-              0.7,
-              0.85,
-              1.0,
-              1.15,
-              1.3,
-              1.5
-            ],
-            "training_n": 0,
-            "version": "joint-temperature-ml-rt-v1"
-          }
-        },
-        "date": "2026-12-22",
-        "game_id": "2026020599",
-        "home": "SEA",
-        "issued_at_utc": "2026-12-22T23:47:32.433788+00:00",
+        "date": "2026-12-26",
+        "game_id": "2026020601",
+        "home": "FLA",
+        "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
         "missing": {
           "challenger_664": "unknown_or_invalid_scenario_weights",
           "challenger_664_calibrated": "raw_model_unavailable",
@@ -3572,50 +2461,1842 @@
         "models": {
           "public_206": {
             "ml": {
-              "away": 0.4593850868052318,
-              "home": 0.5406149131947682
+              "away": 0.4350641442657177,
+              "home": 0.5649358557342823
             },
             "rt": {
-              "away": 0.3278752485980441,
-              "draw": 0.23574581522231994,
-              "home": 0.43637893617963597
+              "away": 0.3618437200526753,
+              "draw": 0.21755657576553097,
+              "home": 0.42059970418179377
             }
           }
         },
         "personnel_660_present": true,
-        "run_id": "51200101043",
-        "start_utc": "2026-12-23T02:40:00Z"
+        "run_id": "52010437063",
+        "start_utc": "2026-12-26T23:00:00Z"
+      },
+      {
+        "away": "NYI",
+        "calibration": {
+          "challenger_664_calibrated": {
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+            "minimum_prior_results": 100,
+            "objective": "mean_ml_and_rt_log_loss_equal_weight",
+            "odds_used": false,
+            "official": false,
+            "production_changed": false,
+            "source_cutoff_exclusive": "2026-12-26",
+            "status": "insufficient_prior_results",
+            "temperature": null,
+            "temperature_grid": [
+              0.7,
+              0.85,
+              1.0,
+              1.15,
+              1.3,
+              1.5
+            ],
+            "training_n": 0,
+            "version": "joint-temperature-ml-rt-v1"
+          },
+          "public_206_calibrated": {
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+            "minimum_prior_results": 100,
+            "objective": "mean_ml_and_rt_log_loss_equal_weight",
+            "odds_used": false,
+            "official": false,
+            "production_changed": false,
+            "source_cutoff_exclusive": "2026-12-26",
+            "status": "insufficient_prior_results",
+            "temperature": null,
+            "temperature_grid": [
+              0.7,
+              0.85,
+              1.0,
+              1.15,
+              1.3,
+              1.5
+            ],
+            "training_n": 0,
+            "version": "joint-temperature-ml-rt-v1"
+          }
+        },
+        "date": "2026-12-26",
+        "game_id": "2026020602",
+        "home": "BOS",
+        "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+        "missing": {
+          "challenger_664_calibrated": "insufficient_prior_results",
+          "public_206_calibrated": "insufficient_prior_results"
+        },
+        "model_version": "nhl-joint-match-320-v12",
+        "models": {
+          "challenger_664": {
+            "ml": {
+              "away": 0.44629420697691946,
+              "home": 0.5537057930230805
+            },
+            "rt": {
+              "away": 0.36147,
+              "draw": 0.1737,
+              "home": 0.46483
+            }
+          },
+          "goalie_658": {
+            "ml": {
+              "away": 0.34814999999999996,
+              "home": 0.65185
+            },
+            "rt": {
+              "away": 0.26474,
+              "draw": 0.16681,
+              "home": 0.56845
+            }
+          },
+          "goalie_659": {
+            "ml": {
+              "away": 0.38354999999999995,
+              "home": 0.61645
+            },
+            "rt": {
+              "away": 0.30369,
+              "draw": 0.15972,
+              "home": 0.53659
+            }
+          },
+          "integrated": {
+            "ml": {
+              "away": 0.33076000000000005,
+              "home": 0.66924
+            },
+            "rt": {
+              "away": 0.24834,
+              "draw": 0.16483,
+              "home": 0.58683
+            }
+          },
+          "legacy_base_662": {
+            "ml": {
+              "away": 0.29903,
+              "home": 0.70097
+            },
+            "rt": {
+              "away": 0.2199,
+              "draw": 0.15826,
+              "home": 0.62184
+            }
+          },
+          "legacy_ot_662": {
+            "ml": {
+              "away": 0.29718427746786,
+              "home": 0.70281572253214
+            },
+            "rt": {
+              "away": 0.2199,
+              "draw": 0.15826,
+              "home": 0.62184
+            }
+          },
+          "legacy_travel_ot_662": {
+            "ml": {
+              "away": 0.301916798489537,
+              "home": 0.698083201510463
+            },
+            "rt": {
+              "away": 0.22411775882241178,
+              "draw": 0.15932840671593282,
+              "home": 0.6165538344616553
+            }
+          },
+          "public_206": {
+            "ml": {
+              "away": 0.43225323789866865,
+              "home": 0.5677467621013313
+            },
+            "rt": {
+              "away": 0.3208774888881817,
+              "draw": 0.23416817829827408,
+              "home": 0.44495433281354424
+            }
+          },
+          "xg_base_662": {
+            "ml": {
+              "away": 0.545675,
+              "home": 0.454325
+            },
+            "rt": {
+              "away": 0.45368,
+              "draw": 0.18399,
+              "home": 0.36233
+            }
+          },
+          "xg_goalie_661": {
+            "ml": {
+              "away": 0.58115,
+              "home": 0.41884999999999994
+            },
+            "rt": {
+              "away": 0.49039,
+              "draw": 0.18152,
+              "home": 0.32809
+            }
+          },
+          "xg_no_goalie_661": {
+            "ml": {
+              "away": 0.53705,
+              "home": 0.46295000000000003
+            },
+            "rt": {
+              "away": 0.44994,
+              "draw": 0.17422,
+              "home": 0.37584
+            }
+          },
+          "xg_ot_662": {
+            "ml": {
+              "away": 0.5435291988582811,
+              "home": 0.45647080114171895
+            },
+            "rt": {
+              "away": 0.45368,
+              "draw": 0.18399,
+              "home": 0.36233
+            }
+          },
+          "xg_travel_ot_662": {
+            "ml": {
+              "away": 0.5489575810112844,
+              "home": 0.45104241898871555
+            },
+            "rt": {
+              "away": 0.45924459244592447,
+              "draw": 0.1837018370183702,
+              "home": 0.35705357053570536
+            }
+          }
+        },
+        "personnel_660_present": true,
+        "run_id": "52010437063",
+        "start_utc": "2026-12-27T00:00:00Z"
+      },
+      {
+        "away": "NJD",
+        "calibration": {
+          "challenger_664_calibrated": {
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+            "minimum_prior_results": 100,
+            "objective": "mean_ml_and_rt_log_loss_equal_weight",
+            "odds_used": false,
+            "official": false,
+            "production_changed": false,
+            "source_cutoff_exclusive": "2026-12-26",
+            "status": "insufficient_prior_results",
+            "temperature": null,
+            "temperature_grid": [
+              0.7,
+              0.85,
+              1.0,
+              1.15,
+              1.3,
+              1.5
+            ],
+            "training_n": 0,
+            "version": "joint-temperature-ml-rt-v1"
+          },
+          "public_206_calibrated": {
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+            "minimum_prior_results": 100,
+            "objective": "mean_ml_and_rt_log_loss_equal_weight",
+            "odds_used": false,
+            "official": false,
+            "production_changed": false,
+            "source_cutoff_exclusive": "2026-12-26",
+            "status": "insufficient_prior_results",
+            "temperature": null,
+            "temperature_grid": [
+              0.7,
+              0.85,
+              1.0,
+              1.15,
+              1.3,
+              1.5
+            ],
+            "training_n": 0,
+            "version": "joint-temperature-ml-rt-v1"
+          }
+        },
+        "date": "2026-12-26",
+        "game_id": "2026020603",
+        "home": "BUF",
+        "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+        "missing": {
+          "challenger_664_calibrated": "insufficient_prior_results",
+          "public_206_calibrated": "insufficient_prior_results"
+        },
+        "model_version": "nhl-joint-match-320-v12",
+        "models": {
+          "challenger_664": {
+            "ml": {
+              "away": 0.5083008086060331,
+              "home": 0.4916991913939669
+            },
+            "rt": {
+              "away": 0.42594574054259454,
+              "draw": 0.15565844341556584,
+              "home": 0.41839581604183956
+            }
+          },
+          "goalie_658": {
+            "ml": {
+              "away": 0.61113,
+              "home": 0.38887000000000005
+            },
+            "rt": {
+              "away": 0.53605,
+              "draw": 0.15016,
+              "home": 0.31379
+            }
+          },
+          "goalie_659": {
+            "ml": {
+              "away": 0.54888,
+              "home": 0.45112
+            },
+            "rt": {
+              "away": 0.47678523214767854,
+              "draw": 0.14417855821441788,
+              "home": 0.37903620963790363
+            }
+          },
+          "integrated": {
+            "ml": {
+              "away": 0.6156200000000001,
+              "home": 0.38438
+            },
+            "rt": {
+              "away": 0.54072,
+              "draw": 0.14981,
+              "home": 0.30947
+            }
+          },
+          "legacy_base_662": {
+            "ml": {
+              "away": 0.58575,
+              "home": 0.41425
+            },
+            "rt": {
+              "away": 0.50941,
+              "draw": 0.15268,
+              "home": 0.33791
+            }
+          },
+          "legacy_ot_662": {
+            "ml": {
+              "away": 0.5901940694974247,
+              "home": 0.4098059305025753
+            },
+            "rt": {
+              "away": 0.50941,
+              "draw": 0.15268,
+              "home": 0.33791
+            }
+          },
+          "legacy_travel_ot_662": {
+            "ml": {
+              "away": 0.5920547034349108,
+              "home": 0.4079452965650891
+            },
+            "rt": {
+              "away": 0.51135,
+              "draw": 0.15253,
+              "home": 0.33612
+            }
+          },
+          "public_206": {
+            "ml": {
+              "away": 0.4618763804686308,
+              "home": 0.5381236195313692
+            },
+            "rt": {
+              "away": 0.3588407170496723,
+              "draw": 0.19653555474450995,
+              "home": 0.4446237282058178
+            }
+          },
+          "xg_base_662": {
+            "ml": {
+              "away": 0.48083,
+              "home": 0.51917
+            },
+            "rt": {
+              "away": 0.39655,
+              "draw": 0.16856,
+              "home": 0.43489
+            }
+          },
+          "xg_goalie_661": {
+            "ml": {
+              "away": 0.5138400000000001,
+              "home": 0.48616
+            },
+            "rt": {
+              "away": 0.42951,
+              "draw": 0.16865,
+              "home": 0.40184
+            }
+          },
+          "xg_no_goalie_661": {
+            "ml": {
+              "away": 0.45208000000000004,
+              "home": 0.54792
+            },
+            "rt": {
+              "away": 0.36685,
+              "draw": 0.17046,
+              "home": 0.46269
+            }
+          },
+          "xg_ot_662": {
+            "ml": {
+              "away": 0.48573628998222373,
+              "home": 0.5142637100177763
+            },
+            "rt": {
+              "away": 0.39655,
+              "draw": 0.16856,
+              "home": 0.43489
+            }
+          },
+          "xg_travel_ot_662": {
+            "ml": {
+              "away": 0.48777745426556074,
+              "home": 0.5122225457344393
+            },
+            "rt": {
+              "away": 0.3985760142398576,
+              "draw": 0.16859831401685985,
+              "home": 0.43282567174328257
+            }
+          }
+        },
+        "personnel_660_present": true,
+        "run_id": "52010437063",
+        "start_utc": "2026-12-27T00:00:00Z"
+      },
+      {
+        "away": "TOR",
+        "calibration": {
+          "challenger_664_calibrated": {
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+            "minimum_prior_results": 100,
+            "objective": "mean_ml_and_rt_log_loss_equal_weight",
+            "odds_used": false,
+            "official": false,
+            "production_changed": false,
+            "source_cutoff_exclusive": "2026-12-26",
+            "status": "insufficient_prior_results",
+            "temperature": null,
+            "temperature_grid": [
+              0.7,
+              0.85,
+              1.0,
+              1.15,
+              1.3,
+              1.5
+            ],
+            "training_n": 0,
+            "version": "joint-temperature-ml-rt-v1"
+          },
+          "public_206_calibrated": {
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+            "minimum_prior_results": 100,
+            "objective": "mean_ml_and_rt_log_loss_equal_weight",
+            "odds_used": false,
+            "official": false,
+            "production_changed": false,
+            "source_cutoff_exclusive": "2026-12-26",
+            "status": "insufficient_prior_results",
+            "temperature": null,
+            "temperature_grid": [
+              0.7,
+              0.85,
+              1.0,
+              1.15,
+              1.3,
+              1.5
+            ],
+            "training_n": 0,
+            "version": "joint-temperature-ml-rt-v1"
+          }
+        },
+        "date": "2026-12-26",
+        "game_id": "2026020604",
+        "home": "MTL",
+        "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+        "missing": {
+          "challenger_664_calibrated": "insufficient_prior_results",
+          "public_206": "public_snapshot_missing_or_ineligible",
+          "public_206_calibrated": "raw_model_unavailable"
+        },
+        "model_version": "nhl-joint-match-320-v12",
+        "models": {
+          "challenger_664": {
+            "ml": {
+              "away": 0.4365564429047071,
+              "home": 0.5634435570952929
+            },
+            "rt": {
+              "away": 0.35319,
+              "draw": 0.17522,
+              "home": 0.47159
+            }
+          },
+          "goalie_658": {
+            "ml": {
+              "away": 0.5649500000000001,
+              "home": 0.43504999999999994
+            },
+            "rt": {
+              "away": 0.47531,
+              "draw": 0.17928,
+              "home": 0.34541
+            }
+          },
+          "goalie_659": {
+            "ml": {
+              "away": 0.5032400000000001,
+              "home": 0.4967599999999999
+            },
+            "rt": {
+              "away": 0.41821,
+              "draw": 0.17007,
+              "home": 0.41172
+            }
+          },
+          "integrated": {
+            "ml": {
+              "away": 0.55784,
+              "home": 0.44216
+            },
+            "rt": {
+              "away": 0.46486464864648647,
+              "draw": 0.1859518595185952,
+              "home": 0.34918349183491837
+            }
+          },
+          "legacy_base_662": {
+            "ml": {
+              "away": 0.521675,
+              "home": 0.478325
+            },
+            "rt": {
+              "away": 0.4279,
+              "draw": 0.18755,
+              "home": 0.38455
+            }
+          },
+          "legacy_ot_662": {
+            "ml": {
+              "away": 0.5171328293960611,
+              "home": 0.4828671706039389
+            },
+            "rt": {
+              "away": 0.4279,
+              "draw": 0.18755,
+              "home": 0.38455
+            }
+          },
+          "legacy_travel_ot_662": {
+            "ml": {
+              "away": 0.5193842825031592,
+              "home": 0.4806157174968409
+            },
+            "rt": {
+              "away": 0.43018,
+              "draw": 0.18749,
+              "home": 0.38233
+            }
+          },
+          "xg_base_662": {
+            "ml": {
+              "away": 0.4051800000000001,
+              "home": 0.5948199999999999
+            },
+            "rt": {
+              "away": 0.31515,
+              "draw": 0.18006,
+              "home": 0.50479
+            }
+          },
+          "xg_goalie_661": {
+            "ml": {
+              "away": 0.44044000000000005,
+              "home": 0.55956
+            },
+            "rt": {
+              "away": 0.34891,
+              "draw": 0.18306,
+              "home": 0.46803
+            }
+          },
+          "xg_no_goalie_661": {
+            "ml": {
+              "away": 0.43652,
+              "home": 0.56348
+            },
+            "rt": {
+              "away": 0.3484265157348426,
+              "draw": 0.1761982380176198,
+              "home": 0.4753752462475375
+            }
+          },
+          "xg_ot_662": {
+            "ml": {
+              "away": 0.400819225598799,
+              "home": 0.599180774401201
+            },
+            "rt": {
+              "away": 0.31515,
+              "draw": 0.18006,
+              "home": 0.50479
+            }
+          },
+          "xg_travel_ot_662": {
+            "ml": {
+              "away": 0.40297865535492317,
+              "home": 0.5970213446450768
+            },
+            "rt": {
+              "away": 0.31720682793172067,
+              "draw": 0.18028819711802882,
+              "home": 0.5025049749502505
+            }
+          }
+        },
+        "personnel_660_present": true,
+        "run_id": "52010437063",
+        "start_utc": "2026-12-27T00:00:00Z"
+      },
+      {
+        "away": "PIT",
+        "calibration": {
+          "challenger_664_calibrated": {
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+            "minimum_prior_results": 100,
+            "objective": "mean_ml_and_rt_log_loss_equal_weight",
+            "odds_used": false,
+            "official": false,
+            "production_changed": false,
+            "source_cutoff_exclusive": "2026-12-26",
+            "status": "insufficient_prior_results",
+            "temperature": null,
+            "temperature_grid": [
+              0.7,
+              0.85,
+              1.0,
+              1.15,
+              1.3,
+              1.5
+            ],
+            "training_n": 0,
+            "version": "joint-temperature-ml-rt-v1"
+          },
+          "public_206_calibrated": {
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+            "minimum_prior_results": 100,
+            "objective": "mean_ml_and_rt_log_loss_equal_weight",
+            "odds_used": false,
+            "official": false,
+            "production_changed": false,
+            "source_cutoff_exclusive": "2026-12-26",
+            "status": "insufficient_prior_results",
+            "temperature": null,
+            "temperature_grid": [
+              0.7,
+              0.85,
+              1.0,
+              1.15,
+              1.3,
+              1.5
+            ],
+            "training_n": 0,
+            "version": "joint-temperature-ml-rt-v1"
+          }
+        },
+        "date": "2026-12-26",
+        "game_id": "2026020606",
+        "home": "CAR",
+        "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+        "missing": {
+          "challenger_664_calibrated": "insufficient_prior_results",
+          "public_206_calibrated": "insufficient_prior_results"
+        },
+        "model_version": "nhl-joint-match-320-v12",
+        "models": {
+          "challenger_664": {
+            "ml": {
+              "away": 0.33948324792975093,
+              "home": 0.6605167520702491
+            },
+            "rt": {
+              "away": 0.27065,
+              "draw": 0.15457,
+              "home": 0.57478
+            }
+          },
+          "goalie_658": {
+            "ml": {
+              "away": 0.33405216707248553,
+              "home": 0.6659478329275145
+            },
+            "rt": {
+              "away": 0.26989,
+              "draw": 0.15528,
+              "home": 0.57483
+            }
+          },
+          "goalie_659": {
+            "ml": {
+              "away": 0.36223740939118554,
+              "home": 0.6377625906088145
+            },
+            "rt": {
+              "away": 0.3005830058300583,
+              "draw": 0.15126151261512616,
+              "home": 0.5481554815548155
+            }
+          },
+          "integrated": {
+            "ml": {
+              "away": 0.36395049016152914,
+              "home": 0.6360495098384709
+            },
+            "rt": {
+              "away": 0.29758,
+              "draw": 0.16074,
+              "home": 0.54168
+            }
+          },
+          "legacy_base_662": {
+            "ml": {
+              "away": 0.33120499999999997,
+              "home": 0.668795
+            },
+            "rt": {
+              "away": 0.25435,
+              "draw": 0.15371,
+              "home": 0.59194
+            }
+          },
+          "legacy_ot_662": {
+            "ml": {
+              "away": 0.3228002719756874,
+              "home": 0.6771997280243126
+            },
+            "rt": {
+              "away": 0.25435,
+              "draw": 0.15371,
+              "home": 0.59194
+            }
+          },
+          "legacy_travel_ot_662": {
+            "ml": {
+              "away": 0.3272376222596055,
+              "home": 0.6727623777403945
+            },
+            "rt": {
+              "away": 0.25844,
+              "draw": 0.15449,
+              "home": 0.58707
+            }
+          },
+          "public_206": {
+            "ml": {
+              "away": 0.3792236774003672,
+              "home": 0.6207763225996328
+            },
+            "rt": {
+              "away": 0.31490733963445033,
+              "draw": 0.21625773053708006,
+              "home": 0.46883492982846964
+            }
+          },
+          "xg_base_662": {
+            "ml": {
+              "away": 0.355835,
+              "home": 0.644165
+            },
+            "rt": {
+              "away": 0.27379,
+              "draw": 0.16409,
+              "home": 0.56212
+            }
+          },
+          "xg_goalie_661": {
+            "ml": {
+              "away": 0.3909043249840156,
+              "home": 0.6090956750159844
+            },
+            "rt": {
+              "away": 0.3201,
+              "draw": 0.17036,
+              "home": 0.50954
+            }
+          },
+          "xg_no_goalie_661": {
+            "ml": {
+              "away": 0.3676732339738824,
+              "home": 0.6323267660261176
+            },
+            "rt": {
+              "away": 0.29871,
+              "draw": 0.16604,
+              "home": 0.53525
+            }
+          },
+          "xg_ot_662": {
+            "ml": {
+              "away": 0.3468627026770579,
+              "home": 0.6531372973229421
+            },
+            "rt": {
+              "away": 0.27379,
+              "draw": 0.16409,
+              "home": 0.56212
+            }
+          },
+          "xg_travel_ot_662": {
+            "ml": {
+              "away": 0.3515833337083667,
+              "home": 0.6484166662916333
+            },
+            "rt": {
+              "away": 0.27819,
+              "draw": 0.16481,
+              "home": 0.557
+            }
+          }
+        },
+        "personnel_660_present": true,
+        "run_id": "52010437063",
+        "start_utc": "2026-12-27T00:00:00Z"
+      },
+      {
+        "away": "DET",
+        "calibration": {
+          "challenger_664_calibrated": {
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+            "minimum_prior_results": 100,
+            "objective": "mean_ml_and_rt_log_loss_equal_weight",
+            "odds_used": false,
+            "official": false,
+            "production_changed": false,
+            "source_cutoff_exclusive": "2026-12-26",
+            "status": "insufficient_prior_results",
+            "temperature": null,
+            "temperature_grid": [
+              0.7,
+              0.85,
+              1.0,
+              1.15,
+              1.3,
+              1.5
+            ],
+            "training_n": 0,
+            "version": "joint-temperature-ml-rt-v1"
+          },
+          "public_206_calibrated": {
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+            "minimum_prior_results": 100,
+            "objective": "mean_ml_and_rt_log_loss_equal_weight",
+            "odds_used": false,
+            "official": false,
+            "production_changed": false,
+            "source_cutoff_exclusive": "2026-12-26",
+            "status": "insufficient_prior_results",
+            "temperature": null,
+            "temperature_grid": [
+              0.7,
+              0.85,
+              1.0,
+              1.15,
+              1.3,
+              1.5
+            ],
+            "training_n": 0,
+            "version": "joint-temperature-ml-rt-v1"
+          }
+        },
+        "date": "2026-12-26",
+        "game_id": "2026020607",
+        "home": "NSH",
+        "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+        "missing": {
+          "challenger_664": "unknown_or_invalid_scenario_weights",
+          "challenger_664_calibrated": "raw_model_unavailable",
+          "goalie_658": "unknown_or_invalid_scenario_weights",
+          "goalie_659": "unknown_or_invalid_scenario_weights",
+          "integrated": "unknown_or_invalid_scenario_weights",
+          "legacy_base_662": "unknown_or_invalid_scenario_weights",
+          "legacy_ot_662": "unknown_or_invalid_scenario_weights",
+          "legacy_travel_ot_662": "unknown_or_invalid_scenario_weights",
+          "public_206_calibrated": "insufficient_prior_results",
+          "xg_base_662": "unknown_or_invalid_scenario_weights",
+          "xg_goalie_661": "unknown_or_invalid_scenario_weights",
+          "xg_no_goalie_661": "unknown_or_invalid_scenario_weights",
+          "xg_ot_662": "unknown_or_invalid_scenario_weights",
+          "xg_travel_ot_662": "unknown_or_invalid_scenario_weights"
+        },
+        "model_version": "nhl-joint-match-320-v12",
+        "models": {
+          "public_206": {
+            "ml": {
+              "away": 0.46508905879419116,
+              "home": 0.5349109412058088
+            },
+            "rt": {
+              "away": 0.3596834590374354,
+              "draw": 0.2311831036714084,
+              "home": 0.4091334372911562
+            }
+          }
+        },
+        "personnel_660_present": true,
+        "run_id": "52010437063",
+        "start_utc": "2026-12-27T00:00:00Z"
+      },
+      {
+        "away": "WPG",
+        "calibration": {
+          "challenger_664_calibrated": {
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+            "minimum_prior_results": 100,
+            "objective": "mean_ml_and_rt_log_loss_equal_weight",
+            "odds_used": false,
+            "official": false,
+            "production_changed": false,
+            "source_cutoff_exclusive": "2026-12-26",
+            "status": "insufficient_prior_results",
+            "temperature": null,
+            "temperature_grid": [
+              0.7,
+              0.85,
+              1.0,
+              1.15,
+              1.3,
+              1.5
+            ],
+            "training_n": 0,
+            "version": "joint-temperature-ml-rt-v1"
+          },
+          "public_206_calibrated": {
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+            "minimum_prior_results": 100,
+            "objective": "mean_ml_and_rt_log_loss_equal_weight",
+            "odds_used": false,
+            "official": false,
+            "production_changed": false,
+            "source_cutoff_exclusive": "2026-12-26",
+            "status": "insufficient_prior_results",
+            "temperature": null,
+            "temperature_grid": [
+              0.7,
+              0.85,
+              1.0,
+              1.15,
+              1.3,
+              1.5
+            ],
+            "training_n": 0,
+            "version": "joint-temperature-ml-rt-v1"
+          }
+        },
+        "date": "2026-12-26",
+        "game_id": "2026020608",
+        "home": "MIN",
+        "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+        "missing": {
+          "challenger_664_calibrated": "insufficient_prior_results",
+          "public_206_calibrated": "insufficient_prior_results"
+        },
+        "model_version": "nhl-joint-match-320-v12",
+        "models": {
+          "challenger_664": {
+            "ml": {
+              "away": 0.4180997533797284,
+              "home": 0.5819002466202716
+            },
+            "rt": {
+              "away": 0.33953,
+              "draw": 0.16312,
+              "home": 0.49735
+            }
+          },
+          "goalie_658": {
+            "ml": {
+              "away": 0.35549,
+              "home": 0.64451
+            },
+            "rt": {
+              "away": 0.27063,
+              "draw": 0.16971,
+              "home": 0.55966
+            }
+          },
+          "goalie_659": {
+            "ml": {
+              "away": 0.43282,
+              "home": 0.56718
+            },
+            "rt": {
+              "away": 0.3525,
+              "draw": 0.16064,
+              "home": 0.48686
+            }
+          },
+          "integrated": {
+            "ml": {
+              "away": 0.35272000000000003,
+              "home": 0.64728
+            },
+            "rt": {
+              "away": 0.26792,
+              "draw": 0.1696,
+              "home": 0.56248
+            }
+          },
+          "legacy_base_662": {
+            "ml": {
+              "away": 0.3200900000000001,
+              "home": 0.6799099999999999
+            },
+            "rt": {
+              "away": 0.23826,
+              "draw": 0.16366,
+              "home": 0.59808
+            }
+          },
+          "legacy_ot_662": {
+            "ml": {
+              "away": 0.3170898543288766,
+              "home": 0.6829101456711234
+            },
+            "rt": {
+              "away": 0.23826,
+              "draw": 0.16366,
+              "home": 0.59808
+            }
+          },
+          "legacy_travel_ot_662": {
+            "ml": {
+              "away": 0.31547090374884157,
+              "home": 0.6845290962511584
+            },
+            "rt": {
+              "away": 0.2368,
+              "draw": 0.16333,
+              "home": 0.59987
+            }
+          },
+          "public_206": {
+            "ml": {
+              "away": 0.4618763804686308,
+              "home": 0.5381236195313692
+            },
+            "rt": {
+              "away": 0.34082269903165424,
+              "draw": 0.250589608798564,
+              "home": 0.40858769216978175
+            }
+          },
+          "xg_base_662": {
+            "ml": {
+              "away": 0.44496,
+              "home": 0.55504
+            },
+            "rt": {
+              "away": 0.36081639183608166,
+              "draw": 0.16829831701682985,
+              "home": 0.47088529114708855
+            }
+          },
+          "xg_goalie_661": {
+            "ml": {
+              "away": 0.47802999999999995,
+              "home": 0.52197
+            },
+            "rt": {
+              "away": 0.39324,
+              "draw": 0.16959,
+              "home": 0.43717
+            }
+          },
+          "xg_no_goalie_661": {
+            "ml": {
+              "away": 0.37346999999999986,
+              "home": 0.6265300000000001
+            },
+            "rt": {
+              "away": 0.2908,
+              "draw": 0.16534,
+              "home": 0.54386
+            }
+          },
+          "xg_ot_662": {
+            "ml": {
+              "away": 0.4418747958178537,
+              "home": 0.5581252041821463
+            },
+            "rt": {
+              "away": 0.36081639183608166,
+              "draw": 0.16829831701682985,
+              "home": 0.47088529114708855
+            }
+          },
+          "xg_travel_ot_662": {
+            "ml": {
+              "away": 0.4402166289754188,
+              "home": 0.5597833710245812
+            },
+            "rt": {
+              "away": 0.3591935919359194,
+              "draw": 0.16820168201682015,
+              "home": 0.47260472604726045
+            }
+          }
+        },
+        "personnel_660_present": true,
+        "run_id": "52010437063",
+        "start_utc": "2026-12-27T00:00:00Z"
+      },
+      {
+        "away": "CBJ",
+        "calibration": {
+          "challenger_664_calibrated": {
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+            "minimum_prior_results": 100,
+            "objective": "mean_ml_and_rt_log_loss_equal_weight",
+            "odds_used": false,
+            "official": false,
+            "production_changed": false,
+            "source_cutoff_exclusive": "2026-12-26",
+            "status": "insufficient_prior_results",
+            "temperature": null,
+            "temperature_grid": [
+              0.7,
+              0.85,
+              1.0,
+              1.15,
+              1.3,
+              1.5
+            ],
+            "training_n": 0,
+            "version": "joint-temperature-ml-rt-v1"
+          },
+          "public_206_calibrated": {
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+            "minimum_prior_results": 100,
+            "objective": "mean_ml_and_rt_log_loss_equal_weight",
+            "odds_used": false,
+            "official": false,
+            "production_changed": false,
+            "source_cutoff_exclusive": "2026-12-26",
+            "status": "insufficient_prior_results",
+            "temperature": null,
+            "temperature_grid": [
+              0.7,
+              0.85,
+              1.0,
+              1.15,
+              1.3,
+              1.5
+            ],
+            "training_n": 0,
+            "version": "joint-temperature-ml-rt-v1"
+          }
+        },
+        "date": "2026-12-26",
+        "game_id": "2026020605",
+        "home": "WSH",
+        "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+        "missing": {
+          "challenger_664_calibrated": "insufficient_prior_results",
+          "public_206_calibrated": "insufficient_prior_results"
+        },
+        "model_version": "nhl-joint-match-320-v12",
+        "models": {
+          "challenger_664": {
+            "ml": {
+              "away": 0.3085794583426915,
+              "home": 0.6914205416573085
+            },
+            "rt": {
+              "away": 0.23316,
+              "draw": 0.15206,
+              "home": 0.61478
+            }
+          },
+          "goalie_658": {
+            "ml": {
+              "away": 0.38032329179066454,
+              "home": 0.6196767082093355
+            },
+            "rt": {
+              "away": 0.30669,
+              "draw": 0.175605,
+              "home": 0.517705
+            }
+          },
+          "goalie_659": {
+            "ml": {
+              "away": 0.36956871102367406,
+              "home": 0.6304312889763259
+            },
+            "rt": {
+              "away": 0.30122845761542383,
+              "draw": 0.16484416655833442,
+              "home": 0.5339273758262417
+            }
+          },
+          "integrated": {
+            "ml": {
+              "away": 0.3745889073644187,
+              "home": 0.6254110926355814
+            },
+            "rt": {
+              "away": 0.300745,
+              "draw": 0.17579,
+              "home": 0.5234650000000001
+            }
+          },
+          "legacy_base_662": {
+            "ml": {
+              "away": 0.33795249999999993,
+              "home": 0.6620475000000001
+            },
+            "rt": {
+              "away": 0.25384,
+              "draw": 0.168225,
+              "home": 0.5779350000000001
+            }
+          },
+          "legacy_ot_662": {
+            "ml": {
+              "away": 0.33727705366105004,
+              "home": 0.6627229463389499
+            },
+            "rt": {
+              "away": 0.25384,
+              "draw": 0.168225,
+              "home": 0.5779350000000001
+            }
+          },
+          "legacy_travel_ot_662": {
+            "ml": {
+              "away": 0.3421411207193364,
+              "home": 0.6578588792806637
+            },
+            "rt": {
+              "away": 0.25828,
+              "draw": 0.16908,
+              "home": 0.57264
+            }
+          },
+          "public_206": {
+            "ml": {
+              "away": 0.40529422924369396,
+              "home": 0.594705770756306
+            },
+            "rt": {
+              "away": 0.2957776539866092,
+              "draw": 0.229568587777543,
+              "home": 0.4746537582358478
+            }
+          },
+          "xg_base_662": {
+            "ml": {
+              "away": 0.275185,
+              "home": 0.724815
+            },
+            "rt": {
+              "away": 0.2033,
+              "draw": 0.14377,
+              "home": 0.65293
+            }
+          },
+          "xg_goalie_661": {
+            "ml": {
+              "away": 0.3066668566540022,
+              "home": 0.6933331433459978
+            },
+            "rt": {
+              "away": 0.24286,
+              "draw": 0.15342,
+              "home": 0.60372
+            }
+          },
+          "xg_no_goalie_661": {
+            "ml": {
+              "away": 0.40698225738589744,
+              "home": 0.5930177426141026
+            },
+            "rt": {
+              "away": 0.33403,
+              "draw": 0.17502,
+              "home": 0.49095
+            }
+          },
+          "xg_ot_662": {
+            "ml": {
+              "away": 0.2746077438243375,
+              "home": 0.7253922561756625
+            },
+            "rt": {
+              "away": 0.2033,
+              "draw": 0.14377,
+              "home": 0.65293
+            }
+          },
+          "xg_travel_ot_662": {
+            "ml": {
+              "away": 0.27883364838509994,
+              "home": 0.7211663516149001
+            },
+            "rt": {
+              "away": 0.20702,
+              "draw": 0.14479,
+              "home": 0.64819
+            }
+          }
+        },
+        "personnel_660_present": true,
+        "run_id": "52010437063",
+        "start_utc": "2026-12-27T01:00:00Z"
+      },
+      {
+        "away": "VAN",
+        "calibration": {
+          "challenger_664_calibrated": {
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+            "minimum_prior_results": 100,
+            "objective": "mean_ml_and_rt_log_loss_equal_weight",
+            "odds_used": false,
+            "official": false,
+            "production_changed": false,
+            "source_cutoff_exclusive": "2026-12-26",
+            "status": "insufficient_prior_results",
+            "temperature": null,
+            "temperature_grid": [
+              0.7,
+              0.85,
+              1.0,
+              1.15,
+              1.3,
+              1.5
+            ],
+            "training_n": 0,
+            "version": "joint-temperature-ml-rt-v1"
+          },
+          "public_206_calibrated": {
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+            "minimum_prior_results": 100,
+            "objective": "mean_ml_and_rt_log_loss_equal_weight",
+            "odds_used": false,
+            "official": false,
+            "production_changed": false,
+            "source_cutoff_exclusive": "2026-12-26",
+            "status": "insufficient_prior_results",
+            "temperature": null,
+            "temperature_grid": [
+              0.7,
+              0.85,
+              1.0,
+              1.15,
+              1.3,
+              1.5
+            ],
+            "training_n": 0,
+            "version": "joint-temperature-ml-rt-v1"
+          }
+        },
+        "date": "2026-12-26",
+        "game_id": "2026020609",
+        "home": "CGY",
+        "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+        "missing": {
+          "challenger_664_calibrated": "insufficient_prior_results",
+          "public_206_calibrated": "insufficient_prior_results"
+        },
+        "model_version": "nhl-joint-match-320-v12",
+        "models": {
+          "challenger_664": {
+            "ml": {
+              "away": 0.4181532839711952,
+              "home": 0.5818467160288048
+            },
+            "rt": {
+              "away": 0.33077,
+              "draw": 0.173,
+              "home": 0.49623
+            }
+          },
+          "goalie_658": {
+            "ml": {
+              "away": 0.46232675349548125,
+              "home": 0.5376732465045188
+            },
+            "rt": {
+              "away": 0.34686,
+              "draw": 0.20117,
+              "home": 0.45197
+            }
+          },
+          "goalie_659": {
+            "ml": {
+              "away": 0.40213688470043496,
+              "home": 0.597863115299565
+            },
+            "rt": {
+              "away": 0.2997,
+              "draw": 0.17619,
+              "home": 0.52411
+            }
+          },
+          "integrated": {
+            "ml": {
+              "away": 0.4892388871407548,
+              "home": 0.5107611128592452
+            },
+            "rt": {
+              "away": 0.37242,
+              "draw": 0.20367,
+              "home": 0.42391
+            }
+          },
+          "legacy_base_662": {
+            "ml": {
+              "away": 0.455155,
+              "home": 0.544845
+            },
+            "rt": {
+              "away": 0.35372,
+              "draw": 0.20287,
+              "home": 0.44341
+            }
+          },
+          "legacy_ot_662": {
+            "ml": {
+              "away": 0.4561907908626379,
+              "home": 0.5438092091373621
+            },
+            "rt": {
+              "away": 0.35372,
+              "draw": 0.20287,
+              "home": 0.44341
+            }
+          },
+          "legacy_travel_ot_662": {
+            "ml": {
+              "away": 0.46227232256894635,
+              "home": 0.5377276774310537
+            },
+            "rt": {
+              "away": 0.35965,
+              "draw": 0.20317,
+              "home": 0.43718
+            }
+          },
+          "public_206": {
+            "ml": {
+              "away": 0.45806221468922426,
+              "home": 0.5419377853107757
+            },
+            "rt": {
+              "away": 0.3091537241939079,
+              "draw": 0.24984124180450243,
+              "home": 0.44100503400158975
+            }
+          },
+          "xg_base_662": {
+            "ml": {
+              "away": 0.451155,
+              "home": 0.548845
+            },
+            "rt": {
+              "away": 0.3663636636366364,
+              "draw": 0.16957169571695718,
+              "home": 0.46406464064640646
+            }
+          },
+          "xg_goalie_661": {
+            "ml": {
+              "away": 0.48242119104536174,
+              "home": 0.5175788089546383
+            },
+            "rt": {
+              "away": 0.3823338233382334,
+              "draw": 0.1702517025170252,
+              "home": 0.44741447414474145
+            }
+          },
+          "xg_no_goalie_661": {
+            "ml": {
+              "away": 0.48933910581824613,
+              "home": 0.5106608941817539
+            },
+            "rt": {
+              "away": 0.3887,
+              "draw": 0.17131,
+              "home": 0.43999
+            }
+          },
+          "xg_ot_662": {
+            "ml": {
+              "away": 0.45202077146240216,
+              "home": 0.5479792285375978
+            },
+            "rt": {
+              "away": 0.3663636636366364,
+              "draw": 0.16957169571695718,
+              "home": 0.46406464064640646
+            }
+          },
+          "xg_travel_ot_662": {
+            "ml": {
+              "away": 0.45720704788432587,
+              "home": 0.5427929521156741
+            },
+            "rt": {
+              "away": 0.37143,
+              "draw": 0.16982,
+              "home": 0.45875
+            }
+          }
+        },
+        "personnel_660_present": true,
+        "run_id": "52010437063",
+        "start_utc": "2026-12-27T03:00:00Z"
+      },
+      {
+        "away": "UTA",
+        "calibration": {
+          "challenger_664_calibrated": {
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+            "minimum_prior_results": 100,
+            "objective": "mean_ml_and_rt_log_loss_equal_weight",
+            "odds_used": false,
+            "official": false,
+            "production_changed": false,
+            "source_cutoff_exclusive": "2026-12-26",
+            "status": "insufficient_prior_results",
+            "temperature": null,
+            "temperature_grid": [
+              0.7,
+              0.85,
+              1.0,
+              1.15,
+              1.3,
+              1.5
+            ],
+            "training_n": 0,
+            "version": "joint-temperature-ml-rt-v1"
+          },
+          "public_206_calibrated": {
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+            "minimum_prior_results": 100,
+            "objective": "mean_ml_and_rt_log_loss_equal_weight",
+            "odds_used": false,
+            "official": false,
+            "production_changed": false,
+            "source_cutoff_exclusive": "2026-12-26",
+            "status": "insufficient_prior_results",
+            "temperature": null,
+            "temperature_grid": [
+              0.7,
+              0.85,
+              1.0,
+              1.15,
+              1.3,
+              1.5
+            ],
+            "training_n": 0,
+            "version": "joint-temperature-ml-rt-v1"
+          }
+        },
+        "date": "2026-12-26",
+        "game_id": "2026020610",
+        "home": "LAK",
+        "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+        "missing": {
+          "challenger_664": "unknown_or_invalid_scenario_weights",
+          "challenger_664_calibrated": "raw_model_unavailable",
+          "goalie_658": "unknown_or_invalid_scenario_weights",
+          "goalie_659": "unknown_or_invalid_scenario_weights",
+          "integrated": "unknown_or_invalid_scenario_weights",
+          "legacy_base_662": "unknown_or_invalid_scenario_weights",
+          "legacy_ot_662": "unknown_or_invalid_scenario_weights",
+          "legacy_travel_ot_662": "unknown_or_invalid_scenario_weights",
+          "public_206_calibrated": "insufficient_prior_results",
+          "xg_base_662": "unknown_or_invalid_scenario_weights",
+          "xg_goalie_661": "unknown_or_invalid_scenario_weights",
+          "xg_no_goalie_661": "unknown_or_invalid_scenario_weights",
+          "xg_ot_662": "unknown_or_invalid_scenario_weights",
+          "xg_travel_ot_662": "unknown_or_invalid_scenario_weights"
+        },
+        "model_version": "nhl-joint-match-320-v12",
+        "models": {
+          "public_206": {
+            "ml": {
+              "away": 0.4844425702299616,
+              "home": 0.5155574297700384
+            },
+            "rt": {
+              "away": 0.3487843077171882,
+              "draw": 0.22888125667641263,
+              "home": 0.42233443560639916
+            }
+          }
+        },
+        "personnel_660_present": true,
+        "run_id": "52010437063",
+        "start_utc": "2026-12-27T03:00:00Z"
+      },
+      {
+        "away": "VGK",
+        "calibration": {
+          "challenger_664_calibrated": {
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+            "minimum_prior_results": 100,
+            "objective": "mean_ml_and_rt_log_loss_equal_weight",
+            "odds_used": false,
+            "official": false,
+            "production_changed": false,
+            "source_cutoff_exclusive": "2026-12-26",
+            "status": "insufficient_prior_results",
+            "temperature": null,
+            "temperature_grid": [
+              0.7,
+              0.85,
+              1.0,
+              1.15,
+              1.3,
+              1.5
+            ],
+            "training_n": 0,
+            "version": "joint-temperature-ml-rt-v1"
+          },
+          "public_206_calibrated": {
+            "fitted_as_of_utc": "2026-12-26T21:27:45.462968+00:00",
+            "minimum_prior_results": 100,
+            "objective": "mean_ml_and_rt_log_loss_equal_weight",
+            "odds_used": false,
+            "official": false,
+            "production_changed": false,
+            "source_cutoff_exclusive": "2026-12-26",
+            "status": "insufficient_prior_results",
+            "temperature": null,
+            "temperature_grid": [
+              0.7,
+              0.85,
+              1.0,
+              1.15,
+              1.3,
+              1.5
+            ],
+            "training_n": 0,
+            "version": "joint-temperature-ml-rt-v1"
+          }
+        },
+        "date": "2026-12-26",
+        "game_id": "2026020611",
+        "home": "SJS",
+        "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
+        "missing": {
+          "challenger_664_calibrated": "insufficient_prior_results",
+          "public_206_calibrated": "insufficient_prior_results"
+        },
+        "model_version": "nhl-joint-match-320-v12",
+        "models": {
+          "challenger_664": {
+            "ml": {
+              "away": 0.5590810597846327,
+              "home": 0.4409189402153673
+            },
+            "rt": {
+              "away": 0.4851257894736842,
+              "draw": 0.17286842105263156,
+              "home": 0.3420057894736842
+            }
+          },
+          "goalie_658": {
+            "ml": {
+              "away": 0.6354468421052633,
+              "home": 0.36455315789473686
+            },
+            "rt": {
+              "away": 0.5501742105263159,
+              "draw": 0.17055052631578949,
+              "home": 0.27927526315789475
+            }
+          },
+          "goalie_659": {
+            "ml": {
+              "away": 0.6656078947368421,
+              "home": 0.33439210526315793
+            },
+            "rt": {
+              "away": 0.5878063157894737,
+              "draw": 0.15559315789473682,
+              "home": 0.25660052631578945
+            }
+          },
+          "integrated": {
+            "ml": {
+              "away": 0.6294573684210526,
+              "home": 0.3705426315789474
+            },
+            "rt": {
+              "away": 0.5433426315789474,
+              "draw": 0.17222473684210526,
+              "home": 0.2844326315789474
+            }
+          },
+          "legacy_base_662": {
+            "ml": {
+              "away": 0.595455,
+              "home": 0.4045450000000001
+            },
+            "rt": {
+              "away": 0.5072105263157896,
+              "draw": 0.17648894736842108,
+              "home": 0.3163005263157895
+            }
+          },
+          "legacy_ot_662": {
+            "ml": {
+              "away": 0.5827147030187886,
+              "home": 0.4172852969812115
+            },
+            "rt": {
+              "away": 0.5072105263157896,
+              "draw": 0.17648894736842108,
+              "home": 0.3163005263157895
+            }
+          },
+          "legacy_travel_ot_662": {
+            "ml": {
+              "away": 0.5848641248952064,
+              "home": 0.4151358751047935
+            },
+            "rt": {
+              "away": 0.5094578947368421,
+              "draw": 0.17625999999999997,
+              "home": 0.31428210526315786
+            }
+          },
+          "public_206": {
+            "ml": {
+              "away": 0.49941567274267673,
+              "home": 0.5005843272573233
+            },
+            "rt": {
+              "away": 0.39369448735790674,
+              "draw": 0.24385131655665215,
+              "home": 0.36245419608544105
+            }
+          },
+          "xg_base_662": {
+            "ml": {
+              "away": 0.4985328947368421,
+              "home": 0.501467105263158
+            },
+            "rt": {
+              "away": 0.4075242105263158,
+              "draw": 0.18201736842105265,
+              "home": 0.4104584210526316
+            }
+          },
+          "xg_goalie_661": {
+            "ml": {
+              "away": 0.5338268421052632,
+              "home": 0.46617315789473673
+            },
+            "rt": {
+              "away": 0.4431433041698838,
+              "draw": 0.1813629755244921,
+              "home": 0.3754937203056241
+            }
+          },
+          "xg_no_goalie_661": {
+            "ml": {
+              "away": 0.59965,
+              "home": 0.40035
+            },
+            "rt": {
+              "away": 0.51365,
+              "draw": 0.17199,
+              "home": 0.31436000000000003
+            }
+          },
+          "xg_ot_662": {
+            "ml": {
+              "away": 0.48539351482665455,
+              "home": 0.5146064851733455
+            },
+            "rt": {
+              "away": 0.4075242105263158,
+              "draw": 0.18201736842105265,
+              "home": 0.4104584210526316
+            }
+          },
+          "xg_travel_ot_662": {
+            "ml": {
+              "away": 0.48758411712929256,
+              "home": 0.5124158828707075
+            },
+            "rt": {
+              "away": 0.40971526315789475,
+              "draw": 0.1820163157894737,
+              "home": 0.4082684210526316
+            }
+          }
+        },
+        "personnel_660_present": true,
+        "run_id": "52010437063",
+        "start_utc": "2026-12-27T03:00:00Z"
       }
     ],
     "integrated_games": 11,
-    "integrated_sha256": "fccd7ede6361c427288caaed2f3e203a8357c5b3f75bfde4aeb9727854159981",
-    "issued_at_utc": "2026-12-22T23:47:32.433788+00:00",
+    "integrated_sha256": "e557cd40e81e0c4c273052afceab6f6c684090267222e680c9d06cd40fbcd8fe",
+    "issued_at_utc": "2026-12-26T21:27:45.532410+00:00",
     "kind": "nhl_integrated_validation_forecast_663",
     "prospective_calibration_version": "joint-temperature-ml-rt-v1",
-    "public_sha256": "75c73b37e928c9e945f6de913cee479f72d1c313af073daf2061f769cd0f366c",
-    "run_id": "51200101043",
+    "public_sha256": "f6e37047783e6c158312839bbf2a59f4d887c37562200b5aa8136455eacd7f5c",
+    "run_id": "52010437063",
     "scheduled_public_games": 11,
     "skipped": {}
   },
   "daily_refresh_day": "2026-12-26",
-  "generated_at_utc": "2026-12-26T11:26:26.492192+00:00",
+  "generated_at_utc": "2026-12-26T21:27:45.694470+00:00",
   "kind": "nhl_integrated_validation_663",
   "missing": {
-    "challenger_664:unknown_or_invalid_scenario_weights": 2,
-    "challenger_664_calibrated:insufficient_prior_results": 9,
-    "challenger_664_calibrated:raw_model_unavailable": 2,
-    "goalie_658:unknown_or_invalid_scenario_weights": 3,
-    "goalie_659:unknown_or_invalid_scenario_weights": 3,
-    "integrated:unknown_or_invalid_scenario_weights": 3,
-    "legacy_base_662:unknown_or_invalid_scenario_weights": 3,
-    "legacy_ot_662:unknown_or_invalid_scenario_weights": 3,
-    "legacy_travel_ot_662:unknown_or_invalid_scenario_weights": 3,
-    "public_206_calibrated:insufficient_prior_results": 11,
-    "xg_base_662:unknown_or_invalid_scenario_weights": 3,
-    "xg_goalie_661:unknown_or_invalid_scenario_weights": 3,
-    "xg_no_goalie_661:unknown_or_invalid_scenario_weights": 3,
-    "xg_ot_662:unknown_or_invalid_scenario_weights": 3,
-    "xg_travel_ot_662:unknown_or_invalid_scenario_weights": 3
+    "challenger_664:unknown_or_invalid_scenario_weights": 5,
+    "challenger_664_calibrated:insufficient_prior_results": 17,
+    "challenger_664_calibrated:raw_model_unavailable": 5,
+    "goalie_658:unknown_or_invalid_scenario_weights": 6,
+    "goalie_659:unknown_or_invalid_scenario_weights": 6,
+    "integrated:unknown_or_invalid_scenario_weights": 6,
+    "legacy_base_662:unknown_or_invalid_scenario_weights": 6,
+    "legacy_ot_662:unknown_or_invalid_scenario_weights": 6,
+    "legacy_travel_ot_662:unknown_or_invalid_scenario_weights": 6,
+    "public_206:public_snapshot_missing_or_ineligible": 1,
+    "public_206_calibrated:insufficient_prior_results": 21,
+    "public_206_calibrated:raw_model_unavailable": 1,
+    "xg_base_662:unknown_or_invalid_scenario_weights": 6,
+    "xg_goalie_661:unknown_or_invalid_scenario_weights": 6,
+    "xg_no_goalie_661:unknown_or_invalid_scenario_weights": 6,
+    "xg_ot_662:unknown_or_invalid_scenario_weights": 6,
+    "xg_travel_ot_662:unknown_or_invalid_scenario_weights": 6
   },
   "odds_used": false,
   "official": false,
@@ -4233,9 +4914,9 @@
       "verdict": "experiment_insufficient_evidence"
     }
   },
-  "pending": 13,
+  "pending": 24,
   "personnel_660_ablation": "not_identifiable_no_frozen_pre660_counterfactual",
-  "personnel_660_present": 13,
+  "personnel_660_present": 24,
   "production_changed": false,
   "rerun_input_differs": false,
   "settled": 0,
@@ -4244,7 +4925,7 @@
     "2026-12-22": "HTTPError"
   },
   "settlement_through_exclusive": "2026-12-26",
-  "unique_first_forecasts": 13,
+  "unique_first_forecasts": 24,
   "walk_forward_temperature": {
     "goalie_659": {
       "ml": {
