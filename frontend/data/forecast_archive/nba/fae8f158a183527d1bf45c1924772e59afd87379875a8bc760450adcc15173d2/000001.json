@@ -1,0 +1,145 @@
+{
+  "sport": "nba",
+  "as_of_utc": "2026-12-26T15:41:00.248358Z",
+  "odds_used_in_sport_model": false,
+  "events": [
+    {
+      "event_id": "401910191",
+      "start_utc": "2026-12-27T00:00:00Z",
+      "participants": [
+        "ORL",
+        "TOR"
+      ],
+      "official_baseline": 0.669396752416564,
+      "challenger": 0.7286843863810671,
+      "final_probability": null,
+      "forecast": {
+        "stage": "initial",
+        "probabilities": {
+          "home": 0.669396752416564,
+          "away": 0.33060324758343596
+        },
+        "model_version": "nba-existing-baselines",
+        "assumptions": [
+          "Existing source-model forecast; availability has not been independently audited by this adapter."
+        ],
+        "unresolved_inputs": [
+          "Current lineup and availability not verified by this adapter"
+        ],
+        "selection_status": "NOT_EVALUATED",
+        "calibration_certified": false,
+        "forecast_role": "base",
+        "point_in_time_sources_verified": false,
+        "source_probability_field": "elo_p_home",
+        "source_classification": "unvalidated_model_output",
+        "release": {
+          "forecast_model_version": "nba-existing-baselines",
+          "serving_state": "legacy_unregistered",
+          "release_status": "legacy_unregistered",
+          "serving_approved": false,
+          "statistically_certified": false,
+          "release_approval_ref": null,
+          "registry_fingerprint": null
+        }
+      },
+      "experimental_forecasts": [
+        {
+          "stage": "initial",
+          "probabilities": {
+            "home": 0.7286843863810671,
+            "away": 0.27131561361893286
+          },
+          "model_version": "nba-existing-baselines-hybrid-challenger",
+          "assumptions": [
+            "Experimental guarded NBA challenger; shown separately from Elo baseline."
+          ],
+          "unresolved_inputs": [
+            "Out-of-sample calibration and production approval are pending."
+          ],
+          "selection_status": "NOT_EVALUATED",
+          "calibration_certified": false,
+          "forecast_role": "experimental"
+        }
+      ],
+      "forecast_unavailable_reason": null,
+      "source_candidate_available": true,
+      "point_in_time_sources_verified": false,
+      "quality_evidence": {},
+      "quality_gate": {
+        "version": "data-quality-2026-27.1-v1",
+        "status": "incomplete",
+        "missing": [
+          "common_distribution",
+          "explicit_no_odds_declaration",
+          "independent_schedule_coverage",
+          "market_definitions",
+          "nba_integrity",
+          "required_input_policy",
+          "scenario_sensitivity"
+        ],
+        "contradictions": [],
+        "coverage_expected": null,
+        "coverage_actual": 8,
+        "scenario_sensitivity": null,
+        "model_comparison": {
+          "official": 0.669396752416564,
+          "challenger": 0.7286843863810671,
+          "difference_pp": 5.928763396450309
+        },
+        "computed_markets": null,
+        "calibration_certified": false,
+        "selection_approved": false,
+        "evidence_sha256": "f5c8dcb395ae7e566458ee447dfdccbd203e61318b76fcf4dbab52138c30b8a1"
+      }
+    }
+  ],
+  "source_revision": "nba-existing-baselines",
+  "verified_point_in_time_source": false,
+  "source_input_declares_no_odds": false,
+  "automatic_promotion": false,
+  "quality_context": {
+    "source_input_declares_no_odds": false,
+    "expected_event_ids": null,
+    "actual_event_ids": [
+      "401910187",
+      "401910188",
+      "401910189",
+      "401910190",
+      "401910191",
+      "401910192",
+      "401910193",
+      "401910194"
+    ]
+  },
+  "source_model_output": {
+    "game_id": "401910191",
+    "tipoff_utc": "2026-12-27T00:00:00Z",
+    "home_team": "ORL",
+    "away_team": "TOR",
+    "elo_p_home": 0.669396752416564,
+    "challenger_p_home": 0.7286843863810671,
+    "hybrid_p_home": 0.7286843863810671,
+    "hybrid_route": "challenger",
+    "dual_challenger": false,
+    "eligible_for_bet": false,
+    "status": "unvalidated_candidate"
+  },
+  "source_output_sha256": "e85a22fb56b68b68ff1034ce32bb3bb0acd5a5c29a397e001215957798c21830",
+  "source_output_sha256_scope": "event",
+  "model_provenance": {
+    "data_role": "historical_training_history",
+    "model_code_sha256": "1cee1bd0884eaf344cf35a37b8de4f78c5388816a04a4811b22a11e4c8c2cda3",
+    "training_data_sha256": "e255bf313aba98a779f425388b316e279a9fcf4a65b99e1785b9f067cdca5093",
+    "training_cutoff_utc": "2026-12-26T03:30:00+00:00",
+    "model_code_revision": "75aaa2338e90cc82b5deb36e39d22d1888bf200e",
+    "model_family": "nba-existing-baselines",
+    "forecast_model_version": "nba-existing-baselines",
+    "source_output_sha256": "e85a22fb56b68b68ff1034ce32bb3bb0acd5a5c29a397e001215957798c21830"
+  },
+  "revision": 1,
+  "parent_snapshot_sha256": null,
+  "changes": [],
+  "emitted_at_utc": "2026-12-26T15:41:00.784318+00:00",
+  "emission_kind": "pregame",
+  "content_sha256": "0247a0827c5241ee10abb5f70a388923d3ebd172683633eb77384c936a0ae197"
+}
