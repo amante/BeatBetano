@@ -82,3 +82,47 @@ to other sports.
   actual coverage, unmapped editions, paired metrics and the explicit
   experimental verdict. Use stable independent seasons and prospective
   evaluation before any calibration or promotion.
+
+
+## Edition enrichment (PR 676)
+
+The expanded `surface_editions.py` registry is a versioned, offline crosswalk
+of circuit + edition year + reviewed ESPN display name. The ATP official
+calendars (2024–27), WTA official 2026 calendar and individual WTA/ITF pages are
+primary evidence. Archived year-specific WTA Tour and WTA 125 summaries,
+Perfect Tennis's 2024 calendar, and Tennis Majors' 2027 schedule provide an
+explicit secondary tier. URLs and conservative first-observed timestamps are
+stored with the resolved metadata. No external scraping during daily runs.
+Unknown aliases, seasons, conflicting surfaces and misleading labels (notably
+the ESPN "FAGE WTA Finals Indian Wells" entries) remain unresolved. Court
+setting is the scheduled tournament setting, not the actual match roof state;
+unverified settings remain null. For example, Linz 2026 was indoor clay
+rather than the prior indoor hard. WTA 125 is explicitly represented; future
+125 calendars are incomplete and require maintenance.
+
+Coverage is reported per tour with observed surface counts, source tiers,
+court settings, unmatched editions and a 95% per-tour data-quality target.
+A coverage target is not a model promotion threshold. The earlier 675
+artifact supports a preliminary alias-level projection above 99% but the
+workflow must measure the entire current history; it does not prove accuracy
+of every identity or result. BASE code, inputs and probabilities are unchanged.
+The challenger uses surface as before; indoor/outdoor is captured as metadata,
+not a new performance coefficient.
+
+### Historical diagnostic versus strict validation
+
+The same workflow produces two distinct reports:
+- Strict observed-time replay: original real availability gates, no fabricated
+  timestamps, and only truly visible records before the matchday.
+- `retrospective_research`: 2024 warmup, fixed parameters, 2025 and 2026
+  separated, weekly Monday UTC cutoffs and a strict 48-hour start-time embargo
+  for training. Metadata and outcomes are taken from the current archive;
+  true settlement/availability in the past is not known. This is a diagnostic
+  under a stated lag assumption, not a verified point-in-time backtest.
+  No retrospective forecast is published or used as a prospective result.
+  Each candidate is compared against BASE on exactly the same outcomes, and
+  a four-way common cohort supports ablations. Report Brier, log loss,
+  accuracy and reliability; no fitting to these evaluation years or automatic
+  promotion. Qualifiers, WTA 125 and unusual formats are not yet modeled
+  separately; segment analysis and mature prospective evaluation remain
+  necessary before adoption.
