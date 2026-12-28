@@ -1,0 +1,31 @@
+name: Tennis expanded technical coverage
+on:
+  pull_request:
+    paths:
+      - 'tennis/technical_coverage_expanded.py'
+      - 'tennis/technical_source_coverage.py'
+      - 'tennis/tests/test_technical_coverage_expanded.py'
+      - '.github/workflows/tennis-technical-coverage-expanded.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  expanded:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Test coverage and attribution guards
+        run: python -m unittest discover -s tennis/tests -v
+      - name: Audit qualifying and licensed sample sources
+        run: python -m tennis.technical_coverage_expanded --noncommercial-coverage-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tennis-expanded-coverage-${{ github.run_id }}
+          path: results/tennis-coverage-expanded.json
+          if-no-files-found: warn
+          retention-days: 30
