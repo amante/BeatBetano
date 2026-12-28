@@ -6,6 +6,8 @@ The registry is a partial seed, not proof of tour coverage. Metadata acquired
 """
 import re
 import unicodedata
+from collections import defaultdict
+from tennis.surface_editions import ROWS, VERIFIED_AT
 from datetime import datetime, timezone
 
 AVAILABLE_FROM = datetime(2026, 12, 28, 3, 19, 9, tzinfo=timezone.utc)
@@ -44,6 +46,19 @@ def normalize(value):
     return " ".join(unicodedata.normalize("NFKC", str(value or "")).casefold().split())
 
 
+# Build once rather than repeatedly normalizing every alias in walk-forward.
+_INDEX = defaultdict(list)
+for tours, years, surface, aliases, source in RULES:
+    for tour in tours:
+        for year in years:
+            for alias in aliases:
+                _INDEX[(tour,year,normalize(alias))].append(
+                    (surface,None,source,1,AVAILABLE_FROM))
+for tour,year,name,surface,setting,source,priority in ROWS:
+    _INDEX[(tour,year,normalize(name))].append(
+        (surface,setting,source,priority,VERIFIED_AT))
+
+
 def resolve(row, as_of):
     if as_of < AVAILABLE_FROM:
         return None
@@ -62,11 +77,19 @@ def resolve(row, as_of):
     if not (starts.year == year or (starts.year == year-1 and starts.month == 12)):
         return None
     name = normalize(row.get("tournament_name"))
-    matches = [(surface, source) for tours, years, surface, aliases, source in RULES
-               if tour in tours and year in years and name in {normalize(a) for a in aliases}]
-    if len({surface for surface, _ in matches}) != 1:
+    matches = [m for m in _INDEX.get((tour,year,name),()) if m[4] <= as_of]
+    if len({m[0] for m in matches}) != 1:
         return None
-    return {"surface": matches[0][0], "edition": row["tournament_id"],
-            "source_urls": sorted({source for _,source in matches}),
-            "available_from_utc": AVAILABLE_FROM.isoformat(),
-            "method": "exact_tournament_name_circuit_edition_year"}
+    # Any surface disagreement is unsafe, even with an official source.
+    # Setting conflicts are independently withheld, not silently guessed.
+    settings={m[1] for m in matches if m[1] is not None}
+    setting=next(iter(settings)) if len(settings)==1 else None
+    priority=min(m[3] for m in matches)
+    return {"surface":matches[0][0], "court_setting":setting,
+            "edition":row["tournament_id"],
+            "source_urls":sorted({m[2] for m in matches},key=lambda url:(
+                min(m[3] for m in matches if m[2]==url),url)),
+            "source_tier":"official" if priority==1 else "fallback",
+            "available_from_utc":max(m[4] for m in matches).isoformat(),
+            "method":"exact_tournament_name_circuit_edition_year",
+            "setting_scope":"scheduled_tournament_not_actual_roof"}

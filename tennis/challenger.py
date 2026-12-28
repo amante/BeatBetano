@@ -8,7 +8,7 @@ from pathlib import Path
 from tennis.player_elo import _ratings, _moment, _tour, INITIAL_RATING, K_FACTOR, MIN_PLAYER_MATCHES
 from tennis.surface_catalog import resolve
 
-VERSION = "tennis-surface-ctl-shadow-v1"
+VERSION = "tennis-surface-ctl-shadow-v2"
 SURFACE_PRIOR = 12
 MIN_SURFACE_MATCHES = 5
 CTL_WINDOW = 180
@@ -25,17 +25,25 @@ def probability(delta):
 def code_digest():
     root = Path(__file__).parent
     return hashlib.sha256(b"".join((root / f).read_bytes() for f in
-        ("player_elo.py", "surface_catalog.py", "challenger.py"))).hexdigest()
+        ("player_elo.py", "surface_catalog.py", "surface_editions.py", "challenger.py"))).hexdigest()
 
 
 def train(history, tour, as_of):
     # Reuse exactly the BASE chronology, eligibility and conflict filtering.
     rows, overall, counts = _ratings(history, tour, as_of)
+    return _train_rows(rows, as_of, as_of, overall, counts)
+
+
+def _train_rows(rows, as_of, metadata_as_of, overall=None, counts=None):
+    # Explicit metadata clock is used only in retrospective research. The
+    # prospective wrapper above always supplies the real prediction time.
     replay, surface_rating = {}, {}
+    played = Counter()
     surface_counts, recent_counts = Counter(), Counter()
     residuals, weights = defaultdict(float), defaultdict(float)
     coverage = Counter()
     unknown = Counter()
+    settings, tiers = Counter(), Counter()
     for row in rows:
         a,b = str(row["home_player_id"]), str(row["away_player_id"])
         actual = float(str(row["winner_player_id"]) == a)
@@ -52,24 +60,28 @@ def train(history, tour, as_of):
                 recent_counts[p] += 1
         change = K_FACTOR*residual
         replay[a],replay[b] = r_a+change,r_b-change
-        meta = resolve(row,as_of)
+        played[a]+=1
+        played[b]+=1
+        meta = resolve(row,metadata_as_of)
         if not meta:
             unknown[(str(row.get("tournament_id") or ""),str(row.get("tournament_name") or ""))] += 1
             continue
         s = meta["surface"]
         coverage[s] += 1
+        settings[meta["court_setting"] or "unknown"] += 1
+        tiers[meta["source_tier"]] += 1
         k1,k2=(a,s),(b,s)
         q1,q2=surface_rating.get(k1,INITIAL_RATING),surface_rating.get(k2,INITIAL_RATING)
         change=K_FACTOR*(actual-probability(q1-q2))
         surface_rating[k1],surface_rating[k2]=q1+change,q2-change
         surface_counts[k1]+=1
         surface_counts[k2]+=1
-    return {"rows":rows,"overall":overall,"counts":counts,"surface_rating":surface_rating,
+    return {"rows":rows,"overall":replay if overall is None else overall,"counts":played if counts is None else counts,"surface_rating":surface_rating,
             "surface_counts":surface_counts,"recent_counts":recent_counts,
-            "residuals":residuals,"weights":weights,"coverage":coverage,"unknown":unknown}
+            "residuals":residuals,"weights":weights,"coverage":coverage,"unknown":unknown,"court_settings":settings,"source_tiers":tiers}
 
 
-def forecast(game, state, as_of):
+def forecast(game, state, as_of, *, metadata_as_of=None):
     out={"model_version":VERSION,"calibrated":False,"official":False,"odds_used":False,
          "automatic_promotion":False,"probabilities":{"base":None,"surface_only":None,"ctl_only":None,"combined":None}}
     if _moment(game["start_utc"])<=as_of:
@@ -83,7 +95,7 @@ def forecast(game, state, as_of):
     delta=ra-rb
     probs=out["probabilities"]
     probs["base"]=probability(delta)
-    meta=resolve(game,as_of)
+    meta=resolve(game,metadata_as_of or as_of)
     out["surface_evidence"]=meta
     out["surface_status"]="unknown_surface" if not meta else "insufficient_surface_history"
     out["ctl_status"]="insufficient_recent_history"
@@ -126,6 +138,7 @@ def attach(source, games, history, as_of_utc):
     for tour,state in states.items():
         by_tour[tour]={"training_matches":len(state["rows"]),"surface_counts":dict(state["coverage"]),
                        "unmapped_matches":sum(state["unknown"].values()),
+                       "court_settings":dict(state["court_settings"]),"source_tiers":dict(state["source_tiers"]),
                        "unmapped_editions":[{"tournament_id":tid,"name":name,"matches":n}
                            for (tid,name),n in state["unknown"].most_common()]}
     source["tennis_shadow"]={"model_version":VERSION,"code_sha256":code_digest(),
@@ -146,6 +159,19 @@ def attach(source, games, history, as_of_utc):
             shadow={"status":"base_unavailable","model_version":VERSION}
         event["surface_ctl_shadow"]=shadow
     return source
+
+
+def paired_metrics(items):
+    def score(index):
+        ps=[(r[index],r[2]) for r in items]
+        bins=defaultdict(list)
+        for p,y in ps:bins[min(9,int(p*10))].append((p,y))
+        return {"brier":sum((p-y)**2 for p,y in ps)/len(ps),
+                "log_loss":-sum(math.log(max(1e-15,p if y else 1-p)) for p,y in ps)/len(ps),
+                "accuracy":sum((p>=.5)==bool(y) for p,y in ps)/len(ps),
+                "reliability":[{"bin":i,"n":len(v),"mean_probability":sum(p for p,y in v)/len(v),
+                                "observed_frequency":sum(y for p,y in v)/len(v)} for i,v in sorted(bins.items())]}
+    return {"n":len(items),"base":score(0) if items else None,"candidate":score(1) if items else None}
 
 
 def evaluate(history, as_of=None):
@@ -191,19 +217,8 @@ def evaluate(history, as_of=None):
             if all(prediction[k] is not None for k in ("surface_only","ctl_only","combined")):
                 for name in ("surface_only","ctl_only","combined"):
                     common[(_tour(row),name)].append((base,prediction[name],y))
-    def metrics(items):
-        def score(index):
-            ps=[(r[index],r[2]) for r in items]
-            bins=defaultdict(list)
-            for p,y in ps:bins[min(9,int(p*10))].append((p,y))
-            return {"brier":sum((p-y)**2 for p,y in ps)/len(ps),
-                    "log_loss":-sum(math.log(max(1e-15,p if y else 1-p)) for p,y in ps)/len(ps),
-                    "accuracy":sum((p>=.5)==bool(y) for p,y in ps)/len(ps),
-                    "reliability":[{"bin":i,"n":len(v),"mean_probability":sum(p for p,y in v)/len(v),
-                                    "observed_frequency":sum(y for p,y in v)/len(v)} for i,v in sorted(bins.items())]}
-        return {"n":len(items),"base":score(0) if items else None,"candidate":score(1) if items else None}
     def group(values):
-        return {tour:{name:metrics(values[(tour,name)]) for name in ("surface_only","ctl_only","combined")}
+        return {tour:{name:paired_metrics(values[(tour,name)]) for name in ("surface_only","ctl_only","combined")}
                 for tour in ("ATP","WTA")}
     return {"model_version":VERSION,"policy":"strict archived availability before UTC matchday; no reconstructed timestamps",
             "valid_history_rows":len(rows),"first_available_utc":first_available.isoformat(),
@@ -221,15 +236,29 @@ def main():
     from datetime import datetime, timezone
     now=datetime.now(timezone.utc)
     states={tour:train(history,tour,now) for tour in ("ATP","WTA")}
-    result=evaluate(history)
+    result=evaluate(history,now)
+    from tennis.retrospective import evaluate_retrospective
+    result["retrospective_research"]=evaluate_retrospective(history,now)
     result["coverage"]={tour:{"training_matches":len(s["rows"]),"surface_counts":dict(s["coverage"]),
                               "unmapped_matches":sum(s["unknown"].values()),
+                              "court_settings":dict(s["court_settings"]),"source_tiers":dict(s["source_tiers"]),
+                              "coverage_fraction":sum(s["coverage"].values())/len(s["rows"]) if s["rows"] else None,
                               "unmapped_editions":[{"tournament_id":tid,"name":name,"matches":n}
                                   for (tid,name),n in s["unknown"].most_common()]} for tour,s in states.items()}
+    result["coverage_target"] = {"minimum_per_tour":0.95,
+        "met":all((x["coverage_fraction"] or 0)>=.95 for x in result["coverage"].values()),
+        "note":"coverage is a data-quality screen, not a model promotion criterion"}
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
-    print(json.dumps({k:v for k,v in result.items() if k!="coverage"}))
+    print(json.dumps({"coverage":{tour:{k:v for k,v in value.items() if k!="unmapped_editions"}
+                                 for tour,value in result["coverage"].items()},
+                      "coverage_target":result["coverage_target"],
+                      "strict_eligible_event_days":result["eligible_event_days"],
+                      "retrospective_cohort":{tour:{year:v["eligible_base"] for year,v in seasons.items()}
+                          for tour,seasons in result["retrospective_research"]["results"].items()},
+                      "verdict":"experiment_only"}))
 
 
 if __name__=="__main__":
     main()
+

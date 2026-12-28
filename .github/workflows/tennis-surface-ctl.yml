@@ -11,14 +11,14 @@ permissions:
 jobs:
   research:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
       - run: python -m unittest discover -s tennis/tests -v
-      - name: Audit archived history and strict chronological comparisons
+      - name: Audit metadata, strict chronology and retrospective diagnostic
         run: python -m tennis.challenger --history frontend/data/history.json --output results/tennis-surface-ctl.json
       - uses: actions/upload-artifact@v4
         with:
