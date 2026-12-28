@@ -25,3 +25,10 @@ jobs:
           name: tennis-surface-ctl-${{ github.run_id }}
           path: results/tennis-surface-ctl.json
           retention-days: 90
+      - name: Research hierarchical surface and conditional CTL (2025 fit, 2026 diagnostic)
+        run: python -m tennis.redesign --history frontend/data/history.json --output results/tennis-redesign-677.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tennis-redesign-677-${{ github.run_id }}
+          path: results/tennis-redesign-677.json
+          retention-days: 90

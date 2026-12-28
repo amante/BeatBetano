@@ -126,3 +126,48 @@ The same workflow produces two distinct reports:
   promotion. Qualifiers, WTA 125 and unusual formats are not yet modeled
   separately; segment analysis and mature prospective evaluation remain
   necessary before adoption.
+
+
+## PR 677: hierarchical surface and conditional CTL research
+
+The previous v2 candidate did not beat BASE Brier on either 2025 or 2026
+circuit. This PR creates an isolated, reproducible alternative rather than
+changing `player_elo.py` or the daily published v2 shadow.
+
+- Keep the same overall Elo (K=24). A surface offset (K=12, prior sample
+  12, cap +/-160 Elo) learns the surprise relative to overall Elo plus prior
+  surface offsets, rather than training a second absolute Elo.
+- CTL uses the remaining pre-update conditional residual on verified
+  surfaces only (180-day window, 60-day half-life, prior weight 8, scale
+  160 Elo); joint weights may shrink it to zero. These fixed design values
+  are hypotheses, not fitted on 2026.
+- Known WTA125 versus main level is identified conservatively from edition
+  evidence already in the catalog, not prize money or odds. Unknown level
+  gets no tier adjustment. The secondary candidate permits a bounded
+  WTA125 interaction on BASE logit only if at least 250 fit examples at
+  each known WTA level; report ATP majors/masters/other and WTA main/125/
+  major/unknown separately. Next Gen short-set format is excluded from
+  candidate features, but BASE replay is untouched.
+- Constrained ridge logistic coefficients (no intercept, symmetry under
+  swapping players, base multiplier .5–1.5 with penalty centered on 1,
+  nonnegative component weights shrunk toward 0) are fitted independently
+  for ATP and WTA on 2025 common-sample event-time predictions. 2024
+  warmup, weekly frozen Monday cutoff, strict 48h start proxy embargo.
+  Fixed ridge .02 and deterministic coordinate search; no odds.
+- Compare BASE, legacy v2, temperature-only calibration, hierarchical
+  surface, conditional CTL, joint, and eligible WTA125 interaction on the
+  exact same 2026 cohort. Report coverage, Brier, log loss, accuracy, ten
+  reliability bins, favorite overconfidence gaps, feature correlations,
+  level/surface segments, and indicative paired weekly-block bootstrap.
+  These are diagnostics, not automatic promotion criteria.
+
+2026 was already examined in PR 676 and is NOT a pristine independent
+holdout. Backfilled records and metadata lack verified historical arrival
+times; weekly start-time embargo is a proxy, not proof. No config is
+selected on 2026 or installed automatically. The report includes model/code
+and source history hashes. A subsequent explicitly reviewed configuration
+must be frozen before prospective 2027 evaluation. Do not score this
+retrospective study as a live forecast. Existing strict and daily BASE/v2
+research workflows remain intact. TAS, player availability, match format
+beyond the Next Gen guard, and full tournament-level verification remain
+pending.
