@@ -96,6 +96,11 @@ on:
         description: 'UTC/NHL schedule day (YYYY-MM-DD); leave blank for current UTC date'
         required: false
         type: string
+      settle_only:
+        description: 'Settle previous games only (no new pregame predictions)'
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -118,6 +123,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           REQUESTED_DAY: ${{ inputs.day }}
+          SETTLE_ONLY: ${{ inputs.settle_only }}
         run: |
           python - <<'PY'
           import json, os, urllib.request
@@ -129,7 +135,8 @@ jobs:
           requested = os.environ.get("REQUESTED_DAY", "").strip()
           now = datetime.now(timezone.utc)
           day = requested or now.astimezone(ZoneInfo("America/New_York")).date().isoformat()
-          active = event == "workflow_dispatch"
+          manual_settle = event == "workflow_dispatch" and os.environ.get("SETTLE_ONLY", "").lower() == "true"
+          active = event == "workflow_dispatch" and not manual_settle
           if event == "schedule":
               day = now.astimezone(ZoneInfo("America/New_York")).date().isoformat()
               url = f"https://api-web.nhle.com/v1/schedule/{day}"
@@ -160,7 +167,7 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write(f"active={str(active).lower()}\n")
               output.write(f"day={day}\n")
-              settle_due = event == "schedule" and 8 <= now.astimezone(ZoneInfo("America/Santiago")).hour <= 11
+              settle_due = manual_settle or (event == "schedule" and 8 <= now.astimezone(ZoneInfo("America/Santiago")).hour <= 11)
               output.write(f"settle_due={str(settle_due).lower()}\n")
           PY
   test:
@@ -176,7 +183,7 @@ jobs:
       - run: python -m unittest nhl.tests.test_edge_capture_cli -v
       - run: node --test frontend/tests/test_nhl_integrated_655.js
   capture:
-    if: github.event_name != 'pull_request' && (github.event_name == 'workflow_dispatch' || needs.schedule-window.outputs.active == 'true')
+    if: github.event_name != 'pull_request' && needs.schedule-window.outputs.active == 'true'
     needs: schedule-window
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -993,9 +1000,9 @@ jobs:
 
   daily-challenger-settlement:
     needs: schedule-window
-    if: github.event_name == 'schedule' && needs.schedule-window.outputs.settle_due == 'true' && needs.schedule-window.outputs.active != 'true'
+    if: github.event_name != 'pull_request' && needs.schedule-window.outputs.settle_due == 'true' && needs.schedule-window.outputs.active != 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:
