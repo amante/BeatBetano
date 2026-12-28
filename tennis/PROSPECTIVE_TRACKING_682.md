@@ -1,0 +1,12 @@
+# Tennis forward tracking in PULSO (PR 682)
+
+- Starts at 681 merge (2026-12-28 04:37:03 UTC). Each ESPN ATP/WTA match is selected once: first sealed pregame revision from then on, including cases with unavailable shadow. No backfill/re-prediction, no later substitution.
+- Validate hash, chain, actual emission, original source hash, athlete IDs, unchanged BASE, frozen code/config fingerprints, and odds-free declarations. Corrections to the model require a separately named cohort; never merge different code/config fingerprints into current challenger metrics.
+- Settle only normal ESPN final observations with exact tour, source match ID and player IDs; compare winners in archived orientation. Conflict, late capture vs actual start and completed abnormal results are quarantined; otherwise wait. Settlement and availability may be conservative first-final-observation timestamps, not measured finishing times.
+- Scores are Brier, log loss, accuracy (0.5 credit for precisely tied forecast) and fixed 10-bin reliability; all differences are computed on each variant's common settled set. Overall BASE also reports all its settled games. No score for zero observations.
+- Technical CTL and full model remain withheld. Frozen partial experimental is hierarchy + TAS where available. Historical 2026 diagnostic does not count toward this prospective ledger.
+- Public JSON generated during Pages build, after existing daily collector success and at the existing hourly deploy. It is a read-only derivation, not a second scheduler or a new results capture. Calendar data and forecast archive must be maintained by the existing collector. PULSO uses Chile dates.
+- Before adoption: compare raw BASE and calibrated BASE with the partial integrated variant on matched cohorts, assess coverage/ATP/WTA/surface/TAS segments, reliability, uncertainty by day/tournament blocks, stability across an independent season; retain holdout without retuning and require sufficient observations and evidence of calibration and discrimination. No automatic promotion.
+- Run: `python -m tennis.prospective_tracking_682` (output frontend/data/tennis-tracking-682.json). For read-only diagnostic specify `--output results/tennis-tracking-682.json`.
+
+The Pages PR verification publishes a diagnostic artifact, not a live deployment. After merge, the existing deployment builds and publishes the report. The frozen model remains unchanged.
