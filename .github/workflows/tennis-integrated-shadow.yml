@@ -1,0 +1,32 @@
+name: Tennis integrated frozen shadow
+on:
+  pull_request:
+    paths:
+      - 'tennis/integrated_shadow.py'
+      - 'tennis/integrated_config_681.json'
+      - 'tennis/tests/test_integrated_shadow.py'
+      - 'multisport/daily_pipeline.py'
+      - '.github/workflows/tennis-integrated-shadow.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Validate frozen research model and guardrails
+        run: python -m unittest discover -s tennis/tests -v
+      - name: Repeat chronological diagnostic against BASE
+        run: python -m tennis.integrated_shadow
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tennis-integrated-shadow-${{ github.run_id }}
+          path: results/tennis-integrated-681.json
+          if-no-files-found: warn
+          retention-days: 90
