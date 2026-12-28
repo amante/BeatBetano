@@ -1,0 +1,30 @@
+name: Tennis technical source coverage
+on:
+  pull_request:
+    paths:
+      - 'tennis/technical_source_coverage.py'
+      - 'tennis/tests/test_technical_source_coverage.py'
+      - '.github/workflows/tennis-technical-coverage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-coverage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Test validation, counts and identity matching
+        run: python -m unittest discover -s tennis/tests -v
+      - name: Audit published ATP and WTA CSVs (noncommercial coverage only)
+        run: python -m tennis.technical_source_coverage --noncommercial-coverage-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tennis-technical-coverage-${{ github.run_id }}
+          path: results/tennis-technical-coverage.json
+          if-no-files-found: warn
+          retention-days: 30
