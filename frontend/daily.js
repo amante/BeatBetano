@@ -183,6 +183,14 @@ function renderGames(){
  $("feed-message").textContent=source
  ? "Fuente: "+(feedSource?feedSource+" · ":"")+feedAsOf+(errors.length?" · "+errors.length+" errores en fuentes. Cobertura posiblemente incompleta.":" · Calendario de la corrida. NHL/NBA y demás feeds conservan su captura propia.")+(sport==="nfl"?" · Elo exploratorio; no certificado ni ajustado por lesiones.":"")
  : "No se pudo cargar el calendario. "+feedFailure;
+ if(sport==="soccer"){
+  const coverage=source?.soccer_feeds_by_date?.[$("daily-date").value];
+  if(Array.isArray(coverage)){
+   const verified=coverage.filter(c=>c.complete===true).length;
+   const active=coverage.filter(c=>c.predictor_status==="existing_base_candidate").length;
+   $("feed-message").textContent+=" · Fútbol: "+verified+"/"+coverage.length+" fuentes verificadas para esta fecha; "+active+" competición con BASE existente. Las demás son solo calendario.";
+  }
+ }
  nhlSummary(games);renderSelection(games);stats();
  if(sport==="nhl"){
   const date=$("daily-date").value;
