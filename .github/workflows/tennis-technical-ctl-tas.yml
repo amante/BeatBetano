@@ -1,0 +1,36 @@
+name: Tennis technical CTL and TAS research
+on:
+  pull_request:
+    paths:
+      - 'tennis/**'
+      - '.github/workflows/tennis-technical-ctl-tas.yml'
+  workflow_dispatch:
+    inputs:
+      probe_date:
+        description: 'ESPN scoreboard probe date (YYYY-MM-DD)'
+        type: string
+        default: '2026-10-28'
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Run technical evidence and TAS tests
+        run: python -m unittest discover -s tennis/tests -v
+      - name: Chronological diagnostics and source coverage probe
+        env:
+          PROBE_DATE: ${{ inputs.probe_date || '2026-10-28' }}
+        run: python -m tennis.technical_audit --probe-date "$PROBE_DATE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tennis-technical-audit-${{ github.run_id }}
+          path: results/tennis-technical-audit.json
+          if-no-files-found: warn
+          retention-days: 90
