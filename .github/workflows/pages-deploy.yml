@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'frontend/**'
+      - 'tennis/prospective_tracking_682.py'
+      - 'tennis/tests/test_prospective_tracking_682.py'
       - 'backend/**'
       - 'nhl/match_context.py'
       - 'nhl/tests/test_match_context.py'
@@ -18,6 +20,8 @@ on:
   pull_request:
     paths:
       - 'frontend/**'
+      - 'tennis/prospective_tracking_682.py'
+      - 'tennis/tests/test_prospective_tracking_682.py'
       - 'backend/**'
       - 'nhl/match_context.py'
       - 'nhl/tests/test_match_context.py'
@@ -50,6 +54,9 @@ jobs:
           node --test frontend/tests/progressive-forecasts.test.cjs
           node --check frontend/daily.js
           node --check frontend/nba-predictions.js
+          node --check frontend/tennis-tracking-682.js
+          node --test frontend/tests/tennis-tracking-682.test.cjs
+          python -m unittest tennis.tests.test_prospective_tracking_682 -v
           node --check frontend/nba-tracking-670.js
           node --test frontend/tests/nba-tracking-670.test.cjs
           node --test frontend/tests/nba-forward.test.cjs
@@ -75,6 +82,14 @@ jobs:
           test -s frontend/styles.css
           test -s frontend/portal.css
           test -s frontend/daily.css
+      - name: Build and inspect prospective tennis report (read-only)
+        run: python -m tennis.prospective_tracking_682 --output results/tennis-tracking-682.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tennis-tracking-682-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/tennis-tracking-682.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Check frontend links and deployment content
         run: |
           python - <<'PY'
@@ -124,6 +139,8 @@ jobs:
         run: python -m nhl.match_context
       - name: Build public progressive forecast history
         run: python frontend/build_forecast_index.py
+      - name: Build prospective tennis tracking and settle verified finals
+        run: python -m tennis.prospective_tracking_682
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload frontend (only public, static files)
