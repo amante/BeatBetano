@@ -1,4 +1,9 @@
 import tempfile
+import gzip
+import io
+import json
+from urllib.error import HTTPError
+from unittest.mock import patch
 import unittest
 from pathlib import Path
 from nhl import integrated_validation_663 as v
@@ -219,6 +224,128 @@ class ValidationTest(unittest.TestCase):
         self.assertEqual(v.calibrate([(prior, o)]*100+[target], "integrated", "ml")["n"], 0)
         earlier = {**o, "settled_at_utc": "2026-12-21T06:00:00Z"}
         self.assertEqual(v.calibrate([(prior, earlier)]*100+[target], "integrated", "ml")["n"], 1)
+
+
+class SettlementRecoveryTest(unittest.TestCase):
+    received = "2026-12-27T14:00:00Z"
+
+    def setUp(self):
+        i, p = fixture()
+        self.forecast = v.freeze(i, p, ISSUED, "sha")["games"][0]
+        self.forecasts = {GID: self.forecast}
+        self.raw = {"id": int(GID), "gameType": 2, "gameState": "OFF",
+                    "season": 20262027, "startTimeUTC": START,
+                    "homeTeam": {"abbrev": "UTA", "score": 4},
+                    "awayTeam": {"abbrev": "VAN", "score": 3},
+                    "gameOutcome": {"lastPeriodType": "OT"}}
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.repo = Path(self.tmp.name)
+        self.archive = self.repo / "ledger"
+        self.outcomes = {}
+        clock = patch.object(v, "now", return_value=self.received)
+        clock.start()
+        self.addCleanup(clock.stop)
+
+    def run_settlement(self):
+        return v.settle(self.forecasts, self.outcomes, self.archive,
+                        "2026-12-27", repo=self.repo)
+
+    def response(self, payload):
+        return io.BytesIO(json.dumps(payload).encode())
+
+    def forbidden(self, request):
+        return HTTPError(request.full_url, 403, "Forbidden", {}, None)
+
+    def archive_score(self, payload, corrupt=False):
+        url = v.NHL_API + "score/" + DAY
+        data = json.dumps(payload, sort_keys=True, separators=(",", ":"),
+                          ensure_ascii=False).encode()
+        core = {"date": DAY, "source_hashes": {url: v.postmortem_digest(payload)}}
+        revision = v.postmortem_digest(core)
+        relative = Path("reports/nhl/daily") / DAY / "revisions" / revision
+        report = {**core, "revision_sha256": revision, "archive_path": str(relative),
+                  "generated_at_utc": "2026-12-22T08:00:00Z"}
+        public = self.repo / "frontend/data/nhl-postmortems" / (DAY + ".json")
+        public.parent.mkdir(parents=True)
+        public.write_text(json.dumps(report))
+        evidence = self.repo / relative / "evidence" / (v.postmortem_digest(url) + ".json.gz")
+        evidence.parent.mkdir(parents=True)
+        evidence.write_bytes(gzip.compress(data if not corrupt else b"{}"))
+        return evidence
+
+    def test_primary_score_and_immutable_idempotency(self):
+        with patch.object(v, "urlopen", return_value=self.response({"games": [self.raw]})) as fetch:
+            self.assertEqual(self.run_settlement(), {})
+            request = fetch.call_args.args[0]
+            self.assertIn("/score/", request.full_url)
+            self.assertEqual(request.get_header("User-agent"), "PULSO-NHL-Postmortem/1.0")
+            self.assertEqual(fetch.call_count, 1)
+        result = self.outcomes[GID]
+        self.assertEqual((result["ml"], result["rt"]), ("home", "draw"))
+        self.assertEqual(result["settled_at_utc"], self.received)
+        path = self.archive / "outcomes" / f"game-{GID}.json"
+        self.assertEqual(v.verified(path), result)
+        original = path.read_bytes()
+        with patch.object(v, "urlopen") as fetch:
+            self.assertEqual(self.run_settlement(), {})
+            fetch.assert_not_called()
+        self.assertEqual(path.read_bytes(), original)
+
+    def test_schedule_fallback_after_http_error(self):
+        def fetch(request, **kwargs):
+            if "/score/" in request.full_url:
+                raise self.forbidden(request)
+            return self.response({"gameWeek": [{"games": [self.raw]}]})
+        with patch.object(v, "urlopen", side_effect=fetch):
+            self.assertEqual(self.run_settlement(), {})
+        self.assertIn("/schedule/", self.outcomes[GID]["source"])
+
+    def test_boxscore_fallback_and_overtime_descriptor(self):
+        self.raw.pop("gameOutcome")
+        self.raw["periodDescriptor"] = {"periodType": "SO"}
+        def fetch(request, **kwargs):
+            if "/score/" in request.full_url:
+                return self.response({"games": []})
+            if "/schedule/" in request.full_url:
+                raise self.forbidden(request)
+            return self.response(self.raw)
+        with patch.object(v, "urlopen", side_effect=fetch):
+            self.assertEqual(self.run_settlement(), {})
+        self.assertEqual(self.outcomes[GID]["stage"], "SO")
+        self.assertEqual(self.outcomes[GID]["rt"], "draw")
+
+    def test_archive_recovers_verified_raw_evidence_without_backdating(self):
+        evidence = self.archive_score({"games": [self.raw]})
+        with patch.object(v, "urlopen", side_effect=lambda req, **kw: (_ for _ in ()).throw(self.forbidden(req))) as fetch:
+            self.assertEqual(self.run_settlement(), {})
+            self.assertEqual(fetch.call_count, 1)
+        outcome = self.outcomes[GID]
+        self.assertEqual(outcome["source_archive_path"], evidence.relative_to(self.repo).as_posix())
+        self.assertEqual(outcome["settled_at_utc"], self.received)
+
+    def test_corrupt_archive_and_all_sources_fail_remain_retryable(self):
+        self.archive_score({"games": [self.raw]}, corrupt=True)
+        def fetch(request, **kwargs):
+            raise self.forbidden(request)
+        with patch.object(v, "urlopen", side_effect=fetch):
+            errors = self.run_settlement()
+        self.assertIn("HTTPError(403)", errors[DAY])
+        self.assertIn("unresolved:" + GID, errors[DAY])
+        self.assertEqual(self.outcomes, {})
+        with patch.object(v, "urlopen", return_value=self.response({"games": [self.raw]})):
+            self.assertEqual(self.run_settlement(), {})
+
+    def test_invalid_results_never_settle(self):
+        for changes in ({"gameState": "LIVE"}, {"gameType": 3},
+                        {"startTimeUTC": "2026-12-22T03:00:00Z"},
+                        {"gameOutcome": {}}, {"periodDescriptor": {"periodType": "REG"}},
+                        {"homeTeam": {"abbrev": "UTA", "score": 5}}):
+            payload = {**self.raw, **changes}
+            with self.subTest(changes=changes):
+                self.assertIsNone(v.official_outcome(self.forecast, payload, self.received, "source", "hash"))
+        late = {**self.forecast, "issued_at_utc": START}
+        self.assertIsNone(v.official_outcome(late, self.raw, self.received, "source", "hash"))
 
 
 if __name__ == "__main__":
