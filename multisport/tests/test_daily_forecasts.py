@@ -104,6 +104,24 @@ class DailyTests(unittest.TestCase):
 
 
 class SoccerDailyTests(unittest.TestCase):
+    def test_683_calendar_only_never_fits_epl_or_uses_same_named_league(self):
+        from unittest.mock import patch
+        games=[{'id':'1','home':'A','away':'B','country':'England','league':'Championship',
+                'competition_id':'eng.2','start_utc':'2026-11-07T15:00:00Z'},
+               {'id':'2','home':'A','away':'B','country':'England','league':'Premier League',
+                'competition_id':'eng.2','start_utc':'2026-11-07T15:00:00Z'}]
+        with tempfile.TemporaryDirectory() as d, patch('soccer.data.load_history',side_effect=AssertionError('No EPL fit')):
+            result=soccer_source(games,'2026-11-06T10:00:00Z',d)
+        self.assertTrue(all('probabilities' not in g for g in result['events']))
+        self.assertTrue(all('calendar-only' in g['missing_baseline_reason'] for g in result['events']))
+
+    def test_683_incomplete_empty_soccer_calendar_is_not_no_games(self):
+        with tempfile.TemporaryDirectory() as d:
+            report=run({'games':[],'errors':[{'sport':'soccer','competition_id':'eng.2','error':'unavailable'}]},
+                       d,d,lambda *args: self.fail('No source request needed'))
+        self.assertEqual(report['sports']['soccer']['status'],'source_error')
+        self.assertEqual(report['sports']['nba']['status'],'no_pending_fixtures')
+
     def test_existing_model_only_maps_supported_league_and_team_identities(self):
         from unittest.mock import patch
         rows=[{'date':'2026-01-01','home':'Arsenal FC','away':'Chelsea FC','hg':2,'ag':1},
