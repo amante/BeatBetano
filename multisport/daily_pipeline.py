@@ -138,7 +138,16 @@ def generate_source(sport,games,as_of,workdir,archive,tennis_history=None,result
     if sport=='soccer':return soccer_source(games,as_of,workdir/'cache',results_history=results_history)
     if sport=='tennis':
         from tennis.player_elo import build_source
-        return build_source(games,as_of,tennis_history or [],os.environ.get('GITHUB_SHA'))
+        base=build_source(games,as_of,tennis_history or [],os.environ.get('GITHUB_SHA'))
+        try:
+            from copy import deepcopy
+            from tennis.challenger import attach
+            return attach(deepcopy(base),games,tennis_history or [],as_of)
+        except Exception as exc:
+            # A research-only failure must not suppress the established baseline.
+            base['tennis_shadow']={'status':'source_error','error':str(exc)[:500],
+                                   'automatic_promotion':False}
+            return base
     # Keep legacy sport import paths isolated by invoking their real daily entrypoints.
     outputs=[]
     days=sorted({utc(g['start_utc']).astimezone(NBA_LEAGUE_TIME).date().isoformat() for g in games})
@@ -272,6 +281,11 @@ def run(feed,archive,workdir,provider=generate_source,results_history=None,relea
                                     'fixtures_with_forecast':len(games)-len(missing),'fixture_bindings':bindings,
                                     'missing_baseline_fixture_ids':missing}
             if sport == 'nba':report['sports'][sport]['sporting_integration']=integration
+            if sport == 'tennis':
+                report['sports'][sport]['surface_ctl_research']=[{
+                    'summary':s.get('tennis_shadow'),
+                    'events':[{'event_id':e['event_id'],'research':e.get('surface_ctl_shadow')}
+                              for e in s.get('events',[])]} for s in sources]
             if tennis_feed_errors:
                 report['sports'][sport]['scoreboard_partial']=True
                 report['errors'].append({'sport':sport,'type':'incomplete_scoreboard','detail':tennis_feed_errors[:20]})

@@ -1,0 +1,27 @@
+name: Tennis surface Elo and CTL research
+on:
+  pull_request:
+    paths:
+      - 'tennis/**'
+      - 'multisport/daily_pipeline.py'
+      - '.github/workflows/tennis-surface-ctl.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tennis/tests -v
+      - name: Audit archived history and strict chronological comparisons
+        run: python -m tennis.challenger --history frontend/data/history.json --output results/tennis-surface-ctl.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tennis-surface-ctl-${{ github.run_id }}
+          path: results/tennis-surface-ctl.json
+          retention-days: 90
