@@ -139,15 +139,23 @@ def generate_source(sport,games,as_of,workdir,archive,tennis_history=None,result
     if sport=='tennis':
         from tennis.player_elo import build_source
         base=build_source(games,as_of,tennis_history or [],os.environ.get('GITHUB_SHA'))
+        from copy import deepcopy
         try:
-            from copy import deepcopy
             from tennis.challenger import attach
-            return attach(deepcopy(base),games,tennis_history or [],as_of)
+            result=attach(deepcopy(base),games,tennis_history or [],as_of)
         except Exception as exc:
             # A research-only failure must not suppress the established baseline.
-            base['tennis_shadow']={'status':'source_error','error':str(exc)[:500],
-                                   'automatic_promotion':False}
-            return base
+            result=base
+            result['tennis_shadow']={'status':'source_error','error':str(exc)[:500],
+                                     'automatic_promotion':False}
+        try:
+            from tennis.integrated_shadow import attach as attach_integrated
+            return attach_integrated(deepcopy(result),games,tennis_history or [],as_of)
+        except Exception as exc:
+            # Isolate the frozen integrated shadow from BASE and legacy research.
+            result['tennis_integrated_shadow']={'status':'source_error','error':str(exc)[:500],
+                                                'automatic_promotion':False}
+            return result
     # Keep legacy sport import paths isolated by invoking their real daily entrypoints.
     outputs=[]
     days=sorted({utc(g['start_utc']).astimezone(NBA_LEAGUE_TIME).date().isoformat() for g in games})
@@ -285,6 +293,10 @@ def run(feed,archive,workdir,provider=generate_source,results_history=None,relea
                 report['sports'][sport]['surface_ctl_research']=[{
                     'summary':s.get('tennis_shadow'),
                     'events':[{'event_id':e['event_id'],'research':e.get('surface_ctl_shadow')}
+                              for e in s.get('events',[])]} for s in sources]
+                report['sports'][sport]['integrated_tennis_research']=[{
+                    'summary':s.get('tennis_integrated_shadow'),
+                    'events':[{'event_id':e['event_id'],'research':e.get('integrated_tennis_shadow')}
                               for e in s.get('events',[])]} for s in sources]
             if tennis_feed_errors:
                 report['sports'][sport]['scoreboard_partial']=True
