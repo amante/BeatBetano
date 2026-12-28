@@ -9,6 +9,8 @@ from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from tennis.scoreboard import parse_scoreboard, merge_observation, moment
+from soccer.competitions import feeds as soccer_feeds
+from soccer.scoreboard_pool import collect_day as collect_soccer_day
 
 TZ=ZoneInfo("America/Santiago")
 NBA_SCHEDULE_TZ=ZoneInfo("America/New_York")
@@ -17,14 +19,7 @@ FEEDS={
  "nfl":[("NFL","football/nfl")],
  "nhl":[("NHL","hockey/nhl")],
  "tennis":[("ATP","tennis/atp"),("WTA","tennis/wta")],
- "soccer":[("England","Premier League","soccer/eng.1"),
-           ("Spain","La Liga","soccer/esp.1"),
-           ("Italy","Serie A","soccer/ita.1"),
-           ("Germany","Bundesliga","soccer/ger.1"),
-           ("France","Ligue 1","soccer/fra.1"),
-           ("Europe","Champions League","soccer/uefa.champions"),
-           ("Chile","Primera División","soccer/chi.1"),
-           ("USA","MLS","soccer/usa.1")]}
+ "soccer":soccer_feeds()}
 BASE="https://site.api.espn.com/apis/site/v2/sports/"
 
 def get_json(url):
@@ -66,11 +61,17 @@ def parse_event(event,sport,country=None,league=None):
                  "winner_player_id":player_id(winner) if winner else None})
  return result
 
-def collect(day,fetch=get_json):
+def collect(day,fetch=get_json,*,soccer_cache=None):
  result={"date":day,"timezone":"America/Santiago","as_of_utc":datetime.now(ZoneInfo("UTC")).isoformat(),
    "feeds":{},"games":[],"errors":[],"data_kind":"fixtures_and_results_only"}
  for sport,feeds in FEEDS.items():
   result["feeds"][sport]=[]
+  if sport=="soccer":
+   rows,summaries,issues=collect_soccer_day(day,fetch,parse_event,soccer_cache)
+   result["games"].extend(rows)
+   result["feeds"][sport]=summaries
+   result["errors"].extend(issues)
+   continue
   for feed in feeds:
    if sport=="soccer":country,league,path=feed
    else:league,path=feed;country=None
@@ -122,12 +123,32 @@ def main():
  p.add_argument("--date",default=datetime.now(TZ).date().isoformat())
  p.add_argument("--out",default="frontend/data/daily.json")
  a=p.parse_args()
- out=collect(a.date)
+ soccer_cache={}
+ out=collect(a.date,soccer_cache=soccer_cache)
  prev=(datetime.fromisoformat(a.date)-timedelta(days=1)).date().isoformat()
- older=collect(prev)
+ older=collect(prev,soccer_cache=soccer_cache)
  out["games"]=sorted(older["games"]+out["games"],key=lambda x:(x["start_utc"],x["sport"],x["id"]))
  out["errors"].extend(older["errors"])
  out["included_dates"]=[prev,a.date]
+ out["soccer_feeds_by_date"]={prev:older["feeds"]["soccer"],a.date:out["feeds"]["soccer"]}
+ # A single provider ID must not describe different fixtures across the two Chile dates.
+ soccer_by_id={}
+ conflicts=set()
+ for game in out["games"]:
+  if game["sport"]!="soccer":continue
+  gid=game["id"];prior=soccer_by_id.get(gid)
+  if prior is not None:
+   conflicts.add(gid)
+   for row in (prior,game):
+    local=datetime.fromisoformat(row["start_utc"].replace("Z","+00:00")).astimezone(TZ).date().isoformat()
+    slug=row["competition_id"]
+    out["errors"].append({"sport":"soccer","feed":row["league"],"competition_id":slug,"date":local,"error":"conflicting provider event across calendar dates: "+gid})
+    for summary in out["soccer_feeds_by_date"][local]:
+     if summary["competition_id"]==slug:
+      summary["complete"]=False;summary["source_status"]="partial_or_unavailable"
+      summary["games"]=max(0,summary["games"]-1)
+  else:soccer_by_id[gid]=game
+ out["games"]=[g for g in out["games"] if g["sport"]!="soccer" or g["id"] not in conflicts]
  out["as_of_utc"]=older["as_of_utc"]
  target=Path(a.out);target.parent.mkdir(parents=True,exist_ok=True)
  target.write_text(json.dumps(out,ensure_ascii=False,indent=2))
