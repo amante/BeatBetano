@@ -1,0 +1,148 @@
+{
+  "record": {
+    "game_id": "2026020620",
+    "home": "BUF",
+    "away": "DET",
+    "start_utc": "2026-12-29T00:00:00Z",
+    "game_date": "2026-12-28",
+    "prediction_as_of_utc": "2026-12-28T18:34:05.416593+00:00",
+    "source_asof_utc": "2026-12-28T18:34:05.416593+00:00",
+    "source_url": "https://github.com/amante/BeatBetano/releases/tag/nhl-historical-2811-2026",
+    "model_version": "outcome-only-206-rest-lineup-scenario-v1",
+    "market": "ml",
+    "probabilities": {
+      "home": 0.51963884,
+      "away": 0.48036115999999995
+    },
+    "module_effects": {
+      "rest": {
+        "module": "schedule_rest",
+        "status": "applied",
+        "feature": "home_rest_days_minus_away_rest_days",
+        "home_rest_days": 1,
+        "away_rest_days": 1,
+        "rest_differential_days": 0,
+        "coefficient_logit_per_day": 0.06,
+        "logit_adjustment": 0.0,
+        "source_as_of_utc": "2026-12-28T18:33:51.062429+00:00",
+        "probability_before": 0.55879154,
+        "probability_after": 0.55879154,
+        "probability_delta_percentage_points": 0.0
+      },
+      "lineup_availability": {
+        "module": "crs_lineup_availability",
+        "status": "applied_experimental",
+        "source_as_of_utc": "2026-12-28T18:34:05.081892+00:00",
+        "baseline_probability_home": 0.55879154,
+        "scenario_probability_home": 0.51963884,
+        "scenario_probability_away": 0.48036116,
+        "probability_delta_home_percentage_points": -3.9153,
+        "adjusted_goal_expectations": {
+          "home": 2.9360904073468594,
+          "away": 2.8152684462170656
+        },
+        "evidence_teams": {
+          "BUF": {
+            "team_code": "BUF",
+            "game_id": "2026020620",
+            "current_lineup": {
+              "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+              "sha256": "85a03bb9e299dab042556ca7c9fcd33cc77f246bfde1686ac0aa0fcfc2ebe9b0",
+              "page_sha256": null,
+              "provider": "NHL.com",
+              "certainty": "projected",
+              "reported_statuses": null,
+              "official": false,
+              "captured_at_utc": "2026-12-28T18:31:24.231017+00:00"
+            },
+            "previous_game_participation": {
+              "url": "https://api-web.nhle.com/v1/gamecenter/2026020603/boxscore",
+              "sha256": "1ef4d63574c18d6c12c99294eb5a85734a879d302659fe92aa9b62f1e5d48e92",
+              "captured_at_utc": "2026-12-28T18:33:51.897104+00:00"
+            }
+          },
+          "DET": {
+            "team_code": "DET",
+            "game_id": "2026020620",
+            "current_lineup": {
+              "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+              "sha256": "85a03bb9e299dab042556ca7c9fcd33cc77f246bfde1686ac0aa0fcfc2ebe9b0",
+              "page_sha256": null,
+              "provider": "NHL.com",
+              "certainty": "projected",
+              "reported_statuses": null,
+              "official": false,
+              "captured_at_utc": "2026-12-28T18:31:24.231017+00:00"
+            },
+            "previous_game_participation": {
+              "url": "https://api-web.nhle.com/v1/gamecenter/2026020607/boxscore",
+              "sha256": "f56d409a7147de9346dbe25056c13042761f8b82e676f3b6584b280aae256112",
+              "captured_at_utc": "2026-12-28T18:33:51.960376+00:00"
+            }
+          }
+        },
+        "lineup_delta_players": {
+          "BUF": {
+            "out_of_projection": [
+              {
+                "player_id": 8480064,
+                "name": "J. Norris",
+                "position_group": "forward"
+              }
+            ],
+            "replacements": [
+              {
+                "player_id": 8483468,
+                "name": "Jiri Kulich",
+                "position_group": "forwards"
+              }
+            ]
+          },
+          "DET": {
+            "out_of_projection": [
+              {
+                "player_id": 8479992,
+                "name": "M. Rasmussen",
+                "position_group": "forward"
+              }
+            ],
+            "replacements": [
+              {
+                "player_id": 8478042,
+                "name": "Viktor Arvidsson",
+                "position_group": "forwards"
+              }
+            ]
+          }
+        },
+        "validated": false,
+        "assumptions": [
+          "Historical goals/minute held constant under redistributed minutes.",
+          "Independent Poisson goals; home rate anchored to preceding model probability.",
+          "Out of projection is not treated as confirmed injury."
+        ]
+      }
+    },
+    "odds_used_in_model": false,
+    "point_in_time_sources_verified": true,
+    "historical_labels_sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
+    "historical_prior_date_games": 2811,
+    "official": false,
+    "model_provenance": {
+      "model_code_revision": "6db8988d31f15ac4246f3c96787acca255782922",
+      "model_code_sha256": "e94bf850e5bbed151517f5d8d642ede587f8c2a066b4a69332cdb82ab18c74aa",
+      "training_data_sha256": "876bb3170d79a34d5c3df0032110d7d114c641f491a6cb57119c0d359dc3c41b",
+      "historical_labels_sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
+      "latest_training_event_date": "2026-10-26",
+      "training_cutoff_game_date_exclusive": "2026-12-28",
+      "predictor_input_sha256": "e4100483dadcda6107a1b83dc677f9cf29b911ec32b00c927211eb763ddee848",
+      "source_report_sha256": "41e01f7176d54e6cbda0980fe0f28b9aa5bc9cd1eb99a6a739fe77d23094da8f",
+      "schedule_context_sha256": "4c0647f5b12dc2446c2758802da37198ac457d0cacca1bd34c494b5c6cd66d4e",
+      "lineup_exposure_sha256": "afd40fe5a8d5426e283a381ec8d88a4a77aa19d335540a93b7377888be2782fc",
+      "odds_used_in_model": false
+    }
+  },
+  "sha256": "9397903a0f05ad641dff658784da6aba2f7d389a6a8bcfd5c2070b3e47c29331",
+  "frozen": true,
+  "note": "Evidence signature only; immutable storage must be provided externally."
+}
