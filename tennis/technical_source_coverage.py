@@ -148,7 +148,7 @@ def metrics(row):
     return {k for k in a if a[k] is not None and b[k] is not None}
 
 
-def match_history(source,history,snapshot):
+def match_history(source,history,snapshot,*,date_window=(-2,21)):
     """Conservative *candidate* crosswalk, not an auto-approved evidence ledger."""
     index=defaultdict(list)
     for i,r in enumerate(source):
@@ -169,7 +169,7 @@ def match_history(source,history,snapshot):
         for i in index.get((a,b,score),[]):
             r=source[i]
             # Source date is tournament week, NOT actual match time.
-            if not -2<=(day-r["week"]).days<=21:
+            if not date_window[0]<=(day-r["week"]).days<=date_window[1]:
                 continue
             if meta and r["surface"] and meta["surface"]!=r["surface"]:
                 continue
