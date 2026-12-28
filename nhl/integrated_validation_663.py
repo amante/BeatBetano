@@ -1,14 +1,15 @@
 """Prospective NHL research evaluation. Never writes production probabilities."""
 import argparse
 from collections import Counter, defaultdict
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
+import gzip
 import hashlib
 import json
 import math
 from pathlib import Path
 import random
 import re
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 CLASSES = {"ml": ("home", "away"), "rt": ("home", "draw", "away")}
 PATHS = {
@@ -231,7 +232,8 @@ def first_forecasts(snapshots):
 
 
 def official_outcome(g, raw, received, source, source_hash):
-    if raw.get("gameState") not in ("FINAL", "OFF") or raw.get("gameType") != 2:
+    if (not isinstance(raw, dict) or raw.get("gameState") not in ("FINAL", "OFF")
+            or raw.get("gameType") != 2 or not before(g.get("issued_at_utc"), g.get("start_utc"))):
         return None
     h, a = raw.get("homeTeam") or {}, raw.get("awayTeam") or {}
     actual = {"game_id": raw.get("id"), "home": h.get("abbrev"), "away": a.get("abbrev"),
@@ -240,6 +242,10 @@ def official_outcome(g, raw, received, source, source_hash):
         return None
     hs, aws = h.get("score"), a.get("score")
     stage = (raw.get("gameOutcome") or {}).get("lastPeriodType")
+    descriptor = (raw.get("periodDescriptor") or {}).get("periodType")
+    if stage and descriptor and stage != descriptor:
+        return None
+    stage = stage or descriptor
     if (type(hs) is not int or type(aws) is not int or min(hs, aws) < 0 or hs == aws
             or stage not in ("REG", "OT", "SO") or (stage != "REG" and abs(hs-aws) != 1)):
         return None
@@ -250,7 +256,69 @@ def official_outcome(g, raw, received, source, source_hash):
             "source": source, "source_sha256": source_hash}
 
 
-def settle(forecasts, outcomes, archive, cutoff):
+NHL_API = "https://api-web.nhle.com/v1/"
+
+
+def official_payload(url):
+    request = Request(url, headers={"User-Agent": "PULSO-NHL-Postmortem/1.0",
+                                    "Accept": "application/json"})
+    with urlopen(request, timeout=12) as response:
+        raw = response.read()
+    payload = json.loads(raw)
+    if not isinstance(payload, dict):
+        raise ValueError("expected official JSON object")
+    return payload, now(), hashlib.sha256(raw).hexdigest()
+
+
+def postmortem_digest(value):
+    # Same canonical JSON as daily_postmortem.py, including non-ASCII names.
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"),
+                                    ensure_ascii=False).encode()).hexdigest()
+
+
+def archived_official_payload(repo, day, url):
+    """Recover the exact official payload, not the postmortem's model labels."""
+    for offset in (0, 1, -1):
+        report_day = (date.fromisoformat(day) + timedelta(days=offset)).isoformat()
+        try:
+            report = read(repo / "frontend/data/nhl-postmortems" / f"{report_day}.json")
+            revision = report["revision_sha256"]
+            core = {k: v for k, v in report.items() if k not in
+                    ("revision_sha256", "generated_at_utc", "archive_path")}
+            if report.get("date") != report_day or postmortem_digest(core) != revision:
+                continue
+            relative = Path("reports/nhl/daily") / report_day / "revisions" / revision
+            if report.get("archive_path") != relative.as_posix():
+                continue
+            expected = report["source_hashes"].get(url)
+            if not expected:
+                continue
+            evidence = relative / "evidence" / (postmortem_digest(url) + ".json.gz")
+            raw = gzip.decompress((repo / evidence).read_bytes())
+            if hashlib.sha256(raw).hexdigest() != expected:
+                continue
+            payload = json.loads(raw)
+            if isinstance(payload, dict):
+                return payload, now(), expected, evidence.as_posix()
+        except (OSError, EOFError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+    return None
+
+
+def settlement_games(payload, kind):
+    if kind == "score":
+        games = payload["games"]
+    elif kind == "schedule":
+        games = [g for d in payload["gameWeek"] for g in d.get("games", [])]
+    else:
+        games = [payload]
+    if not isinstance(games, list):
+        raise ValueError("invalid official games")
+    return {str(g["id"]): g for g in games if isinstance(g, dict) and "id" in g}
+
+
+def settle(forecasts, outcomes, archive, cutoff, repo=None):
+    repo = Path(repo) if repo is not None else Path(__file__).resolve().parents[1]
     pending = defaultdict(list)
     for gid, g in forecasts.items():
         if gid not in outcomes and g["date"] < cutoff:
@@ -260,21 +328,54 @@ def settle(forecasts, outcomes, archive, cutoff):
     if len(days) > 14:
         offset = date.fromisoformat(cutoff).toordinal() % len(days)
         days = (days[offset:] + days[:offset])[:14]
+        for day in pending.keys() - set(days):
+            errors[day] = "deferred_by_batch_limit"
     for day in days:
-        url = f"https://api-web.nhle.com/v1/schedule/{day}"
-        try:
-            with urlopen(url, timeout=12) as response:
-                raw = response.read()
-            received = now()
-            games = {str(g["id"]): g for d in json.loads(raw)["gameWeek"] for g in d.get("games", [])}
-            for f in pending[day]:
-                gid = f["game_id"]
-                o = official_outcome(f, games.get(gid, {}), received, url, hashlib.sha256(raw).hexdigest())
-                if o:
-                    write_once(archive / "outcomes" / f"game-{gid}.json", o)
-                    outcomes[gid] = o
-        except (OSError, ValueError, KeyError) as exc:
-            errors[day] = type(exc).__name__
+        remaining = {f["game_id"]: f for f in pending[day]}
+        diagnostics = []
+
+        def consume(url, kind, archived=False):
+            try:
+                if archived:
+                    result = archived_official_payload(repo, day, url)
+                    if result is None:
+                        return
+                    payload, received, sha, evidence = result
+                else:
+                    payload, received, sha = official_payload(url)
+                    evidence = None
+                games = settlement_games(payload, kind)
+            except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+                status = getattr(exc, "code", None)
+                diagnostics.append(f"{kind}:{type(exc).__name__}" + (f"({status})" if status else ""))
+                return
+            for gid, forecast in list(remaining.items()):
+                try:
+                    outcome = official_outcome(forecast, games.get(gid, {}), received, url, sha)
+                except (TypeError, AttributeError, ValueError):
+                    diagnostics.append(f"{kind}:invalid_game:{gid}")
+                    continue
+                if outcome:
+                    if evidence:
+                        outcome["source_archive_path"] = evidence
+                    # Integrity/storage failures must fail the workflow, not become API warnings.
+                    write_once(archive / "outcomes" / f"game-{gid}.json", outcome)
+                    outcomes[gid] = outcome
+                    del remaining[gid]
+
+        score = NHL_API + f"score/{day}"
+        consume(score, "score")
+        if remaining:
+            consume(score, "score", archived=True)
+        if remaining:
+            consume(NHL_API + f"schedule/{day}", "schedule")
+        for gid in list(remaining):
+            box = NHL_API + f"gamecenter/{gid}/boxscore"
+            consume(box, "boxscore", archived=True)
+            if gid in remaining:
+                consume(box, "boxscore")
+        if remaining:
+            errors[day] = "; ".join(diagnostics + ["unresolved:" + ",".join(sorted(remaining))])
     return errors
 
 
@@ -563,8 +664,12 @@ def main():
         if args.report.exists():
             previous=read(args.report)
             if previous.get("daily_refresh_day")==cutoff and not previous.get("settlement_errors"):
-                print("NHL daily comparison already refreshed")
-                return
+                # A new frozen forecast may have arrived since the last refresh.
+                known = {verified(p)["game_id"] for p in (args.archive/"outcomes").glob("game-*.json")}
+                frozen = first_forecasts([verified(p) for p in (args.archive/"forecasts").glob("run-*.json")])
+                if not any(gid not in known and g["date"] < cutoff for gid, g in frozen.items()):
+                    print("NHL daily comparison already refreshed")
+                    return
         snapshots=[verified(p) for p in (args.archive/"forecasts").glob("run-*.json")]
         if not snapshots:
             print("No frozen forecasts yet")
