@@ -8,6 +8,7 @@ on:
       - 'frontend/tests/test_soccer_history_684.py'
       - 'frontend/tests/test_soccer_history_685.py'
       - 'frontend/tests/test_soccer_walkforward_686.py'
+      - 'frontend/tests/test_soccer_identity_688.py'
       - 'multisport/daily_pipeline.py'
       - 'multisport/tests/test_daily_forecasts.py'
       - '.github/workflows/soccer-pool-683.yml'
@@ -30,6 +31,7 @@ jobs:
           python -m unittest discover -s frontend/tests -p 'test_soccer_history_684.py' -v
           python -m unittest discover -s frontend/tests -p 'test_soccer_history_685.py' -v
           python -m unittest discover -s frontend/tests -p 'test_soccer_walkforward_686.py' -v
+          python -m unittest discover -s frontend/tests -p 'test_soccer_identity_688.py' -v
       - name: Audit live scoreboard response identity (four single-date samples)
         run: python -m soccer.source_audit_683
       - name: Stage pinned historical competition data (no activation)
@@ -38,6 +40,8 @@ jobs:
         run: python -m soccer.history_685
       - name: Walk-forward season blocks and prior-only calibration
         run: python -m soccer.walkforward_686
+      - name: Audit club identities and chronological England transfer experiment
+        run: python -m soccer.identity_688
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -47,5 +51,6 @@ jobs:
             results/soccer-history-684/
             results/soccer-history-685/
             results/soccer-walkforward-686/
+            results/soccer-identity-688.json
           if-no-files-found: error
           retention-days: 90
