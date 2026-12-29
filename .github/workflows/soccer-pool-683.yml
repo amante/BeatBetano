@@ -5,6 +5,7 @@ on:
       - 'soccer/**'
       - 'frontend/collect_daily.py'
       - 'frontend/tests/test_soccer_pool_683.py'
+      - 'frontend/tests/test_soccer_history_684.py'
       - 'multisport/daily_pipeline.py'
       - 'multisport/tests/test_daily_forecasts.py'
       - '.github/workflows/soccer-pool-683.yml'
@@ -14,7 +15,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -24,11 +25,16 @@ jobs:
         run: |
           python -m unittest discover -s frontend/tests -p 'test_soccer_pool_683.py' -v
           python -m unittest multisport.tests.test_daily_forecasts.SoccerDailyTests -v
-      - name: Audit live scoreboard response identity (30-day window)
+          python -m unittest discover -s frontend/tests -p 'test_soccer_history_684.py' -v
+      - name: Audit live scoreboard response identity (four single-date samples)
         run: python -m soccer.source_audit_683
+      - name: Stage pinned historical competition data (no activation)
+        run: python -m soccer.history_684
       - uses: actions/upload-artifact@v4
         with:
           name: soccer-source-audit-683-${{ github.run_id }}
-          path: results/soccer-source-audit-683.json
+          path: |
+            results/soccer-source-audit-683.json
+            results/soccer-history-684/
           if-no-files-found: error
           retention-days: 90
