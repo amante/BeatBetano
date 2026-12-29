@@ -15,7 +15,7 @@ on:
   schedule:
     - cron: '20 * * * *'
   workflow_run:
-    workflows: ['PULSO NHL — prospective pregame source capture', 'NHL — daily postmortem and learning log', 'NBA automatic verified-history pregame', 'NBA frozen forward cohort ledger', 'Five-sport daily fixtures and results', 'NBA verified pregame three-model run', 'NFL hoy — odds-free prospective slate', 'NHL hoy — preliminary pregame slate']
+    workflows: ['PULSO NHL — prospective pregame source capture', 'NHL — daily postmortem and learning log', 'NBA automatic verified-history pregame', 'NBA frozen forward cohort ledger', 'Five-sport daily fixtures and results', 'Soccer — frozen prospective tracking 687', 'NBA verified pregame three-model run', 'NFL hoy — odds-free prospective slate', 'NHL hoy — preliminary pregame slate']
     types: [completed]
   pull_request:
     paths:
@@ -54,6 +54,7 @@ jobs:
           node --test frontend/tests/progressive-forecasts.test.cjs
           node --check frontend/daily.js
           node --check frontend/nba-predictions.js
+          node --check frontend/soccer-tracking-687.js
           node --check frontend/tennis-tracking-682.js
           node --test frontend/tests/tennis-tracking-682.test.cjs
           python -m unittest tennis.tests.test_prospective_tracking_682 -v
