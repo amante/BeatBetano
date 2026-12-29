@@ -1,0 +1,70 @@
+name: Soccer — frozen prospective tracking 687
+on:
+  pull_request:
+    paths:
+      - 'soccer/prospective_687.py'
+      - 'frontend/tests/test_soccer_prospective_687.py'
+      - 'frontend/soccer-tracking-687.js'
+      - '.github/workflows/soccer-prospective-687.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '45 */3 * * *'
+  workflow_run:
+    workflows: ['Five-sport daily fixtures and results']
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: soccer-prospective-687
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: |
+          python -m unittest discover -s frontend/tests -p 'test_soccer_prospective_687.py' -v
+          node --check frontend/soccer-tracking-687.js
+  capture:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Freeze eligible pregame predictions and settle results
+        run: python -m soccer.prospective_687
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soccer-prospective-687-${{ github.run_id }}
+          path: frontend/data/soccer-tracking-687.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Persist only soccer prospective ledger and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f frontend/data/soccer-tracking-687.json
+          if test -d soccer/prospective-687; then git add -f soccer/prospective-687; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Soccer: update prospective 687 ledger"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
