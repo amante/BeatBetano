@@ -77,14 +77,28 @@ def _completed_epl_rows(results_history, teams, latest_static_date, cutoff_date,
             rows.append(row)
     return sorted(rows,key=lambda row:(row['date'],row['id']))
 
+def _soccer_base_fixture(game):
+    return (game.get('league')=='Premier League' and
+            game.get('competition_id') in (None,'eng.1') and
+            game.get('country') in (None,'England'))
+
+
 def soccer_source(games,as_of,cache,results_history=None):
+    supported=[game for game in games if _soccer_base_fixture(game)]
+    if not supported:
+        # Calendar-only competitions never trigger an EPL fit or receive a proxy forecast.
+        return {'as_of_utc':as_of,'odds_used_in_sport_model':False,
+                'events':[{'event_id':g['id'],'home':g['home'],'away':g['away'],
+                           'start_utc':g['start_utc'],
+                           'missing_baseline_reason':'Competition is calendar-only; no approved league predictor'}
+                          for g in games]}
     from soccer.data import load_history
     from soccer.poisson import fit,predict
     static_rows,manifest=load_history(ROOT/'reports/soccer/base-2026-11-02/history')
     policy=json.loads((ROOT/'reports/soccer/base-2026-11-02/backtest.json').read_text())
     penalty=policy['selected_penalty']
     latest_static_date=max(row['date'] for row in static_rows)
-    cutoff_date=min(utc(game['start_utc']).astimezone(SOCCER_LEAGUE_TIME).date().isoformat() for game in games)
+    cutoff_date=min(utc(game['start_utc']).astimezone(SOCCER_LEAGUE_TIME).date().isoformat() for game in supported)
     cutoff_utc=datetime.combine(datetime.fromisoformat(cutoff_date).date(),datetime.min.time(),
                                 tzinfo=SOCCER_LEAGUE_TIME).astimezone(timezone.utc).isoformat()
     dynamic_rows=_completed_epl_rows(results_history, {name for row in static_rows for name in (row['home'],row['away'])},
@@ -112,7 +126,7 @@ def soccer_source(games,as_of,cache,results_history=None):
            'assumptions':['Premier League Poisson model with fixed validation-selected regularization and finalized results strictly before the target UK matchday.','No lineup, availability or odds adjustment.'],
            'unresolved_inputs':['Confirmed lineup and current availability']}
         names=[lookup.get(_soccer_canonical(game[side]),[]) for side in ('home','away')]
-        if game.get('league')=='Premier League' and all(len(v)==1 for v in names):
+        if _soccer_base_fixture(game) and all(len(v)==1 for v in names):
             target_date=utc(game['start_utc']).astimezone(SOCCER_LEAGUE_TIME).date().isoformat()
             e['probabilities']=predict(model,names[0][0],names[1][0],target_date)['probabilities']
         else:e['missing_baseline_reason']='No supported league model or unique historical team mapping'
@@ -252,11 +266,11 @@ def run(feed,archive,workdir,provider=generate_source,results_history=None,relea
     for sport in SPORTS:
         sport_now=datetime.now(timezone.utc).isoformat()
         games=[g for g in active if g['sport']==sport and utc(g['start_utc'])>utc(sport_now)]
-        tennis_feed_errors=[e for e in feed.get('errors',[]) if e.get('sport')=='tennis'] if sport=='tennis' else []
+        scoreboard_errors=[e for e in feed.get('errors',[]) if e.get('sport')==sport] if sport in ('tennis','soccer') else []
         if not games:
-            report['sports'][sport]={'status':'no_pending_fixtures' if not tennis_feed_errors else 'source_error','events':[]}
-            if tennis_feed_errors:
-                report['errors'].append({'sport':sport,'type':'incomplete_scoreboard','detail':tennis_feed_errors[:20]})
+            report['sports'][sport]={'status':'no_pending_fixtures' if not scoreboard_errors else 'source_error','events':[]}
+            if scoreboard_errors:
+                report['errors'].append({'sport':sport,'type':'incomplete_scoreboard','detail':scoreboard_errors[:20]})
             continue
         try:
             if provider is generate_source and sport in ('tennis','soccer'):
@@ -298,9 +312,9 @@ def run(feed,archive,workdir,provider=generate_source,results_history=None,relea
                     'summary':s.get('tennis_integrated_shadow'),
                     'events':[{'event_id':e['event_id'],'research':e.get('integrated_tennis_shadow')}
                               for e in s.get('events',[])]} for s in sources]
-            if tennis_feed_errors:
+            if scoreboard_errors:
                 report['sports'][sport]['scoreboard_partial']=True
-                report['errors'].append({'sport':sport,'type':'incomplete_scoreboard','detail':tennis_feed_errors[:20]})
+                report['errors'].append({'sport':sport,'type':'incomplete_scoreboard','detail':scoreboard_errors[:20]})
         except Exception as exc:
             # A failed sport must not suppress another sport's baseline or erase its archive.
             error={'sport':sport,'type':type(exc).__name__,'detail':str(exc)[:1200]}
