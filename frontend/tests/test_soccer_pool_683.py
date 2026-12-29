@@ -92,12 +92,25 @@ class SoccerPoolTests(unittest.TestCase):
     def test_audit_statuses_without_guessing(self):
         def fetch(url):
             slug,d=parts(url)
+            self.assertRegex(d,r"^\d{8}$")
             if slug=="kor.1":return {"events":[]}
             if slug=="eng.2":return payload(slug,[event()])
             return payload(slug)
         r=audit(date(2026,12,28),fetch)
         self.assertEqual(r["approved_competitions"],38)
         self.assertEqual(r["new_predictors_enabled"],0)
-        self.assertEqual(r["statuses"],{"verified_empty_window":36,"verified_with_events":1,"unavailable_or_unverified":1})
+        self.assertEqual(r["statuses"],{"verified_empty_sample":36,"verified_with_events":1,"unavailable_or_unverified":1})
         self.assertFalse(r["odds_used"])
+        self.assertEqual(len(r["sample_dates"]),4)
+        self.assertEqual(next(x for x in r["sources"] if x["competition_id"]=="eng.2")["events"],1)
+
+    def test_audit_partial_is_not_verified(self):
+        def fetch(url):
+            slug,d=parts(url)
+            if slug=="eng.2" and d=="20261228":raise OSError("HTTP 400")
+            return payload(slug)
+        r=audit(date(2026,12,28),fetch)
+        row=next(x for x in r["sources"] if x["competition_id"]=="eng.2")
+        self.assertEqual(row["status"],"partial_response")
+        self.assertEqual(row["successful_days"],3)
 if __name__=="__main__":unittest.main()
