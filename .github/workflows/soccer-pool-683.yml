@@ -6,6 +6,7 @@ on:
       - 'frontend/collect_daily.py'
       - 'frontend/tests/test_soccer_pool_683.py'
       - 'frontend/tests/test_soccer_history_684.py'
+      - 'frontend/tests/test_soccer_history_685.py'
       - 'multisport/daily_pipeline.py'
       - 'multisport/tests/test_daily_forecasts.py'
       - '.github/workflows/soccer-pool-683.yml'
@@ -26,15 +27,19 @@ jobs:
           python -m unittest discover -s frontend/tests -p 'test_soccer_pool_683.py' -v
           python -m unittest multisport.tests.test_daily_forecasts.SoccerDailyTests -v
           python -m unittest discover -s frontend/tests -p 'test_soccer_history_684.py' -v
+          python -m unittest discover -s frontend/tests -p 'test_soccer_history_685.py' -v
       - name: Audit live scoreboard response identity (four single-date samples)
         run: python -m soccer.source_audit_683
       - name: Stage pinned historical competition data (no activation)
         run: python -m soccer.history_684
+      - name: Reconcile missing scores with independent score-only source
+        run: python -m soccer.history_685
       - uses: actions/upload-artifact@v4
         with:
           name: soccer-source-audit-683-${{ github.run_id }}
           path: |
             results/soccer-source-audit-683.json
             results/soccer-history-684/
+            results/soccer-history-685/
           if-no-files-found: error
           retention-days: 90
