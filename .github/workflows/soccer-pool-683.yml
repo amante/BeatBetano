@@ -6,6 +6,8 @@ on:
       - 'frontend/collect_daily.py'
       - 'frontend/tests/test_soccer_pool_683.py'
       - 'frontend/tests/test_soccer_history_684.py'
+      - 'frontend/tests/test_soccer_history_685.py'
+      - 'frontend/tests/test_soccer_walkforward_686.py'
       - 'multisport/daily_pipeline.py'
       - 'multisport/tests/test_daily_forecasts.py'
       - '.github/workflows/soccer-pool-683.yml'
@@ -15,7 +17,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -26,15 +28,24 @@ jobs:
           python -m unittest discover -s frontend/tests -p 'test_soccer_pool_683.py' -v
           python -m unittest multisport.tests.test_daily_forecasts.SoccerDailyTests -v
           python -m unittest discover -s frontend/tests -p 'test_soccer_history_684.py' -v
+          python -m unittest discover -s frontend/tests -p 'test_soccer_history_685.py' -v
+          python -m unittest discover -s frontend/tests -p 'test_soccer_walkforward_686.py' -v
       - name: Audit live scoreboard response identity (four single-date samples)
         run: python -m soccer.source_audit_683
       - name: Stage pinned historical competition data (no activation)
         run: python -m soccer.history_684
+      - name: Reconcile missing scores with independent score-only source
+        run: python -m soccer.history_685
+      - name: Walk-forward season blocks and prior-only calibration
+        run: python -m soccer.walkforward_686
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: soccer-source-audit-683-${{ github.run_id }}
           path: |
             results/soccer-source-audit-683.json
             results/soccer-history-684/
+            results/soccer-history-685/
+            results/soccer-walkforward-686/
           if-no-files-found: error
           retention-days: 90
