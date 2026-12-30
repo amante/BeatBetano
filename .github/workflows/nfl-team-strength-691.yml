@@ -1,0 +1,58 @@
+name: NFL team strength 691 — retrospective validation
+on:
+  pull_request:
+    paths:
+      - 'validation/nfl_team_strength.py'
+      - 'validation/tests/test_nfl_team_strength.py'
+      - 'validation/requirements.txt'
+      - 'nfl/nfl_hoy.py'
+      - '.github/workflows/nfl-team-strength-691.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r validation/requirements.txt
+      - run: python -m unittest discover -s validation/tests -p test_nfl_team_strength.py -v
+  retrospective:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r validation/requirements.txt
+      - name: Download public nflverse schedules and season PBP
+        run: |
+          set -euo pipefail
+          mkdir -p data/nfl-691/pbp results/nfl-team-strength-691
+          python -m validation.backtest fetch-nfl --output data/nfl-691/games.csv
+          for year in $(seq 2018 2026); do
+            curl --fail --location --retry 3 --connect-timeout 30 --max-time 300 \
+              "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_${year}.parquet" \
+              -o "data/nfl-691/pbp/play_by_play_${year}.parquet"
+          done
+          date -u +%FT%TZ > results/nfl-team-strength-691/downloaded_at_utc.txt
+          sha256sum data/nfl-691/games.csv data/nfl-691/pbp/*.parquet > results/nfl-team-strength-691/source_sha256.txt
+      - name: Run expanding-season diagnostic, common cohort and score PMF
+        run: |
+          python -m validation.nfl_team_strength \
+            --games data/nfl-691/games.csv --pbp-dir data/nfl-691/pbp \
+            --start-season 2018 --end-season 2026 --test-seasons 2024 2025 2026 \
+            --output results/nfl-team-strength-691
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: nfl-team-strength-691-${{ github.run_id }}
+          path: results/nfl-team-strength-691/
+          retention-days: 30
