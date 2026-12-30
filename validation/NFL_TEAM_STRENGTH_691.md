@@ -1,0 +1,19 @@
+# NFL team strength and scoring distribution — PR 691
+
+Experimental, retrospective only; no production changes, market lines, or official-model promotion.
+
+## Data contract
+- Public nflverse schedules and yearly PBP parquet, 2018–2026. Dictionary: https://nflreadr.nflverse.com/articles/dictionary_pbp.html and https://nflreadr.nflverse.com/articles/dictionary_schedules.html. The workflow records source digests and download time. Real-source runtime validation remains pending first dispatch.
+- Canonical franchise identity from PR 690. Schedule outcomes require valid integer scores; conflicting fixture IDs fail closed. PBP validates terminal score, end-of-regulation coverage, duplicate play IDs and both teams' play volume (minimum 20 per offense). This is a conservative coverage check, not proof of completeness. Rejected PBP does not erase completed schedule, score history, Elo, or rest.
+- Pregame features are constructed before updating the entire date. Fixed diagnostic cutoff 06:01 ET using PR 690 next-day 06:00 proxy. Excludes unknown or earlier kickoff and unknown site from the paired sample. Retrospective publication times, reschedules and later corrections cannot be verified from these files. 2026 is incomplete when run during season.
+- Pass includes dropbacks/scrambles; kneels and spikes excluded, rush excludes dropbacks. EPA and success weighted by eligible plays. Split early down, third/fourth down and red zone as situational signals; no claim of neutral-game-script or game management coverage yet.
+- Eight prior games, 80 pseudo plays per metric, previous season PBP weight .35. At least 3 usable PBP games for each side of target. Missing target PBP never gates its own forecast. Adjusted EPA/success subtract opponent's pregame raw offensive/defensive deviation from the fixed 0 EPA/.45 success prior. No full iterative schedule adjustment; this is a testable first-order hypothesis.
+- Score-form inputs are scored/allowed averages, no algebraically redundant form-net sum. Fixed HFA and rest context. Raw and adjusted versions share context and outcome cohort.
+
+## Prediction / ablation
+Five variants: score form; score form + raw dropback/rush EPA/success; adjusted dropback/rush; adjusted plus situational; adjusted without score form. Compare them on the same eligible targets. Elo (same chronological rules and 2018+ history) is a decisive-result binary reference, not the identical production history or a three-way baseline.
+
+Each training fold contains ONLY completed earlier seasons. The model forms a weighted empirical distribution of real score pairs from 250 nearest training games (standardized feature distances, Gaussian local weights, fixed 15% background). No independent team-score assumption; no synthetic score pairs. REG uses REG support; playoffs condition away ties, not an explicit overtime simulation. P(home win), P(tie), P(away win), expected score and P(cover/push/fail) for fixed signed home handicap thresholds come from exactly the same PMF. Handicap is an output query only, not a feature. The background component does not guarantee meaningful rare-event calibration. Model parameters predeclared and frozen in this diagnostic.
+
+## Validation
+Manual workflow `nfl-team-strength-691.yml` evaluates expanding-season folds 2024, 2025 and 2026, reports coverage, three-outcome Brier (sum), log loss, decisive binary metrics vs Elo, expected margin/total MAE, spread categorical metrics and ML reliability bins. Artifacts include per-game predictions with joint score PMFs, feature table, source hashes and comparison. Missing PBP coverage and tie uncertainty remain visible. These seasons are retrospective/previously examined, not independent confirmation; no promotion by one result. Future prospective evaluation and exact score/tie settlement belong to subsequent integration. Player availability, man/zone, weather, pace/game management and props remain separate PR scopes.
