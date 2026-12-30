@@ -23,6 +23,9 @@ def observe_game(game,payload,observed_at):
     events=header.get("competitions",[])
     if not events or str(events[0].get("id"))!=str(game["event_id"]):
         raise ValueError("Game ID mismatch")
+    status=(events[0].get("status") or {}).get("type") or {}
+    if status.get("completed") is True or status.get("state") not in (None,"pre"):
+        raise ValueError("Provider reports game already started")
     competitors=events[0].get("competitors",[])
     actual={v.get("team",{}).get("abbreviation") for v in competitors}
     expected={game["home_team"],game["away_team"]}
@@ -55,24 +58,33 @@ def observe_game(game,payload,observed_at):
             "candidate_probability_adjustment":None,
             "note":"ESPN summary injury listings are supplementary, not final official inactives."}
 
-def collect(slate,session=None,observed_at=None):
+def collect(slate,session=None,observed_at=None,clock=None):
     if slate.get("sport")!="nfl":raise ValueError("NFL slate required")
-    when=observed_at or datetime.now(timezone.utc).isoformat()
+    # observed_at is a deterministic replay/test override, not a live timestamp.
+    clock=clock or (lambda: datetime.now(timezone.utc).isoformat())
+    def current():return observed_at or clock()
+    when=current()
     client=session or requests.Session()
     records=[]
     for g in slate.get("events",[]):
         try:
-            if moment(when)>=moment(g["start_utc"]):
+            if moment(current())>=moment(g["start_utc"]):
                 records.append({"event_id":g["event_id"],"availability":"started_before_collection"})
                 continue
             response=client.get(SUMMARY,params={"event":g["event_id"]},timeout=30)
             response.raise_for_status()
-            records.append(observe_game(g,response.json(),when))
+            payload=response.json()
+            received=current()
+            if moment(received)>=moment(g["start_utc"]):
+                records.append({"event_id":g["event_id"],"availability":"response_at_or_after_kickoff",
+                                "observed_at_utc":moment(received).isoformat(),"candidate_probability_adjustment":None})
+                continue
+            records.append(observe_game(g,payload,received))
         except (requests.RequestException,ValueError,TypeError,KeyError,AttributeError):
             records.append({"event_id":g["event_id"],"availability":"source_unavailable",
                             "candidate_probability_adjustment":None})
     return {"schema_version":1,"sport":"nfl","observed_at_utc":when,
-            "source":SUMMARY,"games":records,
+            "source":SUMMARY,"games":records,"collection_finished_at_utc":current(),
             "impact_model_training_authorized":False,
             "note":"No market odds. Observations alone do not establish starters or injury effects."}
 
