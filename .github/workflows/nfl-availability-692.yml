@@ -1,0 +1,62 @@
+name: NFL availability 692 — retrospective paired validation
+on:
+  pull_request:
+    paths:
+      - 'validation/nfl_availability_692.py'
+      - 'validation/tests/test_nfl_availability_692.py'
+      - 'validation/nfl_team_strength.py'
+      - '.github/workflows/nfl-availability-692.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r validation/requirements.txt
+      - run: python -m unittest discover -s validation/tests -p test_nfl_availability_692.py -v
+  retrospective:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r validation/requirements.txt
+      - name: Fetch public schedules, PBP, snap counts and timed injury reports
+        run: |
+          set -euo pipefail
+          mkdir -p data/nfl-692/{pbp,snaps,injuries} results/nfl-availability-692
+          root=https://github.com/nflverse/nflverse-data/releases/download
+          get() { curl --fail --location --retry 3 --connect-timeout 30 --max-time 300 "$1" -o "$2"; }
+          python -m validation.backtest fetch-nfl --output data/nfl-692/games.csv
+          get "$root/players/players.csv" data/nfl-692/players.csv
+          for year in $(seq 2018 2024); do
+            get "$root/pbp/play_by_play_${year}.parquet" "data/nfl-692/pbp/play_by_play_${year}.parquet"
+            get "$root/snap_counts/snap_counts_${year}.parquet" "data/nfl-692/snaps/snap_counts_${year}.parquet"
+            if (( year >= 2020 )); then
+              get "$root/injuries/injuries_${year}.csv" "data/nfl-692/injuries/injuries_${year}.csv"
+            fi
+          done
+          date -u +%FT%TZ > results/nfl-availability-692/downloaded_at_utc.txt
+          sha256sum data/nfl-692/*.csv data/nfl-692/pbp/*.parquet data/nfl-692/snaps/*.parquet data/nfl-692/injuries/*.csv > results/nfl-availability-692/source_sha256.txt
+      - name: Run chronological baseline, calibrated and availability ablations
+        run: |
+          python -m validation.nfl_availability_692 --games data/nfl-692/games.csv \
+            --pbp-dir data/nfl-692/pbp --snap-dir data/nfl-692/snaps \
+            --injury-dir data/nfl-692/injuries --players data/nfl-692/players.csv \
+            --test-seasons 2022 2023 2024 --output results/nfl-availability-692
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: nfl-availability-692-${{ github.run_id }}
+          path: results/nfl-availability-692/
+          retention-days: 30
