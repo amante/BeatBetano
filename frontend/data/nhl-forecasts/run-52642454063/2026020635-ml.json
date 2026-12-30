@@ -1,0 +1,158 @@
+{
+  "record": {
+    "game_id": "2026020635",
+    "home": "SEA",
+    "away": "PHI",
+    "start_utc": "2026-12-30T02:40:00Z",
+    "game_date": "2026-12-29",
+    "prediction_as_of_utc": "2026-12-30T00:08:22.579755+00:00",
+    "source_asof_utc": "2026-12-30T00:08:22.579755+00:00",
+    "source_url": "https://github.com/amante/BeatBetano/releases/tag/nhl-historical-2811-2026",
+    "model_version": "outcome-only-206-rest-lineup-scenario-v1",
+    "market": "ml",
+    "probabilities": {
+      "home": 0.60072733,
+      "away": 0.39927267
+    },
+    "module_effects": {
+      "rest": {
+        "module": "schedule_rest",
+        "status": "applied",
+        "feature": "home_rest_days_minus_away_rest_days",
+        "home_rest_days": 6,
+        "away_rest_days": 1,
+        "rest_differential_days": 4,
+        "coefficient_logit_per_day": 0.06,
+        "logit_adjustment": 0.24,
+        "source_as_of_utc": "2026-12-30T00:07:58.298420+00:00",
+        "probability_before": 0.53192587,
+        "probability_after": 0.59094599,
+        "probability_delta_percentage_points": 5.902
+      },
+      "lineup_availability": {
+        "module": "crs_lineup_availability",
+        "status": "applied_experimental",
+        "source_as_of_utc": "2026-12-30T00:08:22.315527+00:00",
+        "baseline_probability_home": 0.59094599,
+        "scenario_probability_home": 0.60072733,
+        "scenario_probability_away": 0.39927267,
+        "probability_delta_home_percentage_points": 0.9781,
+        "adjusted_goal_expectations": {
+          "home": 3.464147207095565,
+          "away": 2.812118876554211
+        },
+        "evidence_teams": {
+          "SEA": {
+            "team_code": "SEA",
+            "game_id": "2026020635",
+            "current_lineup": {
+              "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+              "sha256": "b2259db1aa6e917bf7050cddebc1a0949c93540b56831f8dac6b6a08da4addfe",
+              "page_sha256": null,
+              "provider": "NHL.com",
+              "certainty": "projected",
+              "reported_statuses": null,
+              "official": false,
+              "captured_at_utc": "2026-12-30T00:05:49.091569+00:00"
+            },
+            "previous_game_participation": {
+              "url": "https://api-web.nhle.com/v1/gamecenter/2026020599/boxscore",
+              "sha256": "19c048ad266b0430bb3cdac2ecf7e8ed848807ba5bbce59cb2b12a868ab575b6",
+              "captured_at_utc": "2026-12-30T00:07:59.499341+00:00"
+            }
+          },
+          "PHI": {
+            "team_code": "PHI",
+            "game_id": "2026020635",
+            "current_lineup": {
+              "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+              "sha256": "b2259db1aa6e917bf7050cddebc1a0949c93540b56831f8dac6b6a08da4addfe",
+              "page_sha256": null,
+              "provider": "NHL.com",
+              "certainty": "projected",
+              "reported_statuses": null,
+              "official": false,
+              "captured_at_utc": "2026-12-30T00:05:49.091569+00:00"
+            },
+            "previous_game_participation": {
+              "url": "https://api-web.nhle.com/v1/gamecenter/2026020612/boxscore",
+              "sha256": "ea8fd6bef452da641b001a62b3a3c0824da24fe4c00aead99182710f450647b8",
+              "captured_at_utc": "2026-12-30T00:07:58.991659+00:00"
+            }
+          }
+        },
+        "lineup_delta_players": {
+          "SEA": {
+            "out_of_projection": [
+              {
+                "player_id": 8482858,
+                "name": "R. Evans",
+                "position_group": "defense"
+              },
+              {
+                "player_id": 8483570,
+                "name": "B. Meyers",
+                "position_group": "forward"
+              }
+            ],
+            "replacements": [
+              {
+                "player_id": 8479985,
+                "name": "Cale Fleury",
+                "position_group": "defense"
+              },
+              {
+                "player_id": 8482713,
+                "name": "Mackie Samoskevich",
+                "position_group": "forwards"
+              }
+            ]
+          },
+          "PHI": {
+            "out_of_projection": [
+              {
+                "player_id": 8478569,
+                "name": "N. Acciari",
+                "position_group": "forward"
+              }
+            ],
+            "replacements": [
+              {
+                "player_id": 8478047,
+                "name": "Michael Bunting",
+                "position_group": "forwards"
+              }
+            ]
+          }
+        },
+        "validated": false,
+        "assumptions": [
+          "Historical goals/minute held constant under redistributed minutes.",
+          "Independent Poisson goals; home rate anchored to preceding model probability.",
+          "Out of projection is not treated as confirmed injury."
+        ]
+      }
+    },
+    "odds_used_in_model": false,
+    "point_in_time_sources_verified": true,
+    "historical_labels_sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
+    "historical_prior_date_games": 2811,
+    "official": false,
+    "model_provenance": {
+      "model_code_revision": "87b78a39c0cf70558064f1affb482b724c4bac38",
+      "model_code_sha256": "e94bf850e5bbed151517f5d8d642ede587f8c2a066b4a69332cdb82ab18c74aa",
+      "training_data_sha256": "876bb3170d79a34d5c3df0032110d7d114c641f491a6cb57119c0d359dc3c41b",
+      "historical_labels_sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
+      "latest_training_event_date": "2026-10-26",
+      "training_cutoff_game_date_exclusive": "2026-12-29",
+      "predictor_input_sha256": "5bd0f794df146fc5730b5293e6980049a95358ae96aa896973ec51acad8bc6fa",
+      "source_report_sha256": "ffca07a130607d7ae3c1ee22a7c618fc95875cb437d3118ee91c1bcbdccaaef3",
+      "schedule_context_sha256": "e95ca859ce8e560c2d1faa8f047258d46bf45a59832156cae6d1c053c0d14196",
+      "lineup_exposure_sha256": "1b64c3d6f000e8f67123c996c74089e4ac640bde8a9e19c875071e71b25034f9",
+      "odds_used_in_model": false
+    }
+  },
+  "sha256": "951a7fc89ee3a5107a3b2531756d794c6ad576ddb670a5e1072da8693def49d4",
+  "frozen": true,
+  "note": "Evidence signature only; immutable storage must be provided externally."
+}
