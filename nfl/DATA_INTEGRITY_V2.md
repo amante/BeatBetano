@@ -1,0 +1,11 @@
+# NFL integrity v2 (PR 690)
+
+Scope: operational exploratory Elo candidate, not an approved baseline. Existing archived forecasts and their identities remain untouched; new emissions use `nfl-historical-elo-integrity-v2`. No odds, roster impacts, spread calibration, or prop model promotion.
+
+- ESPN regular season (2) and postseason (3) are eligible. Preseason/all-star excluded. Original provider event ID and team labels preserved; rating aliases normalize franchise relocations and provider abbreviations.
+- nflverse games.csv dates are league calendar dates. No per-result publication timestamp is available in this input. Conservative historical eligibility is strictly after 06:00 America/New_York the following day. This is an explicit proxy, not verified point-in-time data. Same-day and overnight results are excluded, even if in the retrospective CSV. Exact duplicate rows collapse, conflicting rows/IDs fail closed, invalid scores/unknown franchises are excluded.
+- Known neutral sites receive zero Elo home advantage. Missing location retains legacy home advantage (55); current fixture exposes neutral_site_known. Historical ties update Elo with half a win. The output still represents a binary Elo score proxy, not unconditional ML with explicit tie mass. Tie outcome distribution and settlement conventions are deferred to ML/spread.
+- The scoreboard forecast timestamp and supplemental injury observation timestamp are set only after the relevant response is received. Supplemental responses after kickoff or with explicit in-progress/final state are not verified pregame.
+- Training digest covers canonical teams, result, date, season, site advantage; audit reports included/excluded counts. Source remains ESPN and nflverse; precise historical final availability, source coverage, independent calibration and player availability are still unverified.
+
+Validation: synthetic chronology/future append invariance, duplicate conflicts, playoffs, neutral venue, historical ties, aliases, invalid scores, adapter role/version, and response crossing kickoff. Existing workflow `nfl-hoy.yml` runs all NFL tests on PR. No claim of predictive lift; next PR will address team efficiency and scoring distribution. 
