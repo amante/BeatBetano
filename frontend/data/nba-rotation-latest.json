@@ -1,11 +1,11 @@
 {
   "model_version": "NBA_CONDITIONAL_ROTATION_PATH_V1",
-  "emitted_at_utc": "2026-12-30T01:53:07.299506+00:00",
-  "fixtures": 3,
+  "emitted_at_utc": "2026-12-30T13:56:05.337346+00:00",
+  "fixtures": 6,
   "research_scenarios": 0,
   "official_injury_impact_summary": {
-    "games_with_injury_scenario": 3,
-    "official_out_players": 0,
+    "games_with_injury_scenario": 6,
+    "official_out_players": 7,
     "baseline_probabilities_changed": false,
     "calibrated": false
   },
@@ -13,26 +13,26 @@
   "source_failure": null,
   "games": [
     {
-      "game_id": "401910217",
-      "emitted_at_utc": "2026-12-30T01:53:06.661012+00:00",
-      "tipoff_utc": "2026-12-30T03:00:00Z",
-      "home_team": "POR",
-      "away_team": "BKN",
+      "game_id": "401910220",
+      "emitted_at_utc": "2026-12-30T13:56:04.069110+00:00",
+      "tipoff_utc": "2026-12-31T00:00:00Z",
+      "home_team": "DET",
+      "away_team": "NO",
       "model_version": "NBA_CONDITIONAL_ROTATION_PATH_V1",
-      "baseline_snapshot_sha256": "a99c956944c806f69f6dbbf2d931017d3ca89539f6fd7db98aef134bb43c29df",
-      "scenario_sha256": "68289642e6268769f5f8e297394aea639b5058dbd7b851fd163ae651ca01891f",
-      "coverage_sha256": "64de04a73df91f1478d01a2c019fa6fd10db2e9e415f6ebdb8649f94cb5125bf",
-      "team_ml_sha256": "6281583e24501d7dd16d93d87972fbb7cc357175ea6fbea5f145a1cc37bffe93",
-      "possession_sha256": "9cc7e48482c722da0c5302112e854de6bb54c26601a9ab008b79e5f1718ee8b0",
+      "baseline_snapshot_sha256": "2ee2d7acf4739a07cec5bbc30aa11f86c8b3c1c437cfd4ee01fae48a54ca570c",
+      "scenario_sha256": "1a8cea3e49f46791b4410c0af7ca84d1c9a9f8dd0491f20b6b031cd1f1da2f5e",
+      "coverage_sha256": "211d60be2102a9672c416b93e5a80a8c23d1b4cb819ee301cb231346ffc0a647",
+      "team_ml_sha256": "82c7d0359b9ee8e862df24d7a66375aec607c1216a16772d103a99d127c2427c",
+      "possession_sha256": "01104875fa7b2c4ad2dec503fa873782b30070bf2114e418567c1fe959377770",
       "status": "PASS",
       "rotation_rating_deltas": {
-        "POR": {
-          "offense_delta_per_100": 0.0,
-          "defense_delta_per_100": 0.0,
+        "DET": {
+          "offense_delta_per_100": 0.16374805571644738,
+          "defense_delta_per_100": -0.07724120564808104,
           "turnover_rate_delta": 0.0,
           "forced_turnover_rate_delta": 0.0
         },
-        "BKN": {
+        "NO": {
           "offense_delta_per_100": 0.0,
           "defense_delta_per_100": 0.0,
           "turnover_rate_delta": 0.0,
@@ -40,11 +40,15 @@
         }
       },
       "blocked": {
-        "POR": [
+        "DET": [
           "incomplete_usage_sample",
-          "insufficient_opponent_adjusted_ratings"
+          "unsupported_player_effect:2596112",
+          "unsupported_player_effect:4397449",
+          "unsupported_player_effect:4700852"
         ],
-        "BKN": [
+        "NO": [
+          "incomplete_usage_sample",
+          "missing_path_features",
           "insufficient_opponent_adjusted_ratings"
         ]
       },
@@ -57,16 +61,1117 @@
       "calibrated": false,
       "production_approved": false,
       "no_odds_input": true,
-      "content_sha256": "9837e376d076ff42d412518067e198e54706a579ee464320cdfd95675582d82f",
+      "content_sha256": "0a44b417f76d2fec11dfe0fe423cb8207480e3d457f2c5f357988547b658dac0",
       "official_injury_impact": {
         "status": "research_only",
-        "emitted_at_utc": "2026-12-30T01:52:50.160469+00:00",
+        "emitted_at_utc": "2026-12-30T13:55:48.984152+00:00",
         "teams": {
-          "POR": {
-            "team": "POR",
+          "DET": {
+            "team": "DET",
             "roster_complete": true,
-            "official_report_capture_status": "report_not_retrieved",
-            "official_report_fixture_rows": 0,
+            "official_report_capture_status": "rows_selected",
+            "official_report_fixture_rows": 6,
+            "official_reported_players": [
+              {
+                "player_id": "3908845",
+                "player": "John Collins",
+                "official_status": "out",
+                "official_status_sources": [
+                  {
+                    "status": "out",
+                    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_08_45AM.pdf",
+                    "reported_at_utc": "2026-12-30T13:45:00+00:00",
+                    "observed_at_utc": "2026-12-30T13:55:10.280257+00:00"
+                  }
+                ],
+                "historical": {
+                  "sample_games": 5,
+                  "average_minutes": 22.6,
+                  "minutes_sample_games": 5,
+                  "minutes_estimate_confidence": "moderate",
+                  "minutes_estimate_method": "mean_last_5_observed_appearances",
+                  "per_game": {
+                    "points": 11.4,
+                    "rebounds": 5.8,
+                    "assists": 1.8,
+                    "turnovers": 1.8
+                  },
+                  "per_minute": {
+                    "points": 0.504424778761062,
+                    "rebounds": 0.25663716814159293,
+                    "assists": 0.07964601769911504,
+                    "turnovers": 0.07964601769911504
+                  },
+                  "observed_through_utc": "2026-12-30T13:55:11.724212+00:00"
+                },
+                "estimated_minutes_lost": 22.6,
+                "estimated_minutes_sample_games": 5,
+                "estimated_minutes_confidence": "moderate",
+                "estimated_minutes_method": "mean_last_5_observed_appearances"
+              }
+            ],
+            "conflicting_official_claims": [],
+            "official_out_count": 1,
+            "historical_output_loss_per_game": {
+              "points": 10.03,
+              "rebounds": 5.1,
+              "assists": 1.58,
+              "turnovers": 1.58
+            },
+            "players_without_historical_minutes": [],
+            "minute_redistribution": {
+              "status": "conditional_historical_rotation_scenario",
+              "baseline": {
+                "status": "provisional_joint_allocation",
+                "sport": "nba",
+                "unit": "minutes",
+                "budget": 240.0,
+                "allocations": {
+                  "2596112": 8.6217,
+                  "3157465": 26.56891,
+                  "3908845": 19.88269,
+                  "4066372": 24.63343,
+                  "4278562": 17.94721,
+                  "4395702": 25.51319,
+                  "4397449": 10.20527,
+                  "4397882": 16.53964,
+                  "4683771": 14.95601,
+                  "4684742": 25.51319,
+                  "4700852": 8.6217,
+                  "5107199": 27.09677,
+                  "5258459": 13.90029
+                },
+                "residual": -0.0,
+                "lineups_optimized": false,
+                "calibrated": false,
+                "note": "Shares respect caps and availability; role/lineup feasibility and measured absent-player substitutions require sport adapter."
+              },
+              "conditional": {
+                "status": "provisional_joint_allocation",
+                "sport": "nba",
+                "unit": "minutes",
+                "budget": 240.0,
+                "allocations": {
+                  "2596112": 9.40054,
+                  "3157465": 28.96882,
+                  "4066372": 26.85851,
+                  "4278562": 19.56834,
+                  "4395702": 27.81774,
+                  "4397449": 11.12709,
+                  "4397882": 18.03357,
+                  "4683771": 16.30695,
+                  "4684742": 27.81774,
+                  "4700852": 9.40047,
+                  "5107199": 29.54436,
+                  "5258459": 15.15587,
+                  "3908845": 0.0
+                },
+                "residual": 0.0,
+                "lineups_optimized": false,
+                "calibrated": false,
+                "note": "Shares respect caps and availability; role/lineup feasibility and measured absent-player substitutions require sport adapter."
+              },
+              "changes": [
+                {
+                  "player_id": "2596112",
+                  "player": "Javonte Green",
+                  "historical_minutes_projection": 9.8,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 8.6217,
+                  "scenario_minutes": 9.40054,
+                  "minute_delta": 0.779,
+                  "sample_games": 10,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.223,
+                    "rebounds": 0.016,
+                    "assists": 0.032,
+                    "turnovers": 0.0
+                  }
+                },
+                {
+                  "player_id": "3157465",
+                  "player": "Duncan Robinson",
+                  "historical_minutes_projection": 30.2,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 26.56891,
+                  "scenario_minutes": 28.96882,
+                  "minute_delta": 2.4,
+                  "sample_games": 13,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 1.16,
+                    "rebounds": 0.238,
+                    "assists": 0.27,
+                    "turnovers": 0.111
+                  }
+                },
+                {
+                  "player_id": "3908845",
+                  "player": "John Collins",
+                  "historical_minutes_projection": 22.6,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 19.88269,
+                  "scenario_minutes": 0.0,
+                  "minute_delta": -19.883,
+                  "sample_games": 14,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": -10.029,
+                    "rebounds": -5.103,
+                    "assists": -1.584,
+                    "turnovers": -1.584
+                  }
+                },
+                {
+                  "player_id": "4066372",
+                  "player": "Kevin Huerter",
+                  "historical_minutes_projection": 28.0,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 24.63343,
+                  "scenario_minutes": 26.85851,
+                  "minute_delta": 2.225,
+                  "sample_games": 14,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.969,
+                    "rebounds": 0.27,
+                    "assists": 0.35,
+                    "turnovers": 0.079
+                  }
+                },
+                {
+                  "player_id": "4278562",
+                  "player": "Paul Reed",
+                  "historical_minutes_projection": 20.4,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 17.94721,
+                  "scenario_minutes": 19.56834,
+                  "minute_delta": 1.621,
+                  "sample_games": 9,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.779,
+                    "rebounds": 0.572,
+                    "assists": 0.111,
+                    "turnovers": 0.064
+                  }
+                },
+                {
+                  "player_id": "4395702",
+                  "player": "Isaiah Joe",
+                  "historical_minutes_projection": 29.0,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 25.51319,
+                  "scenario_minutes": 27.81774,
+                  "minute_delta": 2.305,
+                  "sample_games": 14,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 1.24,
+                    "rebounds": 0.159,
+                    "assists": 0.27,
+                    "turnovers": 0.111
+                  }
+                },
+                {
+                  "player_id": "4397449",
+                  "player": "Elijah Harkless",
+                  "historical_minutes_projection": 11.6,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 10.20527,
+                  "scenario_minutes": 11.12709,
+                  "minute_delta": 0.922,
+                  "sample_games": 7,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.207,
+                    "rebounds": 0.079,
+                    "assists": 0.191,
+                    "turnovers": 0.127
+                  }
+                },
+                {
+                  "player_id": "4397882",
+                  "player": "Tolu Smith",
+                  "historical_minutes_projection": 18.8,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 16.53964,
+                  "scenario_minutes": 18.03357,
+                  "minute_delta": 1.494,
+                  "sample_games": 10,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.366,
+                    "rebounds": 0.509,
+                    "assists": 0.079,
+                    "turnovers": 0.079
+                  }
+                },
+                {
+                  "player_id": "4683771",
+                  "player": "Ronald Holland II",
+                  "historical_minutes_projection": 17.0,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 14.95601,
+                  "scenario_minutes": 16.30695,
+                  "minute_delta": 1.351,
+                  "sample_games": 15,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.858,
+                    "rebounds": 0.27,
+                    "assists": 0.064,
+                    "turnovers": 0.064
+                  }
+                },
+                {
+                  "player_id": "4684742",
+                  "player": "Ausar Thompson",
+                  "historical_minutes_projection": 29.0,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 25.51319,
+                  "scenario_minutes": 27.81774,
+                  "minute_delta": 2.305,
+                  "sample_games": 15,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.843,
+                    "rebounds": 0.62,
+                    "assists": 0.572,
+                    "turnovers": 0.111
+                  }
+                },
+                {
+                  "player_id": "4700852",
+                  "player": "Chaz Lanier",
+                  "historical_minutes_projection": 9.8,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 8.6217,
+                  "scenario_minutes": 9.40047,
+                  "minute_delta": 0.779,
+                  "sample_games": 9,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.35,
+                    "rebounds": 0.032,
+                    "assists": 0.048,
+                    "turnovers": 0.016
+                  }
+                },
+                {
+                  "player_id": "5107199",
+                  "player": "Daniss Jenkins",
+                  "historical_minutes_projection": 30.8,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 27.09677,
+                  "scenario_minutes": 29.54436,
+                  "minute_delta": 2.448,
+                  "sample_games": 15,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 1.145,
+                    "rebounds": 0.223,
+                    "assists": 0.509,
+                    "turnovers": 0.143
+                  }
+                },
+                {
+                  "player_id": "5258459",
+                  "player": "Ebuka Okorie",
+                  "historical_minutes_projection": 15.8,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 13.90029,
+                  "scenario_minutes": 15.15587,
+                  "minute_delta": 1.256,
+                  "sample_games": 10,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.747,
+                    "rebounds": 0.095,
+                    "assists": 0.111,
+                    "turnovers": 0.048
+                  }
+                }
+              ],
+              "lineup_role_weights_applied": 0,
+              "lineup_role_players": [],
+              "lineup_evidence_status": "lineup_source_unavailable",
+              "lineup_source_url": null
+            },
+            "historical_output_from_added_minutes_per_game": {
+              "points": 8.89,
+              "rebounds": 3.08,
+              "assists": 2.61,
+              "turnovers": 0.95
+            },
+            "replacement_history_gaps": [],
+            "players_without_confirmed_availability": 14,
+            "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
+            "all_player_changes_are_research_estimates": true
+          },
+          "NO": {
+            "team": "NO",
+            "roster_complete": true,
+            "official_report_capture_status": "rows_selected",
+            "official_report_fixture_rows": 6,
+            "official_reported_players": [
+              {
+                "player_id": "4397136",
+                "player": "Saddiq Bey",
+                "official_status": "questionable",
+                "official_status_sources": [
+                  {
+                    "status": "questionable",
+                    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_08_45AM.pdf",
+                    "reported_at_utc": "2026-12-30T13:45:00+00:00",
+                    "observed_at_utc": "2026-12-30T13:55:10.280257+00:00"
+                  }
+                ],
+                "historical": {
+                  "sample_games": 5,
+                  "average_minutes": 24.4,
+                  "minutes_sample_games": 5,
+                  "minutes_estimate_confidence": "moderate",
+                  "minutes_estimate_method": "mean_last_5_observed_appearances",
+                  "per_game": {
+                    "points": 14.0,
+                    "rebounds": 4.6,
+                    "assists": 1.4,
+                    "turnovers": 0.6
+                  },
+                  "per_minute": {
+                    "points": 0.5737704918032787,
+                    "rebounds": 0.1885245901639344,
+                    "assists": 0.05737704918032787,
+                    "turnovers": 0.02459016393442623
+                  },
+                  "observed_through_utc": "2026-12-30T13:55:12.795460+00:00"
+                }
+              }
+            ],
+            "conflicting_official_claims": [],
+            "official_out_count": 0,
+            "historical_output_loss_per_game": {
+              "points": 0.0,
+              "rebounds": 0.0,
+              "assists": 0.0,
+              "turnovers": 0.0
+            },
+            "players_without_historical_minutes": [],
+            "minute_redistribution": {
+              "status": "no_official_out_players",
+              "baseline": null,
+              "conditional": null,
+              "changes": [],
+              "lineup_role_weights_applied": 0,
+              "lineup_evidence_status": "no_official_out_players"
+            },
+            "historical_output_from_added_minutes_per_game": null,
+            "replacement_history_gaps": [],
+            "players_without_confirmed_availability": 18,
+            "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
+            "all_player_changes_are_research_estimates": true
+          }
+        },
+        "probabilities_adjusted": false,
+        "baseline_snapshot_sha256": "2ee2d7acf4739a07cec5bbc30aa11f86c8b3c1c437cfd4ee01fae48a54ca570c"
+      }
+    },
+    {
+      "game_id": "401910221",
+      "emitted_at_utc": "2026-12-30T13:56:04.069110+00:00",
+      "tipoff_utc": "2026-12-31T00:30:00Z",
+      "home_team": "TOR",
+      "away_team": "WSH",
+      "model_version": "NBA_CONDITIONAL_ROTATION_PATH_V1",
+      "baseline_snapshot_sha256": "2ee2d7acf4739a07cec5bbc30aa11f86c8b3c1c437cfd4ee01fae48a54ca570c",
+      "scenario_sha256": "f702de5a07976fd53f26f4b6bb1faf92aa886d69029ddfd12a0d7864ea3e8b73",
+      "coverage_sha256": "211d60be2102a9672c416b93e5a80a8c23d1b4cb819ee301cb231346ffc0a647",
+      "team_ml_sha256": "82c7d0359b9ee8e862df24d7a66375aec607c1216a16772d103a99d127c2427c",
+      "possession_sha256": "01104875fa7b2c4ad2dec503fa873782b30070bf2114e418567c1fe959377770",
+      "status": "PASS",
+      "rotation_rating_deltas": {
+        "TOR": {
+          "offense_delta_per_100": -0.05004595525345507,
+          "defense_delta_per_100": -0.013711343727394493,
+          "turnover_rate_delta": 0.0,
+          "forced_turnover_rate_delta": 0.0
+        },
+        "WSH": {
+          "offense_delta_per_100": 0.0,
+          "defense_delta_per_100": 0.0,
+          "turnover_rate_delta": 0.0,
+          "forced_turnover_rate_delta": 0.0
+        }
+      },
+      "blocked": {
+        "TOR": [
+          "incomplete_usage_sample",
+          "unsupported_player_effect:2993874",
+          "unsupported_player_effect:4433134",
+          "unsupported_player_effect:4432737",
+          "unsupported_player_effect:4431684"
+        ],
+        "WSH": [
+          "missing_path_features"
+        ]
+      },
+      "comparison": null,
+      "assumptions": [
+        "Conditional minutes and availability from the scenario.",
+        "Turnover pressure and fatigue held fixed across both branches.",
+        "Historical usage is a coverage check and does not alter the rating deltas."
+      ],
+      "calibrated": false,
+      "production_approved": false,
+      "no_odds_input": true,
+      "content_sha256": "0d59054d92817a0700920d9dcbed16b98e330983da1120c357e97c75fcfe79bf",
+      "official_injury_impact": {
+        "status": "research_only",
+        "emitted_at_utc": "2026-12-30T13:55:48.984152+00:00",
+        "teams": {
+          "TOR": {
+            "team": "TOR",
+            "roster_complete": true,
+            "official_report_capture_status": "rows_selected",
+            "official_report_fixture_rows": 11,
+            "official_reported_players": [
+              {
+                "player_id": "4433134",
+                "player": "Scottie Barnes",
+                "official_status": "out",
+                "official_status_sources": [
+                  {
+                    "status": "out",
+                    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_08_45AM.pdf",
+                    "reported_at_utc": "2026-12-30T13:45:00+00:00",
+                    "observed_at_utc": "2026-12-30T13:55:10.280257+00:00"
+                  }
+                ],
+                "historical": {
+                  "sample_games": 5,
+                  "average_minutes": 35.0,
+                  "minutes_sample_games": 5,
+                  "minutes_estimate_confidence": "moderate",
+                  "minutes_estimate_method": "mean_last_5_observed_appearances",
+                  "per_game": {
+                    "points": 29.8,
+                    "rebounds": 7.4,
+                    "assists": 6.6,
+                    "turnovers": 2.0
+                  },
+                  "per_minute": {
+                    "points": 0.8514285714285714,
+                    "rebounds": 0.21142857142857144,
+                    "assists": 0.18857142857142858,
+                    "turnovers": 0.05714285714285714
+                  },
+                  "observed_through_utc": "2026-12-30T13:55:14.273530+00:00"
+                },
+                "estimated_minutes_lost": 35.0,
+                "estimated_minutes_sample_games": 5,
+                "estimated_minutes_confidence": "moderate",
+                "estimated_minutes_method": "mean_last_5_observed_appearances"
+              }
+            ],
+            "conflicting_official_claims": [],
+            "official_out_count": 1,
+            "historical_output_loss_per_game": {
+              "points": 22.93,
+              "rebounds": 5.69,
+              "assists": 5.08,
+              "turnovers": 1.54
+            },
+            "players_without_historical_minutes": [],
+            "minute_redistribution": {
+              "status": "conditional_historical_rotation_scenario",
+              "baseline": {
+                "status": "provisional_joint_allocation",
+                "sport": "nba",
+                "unit": "minutes",
+                "budget": 240.0,
+                "allocations": {
+                  "2993874": 3.84738,
+                  "3134908": 19.54472,
+                  "4395625": 26.47002,
+                  "4395724": 23.08432,
+                  "4397784": 6.00192,
+                  "4431684": 6.69445,
+                  "4431893": 17.69798,
+                  "4432241": 19.23693,
+                  "4432586": 8.15646,
+                  "4432737": 4.61686,
+                  "4433134": 26.93176,
+                  "4684272": 21.85315,
+                  "4702656": 13.08111,
+                  "5093267": 22.77653,
+                  "5149115": 20.00641
+                },
+                "residual": 0.0,
+                "lineups_optimized": false,
+                "calibrated": false,
+                "note": "Shares respect caps and availability; role/lineup feasibility and measured absent-player substitutions require sport adapter."
+              },
+              "conditional": {
+                "status": "provisional_joint_allocation",
+                "sport": "nba",
+                "unit": "minutes",
+                "budget": 240.0,
+                "allocations": {
+                  "2993874": 4.33369,
+                  "3134908": 22.01516,
+                  "4395625": 29.81581,
+                  "4395724": 26.00216,
+                  "4397784": 6.76056,
+                  "4431684": 7.54068,
+                  "4431893": 19.93499,
+                  "4432241": 21.66847,
+                  "4432586": 9.18743,
+                  "4432737": 5.20043,
+                  "4684272": 24.61538,
+                  "4702656": 14.73456,
+                  "5093267": 25.65547,
+                  "5149115": 22.53521,
+                  "4433134": 0.0
+                },
+                "residual": 0.0,
+                "lineups_optimized": false,
+                "calibrated": false,
+                "note": "Shares respect caps and availability; role/lineup feasibility and measured absent-player substitutions require sport adapter."
+              },
+              "changes": [
+                {
+                  "player_id": "2993874",
+                  "player": "Kyle Anderson",
+                  "historical_minutes_projection": 5.0,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 3.84738,
+                  "scenario_minutes": 4.33369,
+                  "minute_delta": 0.486,
+                  "sample_games": 6,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.039,
+                    "rebounds": 0.058,
+                    "assists": 0.058,
+                    "turnovers": 0.039
+                  }
+                },
+                {
+                  "player_id": "3134908",
+                  "player": "Jakob Poeltl",
+                  "historical_minutes_projection": 25.4,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 19.54472,
+                  "scenario_minutes": 22.01516,
+                  "minute_delta": 2.47,
+                  "sample_games": 12,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 1.303,
+                    "rebounds": 0.545,
+                    "assists": 0.097,
+                    "turnovers": 0.136
+                  }
+                },
+                {
+                  "player_id": "4395625",
+                  "player": "RJ Barrett",
+                  "historical_minutes_projection": 34.4,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 26.47002,
+                  "scenario_minutes": 29.81581,
+                  "minute_delta": 3.346,
+                  "sample_games": 9,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 1.926,
+                    "rebounds": 0.584,
+                    "assists": 0.389,
+                    "turnovers": 0.389
+                  }
+                },
+                {
+                  "player_id": "4395724",
+                  "player": "Immanuel Quickley",
+                  "historical_minutes_projection": 30.0,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 23.08432,
+                  "scenario_minutes": 26.00216,
+                  "minute_delta": 2.918,
+                  "sample_games": 14,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 2.14,
+                    "rebounds": 0.331,
+                    "assists": 0.642,
+                    "turnovers": 0.253
+                  }
+                },
+                {
+                  "player_id": "4397784",
+                  "player": "Malachi Smith",
+                  "historical_minutes_projection": 7.8,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 6.00192,
+                  "scenario_minutes": 6.76056,
+                  "minute_delta": 0.759,
+                  "sample_games": 9,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.136,
+                    "rebounds": 0.039,
+                    "assists": 0.097,
+                    "turnovers": 0.0
+                  }
+                },
+                {
+                  "player_id": "4431684",
+                  "player": "Trayce Jackson-Davis",
+                  "historical_minutes_projection": 8.7,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 6.69445,
+                  "scenario_minutes": 7.54068,
+                  "minute_delta": 0.846,
+                  "sample_games": 3,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.325,
+                    "rebounds": 0.293,
+                    "assists": 0.065,
+                    "turnovers": 0.033
+                  }
+                },
+                {
+                  "player_id": "4431893",
+                  "player": "Jamison Battle",
+                  "historical_minutes_projection": 23.0,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 17.69798,
+                  "scenario_minutes": 19.93499,
+                  "minute_delta": 2.237,
+                  "sample_games": 11,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.934,
+                    "rebounds": 0.564,
+                    "assists": 0.078,
+                    "turnovers": 0.039
+                  }
+                },
+                {
+                  "player_id": "4432241",
+                  "player": "Jamal Shead",
+                  "historical_minutes_projection": 25.0,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 19.23693,
+                  "scenario_minutes": 21.66847,
+                  "minute_delta": 2.432,
+                  "sample_games": 15,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.681,
+                    "rebounds": 0.233,
+                    "assists": 0.428,
+                    "turnovers": 0.233
+                  }
+                },
+                {
+                  "player_id": "4432586",
+                  "player": "Nate Bittle",
+                  "historical_minutes_projection": 10.6,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 8.15646,
+                  "scenario_minutes": 9.18743,
+                  "minute_delta": 1.031,
+                  "sample_games": 9,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.622,
+                    "rebounds": 0.233,
+                    "assists": 0.039,
+                    "turnovers": 0.019
+                  }
+                },
+                {
+                  "player_id": "4432737",
+                  "player": "Jaden Bradley",
+                  "historical_minutes_projection": 6.0,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 4.61686,
+                  "scenario_minutes": 5.20043,
+                  "minute_delta": 0.584,
+                  "sample_games": 3,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.097,
+                    "rebounds": 0.032,
+                    "assists": 0.032,
+                    "turnovers": 0.065
+                  }
+                },
+                {
+                  "player_id": "4433134",
+                  "player": "Scottie Barnes",
+                  "historical_minutes_projection": 35.0,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 26.93176,
+                  "scenario_minutes": 0.0,
+                  "minute_delta": -26.932,
+                  "sample_games": 8,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": -22.931,
+                    "rebounds": -5.694,
+                    "assists": -5.079,
+                    "turnovers": -1.539
+                  }
+                },
+                {
+                  "player_id": "4684272",
+                  "player": "Ja'Kobe Walter",
+                  "historical_minutes_projection": 28.4,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 21.85315,
+                  "scenario_minutes": 24.61538,
+                  "minute_delta": 2.762,
+                  "sample_games": 15,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.797,
+                    "rebounds": 0.195,
+                    "assists": 0.136,
+                    "turnovers": 0.078
+                  }
+                },
+                {
+                  "player_id": "4702656",
+                  "player": "Alijah Martin",
+                  "historical_minutes_projection": 17.0,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 13.08111,
+                  "scenario_minutes": 14.73456,
+                  "minute_delta": 1.653,
+                  "sample_games": 14,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.506,
+                    "rebounds": 0.292,
+                    "assists": 0.078,
+                    "turnovers": 0.039
+                  }
+                },
+                {
+                  "player_id": "5093267",
+                  "player": "Collin Murray-Boyles",
+                  "historical_minutes_projection": 29.6,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 22.77653,
+                  "scenario_minutes": 25.65547,
+                  "minute_delta": 2.879,
+                  "sample_games": 11,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 1.595,
+                    "rebounds": 0.914,
+                    "assists": 0.35,
+                    "turnovers": 0.175
+                  }
+                },
+                {
+                  "player_id": "5149115",
+                  "player": "Allen Graves",
+                  "historical_minutes_projection": 26.0,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 20.00641,
+                  "scenario_minutes": 22.53521,
+                  "minute_delta": 2.529,
+                  "sample_games": 15,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.389,
+                    "rebounds": 0.584,
+                    "assists": 0.039,
+                    "turnovers": 0.097
+                  }
+                }
+              ],
+              "lineup_role_weights_applied": 0,
+              "lineup_role_players": [],
+              "lineup_evidence_status": "lineup_source_unavailable",
+              "lineup_source_url": null
+            },
+            "historical_output_from_added_minutes_per_game": {
+              "points": 11.49,
+              "rebounds": 4.9,
+              "assists": 2.53,
+              "turnovers": 1.6
+            },
+            "replacement_history_gaps": [],
+            "players_without_confirmed_availability": 15,
+            "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
+            "all_player_changes_are_research_estimates": true
+          },
+          "WSH": {
+            "team": "WSH",
+            "roster_complete": true,
+            "official_report_capture_status": "rows_selected",
+            "official_report_fixture_rows": 11,
+            "official_reported_players": [
+              {
+                "player_id": "4432907",
+                "player": "Justin Champagnie",
+                "official_status": "out",
+                "official_status_sources": [
+                  {
+                    "status": "out",
+                    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_08_45AM.pdf",
+                    "reported_at_utc": "2026-12-30T13:45:00+00:00",
+                    "observed_at_utc": "2026-12-30T13:55:10.280257+00:00"
+                  }
+                ],
+                "historical": null
+              },
+              {
+                "player_id": "5174563",
+                "player": "Kyshawn George",
+                "official_status": "questionable",
+                "official_status_sources": [
+                  {
+                    "status": "questionable",
+                    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_08_45AM.pdf",
+                    "reported_at_utc": "2026-12-30T13:45:00+00:00",
+                    "observed_at_utc": "2026-12-30T13:55:10.280257+00:00"
+                  }
+                ],
+                "historical": {
+                  "sample_games": 5,
+                  "average_minutes": 33.6,
+                  "minutes_sample_games": 5,
+                  "minutes_estimate_confidence": "moderate",
+                  "minutes_estimate_method": "mean_last_5_observed_appearances",
+                  "per_game": {
+                    "points": 18.8,
+                    "rebounds": 3.6,
+                    "assists": 3.2,
+                    "turnovers": 2.8
+                  },
+                  "per_minute": {
+                    "points": 0.5595238095238095,
+                    "rebounds": 0.10714285714285714,
+                    "assists": 0.09523809523809523,
+                    "turnovers": 0.08333333333333333
+                  },
+                  "observed_through_utc": "2026-12-30T13:55:14.894176+00:00"
+                }
+              },
+              {
+                "player_id": "5144126",
+                "player": "Will Riley",
+                "official_status": "questionable",
+                "official_status_sources": [
+                  {
+                    "status": "questionable",
+                    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_08_45AM.pdf",
+                    "reported_at_utc": "2026-12-30T13:45:00+00:00",
+                    "observed_at_utc": "2026-12-30T13:55:10.280257+00:00"
+                  }
+                ],
+                "historical": {
+                  "sample_games": 5,
+                  "average_minutes": 27.6,
+                  "minutes_sample_games": 5,
+                  "minutes_estimate_confidence": "moderate",
+                  "minutes_estimate_method": "mean_last_5_observed_appearances",
+                  "per_game": {
+                    "points": 10.6,
+                    "rebounds": 3.4,
+                    "assists": 2.0,
+                    "turnovers": 1.4
+                  },
+                  "per_minute": {
+                    "points": 0.38405797101449274,
+                    "rebounds": 0.12318840579710146,
+                    "assists": 0.07246376811594203,
+                    "turnovers": 0.050724637681159424
+                  },
+                  "observed_through_utc": "2026-12-30T13:55:14.894176+00:00"
+                }
+              },
+              {
+                "player_id": "4997537",
+                "player": "Tristan Vukcevic",
+                "official_status": "out",
+                "official_status_sources": [
+                  {
+                    "status": "out",
+                    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_08_45AM.pdf",
+                    "reported_at_utc": "2026-12-30T13:45:00+00:00",
+                    "observed_at_utc": "2026-12-30T13:55:10.280257+00:00"
+                  }
+                ],
+                "historical": null
+              }
+            ],
+            "conflicting_official_claims": [],
+            "official_out_count": 2,
+            "historical_output_loss_per_game": {
+              "points": 0.0,
+              "rebounds": 0.0,
+              "assists": 0.0,
+              "turnovers": 0.0
+            },
+            "players_without_historical_minutes": [
+              "4432907",
+              "4997537"
+            ],
+            "minute_redistribution": {
+              "status": "out_player_missing_minute_estimate",
+              "missing_out_player_ids": [
+                "4432907",
+                "4997537"
+              ],
+              "missing_out_players": [
+                {
+                  "player_id": "4432907",
+                  "player": "Justin Champagnie"
+                },
+                {
+                  "player_id": "4997537",
+                  "player": "Tristan Vukcevic"
+                }
+              ],
+              "minimum_required_appearances": 2,
+              "baseline": null,
+              "conditional": null,
+              "changes": []
+            },
+            "historical_output_from_added_minutes_per_game": null,
+            "replacement_history_gaps": [],
+            "players_without_confirmed_availability": 15,
+            "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
+            "all_player_changes_are_research_estimates": true
+          }
+        },
+        "probabilities_adjusted": false,
+        "baseline_snapshot_sha256": "2ee2d7acf4739a07cec5bbc30aa11f86c8b3c1c437cfd4ee01fae48a54ca570c"
+      }
+    },
+    {
+      "game_id": "401910222",
+      "emitted_at_utc": "2026-12-30T13:56:04.069110+00:00",
+      "tipoff_utc": "2026-12-31T01:00:00Z",
+      "home_team": "CHI",
+      "away_team": "BOS",
+      "model_version": "NBA_CONDITIONAL_ROTATION_PATH_V1",
+      "baseline_snapshot_sha256": "2ee2d7acf4739a07cec5bbc30aa11f86c8b3c1c437cfd4ee01fae48a54ca570c",
+      "scenario_sha256": "6b4273e18141107dd500b5805cb933beebb77bb884bdd7435db9317b4ec911ef",
+      "coverage_sha256": "211d60be2102a9672c416b93e5a80a8c23d1b4cb819ee301cb231346ffc0a647",
+      "team_ml_sha256": "82c7d0359b9ee8e862df24d7a66375aec607c1216a16772d103a99d127c2427c",
+      "possession_sha256": "01104875fa7b2c4ad2dec503fa873782b30070bf2114e418567c1fe959377770",
+      "status": "PASS",
+      "rotation_rating_deltas": {
+        "CHI": {
+          "offense_delta_per_100": 0.018703263470503422,
+          "defense_delta_per_100": 0.00036171156672097204,
+          "turnover_rate_delta": 0.0,
+          "forced_turnover_rate_delta": 0.0
+        },
+        "BOS": {
+          "offense_delta_per_100": 0.0,
+          "defense_delta_per_100": 0.0,
+          "turnover_rate_delta": 0.0,
+          "forced_turnover_rate_delta": 0.0
+        }
+      },
+      "blocked": {
+        "CHI": [
+          "incomplete_usage_sample",
+          "unsupported_player_effect:4066650",
+          "unsupported_player_effect:5044385",
+          "unsupported_player_effect:4397189",
+          "unsupported_player_effect:4848625"
+        ],
+        "BOS": [
+          "incomplete_usage_sample"
+        ]
+      },
+      "comparison": null,
+      "assumptions": [
+        "Conditional minutes and availability from the scenario.",
+        "Turnover pressure and fatigue held fixed across both branches.",
+        "Historical usage is a coverage check and does not alter the rating deltas."
+      ],
+      "calibrated": false,
+      "production_approved": false,
+      "no_odds_input": true,
+      "content_sha256": "1e702e4f32481535a30dca3b53643159a1fd73feb469fd12f26b146660342a34",
+      "official_injury_impact": {
+        "status": "research_only",
+        "emitted_at_utc": "2026-12-30T13:55:48.984152+00:00",
+        "teams": {
+          "CHI": {
+            "team": "CHI",
+            "roster_complete": true,
+            "official_report_capture_status": "rows_selected",
+            "official_report_fixture_rows": 5,
             "official_reported_players": [],
             "conflicting_official_claims": [],
             "official_out_count": 0,
@@ -91,12 +1196,46 @@
             "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
             "all_player_changes_are_research_estimates": true
           },
-          "BKN": {
-            "team": "BKN",
+          "BOS": {
+            "team": "BOS",
             "roster_complete": true,
-            "official_report_capture_status": "report_not_retrieved",
-            "official_report_fixture_rows": 0,
-            "official_reported_players": [],
+            "official_report_capture_status": "rows_selected",
+            "official_report_fixture_rows": 5,
+            "official_reported_players": [
+              {
+                "player_id": "4433188",
+                "player": "Devin Carter",
+                "official_status": "questionable",
+                "official_status_sources": [
+                  {
+                    "status": "questionable",
+                    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_08_45AM.pdf",
+                    "reported_at_utc": "2026-12-30T13:45:00+00:00",
+                    "observed_at_utc": "2026-12-30T13:55:10.280257+00:00"
+                  }
+                ],
+                "historical": {
+                  "sample_games": 2,
+                  "average_minutes": 5.0,
+                  "minutes_sample_games": 2,
+                  "minutes_estimate_confidence": "limited",
+                  "minutes_estimate_method": "mean_last_5_observed_appearances",
+                  "per_game": {
+                    "points": null,
+                    "rebounds": null,
+                    "assists": null,
+                    "turnovers": null
+                  },
+                  "per_minute": {
+                    "points": null,
+                    "rebounds": null,
+                    "assists": null,
+                    "turnovers": null
+                  },
+                  "observed_through_utc": "2026-12-30T13:55:10.858222+00:00"
+                }
+              }
+            ],
             "conflicting_official_claims": [],
             "official_out_count": 0,
             "historical_output_loss_per_game": {
@@ -122,48 +1261,50 @@
           }
         },
         "probabilities_adjusted": false,
-        "baseline_snapshot_sha256": "a99c956944c806f69f6dbbf2d931017d3ca89539f6fd7db98aef134bb43c29df"
+        "baseline_snapshot_sha256": "2ee2d7acf4739a07cec5bbc30aa11f86c8b3c1c437cfd4ee01fae48a54ca570c"
       }
     },
     {
-      "game_id": "401910218",
-      "emitted_at_utc": "2026-12-30T01:53:06.661012+00:00",
-      "tipoff_utc": "2026-12-30T03:00:00Z",
-      "home_team": "SAC",
+      "game_id": "401910223",
+      "emitted_at_utc": "2026-12-30T13:56:04.069110+00:00",
+      "tipoff_utc": "2026-12-31T02:00:00Z",
+      "home_team": "PHX",
       "away_team": "PHI",
       "model_version": "NBA_CONDITIONAL_ROTATION_PATH_V1",
-      "baseline_snapshot_sha256": "a99c956944c806f69f6dbbf2d931017d3ca89539f6fd7db98aef134bb43c29df",
-      "scenario_sha256": "9900c7443deecff734e82822f07da8bbba1b161eabda81b805c19f206188f766",
-      "coverage_sha256": "64de04a73df91f1478d01a2c019fa6fd10db2e9e415f6ebdb8649f94cb5125bf",
-      "team_ml_sha256": "6281583e24501d7dd16d93d87972fbb7cc357175ea6fbea5f145a1cc37bffe93",
-      "possession_sha256": "9cc7e48482c722da0c5302112e854de6bb54c26601a9ab008b79e5f1718ee8b0",
+      "baseline_snapshot_sha256": "2ee2d7acf4739a07cec5bbc30aa11f86c8b3c1c437cfd4ee01fae48a54ca570c",
+      "scenario_sha256": "cdd71874cb22821f2c0dbf94f2efc91199d594c32b7aaa483033ecc5ec9a7401",
+      "coverage_sha256": "211d60be2102a9672c416b93e5a80a8c23d1b4cb819ee301cb231346ffc0a647",
+      "team_ml_sha256": "82c7d0359b9ee8e862df24d7a66375aec607c1216a16772d103a99d127c2427c",
+      "possession_sha256": "01104875fa7b2c4ad2dec503fa873782b30070bf2114e418567c1fe959377770",
       "status": "PASS",
       "rotation_rating_deltas": {
-        "SAC": {
-          "offense_delta_per_100": 0.22667337353763078,
-          "defense_delta_per_100": 0.3685110541233391,
+        "PHX": {
+          "offense_delta_per_100": 0.029664908599293112,
+          "defense_delta_per_100": 0.00378298717014452,
           "turnover_rate_delta": 0.0,
           "forced_turnover_rate_delta": 0.0
         },
         "PHI": {
-          "offense_delta_per_100": 0.3308782758445511,
-          "defense_delta_per_100": -0.23736337441692124,
+          "offense_delta_per_100": 0.0,
+          "defense_delta_per_100": 0.0,
           "turnover_rate_delta": 0.0,
           "forced_turnover_rate_delta": 0.0
         }
       },
       "blocked": {
-        "SAC": [
+        "PHX": [
           "incomplete_usage_sample",
           "insufficient_opponent_adjusted_ratings",
-          "unsupported_player_effect:4917149",
-          "unsupported_player_effect:4594327"
+          "unsupported_player_effect:4280245",
+          "unsupported_player_effect:3155526",
+          "unsupported_player_effect:5105977",
+          "unsupported_player_effect:5041953",
+          "unsupported_player_effect:4066268",
+          "unsupported_player_effect:4592714"
         ],
         "PHI": [
           "incomplete_usage_sample",
-          "insufficient_opponent_adjusted_ratings",
-          "unsupported_player_effect:4433144",
-          "unsupported_player_effect:5099752"
+          "insufficient_opponent_adjusted_ratings"
         ]
       },
       "comparison": null,
@@ -175,16 +1316,16 @@
       "calibrated": false,
       "production_approved": false,
       "no_odds_input": true,
-      "content_sha256": "cb773b143132c3a80c2024c696509a1ea65186f8e280d386519a30470c338116",
+      "content_sha256": "104c24886c3d38faa55663cb7367373cc6c587edfae2191de67ec793c11c700d",
       "official_injury_impact": {
         "status": "research_only",
-        "emitted_at_utc": "2026-12-30T01:52:50.160469+00:00",
+        "emitted_at_utc": "2026-12-30T13:55:48.984152+00:00",
         "teams": {
-          "SAC": {
-            "team": "SAC",
+          "PHX": {
+            "team": "PHX",
             "roster_complete": true,
-            "official_report_capture_status": "report_not_retrieved",
-            "official_report_fixture_rows": 0,
+            "official_report_capture_status": "rows_selected",
+            "official_report_fixture_rows": 5,
             "official_reported_players": [],
             "conflicting_official_claims": [],
             "official_out_count": 0,
@@ -212,8 +1353,8 @@
           "PHI": {
             "team": "PHI",
             "roster_complete": true,
-            "official_report_capture_status": "report_not_retrieved",
-            "official_report_fixture_rows": 0,
+            "official_report_capture_status": "rows_selected",
+            "official_report_fixture_rows": 5,
             "official_reported_players": [],
             "conflicting_official_claims": [],
             "official_out_count": 0,
@@ -234,48 +1375,63 @@
             },
             "historical_output_from_added_minutes_per_game": null,
             "replacement_history_gaps": [],
-            "players_without_confirmed_availability": 15,
+            "players_without_confirmed_availability": 16,
             "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
             "all_player_changes_are_research_estimates": true
           }
         },
         "probabilities_adjusted": false,
-        "baseline_snapshot_sha256": "a99c956944c806f69f6dbbf2d931017d3ca89539f6fd7db98aef134bb43c29df"
+        "baseline_snapshot_sha256": "2ee2d7acf4739a07cec5bbc30aa11f86c8b3c1c437cfd4ee01fae48a54ca570c"
       }
     },
     {
-      "game_id": "401910219",
-      "emitted_at_utc": "2026-12-30T01:53:06.661012+00:00",
-      "tipoff_utc": "2026-12-30T03:30:00Z",
-      "home_team": "LAL",
-      "away_team": "HOU",
+      "game_id": "401910224",
+      "emitted_at_utc": "2026-12-30T13:56:04.069110+00:00",
+      "tipoff_utc": "2026-12-31T02:00:00Z",
+      "home_team": "UTAH",
+      "away_team": "NY",
       "model_version": "NBA_CONDITIONAL_ROTATION_PATH_V1",
-      "baseline_snapshot_sha256": "a99c956944c806f69f6dbbf2d931017d3ca89539f6fd7db98aef134bb43c29df",
-      "scenario_sha256": "4761541f0e21950770360d72dff89e36f64da43bcdc22132a6b715fde4378ea6",
-      "coverage_sha256": "64de04a73df91f1478d01a2c019fa6fd10db2e9e415f6ebdb8649f94cb5125bf",
-      "team_ml_sha256": "6281583e24501d7dd16d93d87972fbb7cc357175ea6fbea5f145a1cc37bffe93",
-      "possession_sha256": "9cc7e48482c722da0c5302112e854de6bb54c26601a9ab008b79e5f1718ee8b0",
+      "baseline_snapshot_sha256": "2ee2d7acf4739a07cec5bbc30aa11f86c8b3c1c437cfd4ee01fae48a54ca570c",
+      "scenario_sha256": "2284dc9648e336becb14c6fb26dee3434b62d83663a333ed0a3de5b26d024edf",
+      "coverage_sha256": "211d60be2102a9672c416b93e5a80a8c23d1b4cb819ee301cb231346ffc0a647",
+      "team_ml_sha256": "82c7d0359b9ee8e862df24d7a66375aec607c1216a16772d103a99d127c2427c",
+      "possession_sha256": "01104875fa7b2c4ad2dec503fa873782b30070bf2114e418567c1fe959377770",
       "status": "PASS",
       "rotation_rating_deltas": {
-        "LAL": {
-          "offense_delta_per_100": 0.07093697947063822,
-          "defense_delta_per_100": 0.0022230719040390833,
+        "UTAH": {
+          "offense_delta_per_100": 0.0832537034411859,
+          "defense_delta_per_100": 0.2307762692990732,
           "turnover_rate_delta": 0.0,
           "forced_turnover_rate_delta": 0.0
         },
-        "HOU": {
-          "offense_delta_per_100": 0.0,
-          "defense_delta_per_100": 0.0,
+        "NY": {
+          "offense_delta_per_100": 0.05175885958509455,
+          "defense_delta_per_100": 0.1387139492666093,
           "turnover_rate_delta": 0.0,
           "forced_turnover_rate_delta": 0.0
         }
       },
       "blocked": {
-        "LAL": [
-          "insufficient_opponent_adjusted_ratings"
+        "UTAH": [
+          "incomplete_usage_sample",
+          "missing_path_features",
+          "insufficient_opponent_adjusted_ratings",
+          "unsupported_player_effect:4277919",
+          "unsupported_player_effect:4684793",
+          "unsupported_player_effect:4432811",
+          "unsupported_player_effect:5041955"
         ],
-        "HOU": [
-          "insufficient_opponent_adjusted_ratings"
+        "NY": [
+          "incomplete_usage_sample",
+          "missing_path_features",
+          "insufficient_opponent_adjusted_ratings",
+          "unsupported_player_effect:2528426",
+          "unsupported_player_effect:5211983",
+          "unsupported_player_effect:5289900",
+          "unsupported_player_effect:6585",
+          "unsupported_player_effect:4897943",
+          "unsupported_player_effect:4431823",
+          "unsupported_player_effect:4838721"
         ]
       },
       "comparison": null,
@@ -287,45 +1443,631 @@
       "calibrated": false,
       "production_approved": false,
       "no_odds_input": true,
-      "content_sha256": "deb1183a51e9b9c1290c19c14582f3faf0797bb3b22d4ac839502140ae9b030d",
+      "content_sha256": "124b4be0f3b6203f0e7b280d72ce803d3f5b371249e65329f745e4fabc93838d",
       "official_injury_impact": {
         "status": "research_only",
-        "emitted_at_utc": "2026-12-30T01:52:50.160469+00:00",
+        "emitted_at_utc": "2026-12-30T13:55:48.984152+00:00",
         "teams": {
-          "LAL": {
-            "team": "LAL",
+          "UTAH": {
+            "team": "UTAH",
             "roster_complete": true,
-            "official_report_capture_status": "report_not_retrieved",
-            "official_report_fixture_rows": 0,
-            "official_reported_players": [],
+            "official_report_capture_status": "rows_selected",
+            "official_report_fixture_rows": 4,
+            "official_reported_players": [
+              {
+                "player_id": "4684682",
+                "player": "Jonas Aidoo",
+                "official_status": "out",
+                "official_status_sources": [
+                  {
+                    "status": "out",
+                    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_08_45AM.pdf",
+                    "reported_at_utc": "2026-12-30T13:45:00+00:00",
+                    "observed_at_utc": "2026-12-30T13:55:10.280257+00:00"
+                  }
+                ],
+                "historical": {
+                  "sample_games": 1,
+                  "average_minutes": null,
+                  "minutes_sample_games": 1,
+                  "minutes_estimate_confidence": null,
+                  "minutes_estimate_method": null,
+                  "per_game": {
+                    "points": null,
+                    "rebounds": null,
+                    "assists": null,
+                    "turnovers": null
+                  },
+                  "per_minute": {
+                    "points": null,
+                    "rebounds": null,
+                    "assists": null,
+                    "turnovers": null
+                  },
+                  "observed_through_utc": "2026-12-30T13:55:14.608458+00:00"
+                }
+              }
+            ],
             "conflicting_official_claims": [],
-            "official_out_count": 0,
+            "official_out_count": 1,
             "historical_output_loss_per_game": {
               "points": 0.0,
               "rebounds": 0.0,
               "assists": 0.0,
               "turnovers": 0.0
             },
-            "players_without_historical_minutes": [],
+            "players_without_historical_minutes": [
+              "4684682"
+            ],
             "minute_redistribution": {
-              "status": "no_official_out_players",
+              "status": "out_player_missing_minute_estimate",
+              "missing_out_player_ids": [
+                "4684682"
+              ],
+              "missing_out_players": [
+                {
+                  "player_id": "4684682",
+                  "player": "Jonas Aidoo"
+                }
+              ],
+              "minimum_required_appearances": 2,
               "baseline": null,
               "conditional": null,
-              "changes": [],
-              "lineup_role_weights_applied": 0,
-              "lineup_evidence_status": "no_official_out_players"
+              "changes": []
             },
             "historical_output_from_added_minutes_per_game": null,
             "replacement_history_gaps": [],
-            "players_without_confirmed_availability": 18,
+            "players_without_confirmed_availability": 14,
+            "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
+            "all_player_changes_are_research_estimates": true
+          },
+          "NY": {
+            "team": "NY",
+            "roster_complete": true,
+            "official_report_capture_status": "rows_selected",
+            "official_report_fixture_rows": 4,
+            "official_reported_players": [
+              {
+                "player_id": "5289900",
+                "player": "Mohamed Diawara",
+                "official_status": "out",
+                "official_status_sources": [
+                  {
+                    "status": "out",
+                    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_08_45AM.pdf",
+                    "reported_at_utc": "2026-12-30T13:45:00+00:00",
+                    "observed_at_utc": "2026-12-30T13:55:10.280257+00:00"
+                  }
+                ],
+                "historical": {
+                  "sample_games": 5,
+                  "average_minutes": 14.0,
+                  "minutes_sample_games": 5,
+                  "minutes_estimate_confidence": "moderate",
+                  "minutes_estimate_method": "mean_last_5_observed_appearances",
+                  "per_game": {
+                    "points": 4.6,
+                    "rebounds": 2.2,
+                    "assists": 0.8,
+                    "turnovers": 0.6
+                  },
+                  "per_minute": {
+                    "points": 0.32857142857142857,
+                    "rebounds": 0.15714285714285714,
+                    "assists": 0.05714285714285714,
+                    "turnovers": 0.04285714285714286
+                  },
+                  "observed_through_utc": "2026-12-30T13:55:13.275390+00:00"
+                },
+                "estimated_minutes_lost": 14.0,
+                "estimated_minutes_sample_games": 5,
+                "estimated_minutes_confidence": "moderate",
+                "estimated_minutes_method": "mean_last_5_observed_appearances"
+              }
+            ],
+            "conflicting_official_claims": [],
+            "official_out_count": 1,
+            "historical_output_loss_per_game": {
+              "points": 3.36,
+              "rebounds": 1.6,
+              "assists": 0.58,
+              "turnovers": 0.44
+            },
+            "players_without_historical_minutes": [],
+            "minute_redistribution": {
+              "status": "conditional_historical_rotation_scenario",
+              "baseline": {
+                "status": "provisional_joint_allocation",
+                "sport": "nba",
+                "unit": "minutes",
+                "budget": 240.0,
+                "allocations": {
+                  "2528426": 8.75379,
+                  "3062679": 25.67781,
+                  "3136195": 25.8237,
+                  "3147657": 26.99088,
+                  "3914044": 21.4468,
+                  "3934672": 27.42857,
+                  "3934719": 23.34346,
+                  "4277869": 14.88145,
+                  "4431823": 15.02735,
+                  "4432808": 8.462,
+                  "4433225": 7.29483,
+                  "4838721": 3.06392,
+                  "4897943": 7.44072,
+                  "5211983": 7.44072,
+                  "5289900": 10.21276,
+                  "6585": 6.71124
+                },
+                "residual": 0.0,
+                "lineups_optimized": false,
+                "calibrated": false,
+                "note": "Shares respect caps and availability; role/lineup feasibility and measured absent-player substitutions require sport adapter."
+              },
+              "conditional": {
+                "status": "provisional_joint_allocation",
+                "sport": "nba",
+                "unit": "minutes",
+                "budget": 240.0,
+                "allocations": {
+                  "2528426": 9.14285,
+                  "3062679": 26.81904,
+                  "3136195": 26.97142,
+                  "3147657": 28.19047,
+                  "3914044": 22.4,
+                  "3934672": 28.6477,
+                  "3934719": 24.38095,
+                  "4277869": 15.54285,
+                  "4431823": 15.69523,
+                  "4432808": 8.83809,
+                  "4433225": 7.61904,
+                  "4838721": 3.2,
+                  "4897943": 7.77142,
+                  "5211983": 7.77142,
+                  "6585": 7.00952,
+                  "5289900": 0.0
+                },
+                "residual": 0.0,
+                "lineups_optimized": false,
+                "calibrated": false,
+                "note": "Shares respect caps and availability; role/lineup feasibility and measured absent-player substitutions require sport adapter."
+              },
+              "changes": [
+                {
+                  "player_id": "2528426",
+                  "player": "Jordan Clarkson",
+                  "historical_minutes_projection": 12.0,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 8.75379,
+                  "scenario_minutes": 9.14285,
+                  "minute_delta": 0.389,
+                  "sample_games": 3,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.13,
+                    "rebounds": 0.054,
+                    "assists": 0.022,
+                    "turnovers": 0.011
+                  }
+                },
+                {
+                  "player_id": "3062679",
+                  "player": "Josh Hart",
+                  "historical_minutes_projection": 35.2,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 25.67781,
+                  "scenario_minutes": 26.81904,
+                  "minute_delta": 1.141,
+                  "sample_games": 13,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.292,
+                    "rebounds": 0.279,
+                    "assists": 0.194,
+                    "turnovers": 0.071
+                  }
+                },
+                {
+                  "player_id": "3136195",
+                  "player": "Karl-Anthony Towns",
+                  "historical_minutes_projection": 35.4,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 25.8237,
+                  "scenario_minutes": 26.97142,
+                  "minute_delta": 1.148,
+                  "sample_games": 14,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.688,
+                    "rebounds": 0.473,
+                    "assists": 0.123,
+                    "turnovers": 0.091
+                  }
+                },
+                {
+                  "player_id": "3147657",
+                  "player": "Mikal Bridges",
+                  "historical_minutes_projection": 37.0,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 26.99088,
+                  "scenario_minutes": 28.19047,
+                  "minute_delta": 1.2,
+                  "sample_games": 15,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.558,
+                    "rebounds": 0.117,
+                    "assists": 0.13,
+                    "turnovers": 0.039
+                  }
+                },
+                {
+                  "player_id": "3914044",
+                  "player": "Landry Shamet",
+                  "historical_minutes_projection": 29.4,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 21.4468,
+                  "scenario_minutes": 22.4,
+                  "minute_delta": 0.953,
+                  "sample_games": 11,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.389,
+                    "rebounds": 0.13,
+                    "assists": 0.045,
+                    "turnovers": 0.026
+                  }
+                },
+                {
+                  "player_id": "3934672",
+                  "player": "Jalen Brunson",
+                  "historical_minutes_projection": 37.6,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 27.42857,
+                  "scenario_minutes": 28.6477,
+                  "minute_delta": 1.219,
+                  "sample_games": 14,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.914,
+                    "rebounds": 0.091,
+                    "assists": 0.227,
+                    "turnovers": 0.104
+                  }
+                },
+                {
+                  "player_id": "3934719",
+                  "player": "OG Anunoby",
+                  "historical_minutes_projection": 32.0,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 23.34346,
+                  "scenario_minutes": 24.38095,
+                  "minute_delta": 1.037,
+                  "sample_games": 11,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.382,
+                    "rebounds": 0.123,
+                    "assists": 0.078,
+                    "turnovers": 0.065
+                  }
+                },
+                {
+                  "player_id": "4277869",
+                  "player": "Jose Alvarado",
+                  "historical_minutes_projection": 20.4,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 14.88145,
+                  "scenario_minutes": 15.54285,
+                  "minute_delta": 0.661,
+                  "sample_games": 14,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.259,
+                    "rebounds": 0.065,
+                    "assists": 0.071,
+                    "turnovers": 0.026
+                  }
+                },
+                {
+                  "player_id": "4431823",
+                  "player": "Miles McBride",
+                  "historical_minutes_projection": 20.6,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 15.02735,
+                  "scenario_minutes": 15.69523,
+                  "minute_delta": 0.668,
+                  "sample_games": 5,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.208,
+                    "rebounds": 0.117,
+                    "assists": 0.032,
+                    "turnovers": 0.006
+                  }
+                },
+                {
+                  "player_id": "4432808",
+                  "player": "James Wiseman",
+                  "historical_minutes_projection": 11.6,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 8.462,
+                  "scenario_minutes": 8.83809,
+                  "minute_delta": 0.376,
+                  "sample_games": 14,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.097,
+                    "rebounds": 0.123,
+                    "assists": 0.006,
+                    "turnovers": 0.013
+                  }
+                },
+                {
+                  "player_id": "4433225",
+                  "player": "Tyler Kolek",
+                  "historical_minutes_projection": 10.0,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 7.29483,
+                  "scenario_minutes": 7.61904,
+                  "minute_delta": 0.324,
+                  "sample_games": 12,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.123,
+                    "rebounds": 0.039,
+                    "assists": 0.058,
+                    "turnovers": 0.026
+                  }
+                },
+                {
+                  "player_id": "4838721",
+                  "player": "Tyler Nickel",
+                  "historical_minutes_projection": 4.2,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 3.06392,
+                  "scenario_minutes": 3.2,
+                  "minute_delta": 0.136,
+                  "sample_games": 4,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.04,
+                    "rebounds": 0.0,
+                    "assists": 0.0,
+                    "turnovers": 0.008
+                  }
+                },
+                {
+                  "player_id": "4897943",
+                  "player": "Dalton Knecht",
+                  "historical_minutes_projection": 10.2,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 7.44072,
+                  "scenario_minutes": 7.77142,
+                  "minute_delta": 0.331,
+                  "sample_games": 6,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.084,
+                    "rebounds": 0.045,
+                    "assists": 0.006,
+                    "turnovers": 0.026
+                  }
+                },
+                {
+                  "player_id": "5211983",
+                  "player": "Pacome Dadiet",
+                  "historical_minutes_projection": 10.2,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 7.44072,
+                  "scenario_minutes": 7.77142,
+                  "minute_delta": 0.331,
+                  "sample_games": 11,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.13,
+                    "rebounds": 0.019,
+                    "assists": 0.013,
+                    "turnovers": 0.0
+                  }
+                },
+                {
+                  "player_id": "5289900",
+                  "player": "Mohamed Diawara",
+                  "historical_minutes_projection": 14.0,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 10.21276,
+                  "scenario_minutes": 0.0,
+                  "minute_delta": -10.213,
+                  "sample_games": 9,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": -3.356,
+                    "rebounds": -1.605,
+                    "assists": -0.584,
+                    "turnovers": -0.438
+                  }
+                },
+                {
+                  "player_id": "6585",
+                  "player": "Andre Drummond",
+                  "historical_minutes_projection": 9.2,
+                  "projection_method": "mean_last_5_observed_minutes",
+                  "baseline_minutes": 6.71124,
+                  "scenario_minutes": 7.00952,
+                  "minute_delta": 0.298,
+                  "sample_games": 5,
+                  "position_abbreviation": null,
+                  "lineup_role_weight_applied": false,
+                  "role_is_confirmed": false,
+                  "historical_output_delta_per_game": {
+                    "points": 0.071,
+                    "rebounds": 0.084,
+                    "assists": 0.006,
+                    "turnovers": 0.013
+                  }
+                }
+              ],
+              "lineup_role_weights_applied": 0,
+              "lineup_role_players": [],
+              "lineup_evidence_status": "lineup_source_unavailable",
+              "lineup_source_url": null
+            },
+            "historical_output_from_added_minutes_per_game": {
+              "points": 4.36,
+              "rebounds": 1.76,
+              "assists": 1.01,
+              "turnovers": 0.52
+            },
+            "replacement_history_gaps": [],
+            "players_without_confirmed_availability": 15,
+            "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
+            "all_player_changes_are_research_estimates": true
+          }
+        },
+        "probabilities_adjusted": false,
+        "baseline_snapshot_sha256": "2ee2d7acf4739a07cec5bbc30aa11f86c8b3c1c437cfd4ee01fae48a54ca570c"
+      }
+    },
+    {
+      "game_id": "401910225",
+      "emitted_at_utc": "2026-12-30T13:56:04.069110+00:00",
+      "tipoff_utc": "2026-12-31T03:00:00Z",
+      "home_team": "GS",
+      "away_team": "HOU",
+      "model_version": "NBA_CONDITIONAL_ROTATION_PATH_V1",
+      "baseline_snapshot_sha256": "2ee2d7acf4739a07cec5bbc30aa11f86c8b3c1c437cfd4ee01fae48a54ca570c",
+      "scenario_sha256": "00c5b55588f0574265103fe6fd7c5287e292c3373aed104b35339808e5f5805d",
+      "coverage_sha256": "211d60be2102a9672c416b93e5a80a8c23d1b4cb819ee301cb231346ffc0a647",
+      "team_ml_sha256": "82c7d0359b9ee8e862df24d7a66375aec607c1216a16772d103a99d127c2427c",
+      "possession_sha256": "01104875fa7b2c4ad2dec503fa873782b30070bf2114e418567c1fe959377770",
+      "status": "PASS",
+      "rotation_rating_deltas": {
+        "GS": {
+          "offense_delta_per_100": 0.01297578981254406,
+          "defense_delta_per_100": 0.4036447363352508,
+          "turnover_rate_delta": 0.0,
+          "forced_turnover_rate_delta": 0.0
+        },
+        "HOU": {
+          "offense_delta_per_100": 0.0,
+          "defense_delta_per_100": 0.0,
+          "turnover_rate_delta": 0.0,
+          "forced_turnover_rate_delta": 0.0
+        }
+      },
+      "blocked": {
+        "GS": [
+          "missing_path_features",
+          "insufficient_opponent_adjusted_ratings",
+          "unsupported_player_effect:4433149",
+          "unsupported_player_effect:4703396",
+          "unsupported_player_effect:4897449"
+        ]
+      },
+      "comparison": null,
+      "assumptions": [
+        "Conditional minutes and availability from the scenario.",
+        "Turnover pressure and fatigue held fixed across both branches.",
+        "Historical usage is a coverage check and does not alter the rating deltas."
+      ],
+      "calibrated": false,
+      "production_approved": false,
+      "no_odds_input": true,
+      "content_sha256": "2e3dc6d4bfc809dc2b8e833f88a83ddf330f501244a9132623b611c00338c31d",
+      "official_injury_impact": {
+        "status": "research_only",
+        "emitted_at_utc": "2026-12-30T13:55:48.984152+00:00",
+        "teams": {
+          "GS": {
+            "team": "GS",
+            "roster_complete": true,
+            "official_report_capture_status": "rows_selected",
+            "official_report_fixture_rows": 1,
+            "official_reported_players": [
+              {
+                "player_id": "6583",
+                "player": "Anthony Davis",
+                "official_status": "out",
+                "official_status_sources": [
+                  {
+                    "status": "out",
+                    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_08_45AM.pdf",
+                    "reported_at_utc": "2026-12-30T13:45:00+00:00",
+                    "observed_at_utc": "2026-12-30T13:55:10.280257+00:00"
+                  }
+                ],
+                "historical": null
+              }
+            ],
+            "conflicting_official_claims": [],
+            "official_out_count": 1,
+            "historical_output_loss_per_game": {
+              "points": 0.0,
+              "rebounds": 0.0,
+              "assists": 0.0,
+              "turnovers": 0.0
+            },
+            "players_without_historical_minutes": [
+              "6583"
+            ],
+            "minute_redistribution": {
+              "status": "out_player_missing_minute_estimate",
+              "missing_out_player_ids": [
+                "6583"
+              ],
+              "missing_out_players": [
+                {
+                  "player_id": "6583",
+                  "player": "Anthony Davis"
+                }
+              ],
+              "minimum_required_appearances": 2,
+              "baseline": null,
+              "conditional": null,
+              "changes": []
+            },
+            "historical_output_from_added_minutes_per_game": null,
+            "replacement_history_gaps": [],
+            "players_without_confirmed_availability": 12,
             "scenario_assumption": "Only players explicitly reported OUT are removed; remaining historical rotation candidates are conditional replacements, not confirmed active players.",
             "all_player_changes_are_research_estimates": true
           },
           "HOU": {
             "team": "HOU",
             "roster_complete": true,
-            "official_report_capture_status": "report_not_retrieved",
-            "official_report_fixture_rows": 0,
+            "official_report_capture_status": "rows_selected",
+            "official_report_fixture_rows": 1,
             "official_reported_players": [],
             "conflicting_official_claims": [],
             "official_out_count": 0,
@@ -352,11 +2094,11 @@
           }
         },
         "probabilities_adjusted": false,
-        "baseline_snapshot_sha256": "a99c956944c806f69f6dbbf2d931017d3ca89539f6fd7db98aef134bb43c29df"
+        "baseline_snapshot_sha256": "2ee2d7acf4739a07cec5bbc30aa11f86c8b3c1c437cfd4ee01fae48a54ca570c"
       }
     }
   ],
   "calibrated": false,
   "production_approved": false,
-  "content_sha256": "9694c78648d2089c22d64aa35f2859bbe149b2e01bb4e911366f7685379d54dc"
+  "content_sha256": "0bc70250f69bfabe3e30fcc82c1d5467b2dd0a2200ff731536b634f66adcfe39"
 }
