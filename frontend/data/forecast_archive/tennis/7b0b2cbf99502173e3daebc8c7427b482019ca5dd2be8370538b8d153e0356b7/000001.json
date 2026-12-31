@@ -1,0 +1,230 @@
+{
+  "sport": "tennis",
+  "as_of_utc": "2026-12-31T17:10:36.704415Z",
+  "odds_used_in_sport_model": false,
+  "events": [
+    {
+      "event_id": "WTA:188951",
+      "start_utc": "2027-01-01T01:30:00Z",
+      "participants": [
+        "Lucia Bronzetti",
+        "Tahlia Kokkinis"
+      ],
+      "official_baseline": null,
+      "challenger": null,
+      "final_probability": null,
+      "forecast": {
+        "stage": "initial",
+        "probabilities": {
+          "home": 0.619216,
+          "away": 0.380784
+        },
+        "model_version": "tennis-player-elo-overall-v2",
+        "assumptions": [
+          "ATP and WTA are rated in separate pools using only archived, completed ESPN matches.",
+          "Overall player Elo starts at 1500 with K=24; tennis has no home-court advantage.",
+          "This is an unvalidated baseline candidate; no bookmaker odds enter the model."
+        ],
+        "unresolved_inputs": [
+          "Surface-specific performance is not modeled.",
+          "Rankings, rest, workload, health, format and tournament round are not modeled.",
+          "Independent chronological calibration and a mature holdout are still required."
+        ],
+        "selection_status": "NOT_EVALUATED",
+        "calibration_certified": false,
+        "forecast_role": "base",
+        "point_in_time_sources_verified": false,
+        "source_probability_field": "elo_p_home",
+        "source_classification": "unvalidated_model_output",
+        "release": {
+          "forecast_model_version": "tennis-player-elo-overall-v2",
+          "serving_state": "legacy_unregistered",
+          "release_status": "legacy_unregistered",
+          "serving_approved": false,
+          "statistically_certified": false,
+          "release_approval_ref": null,
+          "registry_fingerprint": null
+        }
+      },
+      "experimental_forecasts": [],
+      "forecast_unavailable_reason": null,
+      "source_candidate_available": true,
+      "point_in_time_sources_verified": false,
+      "participant_ids": [
+        "4666",
+        "14171"
+      ],
+      "quality_evidence": {},
+      "quality_gate": {
+        "version": "data-quality-2026-27.1-v1",
+        "status": "incomplete",
+        "missing": [
+          "common_distribution",
+          "independent_schedule_coverage",
+          "market_definitions",
+          "required_input_policy",
+          "scenario_sensitivity"
+        ],
+        "contradictions": [],
+        "coverage_expected": null,
+        "coverage_actual": 8,
+        "scenario_sensitivity": null,
+        "model_comparison": {
+          "official": null,
+          "challenger": null,
+          "difference_pp": null
+        },
+        "computed_markets": null,
+        "calibration_certified": false,
+        "selection_approved": false,
+        "evidence_sha256": "eee1e31543c19b9eb2121a459d816134aeda438fbf9c80560da5094166ae4b82"
+      }
+    }
+  ],
+  "source_revision": "daily-tennis",
+  "verified_point_in_time_source": false,
+  "source_input_declares_no_odds": true,
+  "automatic_promotion": false,
+  "quality_context": {
+    "source_input_declares_no_odds": true,
+    "expected_event_ids": null,
+    "actual_event_ids": [
+      "WTA:188948",
+      "WTA:188949",
+      "WTA:188952",
+      "WTA:188953",
+      "WTA:188950",
+      "WTA:188951",
+      "WTA:188956",
+      "WTA:188958"
+    ]
+  },
+  "source_model_output": {
+    "event_id": "WTA:188951",
+    "start_utc": "2027-01-01T01:30Z",
+    "home": "Lucia Bronzetti",
+    "away": "Tahlia Kokkinis",
+    "home_player_id": "4666",
+    "away_player_id": "14171",
+    "model_version": "tennis-player-elo-overall-v2",
+    "assumptions": [
+      "ATP and WTA are rated in separate pools using only archived, completed ESPN matches.",
+      "Overall player Elo starts at 1500 with K=24; tennis has no home-court advantage.",
+      "This is an unvalidated baseline candidate; no bookmaker odds enter the model."
+    ],
+    "unresolved_inputs": [
+      "Surface-specific performance is not modeled.",
+      "Rankings, rest, workload, health, format and tournament round are not modeled.",
+      "Independent chronological calibration and a mature holdout are still required."
+    ],
+    "prior_match_counts": {
+      "player_a": 171,
+      "player_b": 5
+    },
+    "elo_p_home": 0.619216,
+    "player_elo": {
+      "player_a": 1532.92,
+      "player_b": 1448.46
+    },
+    "surface_ctl_shadow": {
+      "model_version": "tennis-surface-ctl-shadow-v2",
+      "calibrated": false,
+      "official": false,
+      "odds_used": false,
+      "automatic_promotion": false,
+      "probabilities": {
+        "base": 0.6192155437092953,
+        "surface_only": null,
+        "ctl_only": null,
+        "combined": null
+      },
+      "surface_evidence": {
+        "surface": "hard",
+        "court_setting": null,
+        "edition": "970-2027",
+        "source_urls": [
+          "https://www.wtatennis.com/tournaments/800/brisbane/2027/",
+          "https://www.tennismajors.com/atp/atp-and-wta-2027-calendars-all-the-tournaments-and-dates-of-the-season-868131.html"
+        ],
+        "source_tier": "official",
+        "available_from_utc": "2026-12-28T03:40:00+00:00",
+        "method": "exact_tournament_name_circuit_edition_year",
+        "setting_scope": "scheduled_tournament_not_actual_roof"
+      },
+      "surface_status": "insufficient_surface_history",
+      "ctl_status": "insufficient_recent_history",
+      "surface_match_counts": {
+        "player_a": 85,
+        "player_b": 4
+      },
+      "ctl_match_counts": {
+        "player_a": 28,
+        "player_b": 0
+      },
+      "status": "partial_or_unavailable",
+      "surface_delta_elo": null,
+      "ctl_delta_elo": null,
+      "code_sha256": "117aabafca79ef127e6d38303431b18bb6a1bebbdb44dc1f63b0685d7ff58628",
+      "training_data_sha256": "2a3d77fd57abcffb4a80ab271c578bac6895efe9655c51e668ef586f556b2ca9"
+    },
+    "integrated_tennis_shadow": {
+      "version": "tennis-681-frozen-shadow-v1",
+      "status": "outside_frozen_calibration_cohort",
+      "official": false,
+      "automatic_promotion": false,
+      "odds_used": false,
+      "probabilities": {
+        "base": 0.6192155437092953,
+        "base_calibrated": null,
+        "hierarchical": null,
+        "tas_only": null,
+        "integrated_available": null,
+        "technical_only": null,
+        "full_integrated": null
+      },
+      "components": {
+        "technical_ctl": "withheld_permission_identity_or_point_in_time_evidence",
+        "conditional_ctl_weight": 0.0,
+        "surface": "unavailable",
+        "tas": "unavailable"
+      },
+      "calibration": {
+        "fit_year": 2025,
+        "scope": "common_surface_ctl_cohort",
+        "independent_validated": false
+      },
+      "tas_prior_matches": [
+        0,
+        0
+      ],
+      "tas_delta_elo": null,
+      "surface": "hard",
+      "config_sha256": "30630a6defac586f3d6b5735d894a9086c82c59bcde4bf16d344a5b12406c77d",
+      "code_sha256": "c07f62ed669033741c8b998f89a2c38e0b5da9d1eab9dd807a3b3efc3d6f2e26",
+      "as_of_utc": "2026-12-31T17:10:36.704415+00:00",
+      "training_data_sha256": "2a3d77fd57abcffb4a80ab271c578bac6895efe9655c51e668ef586f556b2ca9"
+    }
+  },
+  "source_output_sha256": "346c5d26c343062016d0e9c9681d53b8137912f03389581c302a14f00b0c4465",
+  "source_output_sha256_scope": "event",
+  "model_provenance": {
+    "model_code_sha256": "2450392fd324597654c0e2467d4646aa911ef45bfe868c8c2ec7f6f2e2b594e8",
+    "model_code_revision": "8b13ba35c7373f3b5710aab7d8ff3cb4cdeca2f6",
+    "training_data_sha256": "2a3d77fd57abcffb4a80ab271c578bac6895efe9655c51e668ef586f556b2ca9",
+    "training_cutoff_utc": "2026-12-28T03:06:32.801461Z",
+    "predictor_input_sha256": "1eda0d698cb4322610d7eb83473808a20ddd2bd70d88feafa13d6340025db54a",
+    "predictor_input_as_of_utc": "2026-12-31T17:10:36.704415Z",
+    "training_match_count": 28555,
+    "model_family": "tennis-overall-player-elo",
+    "k_factor": 24.0,
+    "minimum_prior_matches_per_player": 5,
+    "forecast_model_version": "tennis-player-elo-overall-v2",
+    "source_output_sha256": "346c5d26c343062016d0e9c9681d53b8137912f03389581c302a14f00b0c4465"
+  },
+  "revision": 1,
+  "parent_snapshot_sha256": null,
+  "changes": [],
+  "emitted_at_utc": "2026-12-31T17:10:38.355632+00:00",
+  "emission_kind": "pregame",
+  "content_sha256": "29e777b49ccc6753901ba7b0304ec990d46b19c53e4fb9c701a63be4334ada5b"
+}

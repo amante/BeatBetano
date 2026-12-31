@@ -1,0 +1,145 @@
+{
+  "sport": "nfl",
+  "as_of_utc": "2026-12-31T17:10:35.254144Z",
+  "odds_used_in_sport_model": false,
+  "events": [
+    {
+      "event_id": "401873156",
+      "start_utc": "2027-01-01T01:15:00Z",
+      "participants": [
+        "CIN",
+        "BAL"
+      ],
+      "official_baseline": null,
+      "challenger": 0.642548,
+      "final_probability": null,
+      "forecast": {
+        "stage": "initial",
+        "probabilities": {
+          "home": 0.642548,
+          "away": 0.357452
+        },
+        "model_version": "nfl-historical-elo-integrity-v2",
+        "assumptions": [
+          "Existing source-model forecast; availability has not been independently audited by this adapter."
+        ],
+        "unresolved_inputs": [
+          "Current lineup and availability not verified by this adapter"
+        ],
+        "selection_status": "NOT_EVALUATED",
+        "calibration_certified": false,
+        "forecast_role": "experimental",
+        "point_in_time_sources_verified": false,
+        "source_probability_field": "historical_elo_candidate",
+        "source_classification": "unvalidated_model_output",
+        "release": {
+          "forecast_model_version": "nfl-historical-elo-integrity-v2",
+          "serving_state": "legacy_unregistered",
+          "release_status": "legacy_unregistered",
+          "serving_approved": false,
+          "statistically_certified": false,
+          "release_approval_ref": null,
+          "registry_fingerprint": null
+        }
+      },
+      "experimental_forecasts": [],
+      "forecast_unavailable_reason": null,
+      "source_candidate_available": true,
+      "point_in_time_sources_verified": false,
+      "quality_evidence": {},
+      "quality_gate": {
+        "version": "data-quality-2026-27.1-v1",
+        "status": "incomplete",
+        "missing": [
+          "common_distribution",
+          "independent_schedule_coverage",
+          "market_definitions",
+          "nfl_integrity",
+          "required_input_policy",
+          "scenario_sensitivity"
+        ],
+        "contradictions": [],
+        "coverage_expected": null,
+        "coverage_actual": 1,
+        "scenario_sensitivity": null,
+        "model_comparison": {
+          "official": null,
+          "challenger": 0.642548,
+          "difference_pp": null
+        },
+        "computed_markets": null,
+        "calibration_certified": false,
+        "selection_approved": false,
+        "evidence_sha256": "87661beb1dab3ab5368037c784f1701eafd0858ebf3c96c7819339acb219608a"
+      }
+    }
+  ],
+  "source_revision": "nfl-historical-elo-integrity-v2",
+  "verified_point_in_time_source": false,
+  "source_input_declares_no_odds": true,
+  "automatic_promotion": false,
+  "quality_context": {
+    "source_input_declares_no_odds": true,
+    "expected_event_ids": null,
+    "actual_event_ids": [
+      "401873156"
+    ]
+  },
+  "source_model_output": {
+    "event_id": "401873156",
+    "start_utc": "2027-01-01T01:15:00+00:00",
+    "participants": [
+      "CIN",
+      "BAL"
+    ],
+    "home_team": "CIN",
+    "away_team": "BAL",
+    "home_name": "Cincinnati Bengals",
+    "away_name": "Baltimore Ravens",
+    "venue": "Paycor Stadium",
+    "city": "Cincinnati",
+    "season_type": 2,
+    "neutral_site": false,
+    "neutral_site_known": true,
+    "official_baseline": null,
+    "historical_elo_candidate": 0.642548,
+    "model_version": "nfl-historical-elo-integrity-v2",
+    "elo_home_advantage": 55,
+    "elo_probability_definition": "binary Elo score proxy; no explicit tie probability",
+    "challenger": null,
+    "final_probability": null,
+    "away_probability": null,
+    "all_inputs_verified": false,
+    "independent_validation_passed": false,
+    "starting_lineups_verified": false,
+    "injury_report_verified": false,
+    "weather_verified": false,
+    "props": null,
+    "missing_evidence": [
+      "confirmed_inactives",
+      "starters",
+      "weather",
+      "matchups",
+      "independent_calibration"
+    ]
+  },
+  "source_output_sha256": "64bdcf2b5884e17fbce5f778e208a2b00d742ef4188277797db497a604d8ed3b",
+  "source_output_sha256_scope": "event",
+  "model_provenance": {
+    "model_code_sha256": "16dd714690db4eeed68fe4a833e6c0816687c85781d27d43727be6eba6206ef8",
+    "data_role": "historical_elo_training_history",
+    "training_data_sha256": "74190d212d61366022deb2bbb4765a35b12e28613788dccf2d2a858cf65a5f68",
+    "training_cutoff_utc": "2026-12-29T11:00:00+00:00",
+    "model_code_revision": "8b13ba35c7373f3b5710aab7d8ff3cb4cdeca2f6",
+    "model_family": "nfl-historical-elo",
+    "integrity_revision": "nfl-historical-elo-integrity-v2",
+    "forecast_model_version": "nfl-historical-elo-integrity-v2",
+    "source_output_sha256": "64bdcf2b5884e17fbce5f778e208a2b00d742ef4188277797db497a604d8ed3b"
+  },
+  "revision": 1,
+  "parent_snapshot_sha256": null,
+  "changes": [],
+  "emitted_at_utc": "2026-12-31T17:10:35.396164+00:00",
+  "emission_kind": "pregame",
+  "content_sha256": "1722ac8c353fc9ac923e28bf9cfd42b9d295defb3e8573ebf3d50de5d0c0be1a"
+}
