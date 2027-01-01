@@ -2,295 +2,11 @@
   "kind": "published_experimental_outcome_baseline",
   "games": [
     {
-      "game_id": "2026020652",
-      "home": "ANA",
-      "away": "NJD",
-      "start_utc": "2027-01-01T21:00:00Z",
-      "prediction_as_of_utc": "2027-01-01T20:20:20.664087+00:00",
-      "p_home_ml": 0.51286498,
-      "p_away_ml": 0.48713502,
-      "model_version": "outcome-only-206-rest-lineup-scenario-v1",
-      "module_effects": {
-        "rest": {
-          "module": "schedule_rest",
-          "status": "applied",
-          "feature": "home_rest_days_minus_away_rest_days",
-          "home_rest_days": 2,
-          "away_rest_days": 2,
-          "rest_differential_days": 0,
-          "coefficient_logit_per_day": 0.06,
-          "logit_adjustment": 0.0,
-          "source_as_of_utc": "2027-01-01T20:20:14.903632+00:00",
-          "probability_before": 0.52324823,
-          "probability_after": 0.52324823,
-          "probability_delta_percentage_points": 0.0
-        },
-        "lineup_availability": {
-          "module": "crs_lineup_availability",
-          "status": "applied_experimental",
-          "source_as_of_utc": "2027-01-01T20:20:20.477589+00:00",
-          "baseline_probability_home": 0.52324823,
-          "scenario_probability_home": 0.51286498,
-          "scenario_probability_away": 0.48713502,
-          "probability_delta_home_percentage_points": -1.0383,
-          "adjusted_goal_expectations": {
-            "home": 3.7632678728640734,
-            "away": 3.673765556128675
-          },
-          "evidence_teams": {
-            "ANA": {
-              "team_code": "ANA",
-              "game_id": "2026020652",
-              "current_lineup": {
-                "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-                "sha256": "9daf89bbfb2873d3940b52569467a72577f7e2abb287d1dc0f6cbe010ad1e7a9",
-                "page_sha256": null,
-                "provider": "NHL.com",
-                "certainty": "projected",
-                "reported_statuses": null,
-                "official": false,
-                "captured_at_utc": "2027-01-01T20:19:03.714881+00:00"
-              },
-              "previous_game_participation": {
-                "url": "https://api-web.nhle.com/v1/gamecenter/2026020636/boxscore",
-                "sha256": "d218613fb1346bd6bd8b6616d90d6a548b9643a259ae11c59a5a3c02f141756f",
-                "captured_at_utc": "2027-01-01T20:20:15.396093+00:00"
-              }
-            },
-            "NJD": {
-              "team_code": "NJD",
-              "game_id": "2026020652",
-              "current_lineup": {
-                "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-                "sha256": "9daf89bbfb2873d3940b52569467a72577f7e2abb287d1dc0f6cbe010ad1e7a9",
-                "page_sha256": null,
-                "provider": "NHL.com",
-                "certainty": "projected",
-                "reported_statuses": null,
-                "official": false,
-                "captured_at_utc": "2027-01-01T20:19:03.714881+00:00"
-              },
-              "previous_game_participation": {
-                "url": "https://api-web.nhle.com/v1/gamecenter/2026020634/boxscore",
-                "sha256": "b8baaaff341b60e7f37bce578de7dcdf71f17788bfd78e41f86dcd03c376c3e5",
-                "captured_at_utc": "2027-01-01T20:20:15.429948+00:00"
-              }
-            }
-          },
-          "lineup_delta_players": {
-            "ANA": {
-              "out_of_projection": [
-                {
-                  "player_id": 8483490,
-                  "name": "P. Mintyukov",
-                  "position_group": "defense"
-                }
-              ],
-              "replacements": [
-                {
-                  "player_id": 8482731,
-                  "name": "Tyson Hinds",
-                  "position_group": "defense"
-                }
-              ]
-            },
-            "NJD": {
-              "out_of_projection": [
-                {
-                  "player_id": 8476474,
-                  "name": "S. Noesen",
-                  "position_group": "forward"
-                },
-                {
-                  "player_id": 8484987,
-                  "name": "A. Silaev",
-                  "position_group": "defense"
-                }
-              ],
-              "replacements": [
-                {
-                  "player_id": 8482684,
-                  "name": "Luke Hughes",
-                  "position_group": "defense"
-                },
-                {
-                  "player_id": 8483695,
-                  "name": "Amadeus Lombardi",
-                  "position_group": "forwards"
-                }
-              ]
-            }
-          },
-          "validated": false,
-          "assumptions": [
-            "Historical goals/minute held constant under redistributed minutes.",
-            "Independent Poisson goals; home rate anchored to preceding model probability.",
-            "Out of projection is not treated as confirmed injury."
-          ]
-        }
-      },
-      "model_provenance": {
-        "model_code_revision": "738f8f915991eb247a47b3034d432c415c5c49ce",
-        "model_code_sha256": "e94bf850e5bbed151517f5d8d642ede587f8c2a066b4a69332cdb82ab18c74aa",
-        "training_data_sha256": "876bb3170d79a34d5c3df0032110d7d114c641f491a6cb57119c0d359dc3c41b",
-        "historical_labels_sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
-        "latest_training_event_date": "2026-10-26",
-        "training_cutoff_game_date_exclusive": "2027-01-01",
-        "predictor_input_sha256": "c3d5db140bb3ec7e5b4f2293579c747bf7afdbd1dcc85c9dcdc215eda9a3ea82",
-        "source_report_sha256": "0bc99d11e877dbc6e369846005a75c07380ddb5fc9ad4a442d5c9feb35c46157",
-        "schedule_context_sha256": "38166463ac4a3ae51ff181a666ff5488cd34dad37459b84a54fe1283e2a22bff",
-        "lineup_exposure_sha256": "7ad9458331c38b715b2ef5cde5b06b83c3aa0d99554e609eab63b52eec5eb1df",
-        "odds_used_in_model": false
-      }
-    },
-    {
-      "game_id": "2026020653",
-      "home": "SJS",
-      "away": "PHI",
-      "start_utc": "2027-01-01T21:00:00Z",
-      "prediction_as_of_utc": "2027-01-01T20:20:20.664087+00:00",
-      "p_home_ml": 0.54852256,
-      "p_away_ml": 0.45147744,
-      "model_version": "outcome-only-206-rest-lineup-scenario-v1",
-      "module_effects": {
-        "rest": {
-          "module": "schedule_rest",
-          "status": "applied",
-          "feature": "home_rest_days_minus_away_rest_days",
-          "home_rest_days": 2,
-          "away_rest_days": 2,
-          "rest_differential_days": 0,
-          "coefficient_logit_per_day": 0.06,
-          "logit_adjustment": 0.0,
-          "source_as_of_utc": "2027-01-01T20:20:14.903632+00:00",
-          "probability_before": 0.5185484,
-          "probability_after": 0.5185484,
-          "probability_delta_percentage_points": 0.0
-        },
-        "lineup_availability": {
-          "module": "crs_lineup_availability",
-          "status": "applied_experimental",
-          "source_as_of_utc": "2027-01-01T20:20:20.477589+00:00",
-          "baseline_probability_home": 0.5185484,
-          "scenario_probability_home": 0.54852256,
-          "scenario_probability_away": 0.45147744,
-          "probability_delta_home_percentage_points": 2.9974,
-          "adjusted_goal_expectations": {
-            "home": 3.034350781338226,
-            "away": 2.734848687851072
-          },
-          "evidence_teams": {
-            "SJS": {
-              "team_code": "SJS",
-              "game_id": "2026020653",
-              "current_lineup": {
-                "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-                "sha256": "9daf89bbfb2873d3940b52569467a72577f7e2abb287d1dc0f6cbe010ad1e7a9",
-                "page_sha256": null,
-                "provider": "NHL.com",
-                "certainty": "projected",
-                "reported_statuses": null,
-                "official": false,
-                "captured_at_utc": "2027-01-01T20:19:03.714881+00:00"
-              },
-              "previous_game_participation": {
-                "url": "https://api-web.nhle.com/v1/gamecenter/2026020632/boxscore",
-                "sha256": "dd55a46d2df6c41677e0a4569bed4804a4807c23e2c51ce0b336d526c30ab4d5",
-                "captured_at_utc": "2027-01-01T20:20:15.467207+00:00"
-              }
-            },
-            "PHI": {
-              "team_code": "PHI",
-              "game_id": "2026020653",
-              "current_lineup": {
-                "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-                "sha256": "9daf89bbfb2873d3940b52569467a72577f7e2abb287d1dc0f6cbe010ad1e7a9",
-                "page_sha256": null,
-                "provider": "NHL.com",
-                "certainty": "projected",
-                "reported_statuses": null,
-                "official": false,
-                "captured_at_utc": "2027-01-01T20:19:03.714881+00:00"
-              },
-              "previous_game_participation": {
-                "url": "https://api-web.nhle.com/v1/gamecenter/2026020635/boxscore",
-                "sha256": "7a09170d4fea279894be9119ea7cabeb3e9cf1c8697b7c95564d732c3bcbb09e",
-                "captured_at_utc": "2027-01-01T20:20:15.540273+00:00"
-              }
-            }
-          },
-          "lineup_delta_players": {
-            "SJS": {
-              "out_of_projection": [
-                {
-                  "player_id": 8478874,
-                  "name": "A. Gaudette",
-                  "position_group": "forward"
-                },
-                {
-                  "player_id": 8480848,
-                  "name": "T. Dellandrea",
-                  "position_group": "forward"
-                }
-              ],
-              "replacements": [
-                {
-                  "player_id": 8483481,
-                  "name": "Cam Lund",
-                  "position_group": "forwards"
-                },
-                {
-                  "player_id": 8485402,
-                  "name": "Michael Misa",
-                  "position_group": "forwards"
-                }
-              ]
-            },
-            "PHI": {
-              "out_of_projection": [
-                {
-                  "player_id": 8478047,
-                  "name": "M. Bunting",
-                  "position_group": "forward"
-                }
-              ],
-              "replacements": [
-                {
-                  "player_id": 8478569,
-                  "name": "Noel Acciari",
-                  "position_group": "forwards"
-                }
-              ]
-            }
-          },
-          "validated": false,
-          "assumptions": [
-            "Historical goals/minute held constant under redistributed minutes.",
-            "Independent Poisson goals; home rate anchored to preceding model probability.",
-            "Out of projection is not treated as confirmed injury."
-          ]
-        }
-      },
-      "model_provenance": {
-        "model_code_revision": "738f8f915991eb247a47b3034d432c415c5c49ce",
-        "model_code_sha256": "e94bf850e5bbed151517f5d8d642ede587f8c2a066b4a69332cdb82ab18c74aa",
-        "training_data_sha256": "876bb3170d79a34d5c3df0032110d7d114c641f491a6cb57119c0d359dc3c41b",
-        "historical_labels_sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
-        "latest_training_event_date": "2026-10-26",
-        "training_cutoff_game_date_exclusive": "2027-01-01",
-        "predictor_input_sha256": "7d3e12b5e798ff44c5c4a2cd69e92a2a7d2372b1b20ad71e1166a2b1c31093a6",
-        "source_report_sha256": "0bc99d11e877dbc6e369846005a75c07380ddb5fc9ad4a442d5c9feb35c46157",
-        "schedule_context_sha256": "38166463ac4a3ae51ff181a666ff5488cd34dad37459b84a54fe1283e2a22bff",
-        "lineup_exposure_sha256": "7ad9458331c38b715b2ef5cde5b06b83c3aa0d99554e609eab63b52eec5eb1df",
-        "odds_used_in_model": false
-      }
-    },
-    {
       "game_id": "2026020654",
       "home": "PIT",
       "away": "MIN",
       "start_utc": "2027-01-01T23:00:00Z",
-      "prediction_as_of_utc": "2027-01-01T20:20:20.664087+00:00",
+      "prediction_as_of_utc": "2027-01-01T21:57:52.468649+00:00",
       "p_home_ml": 0.4674603377033089,
       "p_away_ml": 0.5325396622966911,
       "model_version": "outcome-only-206-rest-context-v1",
@@ -304,7 +20,7 @@
           "rest_differential_days": -3,
           "coefficient_logit_per_day": 0.06,
           "logit_adjustment": -0.18,
-          "source_as_of_utc": "2027-01-01T20:20:14.903632+00:00",
+          "source_as_of_utc": "2027-01-01T21:57:43.261868+00:00",
           "probability_before": 0.51241173,
           "probability_after": 0.46746034,
           "probability_delta_percentage_points": -4.4951
@@ -316,16 +32,16 @@
         }
       },
       "model_provenance": {
-        "model_code_revision": "738f8f915991eb247a47b3034d432c415c5c49ce",
+        "model_code_revision": "7261423eb7bb468eb982f7d7d151cd3136ea1ca3",
         "model_code_sha256": "e94bf850e5bbed151517f5d8d642ede587f8c2a066b4a69332cdb82ab18c74aa",
         "training_data_sha256": "876bb3170d79a34d5c3df0032110d7d114c641f491a6cb57119c0d359dc3c41b",
         "historical_labels_sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
         "latest_training_event_date": "2026-10-26",
         "training_cutoff_game_date_exclusive": "2027-01-01",
-        "predictor_input_sha256": "18ec7ab3dacfaabe78fa3f03110233ac5add63e23096e7bbb112e90e834ed49c",
-        "source_report_sha256": "0bc99d11e877dbc6e369846005a75c07380ddb5fc9ad4a442d5c9feb35c46157",
-        "schedule_context_sha256": "38166463ac4a3ae51ff181a666ff5488cd34dad37459b84a54fe1283e2a22bff",
-        "lineup_exposure_sha256": "7ad9458331c38b715b2ef5cde5b06b83c3aa0d99554e609eab63b52eec5eb1df",
+        "predictor_input_sha256": "dcb2d161eedf22003eaa88d44a9f6c80d00a704f8a08c3ba90a8533afd659213",
+        "source_report_sha256": "893247696575ea565d3acb127cb6e1392f7613a0df5a9c39be0e6f0ec4af17ee",
+        "schedule_context_sha256": "0e69b7cb1f5429055535bda9dbf8e9576311aaff3c331420a9de371277f07fab",
+        "lineup_exposure_sha256": "b04bcfa0de54f49144d03675266a2765ceca8ee769ed5270ba1156718310f3f5",
         "odds_used_in_model": false
       }
     }
