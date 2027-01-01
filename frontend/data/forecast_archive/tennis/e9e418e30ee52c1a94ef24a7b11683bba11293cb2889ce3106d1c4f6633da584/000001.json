@@ -1,0 +1,254 @@
+{
+  "sport": "tennis",
+  "as_of_utc": "2027-01-01T17:22:24.268420Z",
+  "odds_used_in_sport_model": false,
+  "events": [
+    {
+      "event_id": "ATP:189007",
+      "start_utc": "2027-01-02T01:30:00Z",
+      "participants": [
+        "Bu Yunchaokete",
+        "Cruz Hewitt"
+      ],
+      "official_baseline": null,
+      "challenger": null,
+      "final_probability": null,
+      "forecast": {
+        "stage": "initial",
+        "probabilities": {
+          "home": 0.567419,
+          "away": 0.432581
+        },
+        "model_version": "tennis-player-elo-overall-v2",
+        "assumptions": [
+          "ATP and WTA are rated in separate pools using only archived, completed ESPN matches.",
+          "Overall player Elo starts at 1500 with K=24; tennis has no home-court advantage.",
+          "This is an unvalidated baseline candidate; no bookmaker odds enter the model."
+        ],
+        "unresolved_inputs": [
+          "Surface-specific performance is not modeled.",
+          "Rankings, rest, workload, health, format and tournament round are not modeled.",
+          "Independent chronological calibration and a mature holdout are still required."
+        ],
+        "selection_status": "NOT_EVALUATED",
+        "calibration_certified": false,
+        "forecast_role": "base",
+        "point_in_time_sources_verified": false,
+        "source_probability_field": "elo_p_home",
+        "source_classification": "unvalidated_model_output",
+        "release": {
+          "forecast_model_version": "tennis-player-elo-overall-v2",
+          "serving_state": "legacy_unregistered",
+          "release_status": "legacy_unregistered",
+          "serving_approved": false,
+          "statistically_certified": false,
+          "release_approval_ref": null,
+          "registry_fingerprint": null
+        }
+      },
+      "experimental_forecasts": [],
+      "forecast_unavailable_reason": null,
+      "source_candidate_available": true,
+      "point_in_time_sources_verified": false,
+      "participant_ids": [
+        "11382",
+        "15548"
+      ],
+      "quality_evidence": {},
+      "quality_gate": {
+        "version": "data-quality-2026-27.1-v1",
+        "status": "incomplete",
+        "missing": [
+          "common_distribution",
+          "independent_schedule_coverage",
+          "market_definitions",
+          "required_input_policy",
+          "scenario_sensitivity"
+        ],
+        "contradictions": [],
+        "coverage_expected": null,
+        "coverage_actual": 22,
+        "scenario_sensitivity": null,
+        "model_comparison": {
+          "official": null,
+          "challenger": null,
+          "difference_pp": null
+        },
+        "computed_markets": null,
+        "calibration_certified": false,
+        "selection_approved": false,
+        "evidence_sha256": "fa3059d338b2a2d11649ac3594b8df954edd0a1fba8dc93e0e587b65ebc3ca2c"
+      }
+    }
+  ],
+  "source_revision": "daily-tennis",
+  "verified_point_in_time_source": false,
+  "source_input_declares_no_odds": true,
+  "automatic_promotion": false,
+  "quality_context": {
+    "source_input_declares_no_odds": true,
+    "expected_event_ids": null,
+    "actual_event_ids": [
+      "WTA:188989",
+      "WTA:188990",
+      "WTA:188993",
+      "WTA:188983",
+      "WTA:188985",
+      "WTA:188986",
+      "ATP:189006",
+      "ATP:189009",
+      "ATP:189010",
+      "WTA:188961",
+      "WTA:188964",
+      "WTA:188988",
+      "WTA:188991",
+      "WTA:188992",
+      "ATP:189002",
+      "ATP:189004",
+      "ATP:189007",
+      "WTA:188960",
+      "WTA:188965",
+      "WTA:188982",
+      "WTA:188984",
+      "WTA:188987"
+    ]
+  },
+  "source_model_output": {
+    "event_id": "ATP:189007",
+    "start_utc": "2027-01-02T01:30Z",
+    "home": "Bu Yunchaokete",
+    "away": "Cruz Hewitt",
+    "home_player_id": "11382",
+    "away_player_id": "15548",
+    "model_version": "tennis-player-elo-overall-v2",
+    "assumptions": [
+      "ATP and WTA are rated in separate pools using only archived, completed ESPN matches.",
+      "Overall player Elo starts at 1500 with K=24; tennis has no home-court advantage.",
+      "This is an unvalidated baseline candidate; no bookmaker odds enter the model."
+    ],
+    "unresolved_inputs": [
+      "Surface-specific performance is not modeled.",
+      "Rankings, rest, workload, health, format and tournament round are not modeled.",
+      "Independent chronological calibration and a mature holdout are still required."
+    ],
+    "prior_match_counts": {
+      "player_a": 89,
+      "player_b": 8
+    },
+    "elo_p_home": 0.567419,
+    "player_elo": {
+      "player_a": 1519.13,
+      "player_b": 1471.99
+    },
+    "surface_ctl_shadow": {
+      "model_version": "tennis-surface-ctl-shadow-v2",
+      "calibrated": false,
+      "official": false,
+      "odds_used": false,
+      "automatic_promotion": false,
+      "probabilities": {
+        "base": 0.5674192861706803,
+        "surface_only": 0.5655614678487545,
+        "ctl_only": 0.583665548998776,
+        "combined": 0.5818260828008288
+      },
+      "surface_evidence": {
+        "surface": "hard",
+        "court_setting": "outdoor",
+        "edition": "970-2027",
+        "source_urls": [
+          "https://www.atptour.com/-/media/files/calendar-pdfs/2026/2027-atp-tour-calendar-14-january-2026-updated.pdf"
+        ],
+        "source_tier": "official",
+        "available_from_utc": "2026-12-28T03:40:00+00:00",
+        "method": "exact_tournament_name_circuit_edition_year",
+        "setting_scope": "scheduled_tournament_not_actual_roof"
+      },
+      "surface_status": "available",
+      "ctl_status": "available",
+      "surface_match_counts": {
+        "player_a": 70,
+        "player_b": 8
+      },
+      "ctl_match_counts": {
+        "player_a": 14,
+        "player_b": 5
+      },
+      "ctl_residual": {
+        "player_a": 0.06880456578667653,
+        "player_b": -0.0034073594192832084
+      },
+      "status": "combined_available",
+      "surface_delta_elo": -1.3141859211508446,
+      "ctl_delta_elo": 11.553908032953558,
+      "code_sha256": "117aabafca79ef127e6d38303431b18bb6a1bebbdb44dc1f63b0685d7ff58628",
+      "training_data_sha256": "7bfcf16406214982fc71e6abe0d4551c2674e04267ecbf99993e173de1c36062"
+    },
+    "integrated_tennis_shadow": {
+      "version": "tennis-681-frozen-shadow-v1",
+      "status": "partial_integrated_core_only",
+      "official": false,
+      "automatic_promotion": false,
+      "odds_used": false,
+      "probabilities": {
+        "base": 0.5674192861706803,
+        "base_calibrated": 0.5694993066857826,
+        "hierarchical": 0.5731880255285429,
+        "tas_only": null,
+        "integrated_available": 0.5731880255285429,
+        "technical_only": null,
+        "full_integrated": null
+      },
+      "components": {
+        "technical_ctl": "withheld_permission_identity_or_point_in_time_evidence",
+        "conditional_ctl_weight": 0.0,
+        "surface": "available",
+        "tas": "unavailable"
+      },
+      "calibration": {
+        "fit_year": 2025,
+        "scope": "common_surface_ctl_cohort",
+        "independent_validated": false
+      },
+      "tas_prior_matches": [
+        0,
+        0
+      ],
+      "tas_delta_elo": null,
+      "surface": "hard",
+      "level": "ATP_other_verified",
+      "surface_delta_logit": 0.01506159861224203,
+      "conditional_ctl_delta_logit": 0.0,
+      "components_applied": [
+        "base_temperature",
+        "hierarchical_surface"
+      ],
+      "config_sha256": "30630a6defac586f3d6b5735d894a9086c82c59bcde4bf16d344a5b12406c77d",
+      "code_sha256": "c07f62ed669033741c8b998f89a2c38e0b5da9d1eab9dd807a3b3efc3d6f2e26",
+      "as_of_utc": "2027-01-01T17:22:24.268420+00:00",
+      "training_data_sha256": "7bfcf16406214982fc71e6abe0d4551c2674e04267ecbf99993e173de1c36062"
+    }
+  },
+  "source_output_sha256": "5f8b89393c95ce32291c85d65a150535e84522c39a9e545c1cbf72f38282a71b",
+  "source_output_sha256_scope": "event",
+  "model_provenance": {
+    "model_code_sha256": "2450392fd324597654c0e2467d4646aa911ef45bfe868c8c2ec7f6f2e2b594e8",
+    "model_code_revision": "8218e8af92c47acd52b42f004819cefc37eac8d4",
+    "training_data_sha256": "7bfcf16406214982fc71e6abe0d4551c2674e04267ecbf99993e173de1c36062",
+    "training_cutoff_utc": "2027-01-01T17:21:54.051970Z",
+    "predictor_input_sha256": "0e149033270fecbf8e62f8877623f1e541bb8b7e24a59e49d1a2adc81aace76c",
+    "predictor_input_as_of_utc": "2027-01-01T17:22:24.268420Z",
+    "training_match_count": 28567,
+    "model_family": "tennis-overall-player-elo",
+    "k_factor": 24.0,
+    "minimum_prior_matches_per_player": 5,
+    "forecast_model_version": "tennis-player-elo-overall-v2",
+    "source_output_sha256": "5f8b89393c95ce32291c85d65a150535e84522c39a9e545c1cbf72f38282a71b"
+  },
+  "revision": 1,
+  "parent_snapshot_sha256": null,
+  "changes": [],
+  "emitted_at_utc": "2027-01-01T17:22:25.913593+00:00",
+  "emission_kind": "pregame",
+  "content_sha256": "06e069582616a8c44aeaa658871fca9439cb9541ac754c79d1ba1fdab527b422"
+}
