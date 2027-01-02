@@ -1,0 +1,257 @@
+{
+  "sport": "tennis",
+  "as_of_utc": "2027-01-02T16:15:51.002244Z",
+  "odds_used_in_sport_model": false,
+  "events": [
+    {
+      "event_id": "WTA:188995",
+      "start_utc": "2027-01-02T23:30:00Z",
+      "participants": [
+        "Caroline Dolehide",
+        "Oksana Selekhmeteva"
+      ],
+      "official_baseline": null,
+      "challenger": null,
+      "final_probability": null,
+      "forecast": {
+        "stage": "initial",
+        "probabilities": {
+          "home": 0.44653,
+          "away": 0.55347
+        },
+        "model_version": "tennis-player-elo-overall-v2",
+        "assumptions": [
+          "ATP and WTA are rated in separate pools using only archived, completed ESPN matches.",
+          "Overall player Elo starts at 1500 with K=24; tennis has no home-court advantage.",
+          "This is an unvalidated baseline candidate; no bookmaker odds enter the model."
+        ],
+        "unresolved_inputs": [
+          "Surface-specific performance is not modeled.",
+          "Rankings, rest, workload, health, format and tournament round are not modeled.",
+          "Independent chronological calibration and a mature holdout are still required."
+        ],
+        "selection_status": "NOT_EVALUATED",
+        "calibration_certified": false,
+        "forecast_role": "base",
+        "point_in_time_sources_verified": false,
+        "source_probability_field": "elo_p_home",
+        "source_classification": "unvalidated_model_output",
+        "release": {
+          "forecast_model_version": "tennis-player-elo-overall-v2",
+          "serving_state": "legacy_unregistered",
+          "release_status": "legacy_unregistered",
+          "serving_approved": false,
+          "statistically_certified": false,
+          "release_approval_ref": null,
+          "registry_fingerprint": null
+        }
+      },
+      "experimental_forecasts": [],
+      "forecast_unavailable_reason": null,
+      "source_candidate_available": true,
+      "point_in_time_sources_verified": false,
+      "participant_ids": [
+        "3436",
+        "6571"
+      ],
+      "quality_evidence": {},
+      "quality_gate": {
+        "version": "data-quality-2026-27.1-v1",
+        "status": "incomplete",
+        "missing": [
+          "common_distribution",
+          "independent_schedule_coverage",
+          "market_definitions",
+          "required_input_policy",
+          "scenario_sensitivity"
+        ],
+        "contradictions": [],
+        "coverage_expected": null,
+        "coverage_actual": 24,
+        "scenario_sensitivity": null,
+        "model_comparison": {
+          "official": null,
+          "challenger": null,
+          "difference_pp": null
+        },
+        "computed_markets": null,
+        "calibration_certified": false,
+        "selection_approved": false,
+        "evidence_sha256": "d3adb5246a2fb4b78297818c313d728bf99c3e25543803a5753ff8979172de62"
+      }
+    }
+  ],
+  "source_revision": "daily-tennis",
+  "verified_point_in_time_source": false,
+  "source_input_declares_no_odds": true,
+  "automatic_promotion": false,
+  "quality_context": {
+    "source_input_declares_no_odds": true,
+    "expected_event_ids": null,
+    "actual_event_ids": [
+      "WTA:188994",
+      "WTA:188998",
+      "WTA:188999",
+      "WTA:188987",
+      "WTA:188995",
+      "WTA:188996",
+      "WTA:189026",
+      "WTA:189030",
+      "WTA:189031",
+      "ATP:189014",
+      "ATP:189015",
+      "WTA:187969",
+      "WTA:187978",
+      "WTA:188997",
+      "WTA:189024",
+      "WTA:189025",
+      "WTA:189027",
+      "WTA:187963",
+      "ATP:189012",
+      "ATP:189013",
+      "WTA:187982",
+      "WTA:189022",
+      "WTA:189028",
+      "WTA:189029"
+    ]
+  },
+  "source_model_output": {
+    "event_id": "WTA:188995",
+    "start_utc": "2027-01-02T23:30Z",
+    "home": "Caroline Dolehide",
+    "away": "Oksana Selekhmeteva",
+    "home_player_id": "3436",
+    "away_player_id": "6571",
+    "model_version": "tennis-player-elo-overall-v2",
+    "assumptions": [
+      "ATP and WTA are rated in separate pools using only archived, completed ESPN matches.",
+      "Overall player Elo starts at 1500 with K=24; tennis has no home-court advantage.",
+      "This is an unvalidated baseline candidate; no bookmaker odds enter the model."
+    ],
+    "unresolved_inputs": [
+      "Surface-specific performance is not modeled.",
+      "Rankings, rest, workload, health, format and tournament round are not modeled.",
+      "Independent chronological calibration and a mature holdout are still required."
+    ],
+    "prior_match_counts": {
+      "player_a": 112,
+      "player_b": 132
+    },
+    "elo_p_home": 0.44653,
+    "player_elo": {
+      "player_a": 1512.48,
+      "player_b": 1549.77
+    },
+    "surface_ctl_shadow": {
+      "model_version": "tennis-surface-ctl-shadow-v2",
+      "calibrated": false,
+      "official": false,
+      "odds_used": false,
+      "automatic_promotion": false,
+      "probabilities": {
+        "base": 0.44653020877414923,
+        "surface_only": 0.4352949535301053,
+        "ctl_only": 0.45678837748346,
+        "combined": 0.445502772280106
+      },
+      "surface_evidence": {
+        "surface": "hard",
+        "court_setting": null,
+        "edition": "925-2027",
+        "source_urls": [
+          "https://www.wtatennis.com/tournaments/1049/auckland/2027/",
+          "https://www.tennismajors.com/atp/atp-and-wta-2027-calendars-all-the-tournaments-and-dates-of-the-season-868131.html"
+        ],
+        "source_tier": "official",
+        "available_from_utc": "2026-12-28T03:40:00+00:00",
+        "method": "exact_tournament_name_circuit_edition_year",
+        "setting_scope": "scheduled_tournament_not_actual_roof"
+      },
+      "surface_status": "available",
+      "ctl_status": "available",
+      "surface_match_counts": {
+        "player_a": 74,
+        "player_b": 53
+      },
+      "ctl_match_counts": {
+        "player_a": 9,
+        "player_b": 24
+      },
+      "ctl_residual": {
+        "player_a": 0.05485952786350639,
+        "player_b": 0.00988685728012211
+      },
+      "status": "combined_available",
+      "surface_delta_elo": -7.9179839825088045,
+      "ctl_delta_elo": 7.195627293341484,
+      "code_sha256": "117aabafca79ef127e6d38303431b18bb6a1bebbdb44dc1f63b0685d7ff58628",
+      "training_data_sha256": "bd981212cac5dcef1303f63f595e8bdd6d11a96f18950628baee1bae99d11641"
+    },
+    "integrated_tennis_shadow": {
+      "version": "tennis-681-frozen-shadow-v1",
+      "status": "partial_integrated_core_only",
+      "official": false,
+      "automatic_promotion": false,
+      "odds_used": false,
+      "probabilities": {
+        "base": 0.44653020877414923,
+        "base_calibrated": 0.44156123707417966,
+        "hierarchical": 0.44259292062763766,
+        "tas_only": null,
+        "integrated_available": 0.44259292062763766,
+        "technical_only": null,
+        "full_integrated": null
+      },
+      "components": {
+        "technical_ctl": "withheld_permission_identity_or_point_in_time_evidence",
+        "conditional_ctl_weight": 0.0,
+        "surface": "available",
+        "tas": "unavailable"
+      },
+      "calibration": {
+        "fit_year": 2025,
+        "scope": "common_surface_ctl_cohort",
+        "independent_validated": false
+      },
+      "tas_prior_matches": [
+        1,
+        1
+      ],
+      "tas_delta_elo": null,
+      "surface": "hard",
+      "level": "WTA_main",
+      "surface_delta_logit": 0.004182870991435645,
+      "conditional_ctl_delta_logit": 0.0,
+      "components_applied": [
+        "base_temperature",
+        "hierarchical_surface"
+      ],
+      "config_sha256": "30630a6defac586f3d6b5735d894a9086c82c59bcde4bf16d344a5b12406c77d",
+      "code_sha256": "c07f62ed669033741c8b998f89a2c38e0b5da9d1eab9dd807a3b3efc3d6f2e26",
+      "as_of_utc": "2027-01-02T16:15:51.002244+00:00",
+      "training_data_sha256": "bd981212cac5dcef1303f63f595e8bdd6d11a96f18950628baee1bae99d11641"
+    }
+  },
+  "source_output_sha256": "4bef1bef76a5af60f9b4b1d87e35aadd2505737c171b2fbd2390b15e480609f4",
+  "source_output_sha256_scope": "event",
+  "model_provenance": {
+    "model_code_sha256": "2450392fd324597654c0e2467d4646aa911ef45bfe868c8c2ec7f6f2e2b594e8",
+    "model_code_revision": "9c71e06ec34b979bb0755ad753473108616b6589",
+    "training_data_sha256": "bd981212cac5dcef1303f63f595e8bdd6d11a96f18950628baee1bae99d11641",
+    "training_cutoff_utc": "2027-01-02T16:15:17.297673Z",
+    "predictor_input_sha256": "ee64ebfbcdb88c943ccc26197ca08cab189e66ed8451a5d4a2bc7fc9c9f144a4",
+    "predictor_input_as_of_utc": "2027-01-02T16:15:51.002244Z",
+    "training_match_count": 28595,
+    "model_family": "tennis-overall-player-elo",
+    "k_factor": 24.0,
+    "minimum_prior_matches_per_player": 5,
+    "forecast_model_version": "tennis-player-elo-overall-v2",
+    "source_output_sha256": "4bef1bef76a5af60f9b4b1d87e35aadd2505737c171b2fbd2390b15e480609f4"
+  },
+  "revision": 1,
+  "parent_snapshot_sha256": null,
+  "changes": [],
+  "emitted_at_utc": "2027-01-02T16:15:53.598592+00:00",
+  "emission_kind": "pregame",
+  "content_sha256": "7441b275aad76d0e26698ff7a6ace16484246ec3decf1c57c86934dde4b1ce9f"
+}
