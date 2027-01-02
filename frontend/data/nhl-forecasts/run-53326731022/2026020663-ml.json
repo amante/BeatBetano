@@ -1,0 +1,148 @@
+{
+  "record": {
+    "game_id": "2026020663",
+    "home": "SJS",
+    "away": "TOR",
+    "start_utc": "2027-01-03T00:00:00Z",
+    "game_date": "2027-01-02",
+    "prediction_as_of_utc": "2027-01-02T16:49:46.149618+00:00",
+    "source_asof_utc": "2027-01-02T16:49:46.149618+00:00",
+    "source_url": "https://github.com/amante/BeatBetano/releases/tag/nhl-historical-2811-2026",
+    "model_version": "outcome-only-206-rest-lineup-scenario-v1",
+    "market": "ml",
+    "probabilities": {
+      "home": 0.43410702,
+      "away": 0.56589298
+    },
+    "module_effects": {
+      "rest": {
+        "module": "schedule_rest",
+        "status": "applied",
+        "feature": "home_rest_days_minus_away_rest_days",
+        "home_rest_days": 0,
+        "away_rest_days": 2,
+        "rest_differential_days": -2,
+        "coefficient_logit_per_day": 0.06,
+        "logit_adjustment": -0.12,
+        "source_as_of_utc": "2027-01-02T16:49:06.757149+00:00",
+        "probability_before": 0.50357834,
+        "probability_after": 0.47360297,
+        "probability_delta_percentage_points": -2.9975
+      },
+      "lineup_availability": {
+        "module": "crs_lineup_availability",
+        "status": "applied_experimental",
+        "source_as_of_utc": "2027-01-02T16:49:45.827594+00:00",
+        "baseline_probability_home": 0.47360297,
+        "scenario_probability_home": 0.43410702,
+        "scenario_probability_away": 0.56589298,
+        "probability_delta_home_percentage_points": -3.9496,
+        "adjusted_goal_expectations": {
+          "home": 2.572179881706763,
+          "away": 2.9720029295775303
+        },
+        "evidence_teams": {
+          "SJS": {
+            "team_code": "SJS",
+            "game_id": "2026020663",
+            "current_lineup": {
+              "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+              "sha256": "5c9db55d822d6cf55d70d3d41d298436b5c9c7892136c21a63d5186bd8c7189e",
+              "page_sha256": null,
+              "provider": "NHL.com",
+              "certainty": "projected",
+              "reported_statuses": null,
+              "official": false,
+              "captured_at_utc": "2027-01-02T16:45:11.195356+00:00"
+            },
+            "previous_game_participation": {
+              "url": "https://api-web.nhle.com/v1/gamecenter/2026020653/boxscore",
+              "sha256": "e7dd647fe4dff9c82d1f32056624dd0546611fb7ba658bfa8a2939a189dd7525",
+              "captured_at_utc": "2027-01-02T16:49:08.931735+00:00"
+            }
+          },
+          "TOR": {
+            "team_code": "TOR",
+            "game_id": "2026020663",
+            "current_lineup": {
+              "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+              "sha256": "5c9db55d822d6cf55d70d3d41d298436b5c9c7892136c21a63d5186bd8c7189e",
+              "page_sha256": null,
+              "provider": "NHL.com",
+              "certainty": "projected",
+              "reported_statuses": null,
+              "official": false,
+              "captured_at_utc": "2027-01-02T16:45:11.195356+00:00"
+            },
+            "previous_game_participation": {
+              "url": "https://api-web.nhle.com/v1/gamecenter/2026020641/boxscore",
+              "sha256": "32b4d83b284fead6673cfe71e60ef2c345c68f496946e6a88c67e4fd251bfc48",
+              "captured_at_utc": "2027-01-02T16:49:09.067903+00:00"
+            }
+          }
+        },
+        "lineup_delta_players": {
+          "SJS": {
+            "out_of_projection": [
+              {
+                "player_id": 8482700,
+                "name": "N. Allan",
+                "position_group": "defense"
+              }
+            ],
+            "replacements": [
+              {
+                "player_id": 8480891,
+                "name": "Michael Kesselring",
+                "position_group": "defense"
+              }
+            ]
+          },
+          "TOR": {
+            "out_of_projection": [
+              {
+                "player_id": 8477426,
+                "name": "N. Paul",
+                "position_group": "forward"
+              }
+            ],
+            "replacements": [
+              {
+                "player_id": 8482691,
+                "name": "Aatu Raty",
+                "position_group": "forwards"
+              }
+            ]
+          }
+        },
+        "validated": false,
+        "assumptions": [
+          "Historical goals/minute held constant under redistributed minutes.",
+          "Independent Poisson goals; home rate anchored to preceding model probability.",
+          "Out of projection is not treated as confirmed injury."
+        ]
+      }
+    },
+    "odds_used_in_model": false,
+    "point_in_time_sources_verified": true,
+    "historical_labels_sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
+    "historical_prior_date_games": 2811,
+    "official": false,
+    "model_provenance": {
+      "model_code_revision": "14dd8acbfe5af77bb1e92de70737575b5f760a33",
+      "model_code_sha256": "e94bf850e5bbed151517f5d8d642ede587f8c2a066b4a69332cdb82ab18c74aa",
+      "training_data_sha256": "876bb3170d79a34d5c3df0032110d7d114c641f491a6cb57119c0d359dc3c41b",
+      "historical_labels_sha256": "0cc57630eab45d7d52923b486168d6ddc7448ca550e478b1c5e92bebd0d43546",
+      "latest_training_event_date": "2026-10-26",
+      "training_cutoff_game_date_exclusive": "2027-01-02",
+      "predictor_input_sha256": "05a16870daac331379741b968a15ce04fc49136904037196add6f7731f4dbbaf",
+      "source_report_sha256": "cae20b08b10c4efba37857cea06bcd56b27a31d4dc3cf3a04a88b32fae636f35",
+      "schedule_context_sha256": "9b1dde5337b18de54e6e2fcb2ad64c64b73a966ff50a6f7edfb44ef30804b50a",
+      "lineup_exposure_sha256": "8efa5a60b18b785ceabbf1cce38302334dd5199eb063e23cd4649571a219c32e",
+      "odds_used_in_model": false
+    }
+  },
+  "sha256": "6b0224bfd67bc35a122fafc8522bf6337ff57f3753dc523c3daf855c82733d3c",
+  "frozen": true,
+  "note": "Evidence signature only; immutable storage must be provided externally."
+}
