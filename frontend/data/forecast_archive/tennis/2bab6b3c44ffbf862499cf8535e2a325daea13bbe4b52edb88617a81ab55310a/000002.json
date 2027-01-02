@@ -1,0 +1,309 @@
+{
+  "sport": "tennis",
+  "as_of_utc": "2027-01-02T01:58:54.694555Z",
+  "odds_used_in_sport_model": false,
+  "events": [
+    {
+      "event_id": "WTA:188987",
+      "start_utc": "2027-01-02T02:30:00Z",
+      "participants": [
+        "Emiliana Arango",
+        "Justina Mikulskyte"
+      ],
+      "official_baseline": null,
+      "challenger": null,
+      "final_probability": null,
+      "forecast": {
+        "stage": "update",
+        "probabilities": {
+          "home": 0.485633,
+          "away": 0.514367
+        },
+        "model_version": "tennis-player-elo-overall-v2",
+        "assumptions": [
+          "ATP and WTA are rated in separate pools using only archived, completed ESPN matches.",
+          "Overall player Elo starts at 1500 with K=24; tennis has no home-court advantage.",
+          "This is an unvalidated baseline candidate; no bookmaker odds enter the model."
+        ],
+        "unresolved_inputs": [
+          "Surface-specific performance is not modeled.",
+          "Rankings, rest, workload, health, format and tournament round are not modeled.",
+          "Independent chronological calibration and a mature holdout are still required."
+        ],
+        "selection_status": "NOT_EVALUATED",
+        "calibration_certified": false,
+        "forecast_role": "base",
+        "point_in_time_sources_verified": false,
+        "source_probability_field": "elo_p_home",
+        "source_classification": "unvalidated_model_output",
+        "release": {
+          "forecast_model_version": "tennis-player-elo-overall-v2",
+          "serving_state": "legacy_unregistered",
+          "release_status": "legacy_unregistered",
+          "serving_approved": false,
+          "statistically_certified": false,
+          "release_approval_ref": null,
+          "registry_fingerprint": null
+        }
+      },
+      "experimental_forecasts": [],
+      "forecast_unavailable_reason": null,
+      "source_candidate_available": true,
+      "point_in_time_sources_verified": false,
+      "participant_ids": [
+        "3184",
+        "2441"
+      ],
+      "quality_evidence": {},
+      "quality_gate": {
+        "version": "data-quality-2026-27.1-v1",
+        "status": "incomplete",
+        "missing": [
+          "common_distribution",
+          "independent_schedule_coverage",
+          "market_definitions",
+          "required_input_policy",
+          "scenario_sensitivity"
+        ],
+        "contradictions": [],
+        "coverage_expected": null,
+        "coverage_actual": 4,
+        "scenario_sensitivity": null,
+        "model_comparison": {
+          "official": null,
+          "challenger": null,
+          "difference_pp": null
+        },
+        "computed_markets": null,
+        "calibration_certified": false,
+        "selection_approved": false,
+        "evidence_sha256": "7df978c9164208cf87bb3bdcb3ece5dbdef94fedecdbd70de6c75c6beddda317"
+      }
+    }
+  ],
+  "source_revision": "daily-tennis",
+  "verified_point_in_time_source": false,
+  "source_input_declares_no_odds": true,
+  "automatic_promotion": false,
+  "quality_context": {
+    "source_input_declares_no_odds": true,
+    "expected_event_ids": null,
+    "actual_event_ids": [
+      "WTA:188960",
+      "WTA:188982",
+      "WTA:188984",
+      "WTA:188987"
+    ]
+  },
+  "source_model_output": {
+    "event_id": "WTA:188987",
+    "start_utc": "2027-01-02T02:30Z",
+    "home": "Emiliana Arango",
+    "away": "Justina Mikulskyte",
+    "home_player_id": "3184",
+    "away_player_id": "2441",
+    "model_version": "tennis-player-elo-overall-v2",
+    "assumptions": [
+      "ATP and WTA are rated in separate pools using only archived, completed ESPN matches.",
+      "Overall player Elo starts at 1500 with K=24; tennis has no home-court advantage.",
+      "This is an unvalidated baseline candidate; no bookmaker odds enter the model."
+    ],
+    "unresolved_inputs": [
+      "Surface-specific performance is not modeled.",
+      "Rankings, rest, workload, health, format and tournament round are not modeled.",
+      "Independent chronological calibration and a mature holdout are still required."
+    ],
+    "prior_match_counts": {
+      "player_a": 144,
+      "player_b": 31
+    },
+    "elo_p_home": 0.485633,
+    "player_elo": {
+      "player_a": 1446.39,
+      "player_b": 1456.37
+    },
+    "surface_ctl_shadow": {
+      "model_version": "tennis-surface-ctl-shadow-v2",
+      "calibrated": false,
+      "official": false,
+      "odds_used": false,
+      "automatic_promotion": false,
+      "probabilities": {
+        "base": 0.4856330556276357,
+        "surface_only": 0.4519547567533823,
+        "ctl_only": 0.4600068397138292,
+        "combined": 0.4266316699014908
+      },
+      "surface_evidence": {
+        "surface": "hard",
+        "court_setting": null,
+        "edition": "925-2027",
+        "source_urls": [
+          "https://www.wtatennis.com/tournaments/1049/auckland/2027/",
+          "https://www.tennismajors.com/atp/atp-and-wta-2027-calendars-all-the-tournaments-and-dates-of-the-season-868131.html"
+        ],
+        "source_tier": "official",
+        "available_from_utc": "2026-12-28T03:40:00+00:00",
+        "method": "exact_tournament_name_circuit_edition_year",
+        "setting_scope": "scheduled_tournament_not_actual_roof"
+      },
+      "surface_status": "available",
+      "ctl_status": "available",
+      "surface_match_counts": {
+        "player_a": 80,
+        "player_b": 16
+      },
+      "ctl_match_counts": {
+        "player_a": 17,
+        "player_b": 9
+      },
+      "ctl_residual": {
+        "player_a": -0.06502169591203451,
+        "player_b": 0.046626201684325824
+      },
+      "status": "combined_available",
+      "surface_delta_elo": -23.502656091865735,
+      "ctl_delta_elo": -17.863663615417654,
+      "code_sha256": "117aabafca79ef127e6d38303431b18bb6a1bebbdb44dc1f63b0685d7ff58628",
+      "training_data_sha256": "9794b451e9f4f10d06d3381d89b6c5ddc6a9a30d34d7d1396c8922a2404f70e4"
+    },
+    "integrated_tennis_shadow": {
+      "version": "tennis-681-frozen-shadow-v1",
+      "status": "partial_integrated_core_only",
+      "official": false,
+      "automatic_promotion": false,
+      "odds_used": false,
+      "probabilities": {
+        "base": 0.4856330556276357,
+        "base_calibrated": 0.48428700355757615,
+        "hierarchical": 0.484151440695695,
+        "tas_only": null,
+        "integrated_available": 0.484151440695695,
+        "technical_only": null,
+        "full_integrated": null
+      },
+      "components": {
+        "technical_ctl": "withheld_permission_identity_or_point_in_time_evidence",
+        "conditional_ctl_weight": 0.0,
+        "surface": "available",
+        "tas": "unavailable"
+      },
+      "calibration": {
+        "fit_year": 2025,
+        "scope": "common_surface_ctl_cohort",
+        "independent_validated": false
+      },
+      "tas_prior_matches": [
+        0,
+        0
+      ],
+      "tas_delta_elo": null,
+      "surface": "hard",
+      "level": "WTA_main",
+      "surface_delta_logit": -0.0005427921433783115,
+      "conditional_ctl_delta_logit": 0.0,
+      "components_applied": [
+        "base_temperature",
+        "hierarchical_surface"
+      ],
+      "config_sha256": "30630a6defac586f3d6b5735d894a9086c82c59bcde4bf16d344a5b12406c77d",
+      "code_sha256": "c07f62ed669033741c8b998f89a2c38e0b5da9d1eab9dd807a3b3efc3d6f2e26",
+      "as_of_utc": "2027-01-02T01:58:54.694555+00:00",
+      "training_data_sha256": "9794b451e9f4f10d06d3381d89b6c5ddc6a9a30d34d7d1396c8922a2404f70e4"
+    }
+  },
+  "source_output_sha256": "47856408f33d54964b8b2d785309fec66141a3920c7906a31da121851c8d98e8",
+  "source_output_sha256_scope": "event",
+  "model_provenance": {
+    "model_code_sha256": "2450392fd324597654c0e2467d4646aa911ef45bfe868c8c2ec7f6f2e2b594e8",
+    "model_code_revision": "89b3d283c8289eefa6abd61f9ad6ce8bfe32aa5b",
+    "training_data_sha256": "9794b451e9f4f10d06d3381d89b6c5ddc6a9a30d34d7d1396c8922a2404f70e4",
+    "training_cutoff_utc": "2027-01-02T01:58:26.784600Z",
+    "predictor_input_sha256": "caa1946db8f64b29a9e9e099d09c146823a26b88824cd2ad590aef02e6179c39",
+    "predictor_input_as_of_utc": "2027-01-02T01:58:54.694555Z",
+    "training_match_count": 28575,
+    "model_family": "tennis-overall-player-elo",
+    "k_factor": 24.0,
+    "minimum_prior_matches_per_player": 5,
+    "forecast_model_version": "tennis-player-elo-overall-v2",
+    "source_output_sha256": "47856408f33d54964b8b2d785309fec66141a3920c7906a31da121851c8d98e8"
+  },
+  "revision": 2,
+  "parent_snapshot_sha256": "1439cae25fa2a27f5dfe509d65dee86b0d452e37b9f15cc762c70ae4ab769073",
+  "changes": [
+    {
+      "event_id": "WTA:188987",
+      "before": {
+        "stage": "initial",
+        "probabilities": {
+          "home": 0.485633,
+          "away": 0.514367
+        },
+        "model_version": "tennis-player-elo-overall-v2",
+        "assumptions": [
+          "ATP and WTA are rated in separate pools using only archived, completed ESPN matches.",
+          "Overall player Elo starts at 1500 with K=24; tennis has no home-court advantage.",
+          "This is an unvalidated baseline candidate; no bookmaker odds enter the model."
+        ],
+        "unresolved_inputs": [
+          "Surface-specific performance is not modeled.",
+          "Rankings, rest, workload, health, format and tournament round are not modeled.",
+          "Independent chronological calibration and a mature holdout are still required."
+        ],
+        "selection_status": "NOT_EVALUATED",
+        "calibration_certified": false,
+        "forecast_role": "base",
+        "point_in_time_sources_verified": false,
+        "source_probability_field": "elo_p_home",
+        "source_classification": "unvalidated_model_output",
+        "release": {
+          "forecast_model_version": "tennis-player-elo-overall-v2",
+          "serving_state": "legacy_unregistered",
+          "release_status": "legacy_unregistered",
+          "serving_approved": false,
+          "statistically_certified": false,
+          "release_approval_ref": null,
+          "registry_fingerprint": null
+        }
+      },
+      "after": {
+        "stage": "update",
+        "probabilities": {
+          "home": 0.485633,
+          "away": 0.514367
+        },
+        "model_version": "tennis-player-elo-overall-v2",
+        "assumptions": [
+          "ATP and WTA are rated in separate pools using only archived, completed ESPN matches.",
+          "Overall player Elo starts at 1500 with K=24; tennis has no home-court advantage.",
+          "This is an unvalidated baseline candidate; no bookmaker odds enter the model."
+        ],
+        "unresolved_inputs": [
+          "Surface-specific performance is not modeled.",
+          "Rankings, rest, workload, health, format and tournament round are not modeled.",
+          "Independent chronological calibration and a mature holdout are still required."
+        ],
+        "selection_status": "NOT_EVALUATED",
+        "calibration_certified": false,
+        "forecast_role": "base",
+        "point_in_time_sources_verified": false,
+        "source_probability_field": "elo_p_home",
+        "source_classification": "unvalidated_model_output",
+        "release": {
+          "forecast_model_version": "tennis-player-elo-overall-v2",
+          "serving_state": "legacy_unregistered",
+          "release_status": "legacy_unregistered",
+          "serving_approved": false,
+          "statistically_certified": false,
+          "release_approval_ref": null,
+          "registry_fingerprint": null
+        }
+      },
+      "previous_start_utc": "2027-01-02T02:30:00Z",
+      "start_utc": "2027-01-02T02:30:00Z"
+    }
+  ],
+  "emitted_at_utc": "2027-01-02T01:58:57.254333+00:00",
+  "emission_kind": "pregame",
+  "content_sha256": "8c9e5b9d728649dc1d4eb8b53a1cc84b7f07da83396585e3fa4d518c70f97d6f"
+}
